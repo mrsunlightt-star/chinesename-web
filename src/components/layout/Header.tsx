@@ -1,0 +1,60 @@
+"use client";
+
+import Link from 'next/link';
+import { useTranslations, useLocale } from 'next-intl';
+import styles from './Header.module.css';
+import LanguageSwitcher from '../ui/LanguageSwitcher';
+import { Button } from '../ui/Button';
+
+export default function Header() {
+  const t = useTranslations('common');
+  const locale = useLocale();
+
+  return (
+    <header className={styles.header}>
+      <div className={`container ${styles.container}`}>
+        <Link href={`/${locale}`} className={styles.logo} style={{ display: 'flex', alignItems: 'center' }}>
+          <div style={{
+            width: '18px',
+            height: '32px',
+            border: '1.5px solid var(--primary-color)',
+            borderRadius: '2px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            marginRight: '8px',
+            flexShrink: 0
+          }}>
+            <svg viewBox="0 0 40 80" width="12" height="24" fill="none" stroke="var(--primary-color)" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
+              {/* 中 */}
+              <path d="M20 6v28" />
+              <path d="M12 13c0-4 4-5 8-5s8 1 8 5v12c0 4-4 5-8 5s-8-1-8-5V13z" />
+              
+              {/* 國 */}
+              <path d="M9 44c0-3 3-4 11-4s11 1 11 4v26c0 3-3 4-11 4S9 73 9 70V44z" />
+              <path d="M14 49h12" />
+              <path d="M14 57h12" />
+              <path d="M20 46v22" />
+              <path d="M14 65h12" />
+            </svg>
+          </div>
+          <span className={styles.logoText}>ChineseName</span>
+        </Link>
+        
+        <nav className={styles.nav}>
+          <Link href={`/${locale}`} className={styles.navLink}>{t('nav.home')}</Link>
+          <Link href={`/${locale}/generate`} className={styles.navLink}>{t('nav.generate')}</Link>
+          <Link href={`/${locale}/about`} className={styles.navLink}>{t('nav.about')}</Link>
+          <Link href={`/${locale}/pricing`} className={styles.navLink}>{t('nav.pricing')}</Link>
+        </nav>
+        
+        <div className={styles.actions}>
+          <LanguageSwitcher />
+          <Link href={`/${locale}/generate`}>
+            <Button size="sm">{t('getStarted')}</Button>
+          </Link>
+        </div>
+      </div>
+    </header>
+  );
+}

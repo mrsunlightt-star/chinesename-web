@@ -1,0 +1,209 @@
+{
+  "common": {
+    "siteName": "ChineseName",
+    "tagline": "Discover Your Chinese Name",
+    "nav": {
+      "home": "Home",
+      "generate": "Get Your Name",
+      "pricing": "Pricing",
+      "about": "About Chinese Names"
+    },
+    "footer": {
+      "copyright": "© 2026 ChineseName. All rights reserved.",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "contact": "Contact Us"
+    },
+    "language": "Language",
+    "getStarted": "Get Started",
+    "learnMore": "Learn More",
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "tryAgain": "Try Again"
+  },
+  "home": {
+    "hero": {
+      "title": "Your Name, in Chinese",
+      "subtitle": "Discover a beautiful Chinese name that reflects your personality and carries centuries of cultural meaning",
+      "cta": "Get Your Chinese Name"
+    },
+    "features": {
+      "title": "Why Get a Chinese Name?",
+      "calligraphy": {
+        "title": "Beautiful Calligraphy",
+        "description": "See your name rendered in elegant Chinese calligraphy, a tradition spanning thousands of years"
+      },
+      "meaning": {
+        "title": "Rich Cultural Meaning",
+        "description": "Each character is carefully selected for its beautiful meaning, connecting you to Chinese culture"
+      },
+      "pinyin": {
+        "title": "Learn to Pronounce",
+        "description": "Get the exact pronunciation guide with pinyin, the official romanization system for Mandarin"
+      },
+      "share": {
+        "title": "Share with the World",
+        "description": "Share your beautiful Chinese name card on social media with friends and family"
+      }
+    },
+    "stats": {
+      "namesGenerated": "Names Generated",
+      "countriesReached": "Countries Reached",
+      "happyUsers": "Happy Users",
+      "cultures": "5000 Years of Culture"
+    },
+    "testimonials": {
+      "title": "What Our Users Say"
+    }
+  },
+  "generator": {
+    "title": "Create Your Chinese Name",
+    "subtitle": "Tell us about yourself and we'll craft a meaningful Chinese name just for you",
+    "form": {
+      "name": "Your Name (English)",
+      "namePlaceholder": "e.g., Alexander",
+      "gender": "Gender",
+      "genderOptions": {
+        "male": "Male",
+        "female": "Female",
+        "neutral": "Neutral"
+      },
+      "meaning": "What meanings resonate with you?",
+      "meaningCategories": {
+        "wisdom": "Wisdom & Knowledge",
+        "courage": "Courage & Strength",
+        "beauty": "Beauty & Grace",
+        "nature": "Nature & Harmony",
+        "fortune": "Fortune & Prosperity",
+        "strength": "Power & Resilience",
+        "harmony": "Peace & Balance",
+        "elegance": "Elegance & Refinement",
+        "virtue": "Virtue & Integrity",
+        "art": "Art & Creativity"
+      },
+      "submit": "Generate My Name",
+      "generating": "Crafting your name..."
+    },
+    "freeLimit": "Free users can generate once per day",
+    "upgradeHint": "Upgrade to Premium for unlimited generations"
+  },
+  "result": {
+    "title": "Your Chinese Name",
+    "subtitle": "A name crafted with cultural meaning and beauty",
+    "pronunciation": "Pronunciation",
+    "meaning": "Meaning",
+    "characterAnalysis": "Character Analysis",
+    "culturalBackground": "Cultural Background",
+    "historicalFigures": "Famous People with Similar Names",
+    "fiveElements": "Five Elements (Wu Xing)",
+    "elements": {
+      "wood": "Wood",
+      "fire": "Fire",
+      "earth": "Earth",
+      "metal": "Metal",
+      "water": "Water"
+    },
+    "share": {
+      "title": "Share Your Name",
+      "description": "Show off your Chinese name to friends and family",
+      "copyLink": "Copy Link",
+      "copied": "Copied!",
+      "download": "Download Card",
+      "shareOn": "Share on {platform}"
+    },
+    "generateAnother": "Generate Another Name",
+    "premiumOnly": "Premium Feature",
+    "unlockSharing": "Upgrade to Premium to unlock card sharing, personal seal downloads, custom wallpapers, stroke writing guides, and a detailed Yin-Yang & Wu Xing report!",
+    "dynasty": "Dynasty",
+    "achievement": "Notable Achievement"
+  },
+  "pricing": {
+    "title": "Choose Your Plan",
+    "subtitle": "Unlock the full Chinese name experience",
+    "free": {
+      "name": "Free Plan",
+      "price": "$0",
+      "period": "forever",
+      "features": [
+        "1 name generation per day",
+        "Basic character meanings",
+        "Pinyin pronunciation guide",
+        "Standard calligraphy display"
+      ],
+      "cta": "Start Free"
+    },
+    "dayPass": {
+      "name": "24-Hour Day Pass",
+      "price": "$1.99",
+      "period": "24 hours",
+      "features": [
+        "24 hours of unlimited generations",
+        "Personalized Zodiac (生肖) calculation by birthday",
+        "Interactive calligraphy stroke animations (⏸ pause/resume)",
+        "Premium themed wallpapers (no ads/watermark)",
+        "Download vector seal stamps & PDF report",
+        "Detailed Yin-Yang, Wu Xing & I Ching analysis"
+      ],
+      "cta": "Buy Day Pass",
+      "badge": "Popular for Quick Names"
+    },
+    "premium": {
+      "name": "Monthly Premium",
+      "price": "$3.99",
+      "period": "per month",
+      "features": [
+        "Ongoing unlimited generations",
+        "All day-pass features unlocked",
+        "Download unlimited seal stamps",
+        "Create unlimited calligraphy wallpapers",
+        "Access all 100+ surname stories",
+        "Premium Cultural Naming Certificate (PDF)"
+      ],
+      "cta": "Subscribe Monthly",
+      "badge": "Best for Power Users"
+    },
+    "faq": {
+      "title": "Pricing & Billing FAQ",
+      "items": [
+        {
+          "question": "What payment methods do you accept?",
+          "answer": "We accept PayPal for all transactions, providing secure, instant, and convenient payments worldwide. You can pay with your PayPal balance or linked cards."
+        },
+        {
+          "question": "What is the difference between the 24-Hour Day Pass and Monthly Premium?",
+          "answer": "The 24-Hour Day Pass is a one-time payment that unlocks all premium features for 24 hours (no recurring charges). The Monthly Premium is a subscription that gives you ongoing unlimited access, continuous watermark-free downloads, and unlocks new premium features as they launch."
+        },
+        {
+          "question": "How quickly are the premium features unlocked after payment?",
+          "answer": "Instantly! As soon as the transaction is completed, premium features will be unlocked immediately in your browser. You will be redirected to view your detailed cultural report, start stroke animations, and download vector seals."
+        },
+        {
+          "question": "Will I be charged automatically after my plan expires?",
+          "answer": "Absolutely not. All of our plans (including the Monthly Premium and the 24-Hour Day Pass) are strict one-time payments. We do not support automatic renewals or recurring charges, and you will never be billed automatically. When your access period ends, your account simply reverts to the free tier."
+        }
+      ]
+    }
+  },
+  "about": {
+    "title": "The Art of Chinese Names",
+    "subtitle": "Understanding one of the world's oldest naming traditions",
+    "sections": {
+      "tradition": {
+        "title": "A 5,000-Year Tradition",
+        "content": "Chinese names carry deep cultural significance. Unlike Western names, every Chinese character has a specific meaning, and the combination of characters in a name tells a story about the hopes and wishes parents have for their children."
+      },
+      "structure": {
+        "title": "Name Structure",
+        "content": "A Chinese name typically consists of a family name (姓, xìng) followed by a given name (名, míng). The family name comes first, reflecting the importance of family in Chinese culture. Given names usually consist of one or two characters, each carefully chosen for meaning and sound."
+      },
+      "fiveElements": {
+        "title": "The Five Elements",
+        "content": "Traditional Chinese naming often considers the Five Elements (五行, wǔ xíng): Wood, Fire, Earth, Metal, and Water. Each element is associated with specific traits and characters, creating a harmonious balance in the name."
+      },
+      "calligraphy": {
+        "title": "Calligraphy & Names",
+        "content": "Chinese calligraphy transforms names into art. Each stroke carries intention and meaning, making a written Chinese name not just a label, but a piece of cultural expression."
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+.pageWrapper {
+  max-width: 600px;
+  margin: 64px auto;
+  padding-bottom: 64px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: 12px;
+}
+
+.header p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+.formCard {
+  padding: 32px;
+}
+
+.formGroup {
+  margin-bottom: 24px;
+}
+
+.label {
+  display: block;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: normal;
+}
+
+.radioGroup {
+  display: flex;
+  gap: 12px;
+}
+
+.flex1 {
+  flex: 1;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.categoryGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.submitArea {
+  margin-top: 40px;
+  text-align: center;
+  border-top: 1px solid var(--border-color);
+  padding-top: 24px;
+}
+
+.limitText {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.submitBtn {
+  width: 100%;
+}
+
+@media (max-width: 576px) {
+  .formCard {
+    padding: 24px 16px;
+  }
+}

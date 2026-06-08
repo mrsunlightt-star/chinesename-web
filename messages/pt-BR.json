@@ -1,0 +1,209 @@
+{
+  "common": {
+    "siteName": "ChineseName",
+    "tagline": "Descubra Seu Nome Chinês",
+    "nav": {
+      "home": "Início",
+      "generate": "Obter Seu Nome",
+      "pricing": "Preços",
+      "about": "Sobre Nomes Chineses"
+    },
+    "footer": {
+      "copyright": "© 2026 ChineseName. Todos os direitos reservados.",
+      "privacy": "Política de Privacidade",
+      "terms": "Termos de Serviço",
+      "contact": "Fale Conosco"
+    },
+    "language": "Idioma",
+    "getStarted": "Começar",
+    "learnMore": "Saiba Mais",
+    "loading": "Carregando...",
+    "error": "Algo deu errado",
+    "tryAgain": "Tentar Novamente"
+  },
+  "home": {
+    "hero": {
+      "title": "Seu Nome, em Chinês",
+      "subtitle": "Descubra um lindo nome chinês que reflita sua personalidade e carregue séculos de significado cultural",
+      "cta": "Obtenha Seu Nome Chinês"
+    },
+    "features": {
+      "title": "Por Que Ter um Nome Chinês?",
+      "calligraphy": {
+        "title": "Bela Caligrafia",
+        "description": "Veja seu nome escrito em elegante caligrafia chinesa, uma tradição milenar"
+      },
+      "meaning": {
+        "title": "Rico Significado Cultural",
+        "description": "Cada caractere é cuidadosamente selecionado pelo seu belo significado, conectando você à cultura chinesa"
+      },
+      "pinyin": {
+        "title": "Aprenda a Pronunciar",
+        "description": "Receba o guia de pronúncia exato com pinyin, o sistema oficial de romanização do mandarim"
+      },
+      "share": {
+        "title": "Compartilhe com o Mundo",
+        "description": "Compartilhe seu lindo cartão de nome chinês nas redes sociais com amigos e familiares"
+      }
+    },
+    "stats": {
+      "namesGenerated": "Nomes Gerados",
+      "countriesReached": "Países Alcançados",
+      "happyUsers": "Usuários Satisfeitos",
+      "cultures": "5000 Anos de Cultura"
+    },
+    "testimonials": {
+      "title": "O Que Nossos Usuários Dizem"
+    }
+  },
+  "generator": {
+    "title": "Crie Seu Nome Chinês",
+    "subtitle": "Conte-nos sobre você e criaremos um nome chinês cheio de significado especialmente para você",
+    "form": {
+      "name": "Seu Nome (em inglês)",
+      "namePlaceholder": "ex., Alexander",
+      "gender": "Gênero",
+      "genderOptions": {
+        "male": "Masculino",
+        "female": "Feminino",
+        "neutral": "Neutro"
+      },
+      "meaning": "Quais significados combinam com você?",
+      "meaningCategories": {
+        "wisdom": "Sabedoria e Conhecimento",
+        "courage": "Coragem e Força",
+        "beauty": "Beleza e Graça",
+        "nature": "Natureza e Harmonia",
+        "fortune": "Fortuna e Prosperidade",
+        "strength": "Poder e Resiliência",
+        "harmony": "Paz e Equilíbrio",
+        "elegance": "Elegância e Refinamento",
+        "virtue": "Virtude e Integridade",
+        "art": "Arte e Criatividade"
+      },
+      "submit": "Gerar Meu Nome",
+      "generating": "Criando seu nome..."
+    },
+    "freeLimit": "Usuários gratuitos podem gerar uma vez por dia",
+    "upgradeHint": "Assine o Premium para gerações ilimitadas"
+  },
+  "result": {
+    "title": "Seu Nome Chinês",
+    "subtitle": "Um nome criado com significado cultural e beleza",
+    "pronunciation": "Pronúncia",
+    "meaning": "Significado",
+    "characterAnalysis": "Análise dos Caracteres",
+    "culturalBackground": "Contexto Cultural",
+    "historicalFigures": "Pessoas Famosas com Nomes Semelhantes",
+    "fiveElements": "Cinco Elementos (Wu Xing)",
+    "elements": {
+      "wood": "Madeira",
+      "fire": "Fogo",
+      "earth": "Terra",
+      "metal": "Metal",
+      "water": "Água"
+    },
+    "share": {
+      "title": "Compartilhe Seu Nome",
+      "description": "Mostre seu nome chinês para amigos e familiares",
+      "copyLink": "Copiar Link",
+      "copied": "Copiado!",
+      "download": "Baixar Cartão",
+      "shareOn": "Compartilhar no {platform}"
+    },
+    "generateAnother": "Gerar Outro Nome",
+    "premiumOnly": "Recurso Premium",
+    "unlockSharing": "Assine o Premium para compartilhar seu cartão de nome",
+    "dynasty": "Dinastia",
+    "achievement": "Conquista Notável"
+  },
+  "pricing": {
+    "title": "Escolha seu plano",
+    "subtitle": "Desbloqueie a experiência completa de nomes chineses",
+    "free": {
+      "name": "Plano Gratuito",
+      "price": "$0",
+      "period": "para sempre",
+      "features": [
+        "1 geração de nome por dia",
+        "Significados básicos dos caracteres",
+        "Guia de pronúncia Pinyin",
+        "Exibição de caligrafia padrão"
+      ],
+      "cta": "Iniciar Grátis"
+    },
+    "premium": {
+      "name": "Premium Mensal",
+      "price": "$3.99",
+      "period": "por mês",
+      "features": [
+        "Gerações ilimitadas contínuas",
+        "Todos os recursos do passe diário desbloqueados",
+        "Baixar selos de assinatura ilimitados",
+        "Criar papéis de parede de caligrafia ilimitados",
+        "Acesso a mais de 100 histórias de sobrenomes",
+        "Certificado de Nome Cultural Premium (PDF)"
+      ],
+      "cta": "Inscrever-se Mensalmente",
+      "badge": "Ideal para usuários frequentes"
+    },
+    "faq": {
+      "title": "Perguntas frequentes sobre preços e cobrança",
+      "items": [
+        {
+          "question": "Quais métodos de pagamento vocês aceitam?",
+          "answer": "Aceitamos PayPal para todas as transações, proporcionando pagamentos seguros, instantâneos e convenientes em todo o mundo. Você pode pagar com seu saldo do PayPal ou cartões vinculados."
+        },
+        {
+          "question": "Qual é a diferença entre o Passe de 24 Horas e o Premium Mensal?",
+          "answer": "O Passe de 24 Horas é um pagamento único que desbloqueia todos os recursos premium por 24 horas (sem cobranças recorrentes). O Premium Mensal é uma assinatura que oferece acesso ilimitado contínuo, downloads contínuos sem marca d'água e desbloqueia novos recursos premium conforme são lançados."
+        },
+        {
+          "question": "Com que rapidez os recursos premium são desbloqueados após o pagamento?",
+          "answer": "Instantaneamente! Assim que a transação for concluída, os recursos premium serão desbloqueados imediatamente em seu navegador. Você será redirecionado para visualizar seu relatório cultural detalhado, iniciar animações de traços e baixar selos vetoriais."
+        },
+        {
+          "question": "Serei cobrado automaticamente após o vencimento do meu plano?",
+          "answer": "Absolutamente não. Todos os nossos planos (incluindo o Premium Mensal e o Passe de 24 Horas) são pagamentos estritamente únicos. Não oferecemos suporte a renovações automáticas ou cobranças recorrentes e você nunca será cobrado automaticamente. Quando o seu período de acesso terminar, sua conta simplesmente retornará ao nível gratuito."
+        }
+      ]
+    },
+    "dayPass": {
+      "name": "Passe de 24 Horas",
+      "price": "$1.99",
+      "period": "24 horas",
+      "features": [
+        "24 horas de gerações ilimitadas",
+        "Cálculo do Zodíaco (生肖) personalizado por data de nascimento",
+        "Guias de traço de caligrafia interativos (⏸ pausar/retomar)",
+        "Papéis de parede temáticos premium (sem anúncios/marca d'água)",
+        "Baixar selos vetoriais e relatório PDF",
+        "Análise detalhada de Yin-Yang, Wu Xing e I Ching"
+      ],
+      "cta": "Comprar Passe",
+      "badge": "Popular para nomes rápidos"
+    }
+  },
+  "about": {
+    "title": "A Arte dos Nomes Chineses",
+    "subtitle": "Entendendo uma das tradições de nomeação mais antigas do mundo",
+    "sections": {
+      "tradition": {
+        "title": "Uma Tradição de 5.000 Anos",
+        "content": "Nomes chineses carregam um profundo significado cultural. Diferente dos nomes ocidentais, cada caractere chinês tem um significado específico, e a combinação de caracteres em um nome conta uma história sobre as esperanças e desejos que os pais têm para seus filhos."
+      },
+      "structure": {
+        "title": "Estrutura do Nome",
+        "content": "Um nome chinês geralmente consiste em um sobrenome (姓, xìng) seguido de um nome próprio (名, míng). O sobrenome vem primeiro, refletindo a importância da família na cultura chinesa. Nomes próprios geralmente consistem em um ou dois caracteres, cada um cuidadosamente escolhido pelo significado e sonoridade."
+      },
+      "fiveElements": {
+        "title": "Os Cinco Elementos",
+        "content": "A nomeação tradicional chinesa frequentemente considera os Cinco Elementos (五行, wǔ xíng): Madeira, Fogo, Terra, Metal e Água. Cada elemento está associado a características e caracteres específicos, criando um equilíbrio harmonioso no nome."
+      },
+      "calligraphy": {
+        "title": "Caligrafia e Nomes",
+        "content": "A caligrafia chinesa transforma nomes em arte. Cada traço carrega intenção e significado, tornando um nome chinês escrito não apenas um rótulo, mas uma peça de expressão cultural."
+      }
+    }
+  }
+}

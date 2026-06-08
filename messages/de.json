@@ -1,0 +1,209 @@
+{
+  "common": {
+    "siteName": "ChineseName",
+    "tagline": "Entdecke Deinen Chinesischen Namen",
+    "nav": {
+      "home": "Startseite",
+      "generate": "Namen Erhalten",
+      "pricing": "Preise",
+      "about": "Über Chinesische Namen"
+    },
+    "footer": {
+      "copyright": "© 2026 ChineseName. Alle Rechte vorbehalten.",
+      "privacy": "Datenschutzrichtlinie",
+      "terms": "Nutzungsbedingungen",
+      "contact": "Kontakt"
+    },
+    "language": "Sprache",
+    "getStarted": "Loslegen",
+    "learnMore": "Mehr Erfahren",
+    "loading": "Laden...",
+    "error": "Etwas ist schiefgelaufen",
+    "tryAgain": "Erneut Versuchen"
+  },
+  "home": {
+    "hero": {
+      "title": "Dein Name, auf Chinesisch",
+      "subtitle": "Entdecke einen wunderschönen chinesischen Namen, der deine Persönlichkeit widerspiegelt und Jahrhunderte kultureller Bedeutung in sich trägt",
+      "cta": "Hol Dir Deinen Chinesischen Namen"
+    },
+    "features": {
+      "title": "Warum Einen Chinesischen Namen?",
+      "calligraphy": {
+        "title": "Wunderschöne Kalligrafie",
+        "description": "Sieh deinen Namen in eleganter chinesischer Kalligrafie – einer jahrtausendealten Tradition"
+      },
+      "meaning": {
+        "title": "Reiche Kulturelle Bedeutung",
+        "description": "Jedes Schriftzeichen wird sorgfältig nach seiner Bedeutung ausgewählt und verbindet dich mit der chinesischen Kultur"
+      },
+      "pinyin": {
+        "title": "Lerne die Aussprache",
+        "description": "Erhalte eine genaue Ausspracheanleitung mit Pinyin, dem offiziellen Romanisierungssystem für Mandarin"
+      },
+      "share": {
+        "title": "Teile mit der Welt",
+        "description": "Teile deine schöne chinesische Namenskarte in sozialen Medien mit Freunden und Familie"
+      }
+    },
+    "stats": {
+      "namesGenerated": "Generierte Namen",
+      "countriesReached": "Erreichte Länder",
+      "happyUsers": "Zufriedene Nutzer",
+      "cultures": "5000 Jahre Kultur"
+    },
+    "testimonials": {
+      "title": "Was Unsere Nutzer Sagen"
+    }
+  },
+  "generator": {
+    "title": "Erstelle Deinen Chinesischen Namen",
+    "subtitle": "Erzähl uns von dir und wir gestalten einen bedeutungsvollen chinesischen Namen nur für dich",
+    "form": {
+      "name": "Dein Name (Englisch)",
+      "namePlaceholder": "z. B., Alexander",
+      "gender": "Geschlecht",
+      "genderOptions": {
+        "male": "Männlich",
+        "female": "Weiblich",
+        "neutral": "Neutral"
+      },
+      "meaning": "Welche Bedeutungen sprechen dich an?",
+      "meaningCategories": {
+        "wisdom": "Weisheit & Wissen",
+        "courage": "Mut & Stärke",
+        "beauty": "Schönheit & Anmut",
+        "nature": "Natur & Harmonie",
+        "fortune": "Glück & Wohlstand",
+        "strength": "Kraft & Widerstandsfähigkeit",
+        "harmony": "Frieden & Gleichgewicht",
+        "elegance": "Eleganz & Verfeinerung",
+        "virtue": "Tugend & Integrität",
+        "art": "Kunst & Kreativität"
+      },
+      "submit": "Meinen Namen Generieren",
+      "generating": "Dein Name wird erstellt..."
+    },
+    "freeLimit": "Kostenlose Nutzer können einmal pro Tag generieren",
+    "upgradeHint": "Upgrade auf Premium für unbegrenzte Generierungen"
+  },
+  "result": {
+    "title": "Dein Chinesischer Name",
+    "subtitle": "Ein Name mit kultureller Bedeutung und Schönheit",
+    "pronunciation": "Aussprache",
+    "meaning": "Bedeutung",
+    "characterAnalysis": "Zeichenanalyse",
+    "culturalBackground": "Kultureller Hintergrund",
+    "historicalFigures": "Berühmte Persönlichkeiten mit Ähnlichen Namen",
+    "fiveElements": "Fünf Elemente (Wu Xing)",
+    "elements": {
+      "wood": "Holz",
+      "fire": "Feuer",
+      "earth": "Erde",
+      "metal": "Metall",
+      "water": "Wasser"
+    },
+    "share": {
+      "title": "Teile Deinen Namen",
+      "description": "Zeige deinen chinesischen Namen Freunden und Familie",
+      "copyLink": "Link Kopieren",
+      "copied": "Kopiert!",
+      "download": "Karte Herunterladen",
+      "shareOn": "Auf {platform} teilen"
+    },
+    "generateAnother": "Einen Weiteren Namen Generieren",
+    "premiumOnly": "Premium-Funktion",
+    "unlockSharing": "Upgrade auf Premium, um deine Namenskarte zu teilen",
+    "dynasty": "Dynastie",
+    "achievement": "Bemerkenswerte Leistung"
+  },
+  "pricing": {
+    "title": "Wählen Sie Ihren Tarif",
+    "subtitle": "Schalten Sie das volle chinesische Namenserlebnis frei",
+    "free": {
+      "name": "Kostenloser Tarif",
+      "price": "$0",
+      "period": "für immer",
+      "features": [
+        "1 Namensgenerierung pro Tag",
+        "Grundlegende Zeichenbedeutungen",
+        "Pinyin-Ausspracheführer",
+        "Standard-Kalligraphieanzeige"
+      ],
+      "cta": "Kostenlos starten"
+    },
+    "premium": {
+      "name": "Premium Monatlich",
+      "price": "$3.99",
+      "period": "pro Monat",
+      "features": [
+        "Laufende unbegrenzte Generierungen",
+        "Alle Funktionen des Tagespasses freigeschaltet",
+        "Unbegrenzte Namenssiegel herunterladen",
+        "Unbegrenzte Kalligraphie-Hintergrundbilder erstellen",
+        "Zugang zu über 100 Nachnamengeschichten",
+        "Premium-Kultur-Namenszertifikat (PDF)"
+      ],
+      "cta": "Monatlich abonnieren",
+      "badge": "Bestens für Power-User"
+    },
+    "faq": {
+      "title": "Häufig gestellte Fragen zu Preisen und Abrechnung",
+      "items": [
+        {
+          "question": "Welche Zahlungsmethoden akzeptieren Sie?",
+          "answer": "Wir akzeptieren PayPal für alle Transaktionen und bieten sichere, sofortige und bequeme Zahlungen weltweit. Sie können mit Ihrem PayPal-Guthaben oder verknüpften Karten bezahlen."
+        },
+        {
+          "question": "Was ist der Unterschied zwischen dem 24-Stunden-Tagespass und dem monatlichen Premium?",
+          "answer": "Der 24-Stunden-Tagespass ist eine einmalige Zahlung, die alle Premium-Funktionen für 24 Stunden freischaltet (keine wiederkehrenden Gebühren). Das monatliche Premium ist ein Abonnement, das Ihnen dauerhaften, unbegrenzten Zugriff und unbegrenzte, wasserzeichenfreie Downloads bietet sowie neue Premium-Funktionen freischaltet, sobald diese verfügbar sind."
+        },
+        {
+          "question": "Wie schnell werden die Premium-Funktionen nach der Zahlung freigeschaltet?",
+          "answer": "Sofort! Sobald die Transaktion abgeschlossen ist, werden die Premium-Funktionen sofort in Ihrem Browser freigeschaltet. Sie werden weitergeleitet, um Ihren detaillierten Kulturbericht anzuzeigen, Strichanimationen zu starten und Vektorsiegel herunterzuladen."
+        },
+        {
+          "question": "Wird mir nach Ablauf meines Tarifs automatisch etwas berechnet?",
+          "answer": "Absolut nicht. Alle unsere Tarife (einschließlich des monatlichen Premium-Tarifs und des 24-Stunden-Tagespasses) sind strikt einmalige Zahlungen. Wir unterstützen keine automatischen Verlängerungen oder wiederkehrenden Gebühren, und Ihnen wird niemals automatisch etwas berechnet. Wenn Ihr Zugangszeitraum endet, wird Ihr Konto einfach auf den kostenlosen Tarif zurückgestuft."
+        }
+      ]
+    },
+    "dayPass": {
+      "name": "24-Stunden-Tagespass",
+      "price": "$1.99",
+      "period": "24 Stunden",
+      "features": [
+        "24 Stunden unbegrenzte Generierungen",
+        "Personalisierte Tierkreiszeichen (生肖) Berechnung nach Geburtstag",
+        "Interaktive Anleitung zur Strichreihenfolge (⏸ Pause/Fortsetzen)",
+        "Premium-Themen-Hintergrundbilder (ohne Werbung/Wasserzeichen)",
+        "Vektor-Namenssiegel & PDF-Bericht herunterladen",
+        "Detaillierte Yin-Yang-, Wu-Xing- & I-Ging-Analyse"
+      ],
+      "cta": "Tagespass kaufen",
+      "badge": "Beliebt für schnelle Namen"
+    }
+  },
+  "about": {
+    "title": "Die Kunst Chinesischer Namen",
+    "subtitle": "Eine der ältesten Namenstraditionen der Welt verstehen",
+    "sections": {
+      "tradition": {
+        "title": "Eine 5.000 Jahre Alte Tradition",
+        "content": "Chinesische Namen tragen eine tiefe kulturelle Bedeutung. Anders als westliche Namen hat jedes chinesische Schriftzeichen eine bestimmte Bedeutung, und die Kombination der Zeichen in einem Namen erzählt eine Geschichte über die Hoffnungen und Wünsche, die Eltern für ihre Kinder haben."
+      },
+      "structure": {
+        "title": "Namensstruktur",
+        "content": "Ein chinesischer Name besteht typischerweise aus einem Familiennamen (姓, xìng), gefolgt von einem Vornamen (名, míng). Der Familienname steht an erster Stelle und spiegelt die Bedeutung der Familie in der chinesischen Kultur wider. Vornamen bestehen in der Regel aus ein oder zwei Schriftzeichen, die jeweils sorgfältig nach Bedeutung und Klang ausgewählt werden."
+      },
+      "fiveElements": {
+        "title": "Die Fünf Elemente",
+        "content": "Die traditionelle chinesische Namensgebung berücksichtigt oft die Fünf Elemente (五行, wǔ xíng): Holz, Feuer, Erde, Metall und Wasser. Jedes Element ist mit bestimmten Eigenschaften und Schriftzeichen verbunden und schafft ein harmonisches Gleichgewicht im Namen."
+      },
+      "calligraphy": {
+        "title": "Kalligrafie & Namen",
+        "content": "Chinesische Kalligrafie verwandelt Namen in Kunst. Jeder Strich trägt Absicht und Bedeutung und macht einen geschriebenen chinesischen Namen nicht nur zu einem Etikett, sondern zu einem Stück kulturellen Ausdrucks."
+      }
+    }
+  }
+}

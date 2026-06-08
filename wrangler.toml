@@ -1,0 +1,13 @@
+name = "chinesename"
+main = ".open-next/worker.js"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+# KV namespace for storing generation counts and premium status (stub for now)
+# [[kv_namespaces]]
+# binding = "CHINESENAME_KV"
+# id = "..."

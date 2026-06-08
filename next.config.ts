@@ -1,7 +1,19 @@
-import type { NextConfig } from "next";
+import createNextIntlPlugin from 'next-intl/plugin';
+import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
 
-const nextConfig: NextConfig = {
-  /* config options here */
+initOpenNextCloudflareForDev();
+
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true,
+  images: {
+    unoptimized: true, // Cloudflare optimization
+  },
+  experimental: {
+    // If needed for specific CF compat
+  }
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

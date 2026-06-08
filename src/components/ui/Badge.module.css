@@ -1,0 +1,39 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.clickable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.variant-default {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+}
+.clickable.variant-default:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.variant-outline {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+.clickable.variant-outline:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.selected {
+  background: rgba(211, 47, 47, 0.1) !important;
+  color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}

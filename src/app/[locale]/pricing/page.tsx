@@ -3,7 +3,7 @@
 import { useTranslations, useLocale } from 'next-intl';
 import { Button } from '@/components/ui/Button';
 import { useUser, useClerk } from '@clerk/nextjs';
-import { PayPalScriptProvider, PayPalButtons } from '@paypal/react-paypal-js';
+import PayPalV6Button from '@/components/PayPalV6Button';
 import { useState } from 'react';
 import Link from 'next/link';
 
@@ -40,13 +40,13 @@ export default function PricingPage() {
   const [paymentSuccess, setPaymentSuccess] = useState<boolean>(false);
 
   const isPremium = user?.publicMetadata?.isPremium === true;
-  const paypalClientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "sb";
+
 
   const alreadyActiveText = alreadyActiveLabels[locale] || alreadyActiveLabels.en;
   const loginToBuyText = loginToBuyLabels[locale] || loginToBuyLabels.en;
 
   return (
-    <PayPalScriptProvider options={{ clientId: paypalClientId, currency: "USD" }}>
+    <>
       <div className="container" style={{ padding: '60px 24px', maxWidth: '1000px' }}>
         <div style={{ textAlign: 'center', marginBottom: '60px' }}>
           <h1 style={{ fontSize: '2.5rem', color: 'var(--primary-color)', marginBottom: '12px' }}>
@@ -168,65 +168,17 @@ export default function PricingPage() {
                   ✓ {alreadyActiveText}
                 </Button>
               ) : (
-                <div style={{ width: '100%', minHeight: '40px' }}>
-                  <PayPalButtons
-                    style={{ layout: "horizontal", color: "gold", shape: "rect", height: 40, tagline: false }}
-                    createOrder={async () => {
-                      setPaymentError(null);
-                      const res = await fetch('/api/paypal/create', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ tier: 'day_pass' }),
-                      });
-                      if (!res.ok) {
-                        const text = await res.text();
-                        let errMsg = 'Failed to create order';
-                        try {
-                          const err = JSON.parse(text) as { error?: string };
-                          errMsg = err.error || errMsg;
-                        } catch {
-                          errMsg = text || errMsg;
-                        }
-                        throw new Error(errMsg);
-                      }
-                      const data = await res.json() as { id: string };
-                      return data.id;
-                    }}
-                    onApprove={async (data) => {
-                      try {
-                        const res = await fetch('/api/paypal/capture', {
-                          method: 'POST',
-                          headers: { 'Content-Type': 'application/json' },
-                          body: JSON.stringify({ orderId: data.orderID }),
-                        });
-                        if (!res.ok) {
-                          const text = await res.text();
-                          let errMsg = 'Failed to capture payment';
-                          try {
-                            const err = JSON.parse(text) as { error?: string };
-                            errMsg = err.error || errMsg;
-                          } catch {
-                            errMsg = text || errMsg;
-                          }
-                          throw new Error(errMsg);
-                        }
-                        const result = await res.json() as { success: boolean };
-                        if (result.success) {
-                          setPaymentSuccess(true);
-                          setTimeout(() => {
-                            window.location.href = `/${locale}/generate`;
-                          }, 2000);
-                        }
-                      } catch (err: any) {
-                        setPaymentError(err.message || 'Capture failed');
-                      }
-                    }}
-                    onError={(err) => {
-                      setPaymentError('PayPal SDK Error occurred');
-                      console.error(err);
-                    }}
-                  />
-                </div>
+                <PayPalV6Button
+                  tier="day_pass"
+                  color="gold"
+                  onSuccess={() => {
+                    setPaymentSuccess(true);
+                    setTimeout(() => {
+                      window.location.href = `/${locale}/generate`;
+                    }, 2000);
+                  }}
+                  onError={(msg) => setPaymentError(msg)}
+                />
               )}
               <p style={{ textAlign: 'center', fontSize: '0.75rem', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>
                 {t('preview.oneTimePayment')}
@@ -283,65 +235,17 @@ export default function PricingPage() {
                   ✓ {alreadyActiveText}
                 </Button>
               ) : (
-                <div style={{ width: '100%', minHeight: '40px' }}>
-                  <PayPalButtons
-                    style={{ layout: "horizontal", color: "blue", shape: "rect", height: 40, tagline: false }}
-                    createOrder={async () => {
-                      setPaymentError(null);
-                      const res = await fetch('/api/paypal/create', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ tier: 'monthly_premium' }),
-                      });
-                      if (!res.ok) {
-                        const text = await res.text();
-                        let errMsg = 'Failed to create order';
-                        try {
-                          const err = JSON.parse(text) as { error?: string };
-                          errMsg = err.error || errMsg;
-                        } catch {
-                          errMsg = text || errMsg;
-                        }
-                        throw new Error(errMsg);
-                      }
-                      const data = await res.json() as { id: string };
-                      return data.id;
-                    }}
-                    onApprove={async (data) => {
-                      try {
-                        const res = await fetch('/api/paypal/capture', {
-                          method: 'POST',
-                          headers: { 'Content-Type': 'application/json' },
-                          body: JSON.stringify({ orderId: data.orderID }),
-                        });
-                        if (!res.ok) {
-                          const text = await res.text();
-                          let errMsg = 'Failed to capture payment';
-                          try {
-                            const err = JSON.parse(text) as { error?: string };
-                            errMsg = err.error || errMsg;
-                          } catch {
-                            errMsg = text || errMsg;
-                          }
-                          throw new Error(errMsg);
-                        }
-                        const result = await res.json() as { success: boolean };
-                        if (result.success) {
-                          setPaymentSuccess(true);
-                          setTimeout(() => {
-                            window.location.href = `/${locale}/generate`;
-                          }, 2000);
-                        }
-                      } catch (err: any) {
-                        setPaymentError(err.message || 'Capture failed');
-                      }
-                    }}
-                    onError={(err) => {
-                      setPaymentError('PayPal SDK Error occurred');
-                      console.error(err);
-                    }}
-                  />
-                </div>
+                <PayPalV6Button
+                  tier="monthly_premium"
+                  color="blue"
+                  onSuccess={() => {
+                    setPaymentSuccess(true);
+                    setTimeout(() => {
+                      window.location.href = `/${locale}/generate`;
+                    }, 2000);
+                  }}
+                  onError={(msg) => setPaymentError(msg)}
+                />
               )}
               <p style={{ textAlign: 'center', fontSize: '0.75rem', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>
                 {t('preview.termsOfService')}
@@ -652,6 +556,6 @@ export default function PricingPage() {
           </div>
         </div>
       </div>
-    </PayPalScriptProvider>
+    </>
   );
 }

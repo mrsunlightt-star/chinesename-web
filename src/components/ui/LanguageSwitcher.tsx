@@ -13,7 +13,11 @@ const LOCALES = [
   { code: 'de', name: 'Deutsch' },
   { code: 'fr', name: 'Français' },
   { code: 'ru', name: 'Русский' },
-  { code: 'ko', name: '한국어' }
+  { code: 'ko', name: '한국어' },
+  { code: 'ja', name: '日本語' },
+  { code: 'lo', name: 'ພາສາລາວ' },
+  { code: 'th', name: 'ไทย' },
+  { code: 'ms', name: 'Bahasa Melayu' }
 ];
 
 export default function LanguageSwitcher() {

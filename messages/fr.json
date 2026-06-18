@@ -12,7 +12,11 @@
       "copyright": "© 2026 ChineseName. Tous droits réservés.",
       "privacy": "Politique de Confidentialité",
       "terms": "Conditions d'Utilisation",
-      "contact": "Nous Contacter"
+      "contact": "Nous Contacter",
+      "description": "Découvrez votre identité chinoise authentique grâce à des modèles de calligraphie traditionnelle et de sceaux.",
+      "navigation": "Navigation",
+      "legal": "Mentions légales & Confidentialité",
+      "disclaimer": "Avertissement : Les explications culturelles et les analyses du Yi Jing et des Cinq Éléments sont fournies uniquement à des fins de divertissement et de découverte."
     },
     "language": "Langue",
     "getStarted": "Commencer",
@@ -82,7 +86,22 @@
         "art": "Art et Créativité"
       },
       "submit": "Générer Mon Nom",
-      "generating": "Création de votre nom..."
+      "generating": "Création de votre nom...",
+      "nameError": "Veuillez entrer votre nom",
+      "selectLimitHint": "(Sélectionnez jusqu'à 3)",
+      "premiumOptionsTitle": "Paramètres Personnalisés Premium (VIP uniquement)",
+      "premiumOptionsLock": "Débloquer les configurations de noms premium",
+      "wuxingPrefLabel": "Attribut attendu des Cinq Éléments",
+      "yinyangPrefLabel": "Équilibre Yin-Yang attendu",
+      "wuxingPrefOptions": {
+        "none": "Pas de préférence"
+      },
+      "yinyangPrefOptions": {
+        "none": "Pas de préférence",
+        "balanced": "Équilibre Parfait (Yin & Yang égaux)",
+        "yang": "Dominant Yang (Actif & Lumineux)",
+        "yin": "Dominant Yin (Calme & Sage)"
+      }
     },
     "freeLimit": "Les utilisateurs gratuits peuvent générer une fois par jour",
     "upgradeHint": "Passez à Premium pour des générations illimitées"
@@ -112,10 +131,186 @@
       "shareOn": "Partager sur {platform}"
     },
     "generateAnother": "Générer un Autre Nom",
-    "premiumOnly": "Fonctionnalité Premium",
-    "unlockSharing": "Passez à Premium pour partager votre carte de nom",
+    "calligraphyCaption": "Votre nom affiché en calligraphie chinoise traditionnelle",
+    "premiumOnly": "Fonction Premium",
+    "unlockSharing": "Les comptes gratuits ne peuvent générer qu'un seul nom par jour. Passez à Premium pour profiter d'une génération de noms illimitée !\nVous pouvez personnaliser les noms de manière flexible par style, date de naissance et signe du zodiaque. Nous proposons des interprétations professionnelles du Yin-Yang, des Cinq Éléments, du Yi Jing et des Huit Trigrammes. Entraînez-vous à écrire avec des guides de tracés interactifs et obtenez des sceaux personnels exclusifs et des fonds d'écran personnalisés.",
+    "premiumCtaButton": "Explorer les fonctionnalités et aperçus Premium",
+    "premiumCtaSubtext": "Paiement unique à partir de 1,99 $ · Aucun frais récurrent.",
+    "premiumBannerTitle": "✨ Plus à découvrir",
     "dynasty": "Dynastie",
-    "achievement": "Réalisation Notable"
+    "achievement": "Réalisation Notable",
+    "premium": {
+      "sealDesc1": "Ceci est votre sceau personnel unique. La fonction principale d'un sceau est d'authentifier l'identité, d'autoriser des documents, d'empêcher la falsification et de servir de marque artistique de propriété par l'estampillage.",
+      "sealDesc2": "Dans la Chine ancienne, le sceau le plus prestigieux et précieux était le Sceau de Jade de l'Empereur (Yùxǐ), symbole suprême du pouvoir impérial. Il est originaire de la dynastie Qin. Après avoir unifié la Chine, Qin Shi Huang a ordonné aux artisans de sculpter le premier sceau impérial dans le célèbre 'Jade de He'. Il était inscrit de huit caractères de style sigillaire écrits par le Premier Ministre Li Si : 'Ayant reçu le Mandat du Ciel, puisse (l'Empereur) mener une vie longue et prospère'. Par la suite, les empereurs de toutes les dynasties ont considéré la possession du Sceau de Jade comme le symbole du droit divin légitime. La lutte pour le 'Sceau Héritier du Royaume' est devenue un événement crucial lors des transitions dynastiques.",
+      "sealDesc3": "Les sceaux de jade étaient généralement sculptés dans des pierres précieuses comme le jade de Hetian, bien que certains fussent en or, en agate ou d'autres pierres. Leur forme comportait généralement un bouton en forme de dragon ou de tigre-dragon. De la dynastie Qin à la dynastie Qing, les empereurs utilisaient divers sceaux officiels, mais seuls certains représentant 'l'autorité suprême du Fils du Ciel' pouvaient être appelés 'Xi' (玺), tandis que les autres étaient pour la plupart appelés 'Bao' (宝). Avec la chute de la dynastie Qing et la fin du système impérial, la mission historique du Sceau de Jade en tant que symbole du pouvoir impérial a également pris fin. Les précieux sceaux de jade survivants sont devenus d'importants artefacts historiques, maintenant conservés au Musée du Palais et dans d'autres grands musées. C'est l'un des sceaux du dernier empereur de la dernière dynastie régnante de Chine, aujourd'hui conservé au Musée du Palais en Chine.",
+      "sealStamped": "Empreinte de sceau",
+      "sealUpright": "Sceau de jade droit",
+      "sealBottom": "Base du sceau",
+      "downloadSeal": "Télécharger le sceau transparent (SVG)",
+      "sealTitle": "Votre sceau personnalisé",
+      "wallpaperTitle": "Fond d'écran calligraphique haute résolution",
+      "downloadWallpaper": "Télécharger le fond d'écran (PNG)",
+      "strokeTitle": "Guide interactif et ordre des traits",
+      "strokeDesc": "Cliquez sur Lire ou Boucle sous chaque caractère pour apprendre l'ordre des traits étape par étape.",
+      "strokeCharPrefix": "Caractère",
+      "reportTitle": "☯️ Analyse du Yin-Yang et des Cinq Éléments",
+      "reportNameLabel": "Nom",
+      "yinYangBalanceTitle": "1. Équilibre Yin & Yang:",
+      "yinLabel": "Yin",
+      "yangLabel": "Yang",
+      "yinYangEquilibrium": "Équilibre parfait : Les forces actives (Yang) et réceptives (Yin) sont parfaitement équilibrées, offrant une grande adaptabilité et la paix intérieure.",
+      "yangDominant": "Éclat actif (Yang dominant) : Le modèle énergétique est dynamique et extraverti, représentant l'optimisme, la communication et des ambitions claires.",
+      "yinDominant": "Introspection paisible (Yin dominant) : L'énergie favorise la profondeur, l'intellect et la force intérieure, représentant une approche stratégique et la sagesse.",
+      "ichingReading": "📖 Lecture du Yi Jing :",
+      "trigramLabel": "Trigramme",
+      "wuxingProfileTitle": "2. Profil des Cinq Éléments :",
+      "charPrefix": "Caractère",
+      "wuxingChartCaption": "* La ligne rouge indique la connexion énergétique unique de votre nom",
+      "energyFlowLabel": "Flux énergétique :",
+      "weeklyFortuneTitle": "🔮 Prévisions de l'horoscope hebdomadaire :",
+      "weeklyGuidanceLabel": "Conseils de la semaine :",
+      "weeklyGuidanceDesc": "Cette semaine, les éléments de votre nom suggèrent une transition harmonieuse le lundi et le jeudi. Concentrez-vous sur vos projets créatifs pendant ces jours de haute énergie.",
+      "weeklyStatusPeak": "Pic",
+      "weeklyStatusSmooth": "Fluide",
+      "weeklyStatusStable": "Stable",
+      "harmonizerAdviceTitle": "💡 Conseils d'harmonisation :",
+      "harmonizerAdviceDesc": "Pour améliorer le flux de ce nom, il est recommandé de porter des accessoires reflétant les éléments ou de cultiver les attributs de {elements} (comme l'attention pour l'Eau, l'action pour le Feu ou la patience pour la Terre).",
+      "culturalFoundationsTitle": "📖 Fondements culturels anciens :",
+      "whatIsYinyangTitle": "☯️ Qu'est-ce que le Yin-Yang ?",
+      "whatIsYinyangDesc": "Dans la philosophie traditionnelle chinoise, le Yin et le Yang représentent deux forces cosmiques opposées mais complémentaires. Le Yang (Yang) représente la lumière, l'activité et la force, tandis que le Yin (Yin) symbolise l'obscurité, la passivité et la douceur. Un nom équilibré vise l'harmonie de ces forces pour un chemin de vie paisible.",
+      "whatIsWuxingTitle": "🔥 Quels sont les Cinq Éléments ?",
+      "whatIsWuxingDesc": "Les Cinq Éléments—Bois (木), Feu (火), Terre (土), Métal (金) et Eau (水)—sont les blocs énergétiques qui régissent l'univers. Ils interagissent par le Cycle de Génération (相生) et le Cycle de Contrôle (相克). Équilibrer ces éléments dans le nom aligne votre énergie.",
+      "originIchingTitle": "📜 Origine du Yi Jing et des Huit Trigrammes",
+      "originIchingDesc": "Le Yi Jing (Livre des Changements) est un chef-d'œuvre de sagesse vieux de 3 000 ans. Il se concentre sur les Huit Trigrammes (八卦) créés par Fu Xi. Le roi Wen de Zhou les a étendus à 64 hexagrammes.",
+      "zodiacTitle": "🐉 Calculateur de Zodiaque Chinois",
+      "zodiacDesc": "Entrez votre date de naissance pour découvrir votre zodiaque chinois, votre élément et vérifier la compatibilité.",
+      "yearLabel": "Année",
+      "monthLabel": "Mois",
+      "dayLabel": "Jour",
+      "calculateZodiac": "Calculer le profil du zodiaque",
+      "zodiacResultHeader": "Zodiaque :",
+      "zodiacElementHeader": "Élément naturel :",
+      "zodiacProfileHeader": "Profil de personnalité :",
+      "zodiacCompatibilityHeader": "Partenaires harmonieux :",
+      "zodiacCompatIndexHeader": "Indice de compatibilité du nom :",
+      "zodiacCompatIndexDesc": "Élevé. Les éléments de votre nom \"{name}\" s'harmonisent avec les attributs du zodiaque {zodiac}, favorisant un chemin de vie équilibré.",
+      "zodiacs": {
+        "rat": {
+          "name": "Rat (鼠)",
+          "element": "Eau",
+          "desc": "Ingénieux, polyvalent, gentil et intelligent.",
+          "compatibility": "Bœuf, Dragon, Singe"
+        },
+        "ox": {
+          "name": "Bœuf (牛)",
+          "element": "Terre",
+          "desc": "Diligent, fiable, fort et déterminé.",
+          "compatibility": "Rat, Serpent, Coq"
+        },
+        "tiger": {
+          "name": "Tigre (虎)",
+          "element": "Bois",
+          "desc": "Courageux, confiant, compétitif et charmant.",
+          "compatibility": "Cheval, Chien, Cochon"
+        },
+        "rabbit": {
+          "name": "Lapin (兔)",
+          "element": "Bois",
+          "desc": "Calme, élégant, gentil et responsable.",
+          "compatibility": "Mouton, Singe, Chien, Cochon"
+        },
+        "dragon": {
+          "name": "Dragon (龙)",
+          "element": "Tierre",
+          "desc": "Confiant, intelligent, enthousiaste et puissant.",
+          "compatibility": "Rat, Singe, Coq"
+        },
+        "snake": {
+          "name": "Serpent (蛇)",
+          "element": "Feu",
+          "desc": "Énigmatique, intelligent, sage et intuitif.",
+          "compatibility": "Bœuf, Coq"
+        },
+        "horse": {
+          "name": "Cheval (马)",
+          "element": "Feu",
+          "desc": "Animé, actif, énergique et optimiste.",
+          "compatibility": "Tigre, Chèvre, Chien"
+        },
+        "goat": {
+          "name": "Chèvre (羊)",
+          "element": "Terre",
+          "desc": "Doux, calme, empathique et créatif.",
+          "compatibility": "Lapin, Cheval, Cochon"
+        },
+        "monkey": {
+          "name": "Singe (猴)",
+          "element": "Métal",
+          "desc": "Vif, intelligent, curieux et espiègle.",
+          "compatibility": "Rat, Dragon, Serpent"
+        },
+        "rooster": {
+          "name": "Coq (鸡)",
+          "element": "Métal",
+          "desc": "Observateur, travailleur, courageux et talentueux.",
+          "compatibility": "Bœuf, Dragon, Serpent"
+        },
+        "dog": {
+          "name": "Chien (dog)",
+          "element": "Terre",
+          "desc": "Fidèle, honnête, aimable et prudent.",
+          "compatibility": "Tigre, Lapin, Cheval"
+        },
+        "pig": {
+          "name": "Cochon (猪)",
+          "element": "Eau",
+          "desc": "Compatissant, généreux, diligent et noble.",
+          "compatibility": "Tigre, Lapin, Chèvre"
+        }
+      },
+      "wuxingGenerating": "Les éléments {e1} et {e2} partagent une relation de génération (相生). Cela crée un flux harmonieux où l'énergie se nourrit et se multiplie naturellement, symbolisant une croissance continue et des chemins de vie fluides.",
+      "wuxingControlling": "Les éléments {e1} et {e2} forment une relation de contrôle (相克). Dans la philosophie traditionnelle chinoise, cela représente l'équilibre et le contrôle, signifiant une grande résilience, une concentration analytique et la capacité à surmonter les obstacles.",
+      "wuxingSame": "Les deux caractères portent l'élément '{e}', concentrant l'énergie de cet élément. Cela offre une profondeur, une spécialisation et une stabilité exceptionnelles dans les aspects correspondants de la vie.",
+      "wuxingSingle": "Portant l'élément unique de '{e}', ce nom offre une énergie très concentrée, accordant une direction claire, une concentration inébranlable et un chemin direct vers les objectifs personnels.",
+      "hexagrams": {
+        "qian": {
+          "name": "Qian (乾卦) - Le Créateur / Le Ciel",
+          "desc": "Représente une forte initiative, le leadership et un progrès constant. Une personne noble s'efforce continuellement de s'améliorer."
+        },
+        "tai": {
+          "name": "Tai (泰卦) - Paix / Harmonie",
+          "desc": "Le petit s'en va et le grand arrive. Le Ciel et la Terre interagissent harmonieusement, symbolisant la paix, la prospérité et l'équilibre spirituel."
+        },
+        "kun": {
+          "name": "Kun (坤卦) - Le Réceptif / La Terre",
+          "desc": "Représente la tolérance, la contemplation profonde et la force silencieuse. La condition de la Terre est le dévouement réceptif."
+        },
+        "li": {
+          "name": "Li (离卦) - L'Attachement / Le Feu",
+          "desc": "Représente l'éclat, la passion et une expansion rapide. L'intelligence brille à travers la clarté et l'adaptation."
+        }
+      },
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mer",
+      "thu": "Jeu",
+      "fri": "Ven",
+      "sat": "Sam",
+      "sun": "Dim",
+      "tabSeal": "🏷️ Sceau Personnel",
+      "tabWallpaper": "📱 Fonds d'Écran",
+      "tabStrokes": "✍️ Guide d'Écriture",
+      "tabReport": "📊 Rapport Wu Xing",
+      "tabZodiac": "🐉 Compatibilité du Zodiaque",
+      "wallpaperDate": "Vendredi 5 juin",
+      "downloadReportPdf": "Télécharger le rapport complet (PDF)"
+    },
+    "surnameImportance": "Dans la culture chinoise, le nom de famille est porteur d'une lignée historique profonde et d'un héritage ancestral. Contrairement à de nombreuses traditions de dénomination occidentales où le prénom vient en premier, un nom chinois place le nom de famille en premier. Cela représente un profond respect pour sa lignée et ses origines, montrant qu'un individu est toujours une branche de son arbre généalogique. Vous trouverez ci-dessous l'origine historique et la signification culturelle de votre nom de famille spécifique :",
+    "familyNameLabel": "Nom de famille (姓)",
+    "givenNameLabel": "Prénom (名)",
+    "originOfSurname": "Origine du nom de famille \"{character}\" ({pinyin})",
+    "premiumStoryTitle": "👑 Anecdote historique Premium",
+    "culturalNoteTemplate": "Ce nom reflète les valeurs de {categories}. Les éléments représentés sont {elements}."
   },
   "pricing": {
     "title": "Choisissez votre forfait",
@@ -134,15 +329,16 @@
     },
     "premium": {
       "name": "Premium Mensuel",
-      "price": "$3.99",
+      "price": "$4.99",
       "period": "par mois",
       "features": [
-        "Générations illimitées en cours",
-        "Toutes les fonctionnalités du passe débloquées",
-        "Télécharger des sceaux de signature illimités",
-        "Créer des fonds d'écran de calligraphie illimités",
+        "Générations illimitées de noms — sans limites quotidiennes",
+        "Options avancées : date de naissance, signe du zodiaque et préférences de dénomination des Cinq Éléments/Yin-Yang",
+        "Analyse ancestrale Yin-Yang et Cinq Éléments (Wu Xing)",
+        "Fonds d'écran personnalisés et sceaux personnels avec votre nom",
+        "Animation trait par trait pour apprendre à écrire votre nom",
         "Accès à plus de 100 histoires de noms de famille",
-        "Certificat de Nom Culturel Premium (PDF)"
+        "Téléchargez le rapport détaillé sur le Yin-Yang et les Cinq Éléments au format PDF haute fidélité"
       ],
       "cta": "S'abonner Mensuellement",
       "badge": "Idéal pour les utilisateurs intensifs"
@@ -173,15 +369,44 @@
       "price": "$1.99",
       "period": "24 heures",
       "features": [
-        "24 heures de générations illimitées",
-        "Calcul personnalisé du Zodiaque (生肖) selon l'anniversaire",
-        "Guides interactifs du tracé des traits (⏸ pause/reprendre)",
-        "Fonds d'écran thématiques premium (sans publicité ni filigrane)",
-        "Télécharger des sceaux vectoriels & rapport PDF",
-        "Analyse détaillée Yin-Yang, Wu Xing & Yi Jing"
+        "Générations illimitées de noms pendant 24 heures",
+        "Options avancées : date de naissance, signe du zodiaque et préférences de dénomination des Cinq Éléments/Yin-Yang",
+        "Analyse ancestrale Yin-Yang et Cinq Éléments (Wu Xing)",
+        "Fonds d'écran personnalisés et sceaux personnels avec votre nom",
+        "Animation trait par trait pour apprendre à écrire votre nom",
+        "Téléchargez le rapport détaillé sur le Yin-Yang et les Cinq Éléments au format PDF haute fidélité"
       ],
       "cta": "Acheter le Passe",
       "badge": "Populaire pour les noms rapides"
+    },
+    "preview": {
+      "title": "✨ Aperçu des avantages Premium",
+      "subtitle": "Voici un aperçu des outils culturels authentiques et des ressources haute résolution que vous débloquez avec notre Pass Journée ou notre forfait Premium.",
+      "termsOfService": "* Soumis aux Conditions d'utilisation",
+      "oneTimePayment": "* Paiement unique, sans abonnement",
+      "successMessage": "Paiement réussi ! Déverrouillage des fonctionnalités Premium et redirection...",
+      "errorMessage": "Erreur : ",
+      "wuxingTitle": "☯️ Analyse du Yi Jing & des Cinq Éléments",
+      "wuxingDesc1": "Débloquez un rapport personnalisé approfondi analysant l'équilibre Yin-Yang et les interactions énergétiques des caractères de votre nom.",
+      "wuxingDesc2": "Notre système calcule votre ratio d'énergie unique basé sur le nombre de traits et les tons, associe votre nom à l'un des anciens hexagrammes du Yi Jing et fournit un horoscope hebdomadaire.",
+      "wuxingTrigram": "Trigramme",
+      "sealTitle": "🎨 Sceau personnalisé",
+      "sealDesc1": "Donnez vie à votre nom chinois dans le monde physique avec un sceau nominatif numérique personnalisé.",
+      "sealDesc2": "Vous débloquerez trois vues de votre sceau : un effet d'encre tamponnée rouge haute résolution (style Zhi Mang Xing), une maquette réaliste en jade et une vue de dessous. Exportable en fichier vectoriel SVG transparent.",
+      "sealStamped": "Tamponné",
+      "sealUpright": "Droit",
+      "sealBottom": "Base du sceau",
+      "wallpaperTitle": "🖼️ Fonds d'écran calligraphiques haute résolution",
+      "wallpaperDesc1": "Exprimez votre identité culturelle dans le monde numérique avec des fonds d'écran personnalisés.",
+      "wallpaperDesc2": "Accédez à des fonds d'écran haute résolution pour téléphone mobile avec une calligraphie verticale élégante. Disponible en cinq thèmes artistiques avec couleur de texte adaptative et sceau officiel.",
+      "strokeTitle": "✍️ Guide des traits de calligraphie",
+      "strokeDesc1": "Apprenez à écrire votre nom chinois avec l'ordre correct des traits de pinceau.",
+      "strokeDesc2": "Étudiez la structure de chaque caractère via des animations vectorielles fluides. Lancez, mettez en pause et répétez pour maîtriser l'équilibre des tracés traditionnels.",
+      "play": "Lire",
+      "pause": "Pause",
+      "customNamingTitle": "⚙️ Options avancées de personnalisation de noms",
+      "customNamingDesc1": "Débloquez des commandes de configuration avancées pour concevoir un nom chinois parfaitement aligné avec votre identité.",
+      "customNamingDesc2": "Les membres premium peuvent personnaliser leur nom chinois en spécifiant leur date de naissance exacte pour la compatibilité du zodiaque, en ajustant les ratios d'équilibre Yin-Yang préférés et en sélectionnant un élément spécifique des Cinq Éléments (Métal, Bois, Eau, Feu, Terre)."
     }
   },
   "about": {
@@ -203,6 +428,18 @@
       "calligraphy": {
         "title": "Calligraphie et Noms",
         "content": "La calligraphie chinoise transforme les noms en art. Chaque trait porte une intention et une signification, faisant d'un nom chinois écrit non pas un simple label, mais une pièce d'expression culturelle."
+      },
+      "surnameOrigin": {
+        "title": "Origine des Noms de Famille",
+        "content": "Les noms de famille chinois (Xing et Shi) sont apparus il y a plus de 5 000 ans, à l'époque des tribus matriarcales et patriarcales. Dans l'Antiquité, 'Xing' (姓) représentait la lignée maternelle et les origines du clan (radical 'femme' (女)), tandis que 'Shi' (氏) désignait les branches, titres, fiefs ou professions hérités par la lignée paternelle. Sous les dynasties Qin et Han, ces deux concepts ont fusionné pour former le système moderne de noms de famille transmis."
+      },
+      "yinyangOrigin": {
+        "title": "Origine du Yin-Yang & des Cinq Éléments",
+        "content": "Le Yin-Yang représente les forces duales et complémentaires de l'univers (lumière et obscurité, actif et passif), issues des anciennes observations des cycles du jour, de la nuit et des saisons dans le I Ching. Les Cinq Éléments (Bois, Feu, Terre, Métal, Eau) sont nés de l'observation des matériaux fondamentaux et des transformations naturelles du cosmos, représentant le mouvement de l'énergie (Qi) dans la nature."
+      },
+      "namingAssociation": {
+        "title": "Association avec les Noms",
+        "content": "Dans la culture chinoise des prénoms, un nom est conçu pour harmoniser l'énergie personnelle d'un individu. L'équilibre Yin-Yang est obtenu grâce au nombre de traits des caractères (les nombres de traits impairs sont Yang, les pairs sont Yin). Les Cinq Éléments sont intégrés à l'aide de radicaux de caractères (tels que 木 pour le Bois, 水 pour l'Eau) et de tons phonétiques correspondant aux cinq notes de musique anciennes (Gong, Shang, Jue, Zhi, Yu). En associant ces attributs, un nom compense les carences du thème astral (Bazi)."
       }
     }
   }

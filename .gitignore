@@ -42,3 +42,14 @@ next-env.d.ts
 
 # wrangler
 /.wrangler/
+
+# local logs
+clerk_*.log
+*.log
+
+# scratch & temp files
+/scratch/
+/temp_bin/
+/plan.md
+/process_surname_images.py
+/update_translations.py

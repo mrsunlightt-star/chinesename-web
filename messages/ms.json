@@ -1,0 +1,446 @@
+{
+  "common": {
+    "siteName": "ChineseName",
+    "tagline": "Temui Nama Cina Anda",
+    "nav": {
+      "home": "Utama",
+      "generate": "Dapatkan Nama Anda",
+      "pricing": "Harga",
+      "about": "Mengenai Nama Cina"
+    },
+    "footer": {
+      "copyright": "© 2026 ChineseName. Hak cipta terpelihara.",
+      "privacy": "Dasar Privasi",
+      "terms": "Syarat Perkhidmatan",
+      "contact": "Hubungi Kami",
+      "description": "Temui identiti Cina tulen anda dengan seni khat tradisional dan templat cop nama.",
+      "navigation": "Navigasi",
+      "legal": "Undang-undang & Privasi",
+      "disclaimer": "Penafian: Penjelasan budaya, analisis Lima Elemen dan I Ching disediakan untuk tujuan hiburan dan penerokaan sahaja."
+    },
+    "language": "Bahasa",
+    "getStarted": "Mulakan",
+    "learnMore": "Ketahui Lebih Lanjut",
+    "loading": "Memuatkan...",
+    "error": "Sesuatu telah berlaku",
+    "tryAgain": "Cuba Lagi"
+  },
+  "home": {
+    "hero": {
+      "title": "Nama Anda, dalam Bahasa Cina",
+      "subtitle": "Temui nama Cina yang indah yang mencerminkan personaliti anda dan membawa makna budaya berabad-abad lamanya",
+      "cta": "Dapatkan Nama Cina Anda"
+    },
+    "features": {
+      "title": "Mengapa Perlu Mendapatkan Nama Cina?",
+      "calligraphy": {
+        "title": "Seni Khat yang Indah",
+        "description": "Lihat nama anda ditulis dalam seni khat Cina yang elegan, sebuah tradisi yang merangkumi ribuan tahun"
+      },
+      "meaning": {
+        "title": "Makna Budaya yang Kaya",
+        "description": "Setiap watak dipilih dengan teliti untuk maknanya yang indah, menghubungkan anda dengan budaya Cina"
+      },
+      "pinyin": {
+        "title": "Belajar Cara Menyebut",
+        "description": "Dapatkan panduan sebutan yang tepat dengan pinyin, sistem peromanan rasmi untuk bahasa Mandarin"
+      },
+      "share": {
+        "title": "Kongsi dengan Dunia",
+        "description": "Kongsi kad nama Cina anda yang indah di media sosial dengan rakan-rakan dan keluarga"
+      }
+    },
+    "stats": {
+      "namesGenerated": "Nama Dijana",
+      "countriesReached": "Negara Dicapai",
+      "happyUsers": "Pengguna Gembira",
+      "cultures": "5000 Tahun Budaya"
+    },
+    "testimonials": {
+      "title": "Apa Kata Pengguna Kami"
+    }
+  },
+  "generator": {
+    "title": "Cipta Nama Cina Anda",
+    "subtitle": "Beritahu kami tentang diri anda dan kami akan menghasilkan nama Cina yang bermakna khas untuk anda",
+    "form": {
+      "name": "Nama Anda (Bahasa Inggeris)",
+      "namePlaceholder": "cth., Alexander",
+      "gender": "Jantina",
+      "genderOptions": {
+        "male": "Lelaki",
+        "female": "Perempuan",
+        "neutral": "Neutral"
+      },
+      "meaning": "Apakah makna yang bergema dengan anda?",
+      "meaningCategories": {
+        "wisdom": "Kebijaksanaan & Pengetahuan",
+        "courage": "Keberanian & Kekuatan",
+        "beauty": "Kecantikan & Keanggunan",
+        "nature": "Alam Semulajadi & Keharmonian",
+        "fortune": "Nasib Baik & Kemakmuran",
+        "strength": "Kekuatan & Ketahanan",
+        "harmony": "Keamanan & Keseimbangan",
+        "elegance": "Keanggunan & Kehalusan",
+        "virtue": "Kebajikan & Integriti",
+        "art": "Seni & Kreativiti"
+      },
+      "submit": "Janakan Nama Saya",
+      "generating": "Menghasilkan nama anda...",
+      "nameError": "Sila masukkan nama anda",
+      "selectLimitHint": "(Pilih sehingga 3)",
+      "premiumOptionsTitle": "Parameter Tersuai Premium (VIP Sahaja)",
+      "premiumOptionsLock": "Buka kunci konfigurasi penamaan premium",
+      "wuxingPrefLabel": "Atribut Lima Elemen Pilihan",
+      "yinyangPrefLabel": "Keseimbangan Yin-Yang Pilihan",
+      "wuxingPrefOptions": {
+        "none": "Tiada pilihan"
+      },
+      "yinyangPrefOptions": {
+        "none": "Tiada pilihan",
+        "balanced": "Keseimbangan Sempurna (Yin & Yang sama)",
+        "yang": "Dominan Yang (Aktif & Terang)",
+        "yin": "Dominan Yin (Tenang & Bijaksana)"
+      }
+    },
+    "freeLimit": "Pengguna percuma boleh menjana sekali sehari",
+    "upgradeHint": "Naik taraf ke Premium untuk penjanaan tanpa had"
+  },
+  "result": {
+    "title": "Nama Cina Anda",
+    "subtitle": "Nama yang dihasilkan dengan makna budaya dan keindahan",
+    "pronunciation": "Sebutan",
+    "meaning": "Makna",
+    "characterAnalysis": "Analisis Watak",
+    "culturalBackground": "Latar Belakang Budaya",
+    "historicalFigures": "Tokoh Sejarah dengan Nama Serupa",
+    "fiveElements": "Lima Elemen (Wu Xing)",
+    "elements": {
+      "wood": "Kayu",
+      "fire": "Api",
+      "earth": "Tanah",
+      "metal": "Logam/Emas",
+      "water": "Air"
+    },
+    "share": {
+      "title": "Kongsi Nama Anda",
+      "description": "Tunjukkan nama Cina anda yang indah kepada rakan-rakan dan keluarga",
+      "copyLink": "Salin Pautan",
+      "copied": "Disalin!",
+      "download": "Muat Turun Kad",
+      "shareOn": "Kongsi di {platform}"
+    },
+    "generateAnother": "Jana Nama Lain",
+    "calligraphyCaption": "Nama anda dipaparkan dalam seni khat Cina tradisional",
+    "premiumOnly": "Ciri Premium",
+    "unlockSharing": "Akaun percuma hanya boleh menjana satu nama setiap hari. Naik taraf ke Premium untuk menikmati penjanaan nama tanpa had!\nAnda boleh menyesuaikan nama secara fleksibel mengikut gaya, tarikh lahir dan tanda zodiak. Kami juga menyediakan tafsiran profesional tentang Yin-Yang, Lima Elemen, I Ching dan Lapan Trigram. Anda boleh berlatih menulis dengan panduan strok interaktif, serta mendapatkan cop peribadi eksklusif dan kertas dinding tersuai.",
+    "premiumCtaButton": "Terokai Ciri & Pratonton Premium",
+    "premiumCtaSubtext": "Pembayaran sekali sahaja bermula dari $1.99 · Tiada caj berulang.",
+    "premiumBannerTitle": "✨ Lebih untuk Diterokai",
+    "dynasty": "Dinasti",
+    "achievement": "Pencapaian Terkenal",
+    "premium": {
+      "sealDesc1": "Ini adalah cop peribadi unik anda. Fungsi teras cop adalah untuk mengesahkan identiti, membenarkan dokumen, mencegah pemalsuan, dan berfungsi sebagai tanda pemilikan artistik melalui pengecapan.",
+      "sealDesc2": "Di China purba, cop yang paling berprestij dan bernilai ialah Cop Jade Maharaja (Yùxǐ), simbol tertinggi kuasa empayar, juga dikenali sebagai 'Cop Maharaja'. Ia berasal dari Dinasti Qin. Selepas menyatukan China, Qin Shi Huang mengarahkan tukang untuk mengukir cop empayar pertama daripada 'Jade Bi of He' yang terkenal, tertulis dengan lapan watak skrip cop yang ditulis oleh Perdana Menteri Li Si: 'Menerima Mandat dari Syurga, Semoga (Maharaja) Menjalani Kehidupan yang Panjang dan Makmur.' Selepas itu, maharaja dari semua dinasti menganggap memiliki Cop Jade sebagai simbol hak ketuhanan yang sah dan penggantian empayar. Perebutan untuk 'Cop Warisan Alam' menjadi peristiwa penting semasa peralihan dinasti.",
+      "sealDesc3": "Cop jade biasanya diukir daripada batu berharga seperti jade Hetian, walaupun sesetengahnya diperbuat daripada emas, akik, atau batu permata lain. Bentuknya biasanya menampilkan tombol naga atau naga harimau (Chi), muka cop persegi, dan watak dalam skrip cop purba. Dari dinasti Qin hingga Qing, maharaja menggunakan pelbagai cop rasmi, tetapi hanya yang tertentu yang mewakili 'kuasa tertinggi Anak Syurga' boleh dipanggil 'Xi', manakala selebihnya kebanyakannya dipanggil 'Bao'. Dengan kejatuhan Dinasti Qing dan berakhirnya sistem empayar, misi sejarah Cop Jade sebagai simbol kuasa empayar juga berakhir. Cop jade berharga yang terselamat telah menjadi artifak sejarah yang penting, kini ditempatkan di Muzium Istana dan muzium utama lain. Ini adalah salah satu cop maharaja terakhir dinasti pemerintah terakhir China, kini dipelihara di Muzium Istana di China.",
+      "sealStamped": "Kesan Cap (Stamped)",
+      "sealUpright": "Cop Jed Upright (Upright)",
+      "sealBottom": "Asal Bahagian Bawah (Raw Bottom)",
+      "downloadSeal": "Muat turun Cop Lut Sinar (SVG)",
+      "sealTitle": "Cop Nama Tersuai Anda",
+      "wallpaperTitle": "Kertas Dinding Seni Khat Resolusi Tinggi",
+      "downloadWallpaper": "Muat Turun Kertas Dinding (PNG)",
+      "strokeTitle": "Panduan Urutan Strok & Tulisan Interaktif",
+      "strokeDesc": "Klik Main atau Ulang di bawah setiap aksara untuk mempelajari cara menulis nama anda strok demi strok.",
+      "strokeCharPrefix": "Aksara",
+      "reportTitle": "☯️ Analisis Yin-Yang & Lima Elemen",
+      "reportNameLabel": "Nama",
+      "yinYangBalanceTitle": "1. Keseimbangan Yin & Yang:",
+      "yinLabel": "Yin",
+      "yangLabel": "Yang",
+      "yinYangEquilibrium": "Keseimbangan Sempurna: Struktur tenaga aktif (Yang) and reseptif (Yin) seimbang secara ideal, menawarkan kebolehsuaian dan ketenangan dalaman.",
+      "yangDominant": "Sinaran Aktif (Dominan Yang): Tenaga menunjukkan corak dinamik dan ekstrovert, mewakili keyakinan, komunikasi dan cita-cita yang jelas.",
+      "yinDominant": "Introspeksi Tenang (Dominan Yin): Tenaga memihak kepada kedalaman, intelek dan kekuatan dalaman, mewakili fokus strategik.",
+      "ichingReading": "📖 Bacaan I Ching:",
+      "trigramLabel": "Trigram",
+      "wuxingProfileTitle": "2. Profil Lima Elemen:",
+      "charPrefix": "Aksara",
+      "wuxingChartCaption": "* Garisan merah menunjukkan sambungan tenaga unik dalam nama anda",
+      "energyFlowLabel": "Aliran Tenaga:",
+      "weeklyFortuneTitle": "🔮 Ramalan Zodiak Mingguan:",
+      "weeklyGuidanceLabel": "Panduan Mingguan:",
+      "weeklyGuidanceDesc": "Minggu ini, elemen nama anda menunjukkan peralihan yang sangat harmoni pada hari Isnin dan Khamis. Fokus pada melancarkan rancangan kreatif.",
+      "weeklyStatusPeak": "Puncak",
+      "weeklyStatusSmooth": "Lancar",
+      "weeklyStatusStable": "Stabil",
+      "harmonizerAdviceTitle": "💡 Nasihat Harmonisasi:",
+      "harmonizerAdviceDesc": "Untuk meningkatkan aliran tuah nama ini, anda disyorkan memakai aksesori yang mencerminkan elemen atau memupuk sifat {elements}.",
+      "culturalFoundationsTitle": "📖 Pengetahuan Asas Kebudayaan:",
+      "whatIsYinyangTitle": "☯️ Apakah Yin-Yang?",
+      "whatIsYinyangDesc": "Dalam falsafah Cina, Yin dan Yang mewakili dua kuasa kosmik yang bertentangan tetapi saling melengkapi. Yang mewakili cahaya dan aktiviti, manakala Yin melambangkan kegelapan dan ketenangan.",
+      "whatIsWuxingTitle": "🔥 Apakah Lima Elemen?",
+      "whatIsWuxingDesc": "Lima Elemen—Kayu (木), Api (火), Tanah (土), Logam (金) dan Air (水)—adalah blok tenaga asas yang mengawal alam semesta melalui kitaran menjana (相生) dan mengawal (相克).",
+      "originIchingTitle": "📜 Asal-usul I Ching & Lapan Trigram",
+      "originIchingDesc": "I Ching (Buku Perubahan) ialah karya kebijaksanaan berusia 3,000 tahun. Ia berpusat pada Lapan Trigram (八卦) yang dicipta oleh Fu Xi.",
+      "zodiacTitle": "🐉 Alat Padanan Zodiak Peribadi",
+      "zodiacDesc": "Masukkan tarikh lahir anda untuk mengetahui haiwan zodiak Cina, elemen semula jadi dan keserasian nama.",
+      "yearLabel": "Tahun",
+      "monthLabel": "Bulan",
+      "dayLabel": "Hari",
+      "calculateZodiac": "Kira Profil Zodiak",
+      "zodiacResultHeader": "Zodiak:",
+      "zodiacElementHeader": "Elemen Semula Jadi:",
+      "zodiacProfileHeader": "Profil Peribadi:",
+      "zodiacCompatibilityHeader": "Padanan Harmoni:",
+      "zodiacCompatIndexHeader": "Indeks Keserasian Nama:",
+      "zodiacCompatIndexDesc": "Tinggi. Elemen nama Cina anda \"{name}\" sejajar secara harmoni dengan sifat zodiak {zodiac}, menggalakkan laluan hidup yang seimbang.",
+      "zodiacs": {
+        "rat": {
+          "name": "Tikus (鼠)",
+          "element": "Air",
+          "desc": "Bijak, serba boleh, baik hati dan pintar.",
+          "compatibility": "Lembu, Naga, Monyet"
+        },
+        "ox": {
+          "name": "Lembu (牛)",
+          "element": "Tanah",
+          "desc": "Rajin, boleh dipercayai, kuat dan berazam.",
+          "compatibility": "Tikus, Ular, Ayam"
+        },
+        "tiger": {
+          "name": "Harimau (Harimau)",
+          "element": "Kayu",
+          "desc": "Berani, yakin, berdaya saing dan menawan.",
+          "compatibility": "Kuda, Anjing, Babi"
+        },
+        "rabbit": {
+          "name": "Arnab (兔)",
+          "element": "Kayu",
+          "desc": "Tenang, elegan, baik hati dan bertanggungjawab.",
+          "compatibility": "Kambing, Monyet, Anjing, Babi"
+        },
+        "dragon": {
+          "name": "Naga (龙)",
+          "element": "Tanah",
+          "desc": "Yakin, pintar, bersemangat dan berkuasa.",
+          "compatibility": "Tikus, Monyet, Ayam"
+        },
+        "snake": {
+          "name": "Ular (蛇)",
+          "element": "Api",
+          "desc": "Misteri, bijak, berpengetahuan dan intuitif.",
+          "compatibility": "Lembu, Ayam"
+        },
+        "horse": {
+          "name": "Kuda (ms)",
+          "element": "Api",
+          "desc": "Riak, aktif, bertenaga dan optimistik.",
+          "compatibility": "Harimau, Kambing, Anjing"
+        },
+        "goat": {
+          "name": "Kambing (羊)",
+          "element": "Tanah",
+          "desc": "Lembut, tenang, empati dan kreatif.",
+          "compatibility": "Arnab, Kuda, Babi"
+        },
+        "monkey": {
+          "name": "Monyet (猴)",
+          "element": "Logam",
+          "desc": "Tajam, pintar, ingin tahu dan nakal.",
+          "compatibility": "Tikus, Naga, Ular"
+        },
+        "rooster": {
+          "name": "Ayam (鸡)",
+          "element": "Logam",
+          "desc": "Pemerhati, rajin, berani dan berbakat.",
+          "compatibility": "Lembu, Naga, Ular"
+        },
+        "dog": {
+          "name": "Anjing (dog)",
+          "element": "Tanah",
+          "desc": "Setia, jujur, ramah dan bijaksana.",
+          "compatibility": "Harimau, Arnab, Kuda"
+        },
+        "pig": {
+          "name": "Babi (猪)",
+          "element": "Air",
+          "desc": "Belas kasihan, murah hati, rajin dan mulia.",
+          "compatibility": "Harimau, Arnab, Kambing"
+        }
+      },
+      "wuxingGenerating": "Elemen {e1} dan {e2} berkongsi hubungan Generasi (相生). Ini membentuk aliran harmoni di mana tenaga saling membimbing dan berkembang secara semula jadi.",
+      "wuxingControlling": "Elemen {e1} dan {e2} membentuk hubungan Kawalan (相克). Dalam falsafah Cina tradisional, ini mewakili sistem semak-dan-imbang, melambangkan daya tahan tinggi dan keupayaan mengatasi cabaran.",
+      "wuxingSame": "Kedua-dua aksara membawa elemen '{e}', menumpukan tenaga elemen ini. Ini memberikan kedalaman, pengkhususan dan kestabilan luar biasa dalam kehidupan.",
+      "wuxingSingle": "Membawa elemen tunggal '{e}', nama ini menawarkan tenaga yang sangat bertumpu, memberikan arah hidup yang jelas dan laluan terus ke matlamat.",
+      "hexagrams": {
+        "qian": {
+          "name": "Qian (乾卦) - Kreatif / Langit",
+          "desc": "Mewakili inisiatif yang kuat, kepimpinan dan kemajuan yang mantap. Sifat murni yang sentiasa berusaha memperbaiki diri."
+        },
+        "tai": {
+          "name": "Tai (泰卦) - Damai / Harmoni",
+          "desc": "Yang kecil pergi, yang besar tiba. Langit dan Bumi berinteraksi secara harmoni, melambangkan kedamaian, kemakmuran dan keseimbangan rohani."
+        },
+        "kun": {
+          "name": "Kun (坤卦) - Receptif / Bumi",
+          "desc": "Mewakili toleransi, pertimbangan mendalam dan kekuatan yang tenang. Sifat bumi yang menerima segala-galanya dengan setia."
+        },
+        "li": {
+          "name": "Li (离卦) - Berpaut / Api",
+          "desc": "Mewakili kecerahan, semangat dan perkembangan pesat. Kebijaksanaan bersinar melalui kejelasan dan penyesuaian diri."
+        }
+      },
+      "mon": "Isn",
+      "tue": "Sel",
+      "wed": "Rab",
+      "thu": "Kha",
+      "fri": "Jum",
+      "sat": "Sab",
+      "sun": "Aha",
+      "tabSeal": "🏷️ Cop Meterai Peribadi",
+      "tabWallpaper": "📱 Kertas Dinding",
+      "tabStrokes": "✍️ Panduan Menulis",
+      "tabReport": "📊 Laporan Wu Xing",
+      "tabZodiac": "🐉 Padanan Zodiak",
+      "wallpaperDate": "Jumaat, 5 Jun",
+      "downloadReportPdf": "Muat Turun Laporan Penuh (PDF)"
+    },
+    "surnameImportance": "Dalam budaya Cina, nama keluarga membawa keturunan sejarah yang mendalam dan warisan nenek moyang. Tidak seperti dalam kebanyakan tradisi penamaan Barat di mana nama diberi didahulukan, nama Cina meletakkan nama keluarga (nama keluarga) dahulu. Ini mewakili rasa hormat yang mendalam terhadap keturunan dan asal-usul seseorang, menunjukkan bahawa individu sentiasa menjadi cabang daripada salasilah keluarga mereka. Di bawah ialah asal usul sejarah dan kepentingan budaya nama keluarga khusus anda:",
+    "familyNameLabel": "Nama keluarga (姓)",
+    "givenNameLabel": "Nama pertama (名)",
+    "originOfSurname": "Asal usul nama keluarga \"{character}\" ({pinyin})",
+    "premiumStoryTitle": "👑 Kisah sejarah premium",
+    "culturalNoteTemplate": "Nama ini mencerminkan nilai {categories}. Elemen yang diwakili adalah {elements}."
+  },
+  "pricing": {
+    "title": "Pilih Pelan Anda",
+    "subtitle": "Buka kunci pengalaman nama Cina sepenuhnya",
+    "free": {
+      "name": "Pelan Percuma",
+      "price": "$0",
+      "period": "selamanya",
+      "features": [
+        "1 penjanaan nama setiap hari",
+        "Makna watak asas",
+        "Panduan sebutan pinyin",
+        "Paparan seni khat standard"
+      ],
+      "cta": "Mula Percuma"
+    },
+    "dayPass": {
+      "name": "Pas Hari 24 Jam",
+      "price": "$1.99",
+      "period": "24 jam",
+      "features": [
+        "Penjanaan nama tanpa had selama 24 jam",
+        "Pilihan lanjutan: tarikh lahir, tanda zodiak & pilihan penamaan Lima Elemen/Yin-Yang",
+        "Analisis nama Yin-Yang & Lima Elemen (Wu Xing) purba",
+        "Kertas dinding tersuai & cop peribadi dengan nama anda",
+        "Animasi tulisan strok demi strok untuk setiap watak",
+        "Muat turun laporan terperinci Yin-Yang & Lima Elemen sebagai PDF berkualiti tinggi"
+      ],
+      "cta": "Beli Pas Hari",
+      "badge": "Popular untuk Nama Cepat"
+    },
+    "premium": {
+      "name": "Premium Bulanan",
+      "price": "$4.99",
+      "period": "setiap bulan",
+      "features": [
+        "Penjanaan nama tanpa had — tiada had harian",
+        "Pilihan lanjutan: tarikh lahir, tanda zodiak & pilihan penamaan Lima Elemen/Yin-Yang",
+        "Analisis nama Yin-Yang & Lima Elemen (Wu Xing) purba",
+        "Kertas dinding tersuai & cop peribadi dengan nama anda",
+        "Animasi tulisan strok demi strok untuk setiap watak",
+        "Akses semua 100+ cerita asal usul nama keluarga",
+        "Muat turun laporan terperinci Yin-Yang & Lima Elemen sebagai PDF berkualiti tinggi"
+      ],
+      "cta": "Langgan Bulanan",
+      "badge": "Terbaik untuk Pengguna Tegar"
+    },
+    "faq": {
+      "title": "Soalan Lazim Harga & Pengebilan",
+      "items": [
+        {
+          "question": "Apakah kaedah pembayaran yang anda terima?",
+          "answer": "Kami menerima PayPal untuk semua transaksi, menyediakan pembayaran yang selamat, segera dan mudah di seluruh dunia. Anda boleh membayar dengan baki PayPal atau kad terpaut anda."
+        },
+        {
+          "question": "Apakah perbezaan antara Pas Hari 24 Jam dan Premium Bulanan?",
+          "answer": "Pas Hari 24 Jam ialah pembayaran sekali sahaja yang membuka kunci semua ciri premium selama 24 jam (tiada caj berulang). Premium Bulanan ialah langganan yang memberi anda akses tanpa had berterusan, muat turun bebas tera air berterusan, dan membuka kunci ciri premium baharu semasa ia dilancarkan."
+        },
+        {
+          "question": "Berapa cepat ciri premium dibuka selepas pembayaran?",
+          "answer": "Serta-merta! Sebaik sahaja transaksi selesai, ciri premium akan dibuka serta-merta dalam penyemak imbas anda. Anda akan dihantar semula untuk melihat laporan budaya terperinci anda, memulakan animasi strok dan memuat turun cop vektor."
+        },
+        {
+          "question": "Adakah saya akan dicaj secara automatik selepas pelan saya tamat tempoh?",
+          "answer": "Sama sekali tidak. Semua pelan kami (termasuk Premium Bulanan dan Pas Hari 24 Jam) adalah pembayaran sekali sahaja yang ketat. Kami tidak menyokong pembaharuan automatik atau caj berulang, dan anda tidak akan dibilkan secara automatik. Apabila tempoh akses anda tamat, akaun anda hanya akan kembali ke tahap percuma."
+        }
+      ]
+    },
+    "preview": {
+      "title": "✨ Pratonton Manfaat Keahlian Premium",
+      "subtitle": "Berikut ialah gambaran ringkas tentang alat budaya tulen dan aset resolusi tinggi yang anda buka kunci dengan Pas Hari atau pelan Premium kami.",
+      "termsOfService": "* Tertakluk kepada Syarat Perkhidmatan",
+      "oneTimePayment": "* Pembayaran sekali sahaja, tiada langganan",
+      "successMessage": "Pembayaran Berjaya! Membuka kunci ciri Premium dan menghalakan semula...",
+      "errorMessage": "Ralat: ",
+      "wuxingTitle": "☯️ Analisis I Ching & Lima Elemen",
+      "wuxingDesc1": "Buka kunci laporan mendalam yang diperibadikan yang menganalisis keseimbangan Yin-Yang dan interaksi tenaga watak nama anda.",
+      "wuxingDesc2": "Sistem kami mengira nisbah tenaga unik anda berdasarkan bilangan strok dan nada, memadankan nama anda dengan salah satu heksagram I Ching purba, dan menyediakan ramalan zodiak mingguan.",
+      "wuxingTrigram": "Trigram",
+      "sealTitle": "🎨 Cop Nama Tersuai Peribadi",
+      "sealDesc1": "Bawa nama Cina anda ke dalam realiti fizikal dengan cop nama digital yang ditempah khas.",
+      "sealDesc2": "Anda akan membuka kunci tiga pandangan cop anda: kesan dakwat merah bercop resolusi tinggi (gaya Zhi Mang Xing), mockup cop jed fotorealistik upright dan pandangan bawah. Boleh dieksport sebagai fail SVG vektor telus.",
+      "sealStamped": "Kesan Cap (Stamped)",
+      "sealUpright": "Cop Jed Upright (Upright)",
+      "sealBottom": "Asal Bahagian Bawah (Raw Bottom)",
+      "wallpaperTitle": "🖼️ Kertas Dinding Seni Khat Resolusi Tinggi",
+      "wallpaperDesc1": "Nyatakan identiti budaya anda dalam dunia digital dengan kertas dinding tersuai.",
+      "wallpaperDesc2": "Dapatkan akses ke kertas dinding telefon resolusi tinggi dengan seni khat menegak yang elegan. Tersedia dalam lima tema seni premium, digabungkan dengan warna teks tersuai dan logo cop anda.",
+      "strokeTitle": "✍️ Panduan Urutan Strok Seni Khat",
+      "strokeDesc1": "Belajar menulis nama Cina anda dengan urutan berus strok demi strok yang betul.",
+      "strokeDesc2": "Kaji struktur setiap watak melalui animasi vektor yang lancar. Main, jeda dan ulang animasi untuk menguasai keseimbangan urutan strok tradisional.",
+      "play": "Main",
+      "pause": "Jeda",
+      "customNamingTitle": "⚙️ Pilihan Penyesuaian Nama Premium",
+      "customNamingDesc1": "Buka kunci kawalan konfigurasi lanjutan untuk mereka bentuk nama Cina yang sejajar dengan identiti anda.",
+      "customNamingDesc2": "Ahli premium boleh menyesuaikan nama Cina mereka dengan menyatakan tarikh lahir yang tepat untuk keserasian zodiak, melaraskan nisbah keseimbangan Yin-Yang pilihan, dan memilih kecenderungan Lima Elemen tertentu (Logam, Kayu, Air, Api, Tanah)."
+    }
+  },
+  "about": {
+    "title": "Seni Nama Cina",
+    "subtitle": "Memahami salah satu tradisi penamaan tertua di dunia",
+    "sections": {
+      "tradition": {
+        "title": "Tradisi 5,000 Tahun",
+        "content": "Nama Cina membawa kepentingan budaya yang mendalam. Tidak seperti nama Barat, setiap watak Cina mempunyai makna tertentu, dan gabungan watak dalam nama menceritakan kisah tentang harapan dan keinginan yang ada pada ibu bapa untuk anak-anak mereka."
+      },
+      "structure": {
+        "title": "Struktur Nama",
+        "content": "Nama Cina biasanya terdiri daripada nama keluarga (姓, xìng) diikuti dengan nama diberi (名, míng). Nama keluarga didahulukan, mencerminkan kepentingan keluarga dalam budaya Cina. Nama yang diberikan biasanya terdiri daripada satu atau dua watak, masing-masing dipilih dengan teliti untuk makna dan bunyi."
+      },
+      "fiveElements": {
+        "title": "Lima Elemen",
+        "content": "Penamaan Cina tradisional sering mempertimbangkan Lima Elemen (五行, wǔ xíng): Kayu, Api, Tanah, Logam, dan Air. Setiap elemen dikaitkan dengan ciri dan watak tertentu, mewujudkan keseimbangan harmoni dalam nama."
+      },
+      "calligraphy": {
+        "title": "Seni Khat & Nama",
+        "content": "Seni khat Cina mengubah nama menjadi seni. Setiap strok membawa niat dan makna, menjadikan nama Cina bertulis bukan sekadar label, tetapi sekeping ekspresi budaya."
+      },
+      "surnameOrigin": {
+        "title": "Asal-usul Nama Keluarga",
+        "content": "Nama keluarga Cina (Xing dan Shi) bermula lebih 5,000 tahun yang lalu semasa era suku matriarki dan patriarki. Pada zaman purba, 'Xing' (姓) mewakili keturunan ibu dan asal-usul keluarga (radikal 'wanita' (女)), manakala 'Shi' (氏) menandakan cawangan, gelaran, atau pekerjaan yang diwarisi melalui garis bapa. Semasa Dinasti Qin dan Han, kedua-dua konsep ini digabungkan, membentuk sistem nama keluarga moden."
+      },
+      "yinyangOrigin": {
+        "title": "Asal-usul Yin-Yang & Lima Elemen",
+        "content": "Yin-Yang mewakili dua kekuatan kosmik yang bertentangan tetapi saling melengkapi (terang dan gelap), timbul daripada pemerhatian purba tentang kitaran siang, malam, dan musim dalam I Ching. Lima Elemen (Kayu, Api, Tanah, Logam, Air) berasal daripada pemerhatian bahan asas dan transformasi semula jadi kosmos, mewakili kitaran Qi dalam alam."
+      },
+      "namingAssociation": {
+        "title": "Hubungan dengan Nama",
+        "content": "Dalam budaya penamaan Cina, nama direka untuk mengharmonikan tenaga peribadi seseorang. Keseimbangan Yin-Yang dicapai melalui bilangan strok aksara (ganjil adalah Yang, genap adalah Yin). Lima Elemen disepadukan menggunakan radikal aksara (seperti 木 untuk Kayu, 水 untuk Air) dan nada fonetik yang sepadan dengan lima nota muzik purba (Gong, Shang, Jue, Zhi, Yu). Ini mengimbangi kekurangan elemen dalam Bazi."
+      }
+    }
+  }
+}

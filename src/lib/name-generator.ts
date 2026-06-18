@@ -8,6 +8,10 @@ export interface NameInput {
   gender: 'male' | 'female' | 'neutral';
   categories: string[];
   count?: number;
+  // 会员专属高级筛选参数
+  birthDate?: string;
+  wuxingPreference?: 'wood' | 'fire' | 'earth' | 'metal' | 'water';
+  yinyangPreference?: 'yin' | 'yang' | 'balanced' | 'none';
 }
 
 export interface GeneratedName {
@@ -19,6 +23,17 @@ export interface GeneratedName {
   meaning: string;
   culturalNote: string;
   historicalFigures?: HistoricalFigure[];
+  birthDate?: string;
+}
+
+function calculateYangPercentage(fullName: string): number {
+  const charCodes = [...fullName].map(c => c.charCodeAt(0));
+  const strokeSum = charCodes.reduce((acc, code) => acc + (code % 12 + 3), 0);
+  
+  let yangPercentage = 40 + (strokeSum % 5) * 10;
+  if (yangPercentage > 70) yangPercentage = 70;
+  if (yangPercentage < 30) yangPercentage = 30;
+  return yangPercentage;
 }
 
 export function generateNames(input: NameInput): GeneratedName[] {
@@ -35,30 +50,68 @@ export function generateNames(input: NameInput): GeneratedName[] {
       const hasMatchingCategory = input.categories.some(cat => char.categories.includes(cat));
       if (!hasMatchingCategory) return false;
     }
+
+    // 会员高级筛选：五行期望属性
+    if (input.wuxingPreference && input.wuxingPreference !== 'none' as any) {
+      if (char.element !== input.wuxingPreference) return false;
+    }
     
     return true;
   });
   
-  // If no matching chars found, fallback to all characters that match gender
+  // If no matching chars found (due to category + wuxing clash), fallback but preserve gender & wuxing
+  if (possibleChars.length === 0) {
+    possibleChars = GIVEN_NAME_CHARS.filter(char => {
+      if (char.gender !== 'neutral' && char.gender !== input.gender) return false;
+      if (input.wuxingPreference && input.wuxingPreference !== 'none' as any) {
+        if (char.element !== input.wuxingPreference) return false;
+      }
+      return true;
+    });
+  }
+
+  // Final fallback to gender only
   if (possibleChars.length === 0) {
     possibleChars = GIVEN_NAME_CHARS.filter(char => char.gender === 'neutral' || char.gender === input.gender);
   }
-
+ 
   for (let i = 0; i < count; i++) {
     // 1. Pick a surname randomly
     const surnameIndex = Math.floor(Math.random() * SURNAMES.length);
     const surname = SURNAMES[surnameIndex];
     
-    // 2. Pick given name characters (mostly 2 characters, sometimes 1)
-    const givenNameLen = Math.random() > 0.15 ? 2 : 1;
-    const givenName: GivenNameChar[] = [];
-    
-    for (let j = 0; j < givenNameLen; j++) {
-      const charIndex = Math.floor(Math.random() * possibleChars.length);
-      givenName.push(possibleChars[charIndex]);
+    // 2. Pick given name characters (apply retry loop for Yin-Yang balance if preferred)
+    let givenName: GivenNameChar[] = [];
+    let fullName = '';
+    let yangPercentage = 50;
+    let matchesYinyang = false;
+    let attempts = 0;
+
+    while (!matchesYinyang && attempts < 15) {
+      givenName = [];
+      const givenNameLen = Math.random() > 0.15 ? 2 : 1;
+      
+      for (let j = 0; j < givenNameLen; j++) {
+        const charIndex = Math.floor(Math.random() * possibleChars.length);
+        givenName.push(possibleChars[charIndex]);
+      }
+      
+      fullName = surname.character + givenName.map(c => c.character).join('');
+      yangPercentage = calculateYangPercentage(fullName);
+      
+      if (!input.yinyangPreference || input.yinyangPreference === 'none') {
+        matchesYinyang = true;
+      } else if (input.yinyangPreference === 'balanced') {
+        matchesYinyang = (yangPercentage === 50);
+      } else if (input.yinyangPreference === 'yang') {
+        matchesYinyang = (yangPercentage > 50);
+      } else if (input.yinyangPreference === 'yin') {
+        matchesYinyang = (yangPercentage < 50);
+      }
+      
+      attempts++;
     }
     
-    const fullName = surname.character + givenName.map(c => c.character).join('');
     const pinyin = getFullPinyin(fullName);
     
     // 3. Construct meaning
@@ -99,6 +152,7 @@ export function generateNames(input: NameInput): GeneratedName[] {
       meaning,
       culturalNote,
       historicalFigures: relatedFigures.length > 0 ? relatedFigures : undefined,
+      birthDate: input.birthDate,
     });
   }
   

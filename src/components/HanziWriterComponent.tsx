@@ -36,7 +36,22 @@ export function HanziWriterComponent({ character }: HanziWriterComponentProps) {
           // Use jsdelivr CDN for strokes data to avoid bundling massive databases
           charDataLoader: (char) => {
             return fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${char}.json`)
-              .then(res => res.json());
+              .then(res => {
+                if (!res.ok) {
+                  throw new Error(`Character ${char} data not found on CDN`);
+                }
+                return res.json();
+              })
+              .catch(err => {
+                console.error(`Error loading data for character ${char}:`, err);
+                if (active) {
+                  setError(true);
+                  if (containerRef.current) {
+                    containerRef.current.innerHTML = ''; // 清空可能残留的 canvas 框架
+                  }
+                }
+                throw err;
+              });
           }
         });
       } catch (err) {

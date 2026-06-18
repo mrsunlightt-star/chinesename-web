@@ -2,13 +2,30 @@
 
 import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
+import { SignInButton, SignUpButton, Show, UserButton } from '@clerk/nextjs';
 import styles from './Header.module.css';
 import LanguageSwitcher from '../ui/LanguageSwitcher';
 import { Button } from '../ui/Button';
 
+// 本地化登录按钮文字映射表
+const loginLabels: Record<string, string> = {
+  en: "Log In",
+  de: "Einloggen",
+  fr: "Connexion",
+  es: "Iniciar sesión",
+  "pt-BR": "Entrar",
+  ko: "로그인",
+  ru: "Войти",
+  ja: "ログイン",
+  lo: "ເຂົ້າສູ່ລະບົບ",
+  th: "เข้าสู่ระบบ",
+  ms: "Log Masuk"
+};
+
 export default function Header() {
   const t = useTranslations('common');
   const locale = useLocale();
+  const loginText = loginLabels[locale] || loginLabels.en;
 
   return (
     <header className={styles.header}>
@@ -48,13 +65,24 @@ export default function Header() {
           <Link href={`/${locale}/pricing`} className={styles.navLink}>{t('nav.pricing')}</Link>
         </nav>
         
-        <div className={styles.actions}>
+        <div className={styles.actions} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <LanguageSwitcher />
-          <Link href={`/${locale}/generate`}>
-            <Button size="sm">{t('getStarted')}</Button>
-          </Link>
+          
+          <Show when="signed-out">
+            <SignInButton mode="modal">
+              <Button size="sm" variant="ghost">{loginText}</Button>
+            </SignInButton>
+            <SignUpButton mode="modal">
+              <Button size="sm">{t('getStarted')}</Button>
+            </SignUpButton>
+          </Show>
+          
+          <Show when="signed-in">
+            <UserButton />
+          </Show>
         </div>
       </div>
     </header>
   );
 }
+

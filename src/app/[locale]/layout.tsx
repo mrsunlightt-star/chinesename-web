@@ -1,40 +1,109 @@
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
-import { Inter } from 'next/font/google';
-import '../globals.css';
+import { ClerkProvider } from '@clerk/nextjs';
 import Header from '../../components/layout/Header';
+import Footer from '../../components/layout/Footer';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
 
-export const metadata = {
-  title: 'ChineseName - Discover Your Chinese Name',
-  description: 'Get a beautiful and culturally authentic Chinese name.',
-};
+  // 各国语言本地化 Meta 数据配置表
+  const metaTranslations: Record<string, { title: string; description: string }> = {
+    en: {
+      title: "ChineseName - Discover Your Chinese Name | Calligraphy & Five Elements",
+      description: "Get an authentic, culturally rich Chinese name based on your personality, birthday, and zodiac. Create elegant calligraphy, download vector seals, and explore ancient Five Elements analysis."
+    },
+    de: {
+      title: "ChineseName - Entdecken Sie Ihren chinesischen Namen | Kalligraphie & Fünf Elemente",
+      description: "Erhalten Sie einen authentischen chinesischen Namen basierend auf Ihrer Persönlichkeit und Ihrem Sternzeichen. Erstellen Sie Kalligraphien und persönliche Stempel."
+    },
+    fr: {
+      title: "ChineseName - Découvrez votre nom chinois | Calligraphie et Cinq Éléments",
+      description: "Obtenez un nom chinois authentique adapté à votre personnalité. Générez des calligraphies élégantes et des sceaux vectoriels personnalisés."
+    },
+    es: {
+      title: "ChineseName - Descubre tu nombre chino | Caligrafía y Cinco Elementos",
+      description: "Consigue un nombre chino auténtico basado en tu personalidad y zodiaco. Crea caligrafías elegantes y descarga sellos personalizados en formato vectorial."
+    },
+    "pt-BR": {
+      title: "ChineseName - Descubra seu nome chinês | Caligrafia e Cinco Elementos",
+      description: "Obtenha um nome chinês autêntico com base na sua personalidade. Crie caligrafias elegantes e faça o download de carimbos de assinatura vetoriais."
+    },
+    ko: {
+      title: "ChineseName - 나만의 멋진 중국어 이름 짓기 | 서예 및 오행 분석",
+      description: "성격, 생일, 띠를 바탕으로 전통적이고 의미 있는 중국어 이름을 지어보세요. 서예 벽지와 맞춤형 디지털 도장(인장) 다운로드 제공."
+    },
+    ru: {
+      title: "ChineseName - Найдите свое китайское имя | Каллиграфия и Пять Элементов",
+      description: "Получите аутентичное китайское имя на основе вашего характера. Создавайте каллиграфические обои и скачивайте векторные личные печати."
+    },
+    ja: {
+      title: "ChineseName - 中国語の名前を見つける | 書道と五行説",
+      description: "あなたの個性、誕生日、星座に基づいて、本物で文化的に豊かな中国語の名前を見つけましょう。美しい書道の壁紙を作成し、ベクター個人印鑑をダウンロードし、古代の五行分析を探索します。"
+    },
+    lo: {
+      title: "ChineseName - ຄົ້ນພົບຊື່ພາສາຈີນຂອງທ່ານ | ຕົວອັກສອນຂຽນ & ຫ້າທາດ",
+      description: "ຮັບຊື່ພາສາຈີນທີ່ແທ້ຈິງ ແລະ ອຸດົມສົມບູນໄປດ້ວຍວັດທະນະທຳ ໂດຍອີງໃສ່ບຸກຄະລິກກະພາບ, ວັນເກີດ ແລະ ລາສີຂອງທ່ານ. ສ້າງຕົວອັກສອນຂຽນທີ່ສະຫງ່າງາມ, ດາວໂຫຼດກາປະທັບແບບເວັກເຕີ, ແລະ ສຳຫຼວດການວິເຄາະຫ້າທາດບູຮານ."
+    },
+    th: {
+      title: "ChineseName - ค้นหาชื่อภาษาจีนของคุณ | อักษรพู่กัน & ห้าธาตุ",
+      description: "รับชื่อภาษาจีนที่แท้จริงและเปี่ยมด้วยคุณค่าทางวัฒนธรรมโดยอิงจากบุคลิกภาพ วันเกิด และราศีของคุณ สร้างการ์ดอักษรพู่กันที่สวยงาม ดาวน์โหลดตราประทับแบบเวกเตอร์ และร่วมวิเคราะห์ชื่อตามหลักห้าธาตุโบราณ"
+    },
+    ms: {
+      title: "ChineseName - Temui Nama Cina Anda | Seni Khat & Lima Elemen",
+      description: "Dapatkan nama Cina yang tulen dan kaya dengan budaya berdasarkan personaliti, hari lahir dan tanda zodiak anda. Cipta seni khat yang indah, muat turun cop peribadi vektor, dan terokai analisis Lima Elemen purba."
+    }
+  };
+
+  const currentMeta = metaTranslations[locale] || metaTranslations.en;
+  const baseUrl = "https://getyourchinesename.com";
+
+  return {
+    title: currentMeta.title,
+    description: currentMeta.description,
+    alternates: {
+      canonical: `${baseUrl}/${locale}`,
+      languages: {
+        en: `${baseUrl}/en`,
+        de: `${baseUrl}/de`,
+        fr: `${baseUrl}/fr`,
+        es: `${baseUrl}/es`,
+        "pt-BR": `${baseUrl}/pt-BR`,
+        ko: `${baseUrl}/ko`,
+        ru: `${baseUrl}/ru`,
+        ja: `${baseUrl}/ja`,
+        lo: `${baseUrl}/lo`,
+        th: `${baseUrl}/th`,
+        ms: `${baseUrl}/ms`
+      }
+    }
+  };
+}
 
 export default async function LocaleLayout({
   children,
   params
 }: {
   children: React.ReactNode;
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
   const messages = await getMessages();
 
   return (
-    <html lang={locale}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      </head>
-      <body className={inter.className}>
-        <NextIntlClientProvider messages={messages}>
-          <Header />
-          <main>
-            {children}
-          </main>
-        </NextIntlClientProvider>
-      </body>
-    </html>
+    <ClerkProvider>
+      <NextIntlClientProvider messages={messages}>
+        <Header />
+        <main>
+          {children}
+        </main>
+        <Footer />
+      </NextIntlClientProvider>
+    </ClerkProvider>
   );
 }
+

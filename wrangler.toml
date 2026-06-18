@@ -11,3 +11,8 @@ binding = "ASSETS"
 # [[kv_namespaces]]
 # binding = "CHINESENAME_KV"
 # id = "..."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "chinesename_db"
+database_id = "local-db-placeholder"

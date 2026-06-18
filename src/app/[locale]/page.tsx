@@ -1,11 +1,12 @@
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { Button } from '../../components/ui/Button';
 import styles from './page.module.css';
 
-export default function Home({ params: { locale } }: { params: { locale: string } }) {
-  const t = useTranslations('home');
-  const tCommon = useTranslations('common');
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations('home');
+  const tCommon = await getTranslations('common');
 
   // Requesting Google Font directly in the page for the calligraphy style
   // Using Zhi Mang Xing for display text
@@ -14,6 +15,27 @@ export default function Home({ params: { locale } }: { params: { locale: string 
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&display=swap');
       `}</style>
+
+      {/* JSON-LD 结构化数据 (SoftwareApplication) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "ChineseName",
+            "operatingSystem": "All",
+            "applicationCategory": "EducationalApplication",
+            "offers": {
+              "@type": "Offer",
+              "price": "0.00",
+              "priceCurrency": "USD"
+            },
+            "description": t('hero.subtitle'),
+            "featureList": "Authentic Chinese name generation, Calligraphy templates, Yin-Yang & Five Elements report, Interactive Stroke Guide, Customizable Seals & Wallpapers."
+          })
+        }}
+      />
       
       <div className={styles.hero}>
         <div className="container">

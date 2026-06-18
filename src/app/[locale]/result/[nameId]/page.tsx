@@ -11,13 +11,78 @@ import { PinyinDisplay } from '@/components/PinyinDisplay';
 import { HistoricalFigure } from '@/components/HistoricalFigure';
 import { Button } from '@/components/ui/Button';
 import { PremiumFeatures } from '@/components/PremiumFeatures';
+import { useUser } from '@clerk/nextjs';
+import { SURNAMES } from '@/data/surnames';
+
+function SurnameOriginCard({ surname }: { surname: any }) {
+  const locale = useLocale();
+  const t = useTranslations('result');
+  const charCode = surname.character.charCodeAt(0).toString(16);
+  const targetSrc = `/images/surnames/${charCode}.webp`;
+  const [hasImage, setHasImage] = useState<boolean>(true);
+
+  useEffect(() => {
+    setHasImage(true);
+  }, [targetSrc]);
+
+  const currentSurname = SURNAMES.find(s => s.character === surname.character) || surname;
+
+  return (
+    <div style={{ 
+      marginBottom: '24px',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '16px',
+      alignItems: 'stretch'
+    }}>
+      {/* 姓氏代表文物/肖像图 - 上下排版，无剪裁，尽量展示原图尺寸 */}
+      {hasImage && (
+        <div style={{ 
+          width: '100%',
+          borderRadius: 'var(--radius-md)',
+          overflow: 'hidden',
+          boxShadow: '0 4px 12px rgba(0,0,0,0.06)',
+          border: '1px solid var(--border-color)',
+          background: '#FAF9F6',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          padding: '16px 0'
+        }}>
+          <img 
+            src={targetSrc} 
+            alt={`${surname.character} Surname Origin`}
+            onError={() => setHasImage(false)}
+            style={{
+              maxWidth: '90%',
+              height: 'auto',
+              display: 'block',
+              borderRadius: '6px'
+            }}
+          />
+        </div>
+      )}
+
+      <div>
+        <h4 style={{ margin: '0 0 10px 0', fontSize: '1.15rem', color: 'var(--primary-color)', fontWeight: 600 }}>
+          {t('originOfSurname', { character: surname.character, pinyin: surname.pinyin })}
+        </h4>
+        <p style={{ margin: 0, fontSize: '1.05rem', lineHeight: 1.6, color: 'var(--text-primary)', textAlign: 'justify' }}>
+          {currentSurname.origins?.[locale] || currentSurname.origin || surname.origin}
+        </p>
+      </div>
+    </div>
+  );
+}
 
 export default function ResultPage() {
   const params = useParams();
   const nameId = params.nameId as string;
   const t = useTranslations('result');
+  const tGen = useTranslations('generator.form.meaningCategories');
   const locale = useLocale();
   
+  const { user, isLoaded } = useUser();
   const [data, setData] = useState<GeneratedName | null>(null);
   const [isPremium, setIsPremium] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
@@ -30,6 +95,15 @@ export default function ResultPage() {
       setData(JSON.parse(stored));
     }
   }, [nameId]);
+
+  useEffect(() => {
+    if (isLoaded && user) {
+      const premiumUntil = user.publicMetadata?.premiumUntil as number | undefined;
+      const nowSec = Math.floor(Date.now() / 1000);
+      const isPremiumUser = user.publicMetadata?.isPremium === true && (!premiumUntil || nowSec < premiumUntil);
+      setIsPremium(isPremiumUser);
+    }
+  }, [user, isLoaded]);
 
   if (!data) {
     return (
@@ -192,34 +266,38 @@ export default function ResultPage() {
         {/* 书法展示 */}
         <div style={{ marginBottom: '32px' }}>
           <CalligraphyDisplay name={data.fullName} />
+          <p style={{ textAlign: 'center', color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: '10px', fontStyle: 'italic' }}>
+            {t('calligraphyCaption')}
+          </p>
         </div>
 
-        {/* Story */}
+        {/* Cultural Background & Surname Origin */}
         <div style={{ marginTop: '24px', borderTop: '1px dashed var(--border-color)', paddingTop: '20px' }}>
           <h3 style={{ fontSize: '1.25rem', marginBottom: '12px', color: 'var(--primary-color)' }}>
-            The origin of the name
+            {t('culturalBackground')}
           </h3>
-          <p style={{ fontSize: '1.1rem', lineHeight: 1.6, marginBottom: '16px' }}>{data.meaning}</p>
-          
-          <div style={{ 
-            background: 'var(--surface-color)', 
-            padding: '16px', 
-            borderRadius: 'var(--radius-sm)', 
-            borderLeft: '4px solid var(--primary-color)', 
-            marginBottom: '16px',
-            boxShadow: 'var(--shadow-sm)'
-          }}>
-            <h4 style={{ margin: '0 0 8px 0', fontSize: '1.05rem', color: 'var(--primary-color)', fontWeight: 600 }}>
-              Origin of the Surname "{data.surname.character}" ({data.surname.pinyin})
-            </h4>
-            <p style={{ margin: 0, fontSize: '0.95rem', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
-              {data.surname.origin}
-            </p>
-          </div>
-
-          <p style={{ color: 'var(--text-secondary)', fontStyle: 'italic', fontSize: '0.95rem', lineHeight: 1.5, marginBottom: '24px' }}>
-            {data.culturalNote}
+          <p style={{ fontSize: '1.05rem', lineHeight: 1.6, marginBottom: '24px', color: 'var(--text-primary)', textAlign: 'justify' }}>
+            {t('surnameImportance')}
           </p>
+          
+          <SurnameOriginCard surname={data.surname} />
+
+          {(() => {
+            const categoriesList = Array.from(new Set(data.givenName.flatMap(c => c.categories)));
+            const localizedCategories = categoriesList.map(cat => tGen(cat as any) || cat).join(', ');
+            const localizedElements = data.givenName.map(c => t(`elements.${c.element}` as any) || c.element).join(' & ');
+            
+            const culturalNote = t('culturalNoteTemplate', {
+              categories: localizedCategories,
+              elements: localizedElements
+            });
+
+            return (
+              <p style={{ color: 'var(--text-secondary)', fontStyle: 'italic', fontSize: '0.95rem', lineHeight: 1.5, marginBottom: '24px' }}>
+                {culturalNote}
+              </p>
+            );
+          })()}
         </div>
 
         {/* Historical Figures (Moved inside the card, directly following the origin section) */}
@@ -230,122 +308,144 @@ export default function ResultPage() {
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {data.historicalFigures.map((fig, i) => (
-                <HistoricalFigure key={i} figure={fig} t={t} />
+                <HistoricalFigure key={i} figure={fig} t={t} isPremium={isPremium} />
               ))}
             </div>
           </div>
         )}
+
+        {/* Share / Action Panel — 内嵌在主卡片底部 */}
+        <div style={{ marginTop: '32px', paddingTop: '32px', textAlign: 'center' }}>
+          {!isPremium ? (
+            // 免费用户状态：软性探索引导
+            <div>
+              <Link href={`/${locale}/generate`}>
+                <Button size="lg" style={{ marginBottom: '24px' }}>{t('generateAnother')}</Button>
+              </Link>
+              
+              <div style={{
+                background: 'rgba(211,47,47,0.02)',
+                borderLeft: '4px solid var(--primary-color)',
+                borderTop: '1px solid rgba(211,47,47,0.06)',
+                borderRight: '1px solid rgba(211,47,47,0.06)',
+                borderBottom: '1px solid rgba(211,47,47,0.06)',
+                borderRadius: 'var(--radius-sm)',
+                padding: '24px 28px',
+                width: '100%',
+                boxSizing: 'border-box',
+                textAlign: 'left',
+                margin: '0 auto',
+              }}>
+                <h4 style={{ 
+                  margin: '0 0 12px 0', 
+                  fontSize: '1.15rem', 
+                  color: 'var(--primary-color)', 
+                  fontWeight: 600,
+                  textAlign: 'left'
+                }}>
+                  {t('premiumBannerTitle')}
+                </h4>
+                <p style={{ 
+                  margin: '0 0 20px 0', 
+                  color: 'var(--text-primary)', 
+                  fontSize: '0.93rem', 
+                  lineHeight: 1.7, 
+                  fontWeight: 400, 
+                  whiteSpace: 'pre-line', 
+                  textAlign: 'left' 
+                }}>
+                  {t('unlockSharing')}
+                </p>
+                <div style={{ textAlign: 'left' }}>
+                  <Link href={`/${locale}/pricing`}>
+                    <Button size="sm" style={{ 
+                      fontWeight: 600,
+                      padding: '10px 24px',
+                    }}>
+                      {t('premiumCtaButton')}
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          ) : (
+            // 已付费会员状态：分享操作
+            <div>
+              <h3 style={{ fontSize: '1.25rem', color: 'var(--primary-color)', marginBottom: '8px' }}>
+                🎉 {t('share.title')}
+              </h3>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', marginBottom: '24px' }}>
+                {t('share.description')}
+              </p>
+              
+              <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap', marginBottom: '24px' }}>
+                {/* Copy Link Button */}
+                <Button onClick={handleCopyLink} variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                  </svg>
+                  {copied ? t('share.copied') : t('share.copyLink')}
+                </Button>
+
+                {/* Download Calligraphy Card Button */}
+                <a href={ogImageUrl} target="_blank" rel="noreferrer" style={{ textDecoration: 'none' }}>
+                  <Button variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    {t('share.download')}
+                  </Button>
+                </a>
+
+                {/* Share to Twitter */}
+                <a 
+                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`Check out my Chinese name card: ${data.fullName} (${pinyinList.join(' ')})!`)}&url=${encodeURIComponent(typeof window !== 'undefined' ? window.location.href : '')}`}
+                  target="_blank" 
+                  rel="noreferrer"
+                  style={{ textDecoration: 'none' }}
+                >
+                  <Button variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                    X (Twitter)
+                  </Button>
+                </a>
+
+                {/* Share to Facebook */}
+                <a 
+                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(typeof window !== 'undefined' ? window.location.href : '')}`}
+                  target="_blank" 
+                  rel="noreferrer"
+                  style={{ textDecoration: 'none' }}
+                >
+                  <Button variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
+                    </svg>
+                    Facebook
+                  </Button>
+                </a>
+              </div>
+              
+              <div style={{ borderTop: '1px dashed var(--border-color)', paddingTop: '16px' }}>
+                <Link href={`/${locale}/generate`}>
+                  <span style={{ color: 'var(--primary-color)', fontWeight: 500, cursor: 'pointer' }}>
+                    ← {t('generateAnother')}
+                  </span>
+                </Link>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
 
       {isPremium && (
         <PremiumFeatures data={data} t={t} />
       )}
-
-      {/* Share / Action Panel */}
-      <div style={{ marginTop: '32px', textAlign: 'center', padding: '32px', background: 'var(--glass-bg)', borderRadius: 'var(--radius-md)', boxShadow: 'var(--shadow-sm)' }}>
-        {!isPremium ? (
-          // Free User State (High-converting promotional callout banner)
-          <div>
-            <Link href={`/${locale}/generate`}>
-              <Button size="lg" style={{ marginBottom: '24px' }}>{t('generateAnother')}</Button>
-            </Link>
-            
-            <div style={{
-              background: 'rgba(211,47,47,0.04)',
-              border: '1px solid rgba(211,47,47,0.12)',
-              borderRadius: 'var(--radius-md)',
-              padding: '20px 24px',
-              maxWidth: '600px',
-              margin: '0 auto',
-              textAlign: 'center',
-              boxShadow: 'var(--shadow-sm)'
-            }}>
-              <h4 style={{ margin: '0 0 8px 0', fontSize: '1.1rem', color: 'var(--primary-color)', fontWeight: 600 }}>
-                👑 Unlock Premium Account Benefits
-              </h4>
-              <p style={{ margin: '0 0 16px 0', color: 'var(--text-primary)', fontSize: '0.95rem', lineHeight: 1.5, fontWeight: 500 }}>
-                {t('unlockSharing')}
-              </p>
-              <Link href={`/${locale}/pricing`}>
-                <Button variant="outline" size="sm" style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)', fontWeight: 600 }}>
-                  🚀 Get Premium Access - $1.99
-                </Button>
-              </Link>
-            </div>
-          </div>
-        ) : (
-          // Premium Member Active State
-          <div>
-            <h3 style={{ fontSize: '1.25rem', color: 'var(--primary-color)', marginBottom: '8px' }}>
-              🎉 {t('share.title')}
-            </h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', marginBottom: '24px' }}>
-              {t('share.description')}
-            </p>
-            
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap', marginBottom: '24px' }}>
-              {/* Copy Link Button */}
-              <Button onClick={handleCopyLink} variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                </svg>
-                {copied ? t('share.copied') : t('share.copyLink')}
-              </Button>
-
-              {/* Download Calligraphy Card Button */}
-              <a href={ogImageUrl} target="_blank" rel="noreferrer" style={{ textDecoration: 'none' }}>
-                <Button variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="7 10 12 15 17 10"></polyline>
-                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                  </svg>
-                  {t('share.download')}
-                </Button>
-              </a>
-
-              {/* Share to Twitter */}
-              <a 
-                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`Check out my Chinese name card: ${data.fullName} (${pinyinList.join(' ')})!`)}&url=${encodeURIComponent(typeof window !== 'undefined' ? window.location.href : '')}`}
-                target="_blank" 
-                rel="noreferrer"
-                style={{ textDecoration: 'none' }}
-              >
-                <Button variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                  </svg>
-                  X (Twitter)
-                </Button>
-              </a>
-
-              {/* Share to Facebook */}
-              <a 
-                href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(typeof window !== 'undefined' ? window.location.href : '')}`}
-                target="_blank" 
-                rel="noreferrer"
-                style={{ textDecoration: 'none' }}
-              >
-                <Button variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
-                  </svg>
-                  Facebook
-                </Button>
-              </a>
-            </div>
-            
-            <div style={{ borderTop: '1px dashed var(--border-color)', paddingTop: '16px' }}>
-              <Link href={`/${locale}/generate`}>
-                <span style={{ color: 'var(--primary-color)', fontWeight: 500, cursor: 'pointer' }}>
-                  ← {t('generateAnother')}
-                </span>
-              </Link>
-            </div>
-          </div>
-        )}
-      </div>
     </div>
   );
 }

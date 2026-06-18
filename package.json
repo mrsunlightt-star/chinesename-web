@@ -9,6 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@clerk/nextjs": "^7.5.2",
+    "@fontsource/inter": "^5.2.8",
+    "@paypal/react-paypal-js": "^10.0.0",
     "hanzi-writer": "^3.7.3",
     "lucide-react": "^1.16.0",
     "next": "16.2.6",

@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import { auth, createClerkClient } from '@clerk/nextjs/server';
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 
 export const runtime = 'edge';
@@ -25,10 +24,51 @@ async function getPayPalAccessToken(clientId: string, clientSecret: string, apiU
   return data.access_token;
 }
 
+// 使用 Clerk Backend REST API 获取用户信息（绕过 createClerkClient 在 Edge Runtime 的兼容性问题）
+async function getClerkUserEmail(userId: string, secretKey: string): Promise<string> {
+  const res = await fetch(`https://api.clerk.com/v1/users/${userId}`, {
+    headers: {
+      Authorization: `Bearer ${secretKey}`,
+      'Content-Type': 'application/json',
+    },
+  });
+
+  if (!res.ok) {
+    console.error('Clerk user fetch failed:', await res.text());
+    return '';
+  }
+
+  const user = await res.json() as {
+    email_addresses?: Array<{ email_address: string }>;
+  };
+  return user.email_addresses?.[0]?.email_address || '';
+}
+
+// 使用 Clerk Backend REST API 更新用户 Metadata
+async function updateClerkUserMetadata(
+  userId: string, 
+  secretKey: string, 
+  publicMetadata: Record<string, unknown>
+): Promise<void> {
+  const res = await fetch(`https://api.clerk.com/v1/users/${userId}/metadata`, {
+    method: 'PATCH',
+    headers: {
+      Authorization: `Bearer ${secretKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ public_metadata: publicMetadata }),
+  });
+
+  if (!res.ok) {
+    console.error('Clerk metadata update failed:', await res.text());
+  }
+}
+
 export async function POST(request: Request) {
   try {
-    // 1. 用户鉴权
-    const { userId } = await auth();
+    // 1. 从 Middleware 注入的 headers 中提取已鉴权的 userId
+    //    （绕过 @clerk/nextjs/server 的 auth() 函数，该函数在 Cloudflare Edge Runtime 中会因 fs 模块缺失而崩溃）
+    const userId = request.headers.get('x-clerk-user-id');
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
@@ -94,11 +134,9 @@ export async function POST(request: Request) {
     const amount = parseFloat(capture.amount.value);
     const currency = capture.amount.currency_code;
 
-    // 6. 获取 Clerk 用户的邮箱，增加 CLERK_SECRET_KEY globalThis 兜底
+    // 6. 获取 Clerk 用户的邮箱（通过原生 REST API 调用，避免 createClerkClient 在 Edge 中崩溃）
     const clerkSecretKey = process.env.CLERK_SECRET_KEY || (globalThis as any).CLERK_SECRET_KEY || '';
-    const clerk = createClerkClient({ secretKey: clerkSecretKey });
-    const clerkUser = await clerk.users.getUser(userId);
-    const email = clerkUser.emailAddresses[0]?.emailAddress || '';
+    const email = await getClerkUserEmail(userId, clerkSecretKey);
 
     // 7. 计算会员有效期时间戳 (1.99 为 24小时 Day Pass, 其他如 4.99 为 30天 Monthly)
     const isDayPass = amount < 3.0;
@@ -132,11 +170,9 @@ export async function POST(request: Request) {
     `).bind(orderId, userId, amount, currency).run();
 
     // 9. 同步更新 Clerk 用户的 Public Metadata 权限属性
-    await clerk.users.updateUserMetadata(userId, {
-      publicMetadata: {
-        isPremium: true,
-        premiumUntil: premiumUntil
-      }
+    await updateClerkUserMetadata(userId, clerkSecretKey, {
+      isPremium: true,
+      premiumUntil: premiumUntil,
     });
 
     return NextResponse.json({ 

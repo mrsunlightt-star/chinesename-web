@@ -48,6 +48,18 @@ export default clerkMiddleware(async (auth, request) => {
       // 非 API 页面路由允许重定向到登录页
       await auth.protect();
     }
+
+    // 鉴权通过后，将 userId 注入到请求 headers 中传递给 API 路由
+    // 这样 API 路由不需要调用 auth()（该函数在 Cloudflare Edge Runtime 中会崩溃）
+    if (pathname.startsWith('/api/') && session.userId) {
+      const requestHeaders = new Headers(request.headers);
+      requestHeaders.set('x-clerk-user-id', session.userId);
+      return NextResponse.next({
+        request: {
+          headers: requestHeaders,
+        },
+      });
+    }
   }
   
   // 豁免 API 路由，不让 next-intl 强加语言前缀而导致 404

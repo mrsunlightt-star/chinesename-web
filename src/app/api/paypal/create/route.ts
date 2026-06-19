@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import { auth } from '@clerk/nextjs/server';
 
 export const runtime = 'edge';
 
@@ -26,8 +25,9 @@ async function getPayPalAccessToken(clientId: string, clientSecret: string, apiU
 
 export async function POST(request: Request) {
   try {
-    // 1. 用户鉴权
-    const { userId } = await auth();
+    // 1. 从 Middleware 注入的 headers 中提取已鉴权的 userId
+    //    （绕过 @clerk/nextjs/server 的 auth() 函数，该函数在 Cloudflare Edge Runtime 中会因 fs 模块缺失而崩溃）
+    const userId = request.headers.get('x-clerk-user-id');
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }

@@ -64,7 +64,7 @@ export async function POST(request: Request) {
     if (!captureResponse.ok) {
       const errBody = await captureResponse.text();
       console.error('PayPal order capture failed:', errBody);
-      return NextResponse.json({ error: 'Failed to capture PayPal order' }, { status: 500 });
+      return NextResponse.json({ error: `PayPal Order Capture Error: ${errBody}` }, { status: 500 });
     }
 
     const captureData = await captureResponse.json() as {

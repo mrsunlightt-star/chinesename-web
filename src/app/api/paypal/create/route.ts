@@ -79,7 +79,7 @@ export async function POST(request: Request) {
     if (!orderResponse.ok) {
       const errBody = await orderResponse.text();
       console.error('PayPal order creation failed:', errBody);
-      return NextResponse.json({ error: 'Failed to create PayPal order' }, { status: 500 });
+      return NextResponse.json({ error: `PayPal Order Creation Error: ${errBody}` }, { status: 500 });
     }
 
     const orderData = await orderResponse.json() as { id: string };

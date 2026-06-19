@@ -6,7 +6,7 @@ export const runtime = 'edge';
 
 // 获取 PayPal 访问 Token
 async function getPayPalAccessToken(clientId: string, clientSecret: string, apiUrl: string) {
-  const authStr = Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
+  const authStr = btoa(`${clientId}:${clientSecret}`);
   const response = await fetch(`${apiUrl}/v1/oauth2/token`, {
     method: 'POST',
     headers: {
@@ -39,12 +39,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Missing PayPal order ID' }, { status: 400 });
     }
 
-    // 3. 读取并清洗环境变量，安全剔除可能附带的空格、换行或零宽字符 (\u200b 等)
-    const rawClientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || '';
-    const rawClientSecret = process.env.PAYPAL_CLIENT_SECRET || '';
+    // 3. 读取并清洗环境变量，安全剔除可能附带的空格、换行或零宽字符 (\u200b 等)，支持 globalThis 兜底
+    const rawClientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || (globalThis as any).NEXT_PUBLIC_PAYPAL_CLIENT_ID || '';
+    const rawClientSecret = process.env.PAYPAL_CLIENT_SECRET || (globalThis as any).PAYPAL_CLIENT_SECRET || '';
     const clientId = rawClientId.replace(/[^a-zA-Z0-9.\-_+=]/g, '');
     const clientSecret = rawClientSecret.replace(/[^a-zA-Z0-9.\-_+=]/g, '');
-    const apiUrl = (process.env.PAYPAL_API_URL || 'https://api-m.sandbox.paypal.com').trim();
+    const apiUrl = (process.env.PAYPAL_API_URL || (globalThis as any).PAYPAL_API_URL || 'https://api-m.sandbox.paypal.com').trim();
 
     if (!clientId || !clientSecret) {
       console.error('PayPal Credentials missing in environment variables or invalid after sanitization');
@@ -94,8 +94,9 @@ export async function POST(request: Request) {
     const amount = parseFloat(capture.amount.value);
     const currency = capture.amount.currency_code;
 
-    // 6. 获取 Clerk 用户的邮箱
-    const clerk = createClerkClient({ secretKey: process.env.CLERK_SECRET_KEY });
+    // 6. 获取 Clerk 用户的邮箱，增加 CLERK_SECRET_KEY globalThis 兜底
+    const clerkSecretKey = process.env.CLERK_SECRET_KEY || (globalThis as any).CLERK_SECRET_KEY || '';
+    const clerk = createClerkClient({ secretKey: clerkSecretKey });
     const clerkUser = await clerk.users.getUser(userId);
     const email = clerkUser.emailAddresses[0]?.emailAddress || '';
 

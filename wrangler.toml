@@ -19,3 +19,18 @@ database_id = "814c23e0-12e1-480e-927e-df9ae40672a4"
 
 [vars]
 PAYPAL_API_URL = "https://api-m.paypal.com"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+persist = true
+invocation_logs = true
+
+[observability.traces]
+enabled = false
+persist = true
+head_sampling_rate = 1

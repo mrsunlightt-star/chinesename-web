@@ -11,42 +11,39 @@ export async function GET(req: NextRequest) {
     const pinyin = searchParams.get('pinyin') || 'xìng míng';
     const meaning = searchParams.get('meaning') || 'A beautiful Chinese name';
     
-    // 1. 加载书法字体 (Zhi Mang Xing) - 优先从本地加载
+    // 1. 加载书法字体 (Zhi Mang Xing) - 动态从站点静态资源加载，减少打包体积
     let fontData: ArrayBuffer | null = null;
     try {
-      const localFontUrl = new URL('./fonts/zhi-mang-xing.woff', import.meta.url);
-      const localFontResponse = await fetch(localFontUrl);
-      if (localFontResponse.ok) {
-        fontData = await localFontResponse.arrayBuffer();
+      const fontResponse = await fetch(`${req.nextUrl.origin}/fonts/zhi-mang-xing.woff`);
+      if (fontResponse.ok) {
+        fontData = await fontResponse.arrayBuffer();
       } else {
-        throw new Error('Local font status: ' + localFontResponse.status);
+        throw new Error('Font response status: ' + fontResponse.status);
       }
     } catch (localFontError) {
-      console.warn('Failed to load local calligraphy font:', localFontError);
+      console.warn('Failed to load calligraphy font:', localFontError);
     }
 
-    // 2. 加载西文主字体 Inter (Latin) - 与网站保持一致
+    // 2. 加载西文主字体 Inter (Latin) - 动态加载
     let interLatinData: ArrayBuffer | null = null;
     try {
-      const localUrl = new URL('./fonts/inter-latin.woff', import.meta.url);
-      const resp = await fetch(localUrl);
+      const resp = await fetch(`${req.nextUrl.origin}/fonts/inter-latin.woff`);
       if (resp.ok) {
         interLatinData = await resp.arrayBuffer();
       }
     } catch (e) {
-      console.warn('Failed to load local Inter-Latin:', e);
+      console.warn('Failed to load Inter-Latin:', e);
     }
 
-    // 3. 加载西文扩展字体 Inter (Latin-Ext) - 支持拼音声调符号
+    // 3. 加载西文扩展字体 Inter (Latin-Ext) - 支持拼音声调符号，动态加载
     let interLatinExtData: ArrayBuffer | null = null;
     try {
-      const localUrl = new URL('./fonts/inter-latin-ext.woff', import.meta.url);
-      const resp = await fetch(localUrl);
+      const resp = await fetch(`${req.nextUrl.origin}/fonts/inter-latin-ext.woff`);
       if (resp.ok) {
         interLatinExtData = await resp.arrayBuffer();
       }
     } catch (e) {
-      console.warn('Failed to load local Inter-Latin-Ext:', e);
+      console.warn('Failed to load Inter-Latin-Ext:', e);
     }
 
     const imageOptions: any = {

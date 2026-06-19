@@ -10,24 +10,22 @@ export async function GET(req: NextRequest) {
     const pinyin = searchParams.get('pinyin') || '';
     const styleIndex = parseInt(searchParams.get('style') || '0', 10);
     
-    // 1. Fetch Local Calligraphy Font (Zhi Mang Xing)
+    // 1. Fetch Calligraphy Font (Zhi Mang Xing) from site origin (static assets) to bypass wrangler bundle size limit
     let fontData: ArrayBuffer | null = null;
     try {
-      const fontUrl = new URL('../../../../public/fonts/zhi-mang-xing.woff', import.meta.url);
-      const fontResponse = await fetch(fontUrl);
+      const fontResponse = await fetch(`${req.nextUrl.origin}/fonts/zhi-mang-xing.woff`);
       fontData = await fontResponse.arrayBuffer();
     } catch (fontError) {
-      console.error('Failed to load local calligraphy font:', fontError);
+      console.error('Failed to load calligraphy font:', fontError);
     }
 
-    // 2. Fetch Local standard Sans-serif Font (Roboto Latin) for logo, pinyin
+    // 2. Fetch standard Sans-serif Font (Roboto Latin) from site origin
     let sansFontData: ArrayBuffer | null = null;
     try {
-      const sansFontUrl = new URL('../../../../public/fonts/roboto-latin.woff', import.meta.url);
-      const sansFontResponse = await fetch(sansFontUrl);
+      const sansFontResponse = await fetch(`${req.nextUrl.origin}/fonts/roboto-latin.woff`);
       sansFontData = await sansFontResponse.arrayBuffer();
     } catch (sansError) {
-      console.error('Failed to load local sans-serif font:', sansError);
+      console.error('Failed to load sans-serif font:', sansError);
     }
 
     const fontsList: any[] = [];

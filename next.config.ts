@@ -11,6 +11,11 @@ const nextConfig = {
   images: {
     unoptimized: true, // Cloudflare optimization
   },
+  outputFileTracingExcludes: {
+    '*': [
+      '**/node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf.bin',
+    ],
+  },
   experimental: {
     // If needed for specific CF compat
   }

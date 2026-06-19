@@ -32,13 +32,25 @@ const isProtectedRoute = createRouteMatcher([
 ]);
 
 export default clerkMiddleware(async (auth, request) => {
+  const { pathname } = request.nextUrl;
+
   // 仅对需要认证的路由执行保护
   if (isProtectedRoute(request)) {
-    await auth.protect();
+    const session = await auth();
+    if (!session.userId) {
+      // 针对 API 路由，未授权时直接返回 401 JSON，防止 307 重定向到 HTML 登录页
+      if (pathname.startsWith('/api/')) {
+        return new NextResponse(
+          JSON.stringify({ error: 'Unauthorized' }),
+          { status: 401, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+      // 非 API 页面路由允许重定向到登录页
+      await auth.protect();
+    }
   }
   
   // 豁免 API 路由，不让 next-intl 强加语言前缀而导致 404
-  const { pathname } = request.nextUrl;
   if (pathname.startsWith('/api/')) {
     return NextResponse.next();
   }

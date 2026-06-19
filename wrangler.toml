@@ -16,3 +16,6 @@ binding = "ASSETS"
 binding = "DB"
 database_name = "chinesename_db"
 database_id = "814c23e0-12e1-480e-927e-df9ae40672a4"
+
+[vars]
+PAYPAL_API_URL = "https://api-m.paypal.com"

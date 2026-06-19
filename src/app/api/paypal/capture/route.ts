@@ -6,7 +6,7 @@ export const runtime = 'edge';
 
 // 获取 PayPal 访问 Token
 async function getPayPalAccessToken(clientId: string, clientSecret: string, apiUrl: string) {
-  const authStr = btoa(`${clientId}:${clientSecret}`);
+  const authStr = Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
   const response = await fetch(`${apiUrl}/v1/oauth2/token`, {
     method: 'POST',
     headers: {

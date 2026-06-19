@@ -55,6 +55,120 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
       setIsPrinting(false);
     }, 500);
   };
+  
+  // Clientside canvas rendering to generate 1080x1920 HD calligraphy wallpaper
+  const handleDownloadWallpaper = (styleIndex: number) => {
+    const wp = wallpapers[styleIndex];
+    // Strip bg url('...') structure to get raw path
+    const bgPath = wp.bg.replace(/^url\(['"]?/, '').replace(/['"]?\)$/, '');
+    
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1920;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const img = new Image();
+    img.crossOrigin = 'anonymous'; // Prevent canvas tainted security errors
+    img.src = bgPath;
+    
+    img.onload = () => {
+      // 1. Draw Background Image
+      ctx.drawImage(img, 0, 0, 1080, 1920);
+
+      // 2. Draw Calligraphy Name (Vertical)
+      ctx.fillStyle = wp.fontColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      
+      // Load 'Zhi Mang Xing' font, fall back to serif if it is still loading
+      ctx.font = "160px 'Zhi Mang Xing', serif";
+      
+      const chars = [...data.fullName];
+      const startY = 960 - ((chars.length - 1) * 190) / 2 - 100; // Centered but shifted up slightly
+
+      // Apply photorealistic drop shadow
+      ctx.shadowColor = wp.isDark ? 'rgba(0,0,0,0.65)' : 'rgba(255,255,255,0.95)';
+      ctx.shadowBlur = wp.isDark ? 20 : 8;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = wp.isDark ? 6 : 3;
+
+      chars.forEach((char, index) => {
+        const y = startY + index * 190;
+        ctx.fillText(char, 540, y);
+      });
+
+      // 3. Draw Pinyin text
+      ctx.shadowColor = wp.isDark ? 'rgba(0,0,0,0.7)' : 'rgba(255,255,255,0.95)';
+      ctx.shadowBlur = wp.isDark ? 10 : 5;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = wp.isDark ? 3 : 2;
+      ctx.fillStyle = wp.isDark ? '#FAF9F6' : '#333333';
+      ctx.font = "bold 42px sans-serif";
+      
+      const pinyinY = startY + chars.length * 190;
+      ctx.fillText(pinyinList.join(' '), 540, pinyinY);
+
+      // 4. Draw Traditional Square 朱砂印章 (Zhongguo Stamp)
+      ctx.shadowBlur = 24;
+      ctx.shadowColor = 'rgba(0,0,0,0.25)';
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 8;
+      ctx.fillStyle = '#D32F2F';
+
+      const sealX = 670;
+      const sealY = startY + (chars.length - 1) * 190 - 60; // Dynamic placement next to name bottom
+
+      // Draw rounded rectangle for seal base
+      ctx.beginPath();
+      if (typeof ctx.roundRect === 'function') {
+        ctx.roundRect(sealX, sealY, 68, 120, 8);
+      } else {
+        ctx.rect(sealX, sealY, 68, 120);
+      }
+      ctx.fill();
+
+      // Draw vector seal script inside seal base (Zhongguo curve path)
+      const sealSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 80" width="68" height="120">
+        <path d="M20 6v28" stroke="white" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M12 13c0-4 4-5 8-5s8 1 8 5v12c0 4-4 5-8 5s-8-1-8-5V13z" stroke="white" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M9 44c0-3 3-4 11-4s11 1 11 4v26c0 3-3 4-11 4S9 73 9 70V44z" stroke="white" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M14 49h12" stroke="white" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M14 57h12" stroke="white" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M20 46v22" stroke="white" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M14 65h12" stroke="white" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </svg>`;
+
+      const sealBlob = new Blob([sealSvg], { type: 'image/svg+xml;charset=utf-8' });
+      const sealUrl = URL.createObjectURL(sealBlob);
+      const sealImg = new Image();
+      sealImg.src = sealUrl;
+      
+      sealImg.onload = () => {
+        // Reset drop shadow for the white inner paths of seal
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+        
+        ctx.drawImage(sealImg, sealX, sealY, 68, 120);
+        
+        // 5. Export to PNG blob and trigger automatic browser file download
+        canvas.toBlob((blob) => {
+          if (!blob) return;
+          const downloadUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = downloadUrl;
+          a.download = `${data.fullName}_Wallpaper.png`;
+          a.click();
+          
+          // Free memory
+          URL.revokeObjectURL(downloadUrl);
+          URL.revokeObjectURL(sealUrl);
+        }, 'image/png');
+      };
+    };
+  };
+
 
   // SVG Paths for seal characters (Zhongguo style seal script curves)
   // These represent simplified Qin dynasty seal script aesthetics
@@ -471,13 +585,9 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
             </div>
 
             {/* Download wallpaper button */}
-            <a 
-              href={`/api/wallpaper?name=${encodeURIComponent(data.fullName)}&pinyin=${encodeURIComponent(pinyinList.join(' '))}&style=${selectedWallpaper}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Button size="sm">{t('premium.downloadWallpaper')}</Button>
-            </a>
+            <Button size="sm" onClick={() => handleDownloadWallpaper(selectedWallpaper)}>
+              {t('premium.downloadWallpaper')}
+            </Button>
           </div>
         )}
 

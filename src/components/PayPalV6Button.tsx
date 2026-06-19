@@ -78,7 +78,9 @@ function getPayPalInstance(): Promise<PayPalSDKInstance> {
   instancePromise = loadPayPalScript().then(() => {
     if (!window.paypal) throw new Error('PayPal SDK not available');
 
-    const clientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
+    const rawClientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || '';
+    // 防御性清洗：只保留合规的 Base64 字符，剔除可能附带的空格、换行或零宽不可见字符 (\u200b 等)
+    const clientId = rawClientId.replace(/[^a-zA-Z0-9.\-_+=]/g, '');
     if (!clientId) throw new Error('PayPal Client ID not configured');
 
     return window.paypal.createInstance({

@@ -39,13 +39,15 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Missing PayPal order ID' }, { status: 400 });
     }
 
-    // 3. 读取环境变量
-    const clientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
-    const clientSecret = process.env.PAYPAL_CLIENT_SECRET;
-    const apiUrl = process.env.PAYPAL_API_URL || 'https://api-m.sandbox.paypal.com';
+    // 3. 读取并清洗环境变量，安全剔除可能附带的空格、换行或零宽字符 (\u200b 等)
+    const rawClientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || '';
+    const rawClientSecret = process.env.PAYPAL_CLIENT_SECRET || '';
+    const clientId = rawClientId.replace(/[^a-zA-Z0-9.\-_+=]/g, '');
+    const clientSecret = rawClientSecret.replace(/[^a-zA-Z0-9.\-_+=]/g, '');
+    const apiUrl = (process.env.PAYPAL_API_URL || 'https://api-m.sandbox.paypal.com').trim();
 
     if (!clientId || !clientSecret) {
-      console.error('PayPal Credentials missing in environment variables');
+      console.error('PayPal Credentials missing in environment variables or invalid after sanitization');
       return NextResponse.json({ error: 'PayPal configuration error' }, { status: 500 });
     }
 

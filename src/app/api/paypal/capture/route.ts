@@ -66,7 +66,7 @@ async function updateClerkUserMetadata(
 
 export async function POST(request: Request) {
   try {
-    // 1. 从 Middleware 注入的 headers 中提取已鉴权的 userId
+    // 1. 从 Middleware 注入 of headers 中提取已鉴权的 userId
     //    （绕过 @clerk/nextjs/server 的 auth() 函数，该函数在 Cloudflare Edge Runtime 中会因 fs 模块缺失而崩溃）
     const userId = request.headers.get('x-clerk-user-id');
     if (!userId) {
@@ -79,12 +79,21 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Missing PayPal order ID' }, { status: 400 });
     }
 
+    // 获取 Cloudflare 上下文中的环境变量
+    let cfEnv: any = {};
+    try {
+      const context = getCloudflareContext();
+      cfEnv = context.env || {};
+    } catch (e) {
+      console.warn('getCloudflareContext failed, falling back to process.env:', e);
+    }
+
     // 3. 读取并清洗环境变量，安全剔除可能附带的空格、换行或零宽字符 (\u200b 等)，支持 globalThis 兜底
-    const rawClientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || (globalThis as any).NEXT_PUBLIC_PAYPAL_CLIENT_ID || '';
-    const rawClientSecret = process.env.PAYPAL_CLIENT_SECRET || (globalThis as any).PAYPAL_CLIENT_SECRET || '';
+    const rawClientId = cfEnv.NEXT_PUBLIC_PAYPAL_CLIENT_ID || process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || (globalThis as any).NEXT_PUBLIC_PAYPAL_CLIENT_ID || '';
+    const rawClientSecret = cfEnv.PAYPAL_CLIENT_SECRET || process.env.PAYPAL_CLIENT_SECRET || (globalThis as any).PAYPAL_CLIENT_SECRET || '';
     const clientId = rawClientId.replace(/[^a-zA-Z0-9.\-_+=]/g, '');
     const clientSecret = rawClientSecret.replace(/[^a-zA-Z0-9.\-_+=]/g, '');
-    const apiUrl = (process.env.PAYPAL_API_URL || (globalThis as any).PAYPAL_API_URL || 'https://api-m.sandbox.paypal.com').trim();
+    const apiUrl = (cfEnv.PAYPAL_API_URL || process.env.PAYPAL_API_URL || (globalThis as any).PAYPAL_API_URL || 'https://api-m.sandbox.paypal.com').trim();
 
     if (!clientId || !clientSecret) {
       console.error('PayPal Credentials missing in environment variables or invalid after sanitization');
@@ -135,7 +144,7 @@ export async function POST(request: Request) {
     const currency = capture.amount.currency_code;
 
     // 6. 获取 Clerk 用户的邮箱（通过原生 REST API 调用，避免 createClerkClient 在 Edge 中崩溃）
-    const clerkSecretKey = process.env.CLERK_SECRET_KEY || (globalThis as any).CLERK_SECRET_KEY || '';
+    const clerkSecretKey = cfEnv.CLERK_SECRET_KEY || process.env.CLERK_SECRET_KEY || (globalThis as any).CLERK_SECRET_KEY || '';
     const email = await getClerkUserEmail(userId, clerkSecretKey);
 
     // 7. 计算会员有效期时间戳 (1.99 为 24小时 Day Pass, 其他如 4.99 为 30天 Monthly)
@@ -146,8 +155,7 @@ export async function POST(request: Request) {
       : nowSec + 30 * 24 * 60 * 60;
 
     // 8. 写入 Cloudflare D1 数据库
-    const { env } = getCloudflareContext() as unknown as { env: { DB: any } };
-    const db = env.DB;
+    const db = cfEnv.DB;
     
     if (!db) {
       console.error('D1 Database binding (DB) is missing in RequestContext');

@@ -231,7 +231,7 @@ export default function GeneratePage() {
               }}
             >
               <label className={styles.label} style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--primary-color)', fontSize: '1.05rem', fontWeight: 600, margin: 0, cursor: 'pointer' }}>
-                💎 {t('form.premiumOptionsTitle')}
+                {t('form.premiumOptionsTitle')}
               </label>
               <span style={{ 
                 color: 'var(--primary-color)', 

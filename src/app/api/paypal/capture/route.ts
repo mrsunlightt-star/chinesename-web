@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 
-export const runtime = 'edge';
 
 // 获取 PayPal 访问 Token
 async function getPayPalAccessToken(clientId: string, clientSecret: string, apiUrl: string) {

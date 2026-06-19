@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
-import { SignInButton, SignUpButton, Show, UserButton } from '@clerk/nextjs';
+import { SignInButton, SignUpButton, UserButton, useUser } from '@clerk/nextjs';
 import styles from './Header.module.css';
 import LanguageSwitcher from '../ui/LanguageSwitcher';
 import { Button } from '../ui/Button';
@@ -26,6 +26,7 @@ export default function Header() {
   const t = useTranslations('common');
   const locale = useLocale();
   const loginText = loginLabels[locale] || loginLabels.en;
+  const { isSignedIn, isLoaded } = useUser();
 
   return (
     <header className={styles.header}>
@@ -68,18 +69,22 @@ export default function Header() {
         <div className={styles.actions} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <LanguageSwitcher />
           
-          <Show when="signed-out">
-            <SignInButton mode="modal">
-              <Button size="sm" variant="ghost">{loginText}</Button>
-            </SignInButton>
-            <SignUpButton mode="modal">
-              <Button size="sm">{t('getStarted')}</Button>
-            </SignUpButton>
-          </Show>
-          
-          <Show when="signed-in">
-            <UserButton />
-          </Show>
+          {isLoaded && (
+            <>
+              {!isSignedIn ? (
+                <>
+                  <SignInButton mode="modal">
+                    <Button size="sm" variant="ghost">{loginText}</Button>
+                  </SignInButton>
+                  <SignUpButton mode="modal">
+                    <Button size="sm">{t('getStarted')}</Button>
+                  </SignUpButton>
+                </>
+              ) : (
+                <UserButton />
+              )}
+            </>
+          )}
         </div>
       </div>
     </header>

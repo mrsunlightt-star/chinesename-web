@@ -135,36 +135,38 @@ export default function ResultPage() {
   return (
     <div className="container" style={{ padding: '40px 24px', maxWidth: '800px' }}>
       {/* Developer Testing Mode Banner */}
-      <div style={{
-        background: 'rgba(211,47,47,0.08)',
-        border: '1px dashed var(--primary-color)',
-        borderRadius: 'var(--radius-sm)',
-        padding: '12px 16px',
-        marginBottom: '32px',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        fontSize: '0.9rem'
-      }}>
-        <span style={{ color: 'var(--primary-color)', fontWeight: 600 }}>
-          🧪 测试工具栏 (Developer Mode): 模拟会员身份来测试分享功能
-        </span>
-        <button 
-          onClick={() => setIsPremium(!isPremium)}
-          style={{
-            background: 'var(--primary-color)',
-            color: 'white',
-            border: 'none',
-            padding: '6px 12px',
-            borderRadius: '4px',
-            cursor: 'pointer',
-            fontWeight: 500,
-            fontSize: '0.85rem'
-          }}
-        >
-          {isPremium ? '切换为普通用户 (Free)' : '切换为已付费会员 (Premium)'}
-        </button>
-      </div>
+      {process.env.NODE_ENV === 'development' && (
+        <div style={{
+          background: 'rgba(211,47,47,0.08)',
+          border: '1px dashed var(--primary-color)',
+          borderRadius: 'var(--radius-sm)',
+          padding: '12px 16px',
+          marginBottom: '32px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          fontSize: '0.9rem'
+        }}>
+          <span style={{ color: 'var(--primary-color)', fontWeight: 600 }}>
+            🧪 测试工具栏 (Developer Mode): 模拟会员身份来测试分享功能
+          </span>
+          <button 
+            onClick={() => setIsPremium(!isPremium)}
+            style={{
+              background: 'var(--primary-color)',
+              color: 'white',
+              border: 'none',
+              padding: '6px 12px',
+              borderRadius: '4px',
+              cursor: 'pointer',
+              fontWeight: 500,
+              fontSize: '0.85rem'
+            }}
+          >
+            {isPremium ? '切换为普通用户 (Free)' : '切换为已付费会员 (Premium)'}
+          </button>
+        </div>
+      )}
 
       <div style={{ textAlign: 'center', marginBottom: '40px' }}>
         <h1 style={{ fontSize: '2.5rem', color: 'var(--primary-color)', marginBottom: '8px' }}>

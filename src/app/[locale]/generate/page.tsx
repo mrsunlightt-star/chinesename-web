@@ -44,7 +44,9 @@ export default function GeneratePage() {
 
   const [wuxingPreference, setWuxingPreference] = useState<'none' | 'wood' | 'fire' | 'earth' | 'metal' | 'water'>('none');
   const [yinyangPreference, setYinyangPreference] = useState<'none' | 'yin' | 'yang' | 'balanced'>('none');
-  const [devIsPremium, setDevIsPremium] = useState<boolean | null>(true);
+  const [devIsPremium, setDevIsPremium] = useState<boolean | null>(
+    process.env.NODE_ENV === 'development' ? true : null
+  );
   const [isPremiumExpanded, setIsPremiumExpanded] = useState(false);
 
   // 校验用户是否为活跃的付费会员 (支持一天会员及月会员的到期判断)
@@ -130,37 +132,39 @@ export default function GeneratePage() {
     <div className="container">
       <div className={styles.pageWrapper}>
         {/* Developer Testing Mode Banner */}
-        <div style={{
-          background: 'rgba(211,47,47,0.08)',
-          border: '1px dashed var(--primary-color)',
-          borderRadius: 'var(--radius-sm)',
-          padding: '12px 16px',
-          marginBottom: '20px',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          fontSize: '0.9rem',
-          width: '100%'
-        }}>
-          <span style={{ color: 'var(--primary-color)', fontWeight: 600 }}>
-            🧪 测试工具栏 (Developer Mode): 模拟会员身份来测试高级定制起名
-          </span>
-          <button 
-            onClick={() => setDevIsPremium(devIsPremium === null ? true : !devIsPremium)}
-            style={{
-              background: 'var(--primary-color)',
-              color: 'white',
-              border: 'none',
-              padding: '6px 12px',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontWeight: 500,
-              fontSize: '0.85rem'
-            }}
-          >
-            {isPremiumUser ? '切换为普通用户 (Free)' : '切换为已付费会员 (Premium)'}
-          </button>
-        </div>
+        {process.env.NODE_ENV === 'development' && (
+          <div style={{
+            background: 'rgba(211,47,47,0.08)',
+            border: '1px dashed var(--primary-color)',
+            borderRadius: 'var(--radius-sm)',
+            padding: '12px 16px',
+            marginBottom: '20px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            fontSize: '0.9rem',
+            width: '100%'
+          }}>
+            <span style={{ color: 'var(--primary-color)', fontWeight: 600 }}>
+              🧪 测试工具栏 (Developer Mode): 模拟会员身份来测试高级定制起名
+            </span>
+            <button 
+              onClick={() => setDevIsPremium(devIsPremium === null ? true : !devIsPremium)}
+              style={{
+                background: 'var(--primary-color)',
+                color: 'white',
+                border: 'none',
+                padding: '6px 12px',
+                borderRadius: '4px',
+                cursor: 'pointer',
+                fontWeight: 500,
+                fontSize: '0.85rem'
+              }}
+            >
+              {isPremiumUser ? '切换为普通用户 (Free)' : '切换为已付费会员 (Premium)'}
+            </button>
+          </div>
+        )}
 
         <div className={styles.header}>
           <h1>{t('title')}</h1>

@@ -1,26 +1,5 @@
 import { NextResponse } from 'next/server';
-
-
-// 获取 PayPal 访问 Token
-async function getPayPalAccessToken(clientId: string, clientSecret: string, apiUrl: string) {
-  const authStr = btoa(`${clientId}:${clientSecret}`);
-  const response = await fetch(`${apiUrl}/v1/oauth2/token`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Basic ${authStr}`,
-      'Content-Type': 'application/x-www-form-urlencoded',
-    },
-    body: 'grant_type=client_credentials',
-  });
-
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`Failed to get PayPal access token: ${errorText}`);
-  }
-
-  const data = await response.json() as { access_token: string };
-  return data.access_token;
-}
+import { getPayPalConfig, getPayPalAccessToken } from '@/lib/paypal';
 
 export async function POST(request: Request) {
   try {
@@ -43,12 +22,8 @@ export async function POST(request: Request) {
       ? 'ChineseName 24-Hour Day Pass' 
       : 'ChineseName Monthly Premium Membership';
 
-    // 3. 直接从 process.env 或 globalThis 中读取环境变量
-    const rawClientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || (globalThis as any).NEXT_PUBLIC_PAYPAL_CLIENT_ID || '';
-    const rawClientSecret = process.env.PAYPAL_CLIENT_SECRET || (globalThis as any).PAYPAL_CLIENT_SECRET || '';
-    const clientId = rawClientId.replace(/[^a-zA-Z0-9.\-_+=]/g, '');
-    const clientSecret = rawClientSecret.replace(/[^a-zA-Z0-9.\-_+=]/g, '');
-    const apiUrl = (process.env.PAYPAL_API_URL || (globalThis as any).PAYPAL_API_URL || 'https://api-m.sandbox.paypal.com').trim();
+    // 3. 从统一的 PayPal 模块中读取配置
+    const { clientId, clientSecret, apiUrl } = getPayPalConfig();
 
     if (!clientId || !clientSecret) {
       console.error('PayPal Credentials missing in environment variables or invalid after sanitization');
@@ -71,6 +46,7 @@ export async function POST(request: Request) {
             value: price,
           },
           description: description,
+          custom_id: userId,
         }],
       }),
     });
@@ -78,7 +54,7 @@ export async function POST(request: Request) {
     if (!orderResponse.ok) {
       const errBody = await orderResponse.text();
       console.error('PayPal order creation failed:', errBody);
-      return NextResponse.json({ error: `PayPal Order Creation Error: ${errBody}` }, { status: 500 });
+      return NextResponse.json({ error: 'Payment processing failed. Please try again.' }, { status: 500 });
     }
 
     const orderData = await orderResponse.json() as { id: string };
@@ -86,6 +62,6 @@ export async function POST(request: Request) {
 
   } catch (error: any) {
     console.error('Error in /api/paypal/create:', error);
-    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Payment processing failed. Please try again.' }, { status: 500 });
   }
 }

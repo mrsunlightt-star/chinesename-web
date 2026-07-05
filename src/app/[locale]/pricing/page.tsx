@@ -38,6 +38,7 @@ export default function PricingPage() {
 
   const [paymentError, setPaymentError] = useState<string | null>(null);
   const [paymentSuccess, setPaymentSuccess] = useState<boolean>(false);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   const isPremium = user?.publicMetadata?.isPremium === true;
 
@@ -90,37 +91,54 @@ export default function PricingPage() {
         <div style={{ 
           display: 'grid', 
           gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
-          gap: '24px',
-          alignItems: 'start'
+          gap: '40px',
+          alignItems: 'stretch',
+          padding: '8px'
         }}>
           {/* Free Tier */}
-          <div className="glass-panel" style={{ padding: '32px 24px', minHeight: '520px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          <div className="editorial-frame" style={{ 
+            padding: '36px 28px', 
+            display: 'flex', 
+            flexDirection: 'column', 
+            justifyContent: 'space-between', 
+            background: '#FAF9F6', 
+            height: '100%' 
+          }}>
             <div>
-              <h2 style={{ fontSize: '1.4rem', marginBottom: '12px' }}>{t('free.name')}</h2>
+              <h2 style={{ fontSize: '1.4rem', marginBottom: '12px', fontFamily: 'var(--font-kaiti)' }}>{t('free.name')}</h2>
               <div style={{ marginBottom: '24px' }}>
                 <span style={{ fontSize: '2.5rem', fontWeight: 800 }}>{t('free.price')}</span>
                 <span style={{ color: 'var(--text-secondary)' }}> / {t('free.period')}</span>
               </div>
               
-              <ul style={{ listStyle: 'none', marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '12px', padding: 0 }}>
+              <ul style={{ listStyle: 'none', marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '14px', padding: 0 }}>
                 {t.raw('free.features').map((feature: string, i: number) => (
                   <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'center', fontSize: '0.95rem' }}>
                     <span style={{ color: 'var(--element-wood)' }}>✓</span>
-                    <span>{feature}</span>
+                    <span style={{ color: 'var(--text-primary)' }}>{feature}</span>
                   </li>
                 ))}
               </ul>
             </div>
             
-            <Link href={`/${locale}/generate`} style={{ width: '100%' }}>
-              <Button variant="outline" size="lg" style={{ width: '100%' }}>
+            <Link href={`/${locale}/generate`} style={{ width: '100%', marginTop: '24px' }}>
+              <Button variant="outline" size="lg" style={{ width: '100%', borderRadius: '0' }}>
                 {t('free.cta')}
               </Button>
             </Link>
           </div>
 
           {/* 24-Hour Day Pass Tier */}
-          <div className="glass-panel" style={{ padding: '32px 24px', minHeight: '520px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', border: '2px solid var(--primary-color)', position: 'relative' }}>
+          <div className="editorial-frame" style={{ 
+            padding: '36px 28px', 
+            display: 'flex', 
+            flexDirection: 'column', 
+            justifyContent: 'space-between', 
+            border: '2px solid var(--primary-color)', 
+            position: 'relative', 
+            background: '#FAF9F6', 
+            height: '100%' 
+          }}>
             <div style={{ 
               position: 'absolute', 
               top: '-14px', 
@@ -128,43 +146,45 @@ export default function PricingPage() {
               transform: 'translateX(-50%)',
               background: 'var(--primary-color)',
               color: 'white',
-              padding: '2px 12px',
-              borderRadius: 'var(--radius-full)',
+              padding: '2px 14px',
+              borderRadius: '0',
               fontSize: '0.8rem',
               fontWeight: 600,
-              whiteSpace: 'nowrap'
+              whiteSpace: 'nowrap',
+              border: '1px solid var(--primary-color)',
+              letterSpacing: '0.05em'
             }}>
               {t('dayPass.badge')}
             </div>
             
             <div>
-              <h2 style={{ fontSize: '1.4rem', marginBottom: '12px', color: 'var(--primary-color)' }}>{t('dayPass.name')}</h2>
+              <h2 style={{ fontSize: '1.4rem', marginBottom: '12px', color: 'var(--primary-color)', fontFamily: 'var(--font-kaiti)' }}>{t('dayPass.name')}</h2>
               <div style={{ marginBottom: '24px' }}>
                 <span style={{ fontSize: '2.5rem', fontWeight: 800 }}>{t('dayPass.price')}</span>
                 <span style={{ color: 'var(--text-secondary)' }}> / {t('dayPass.period')}</span>
               </div>
               
-              <ul style={{ listStyle: 'none', marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '12px', padding: 0 }}>
+              <ul style={{ listStyle: 'none', marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '14px', padding: 0 }}>
                 {t.raw('dayPass.features').map((feature: string, i: number) => (
                   <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'center', fontSize: '0.95rem' }}>
                     <span style={{ color: 'var(--primary-color)' }}>✓</span>
-                    <span>{feature}</span>
+                    <span style={{ color: 'var(--text-primary)' }}>{feature}</span>
                   </li>
                 ))}
               </ul>
             </div>
             
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '24px' }}>
               {!isLoaded ? (
-                <Button variant="primary" size="lg" style={{ width: '100%' }} isLoading={true}>
+                <Button variant="primary" size="lg" style={{ width: '100%', borderRadius: '0' }} isLoading={true}>
                   {tCommon('loading')}
                 </Button>
               ) : !isSignedIn ? (
-                <Button variant="primary" size="lg" style={{ width: '100%' }} onClick={() => openSignIn({ fallbackRedirectUrl: window.location.href })}>
+                <Button variant="primary" size="lg" style={{ width: '100%', borderRadius: '0' }} onClick={() => openSignIn({ fallbackRedirectUrl: window.location.href })}>
                   {loginToBuyText}
                 </Button>
               ) : isPremium ? (
-                <Button variant="primary" size="lg" style={{ width: '100%' }} disabled>
+                <Button variant="primary" size="lg" style={{ width: '100%', borderRadius: '0' }} disabled>
                   ✓ {alreadyActiveText}
                 </Button>
               ) : (
@@ -187,7 +207,16 @@ export default function PricingPage() {
           </div>
 
           {/* Monthly Premium Tier */}
-          <div className="glass-panel" style={{ padding: '32px 24px', minHeight: '520px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', border: '1px solid var(--border-color)', position: 'relative' }}>
+          <div className="editorial-frame" style={{ 
+            padding: '36px 28px', 
+            display: 'flex', 
+            flexDirection: 'column', 
+            justifyContent: 'space-between', 
+            border: '1px solid var(--border-color)', 
+            position: 'relative', 
+            background: '#FAF9F6', 
+            height: '100%' 
+          }}>
             <div style={{ 
               position: 'absolute', 
               top: '-14px', 
@@ -195,43 +224,45 @@ export default function PricingPage() {
               transform: 'translateX(-50%)',
               background: 'var(--text-primary)',
               color: 'var(--surface-color)',
-              padding: '2px 12px',
-              borderRadius: 'var(--radius-full)',
+              padding: '2px 14px',
+              borderRadius: '0',
               fontSize: '0.8rem',
               fontWeight: 600,
-              whiteSpace: 'nowrap'
+              whiteSpace: 'nowrap',
+              border: '1px solid var(--text-primary)',
+              letterSpacing: '0.05em'
             }}>
               {t('premium.badge')}
             </div>
             
             <div>
-              <h2 style={{ fontSize: '1.4rem', marginBottom: '12px', color: 'var(--text-primary)' }}>{t('premium.name')}</h2>
+              <h2 style={{ fontSize: '1.4rem', marginBottom: '12px', color: 'var(--text-primary)', fontFamily: 'var(--font-kaiti)' }}>{t('premium.name')}</h2>
               <div style={{ marginBottom: '24px' }}>
                 <span style={{ fontSize: '2.5rem', fontWeight: 800 }}>{t('premium.price')}</span>
                 <span style={{ color: 'var(--text-secondary)' }}> / {t('premium.period')}</span>
               </div>
               
-              <ul style={{ listStyle: 'none', marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '12px', padding: 0 }}>
+              <ul style={{ listStyle: 'none', marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '14px', padding: 0 }}>
                 {t.raw('premium.features').map((feature: string, i: number) => (
                   <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'center', fontSize: '0.95rem' }}>
                     <span style={{ color: 'var(--text-primary)' }}>✓</span>
-                    <span>{feature}</span>
+                    <span style={{ color: 'var(--text-primary)' }}>{feature}</span>
                   </li>
                 ))}
               </ul>
             </div>
             
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '24px' }}>
               {!isLoaded ? (
-                <Button variant="outline" size="lg" style={{ width: '100%' }} isLoading={true}>
+                <Button variant="outline" size="lg" style={{ width: '100%', borderRadius: '0' }} isLoading={true}>
                   {tCommon('loading')}
                 </Button>
               ) : !isSignedIn ? (
-                <Button variant="outline" size="lg" style={{ width: '100%', borderColor: 'var(--text-primary)', color: 'var(--text-primary)' }} onClick={() => openSignIn({ fallbackRedirectUrl: window.location.href })}>
+                <Button variant="outline" size="lg" style={{ width: '100%', borderColor: 'var(--text-primary)', color: 'var(--text-primary)', borderRadius: '0' }} onClick={() => openSignIn({ fallbackRedirectUrl: window.location.href })}>
                   {loginToBuyText}
                 </Button>
               ) : isPremium ? (
-                <Button variant="outline" size="lg" style={{ width: '100%', borderColor: 'var(--text-primary)', color: 'var(--text-primary)' }} disabled>
+                <Button variant="outline" size="lg" style={{ width: '100%', borderColor: 'var(--text-primary)', color: 'var(--text-primary)', borderRadius: '0' }} disabled>
                   ✓ {alreadyActiveText}
                 </Button>
               ) : (
@@ -263,27 +294,32 @@ export default function PricingPage() {
             {t('preview.subtitle')}
           </p>
 
-          <div style={{ 
+          <div style={{
             display: 'flex',
             flexDirection: 'column',
-            gap: '32px', 
-            textAlign: 'left' 
+            gap: '80px',
+            textAlign: 'left',
+            maxWidth: '1000px',
+            margin: '0 auto',
+            marginTop: '60px'
           }}>
             {/* Row 1: Wu Xing & I Ching */}
-            <div className="glass-panel" style={{ padding: '36px', display: 'flex', gap: '32px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', position: 'relative', marginBottom: '60px' }}>
+              <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', right: '10px' }}>卦</span>
               <div style={{ flex: '1.5', minWidth: '280px' }}>
-                <h4 style={{ fontSize: '1.4rem', color: 'var(--primary-color)', margin: '0 0 16px 0', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 01 · 易经五行</span>
+                <h4 className="editorial-title" style={{ fontSize: '1.6rem', margin: '8px 0 16px 0', fontWeight: 700 }}>
                   {t('preview.wuxingTitle')}
                 </h4>
-                <p style={{ fontSize: '0.98rem', color: 'var(--text-primary)', lineHeight: 1.7, marginBottom: '16px' }}>
+                <p style={{ fontSize: '1rem', color: 'var(--text-primary)', lineHeight: 1.8, marginBottom: '12px' }}>
                   {t('preview.wuxingDesc1')}
                 </p>
-                <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
+                <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>
                   {t('preview.wuxingDesc2')}
                 </p>
               </div>
               {/* Visual simulation box */}
-              <div style={{ flex: '1', minWidth: '280px', background: '#FAF9F6', borderRadius: '8px', padding: '24px', border: '1px solid rgba(211,47,47,0.1)', display: 'flex', justifyContent: 'space-around', alignItems: 'center', minHeight: '180px', boxShadow: 'var(--shadow-sm)' }}>
+              <div className="editorial-frame" style={{ flex: '1', minWidth: '280px', padding: '24px', display: 'flex', justifyContent: 'space-around', alignItems: 'center', minHeight: '180px', background: '#FAF9F6' }}>
                 {/* Bagua */}
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', scale: '1.05' }}>
                   <svg viewBox="0 0 120 120" width="90" height="90">
@@ -319,31 +355,30 @@ export default function PricingPage() {
             </div>
 
             {/* Row 2: Premium Customized Naming Options */}
-            <div className="glass-panel" style={{ padding: '36px', display: 'flex', gap: '32px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', position: 'relative', marginBottom: '60px' }}>
+              <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', right: '10px' }}>名</span>
               <div style={{ flex: '1.2', minWidth: '280px' }}>
-                <h4 style={{ fontSize: '1.4rem', color: 'var(--primary-color)', margin: '0 0 16px 0', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 02 · 个性定制</span>
+                <h4 className="editorial-title" style={{ fontSize: '1.6rem', margin: '8px 0 16px 0', fontWeight: 700 }}>
                   {t('preview.customNamingTitle')}
                 </h4>
-                <p style={{ fontSize: '0.98rem', color: 'var(--text-primary)', lineHeight: 1.7, marginBottom: '16px' }}>
+                <p style={{ fontSize: '1rem', color: 'var(--text-primary)', lineHeight: 1.8, marginBottom: '12px' }}>
                   {t('preview.customNamingDesc1')}
                 </p>
-                <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
+                <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>
                   {t('preview.customNamingDesc2')}
                 </p>
               </div>
               {/* Visual simulation box for Custom Naming Options (Stylized premium form elements) */}
-              <div style={{ 
+              <div className="editorial-frame" style={{ 
                 flex: '1.8', 
                 minWidth: '280px', 
                 background: '#FAF9F6', 
-                borderRadius: '8px', 
                 padding: '24px', 
-                border: '1px solid rgba(211,47,47,0.1)', 
                 display: 'flex', 
                 flexDirection: 'column',
                 gap: '14px',
-                minHeight: '200px', 
-                boxShadow: 'var(--shadow-sm)'
+                minHeight: '200px'
               }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                   <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)' }}>Birth Date / 出生日期 (YYYY/MM/DD)</span>
@@ -412,32 +447,31 @@ export default function PricingPage() {
             </div>
 
             {/* Row 3: Personal Custom Seal Stamp */}
-            <div className="glass-panel" style={{ padding: '36px', display: 'flex', gap: '32px', alignItems: 'center', flexWrap: 'wrap', flexDirection: 'row-reverse' }}>
+            <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', flexDirection: 'row-reverse', position: 'relative', marginBottom: '60px' }}>
+              <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', left: '10px' }}>印</span>
               <div style={{ flex: '1.2', minWidth: '280px' }}>
-                <h4 style={{ fontSize: '1.4rem', color: 'var(--primary-color)', margin: '0 0 16px 0', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 03 · 专属印章</span>
+                <h4 className="editorial-title" style={{ fontSize: '1.6rem', margin: '8px 0 16px 0', fontWeight: 700 }}>
                   {t('preview.sealTitle')}
                 </h4>
-                <p style={{ fontSize: '0.98rem', color: 'var(--text-primary)', lineHeight: 1.7, marginBottom: '16px' }}>
+                <p style={{ fontSize: '1rem', color: 'var(--text-primary)', lineHeight: 1.8, marginBottom: '12px' }}>
                   {t('preview.sealDesc1')}
                 </p>
-                <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
+                <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>
                   {t('preview.sealDesc2')}
                 </p>
               </div>
               {/* Visual simulation box for Seal (Directly matches user's mockup) */}
-              <div style={{ 
+              <div className="editorial-frame" style={{ 
                 flex: '1.8', 
                 minWidth: '280px', 
                 background: '#FAF9F6', 
-                borderRadius: '8px', 
                 padding: '20px', 
-                border: '1px solid rgba(211,47,47,0.1)', 
                 display: 'flex', 
                 justifyContent: 'space-around', 
                 alignItems: 'center', 
                 flexWrap: 'wrap',
-                gap: '16px',
-                boxShadow: 'var(--shadow-sm)'
+                gap: '16px'
               }}>
                 {/* View 1: Stamped */}
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
@@ -473,24 +507,26 @@ export default function PricingPage() {
                 {/* View 2: Upright */}
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
                   <div style={{ width: '100px', height: '100px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                    <img src="/images/jade_seal_upright.png" alt="Upright Jade Seal" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+                    <img src="/images/jade_seal_upright.webp" alt="Upright Jade Seal" width={100} height={100} loading="lazy" decoding="async" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
                   </div>
                   <span style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', fontWeight: 500 }}>{t('preview.sealUpright')}</span>
                 </div>
                 {/* View 3: Bottom */}
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
                   <div style={{ width: '100px', height: '100px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                    <img src="/images/jade_seal_side.png" alt="Jade Seal Bottom" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+                    <img src="/images/jade_seal_side.webp" alt="Jade Seal Bottom" width={100} height={100} loading="lazy" decoding="async" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
                   </div>
                   <span style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', fontWeight: 500 }}>{t('preview.sealBottom')}</span>
                 </div>
               </div>
             </div>
 
-            {/* Row 3: Vector Calligraphy Wallpapers */}
-            <div className="glass-panel" style={{ padding: '36px', display: 'flex', gap: '32px', alignItems: 'center', flexWrap: 'wrap' }}>
+            {/* Row 4: Vector Calligraphy Wallpapers */}
+            <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', position: 'relative', marginBottom: '60px' }}>
+              <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', right: '10px' }}>书</span>
               <div style={{ flex: '1.5', minWidth: '280px' }}>
-                <h4 style={{ fontSize: '1.4rem', color: 'var(--primary-color)', margin: '0 0 16px 0', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 04 · 精美壁纸</span>
+                <h4 className="editorial-title" style={{ fontSize: '1.6rem', margin: '8px 0 16px 0', fontWeight: 700 }}>
                   {t('preview.wallpaperTitle')}
                 </h4>
                 <p style={{ fontSize: '0.98rem', color: 'var(--text-primary)', lineHeight: 1.7, marginBottom: '16px' }}>
@@ -501,20 +537,22 @@ export default function PricingPage() {
                 </p>
               </div>
               {/* Visual simulation box for Wallpapers */}
-              <div style={{ flex: '1.2', minWidth: '300px', background: '#FAF9F6', borderRadius: '8px', padding: '20px', border: '1px solid rgba(211,47,47,0.1)', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '20px', minHeight: '200px', boxShadow: 'var(--shadow-sm)' }}>
+              <div className="editorial-frame" style={{ flex: '1.2', minWidth: '300px', background: '#FAF9F6', padding: '20px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '20px', minHeight: '200px' }}>
                 <div style={{ width: '110px', height: '190px', borderRadius: '8px', border: '3px solid #333', overflow: 'hidden', boxShadow: '0 6px 16px rgba(0,0,0,0.15)', display: 'flex' }}>
-                  <img src="/images/wallpapers/pricing_wp_panda.png" alt="Panda Wallpaper Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <img src="/images/wallpapers/pricing_wp_panda.webp" alt="Panda Wallpaper Preview" width={110} height={190} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
                 <div style={{ width: '110px', height: '190px', borderRadius: '8px', border: '3px solid #333', overflow: 'hidden', boxShadow: '0 6px 16px rgba(0,0,0,0.15)', display: 'flex' }}>
-                  <img src="/images/wallpapers/pricing_wp_boat.png" alt="Boat Wallpaper Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <img src="/images/wallpapers/pricing_wp_boat.webp" alt="Boat Wallpaper Preview" width={110} height={190} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
               </div>
             </div>
 
-            {/* Row 4: Interactive Stroke Writing */}
-            <div className="glass-panel" style={{ padding: '36px', display: 'flex', gap: '32px', alignItems: 'center', flexWrap: 'wrap', flexDirection: 'row-reverse' }}>
+            {/* Row 5: Interactive Stroke Writing */}
+            <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', flexDirection: 'row-reverse', position: 'relative', marginBottom: '60px' }}>
+              <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', left: '10px' }}>笔</span>
               <div style={{ flex: '1.5', minWidth: '280px' }}>
-                <h4 style={{ fontSize: '1.4rem', color: 'var(--primary-color)', margin: '0 0 16px 0', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 05 · 笔画顺序</span>
+                <h4 className="editorial-title" style={{ fontSize: '1.6rem', margin: '8px 0 16px 0', fontWeight: 700 }}>
                   {t('preview.strokeTitle')}
                 </h4>
                 <p style={{ fontSize: '0.98rem', color: 'var(--text-primary)', lineHeight: 1.7, marginBottom: '16px' }}>
@@ -524,7 +562,7 @@ export default function PricingPage() {
                   {t('preview.strokeDesc2')}
                 </p>
               </div>
-              <div style={{ flex: '1', minWidth: '280px', background: '#FAF9F6', borderRadius: '8px', padding: '24px', border: '1px solid rgba(211,47,47,0.1)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '14px', minHeight: '180px', boxShadow: 'var(--shadow-sm)' }}>
+              <div className="editorial-frame" style={{ flex: '1', minWidth: '280px', background: '#FAF9F6', padding: '24px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '14px', minHeight: '180px' }}>
                 <div style={{ fontSize: '3rem', fontFamily: 'serif', color: '#D32F2F', border: '1px dashed #D32F2F', width: '80px', height: '80px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#FFF', position: 'relative', borderRadius: '4px', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
                   书
                   <div style={{ position: 'absolute', top: 6, left: 12, width: 8, height: 8, borderLeft: '2px solid #D32F2F', borderTop: '2px solid #D32F2F', transform: 'rotate(-45deg)' }} />
@@ -538,21 +576,81 @@ export default function PricingPage() {
           </div>
         </div>
         <div style={{ marginTop: '80px', width: '100%' }}>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: t.raw('faq.items').map((item: { question: string, answer: string }) => ({
+                  '@type': 'Question',
+                  name: item.question,
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: item.answer,
+                  },
+                })),
+              }).replace(/</g, '\\u003c'),
+            }}
+          />
           <h3 style={{ fontSize: '1.8rem', textAlign: 'center', marginBottom: '40px', color: 'var(--primary-color)' }}>
             {t('faq.title')}
           </h3>
-          <div style={{ 
-            display: 'flex', 
-            flexDirection: 'column', 
-            gap: '24px',
+          <div style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '12px',
             width: '100%'
           }}>
-            {t.raw('faq.items').map((item: { question: string, answer: string }, i: number) => (
-              <div key={i} className="glass-panel" style={{ padding: '28px', borderLeft: '4px solid var(--primary-color)', width: '100%' }}>
-                <h4 style={{ fontSize: '1.15rem', marginBottom: '10px', color: 'var(--text-primary)', fontWeight: 700 }}>{item.question}</h4>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6, margin: 0 }}>{item.answer}</p>
-              </div>
-            ))}
+            {t.raw('faq.items').map((item: { question: string, answer: string }, i: number) => {
+              const isOpen = openFaqIndex === i;
+              return (
+                <div key={i} className="glass-panel" style={{ borderLeft: '4px solid var(--primary-color)', width: '100%', overflow: 'hidden' }}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIndex(isOpen ? null : i)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${i}`}
+                    id={`faq-trigger-${i}`}
+                    style={{
+                      width: '100%',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '16px',
+                      padding: '20px 24px',
+                      background: 'transparent',
+                      border: 'none',
+                      cursor: 'pointer',
+                      textAlign: 'left',
+                      fontFamily: 'inherit',
+                      fontSize: '1.05rem',
+                      fontWeight: 700,
+                      color: 'var(--text-primary)',
+                      minHeight: '44px',
+                    }}
+                  >
+                    <span>{item.question}</span>
+                    <span aria-hidden="true" style={{ flexShrink: 0, fontSize: '1.4rem', color: 'var(--primary-color)', lineHeight: 1, transition: 'transform 0.2s ease', transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}>+</span>
+                  </button>
+                  <div
+                    id={`faq-panel-${i}`}
+                    role="region"
+                    aria-labelledby={`faq-trigger-${i}`}
+                    hidden={!isOpen}
+                    style={{
+                      padding: isOpen ? '0 24px 20px 24px' : '0 24px',
+                      color: 'var(--text-secondary)',
+                      fontSize: '0.95rem',
+                      lineHeight: 1.6,
+                      margin: 0,
+                    }}
+                  >
+                    {item.answer}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

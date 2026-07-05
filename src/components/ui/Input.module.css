@@ -18,7 +18,10 @@
   border-radius: var(--radius-sm);
   background: var(--surface-color);
   color: var(--text-primary);
+  /* 字号必须 >=16px,否则 iOS Safari 聚焦时会自动放大整个页面 */
+  font-size: 1rem;
   transition: all var(--transition-fast);
+  min-height: 44px;
 }
 
 .input:focus {

@@ -41,6 +41,63 @@ const PINYIN_MAP: Record<string, string> = {
   '曾': 'zēng',
   '谢': 'xiè',
   '萧': 'xiāo',
+  '袁': 'yuán',
+  '田': 'tián',
+  '董': 'dǒng',
+  '潘': 'pān',
+  '于': 'yú',
+  '蒋': 'jiǎng',
+  '蔡': 'cài',
+  '余': 'yú',
+  '叶': 'yè',
+  '陆': 'lù',
+  '魏': 'wèi',
+  '贾': 'jiǎ',
+  '程': 'chéng',
+  '沈': 'shěn',
+  '姜': 'jiāng',
+  '范': 'fàn',
+  '谭': 'tán',
+  '廖': 'liào',
+  '石': 'shí',
+  '韦': 'wéi',
+  '侯': 'hóu',
+  '崔': 'cuī',
+  '汪': 'wāng',
+  '孟': 'mèng',
+  '阎': 'yán',
+  '薛': 'xuē',
+  '尹': 'yǐn',
+  '万': 'wàn',
+  '段': 'duàn',
+  '汤': 'tāng',
+  '黎': 'lí',
+  '易': 'yì',
+  '常': 'cháng',
+  '乔': 'qiáo',
+  '贺': 'hè',
+  '赖': 'lài',
+  '龚': 'gōng',
+  '庞': 'páng',
+  '樊': 'fán',
+  '殷': 'yīn',
+  '施': 'shī',
+  '陶': 'táo',
+  '洪': 'hóng',
+  '翟': 'zhái',
+  '颜': 'yán',
+  '莫': 'mò',
+  '邢': 'xíng',
+  '邱': 'qiū',
+  '骆': 'luò',
+  '丁': 'dīng',
+  '戴': 'dài',
+  '夏': 'xià',
+  '钟': 'zhōng',
+  '卢': 'lú',
+  '郝': 'hǎo',
+  '熊': 'xióng',
+  '邵': 'shào',
 
   // ===== 智慧类 =====
   '睿': 'ruì',
@@ -378,18 +435,19 @@ export function getPinyinWithoutTone(char: string): string {
  * 获取完整名字的拼音（含声调）
  * 姓和名之间用空格分隔，姓首字母大写
  * @param name - 完整中文名字，如 "王明哲"
+ * @param surnamePinyin - 可选的姓氏拼音，如 "Wáng"
  * @returns 带声调的拼音字符串，如 "Wáng Míngzhé"
  */
-export function getFullPinyin(name: string): string {
+export function getFullPinyin(name: string, surnamePinyin?: string): string {
   if (!name || name.length === 0) return '';
 
   const chars = [...name];
 
-  // 第一个字为姓，后续为名
-  const surnamePinyin = getPinyinWithTone(chars[0]);
+  // 优先使用传入的姓氏拼音，否则根据第一个字查询拼音库
+  const resolvedSurnamePinyin = surnamePinyin || getPinyinWithTone(chars[0]);
   // 姓氏首字母大写
   const capitalizedSurname =
-    surnamePinyin.charAt(0).toUpperCase() + surnamePinyin.slice(1);
+    resolvedSurnamePinyin.charAt(0).toUpperCase() + resolvedSurnamePinyin.slice(1);
 
   if (chars.length === 1) {
     return capitalizedSurname;
@@ -409,10 +467,11 @@ export function getFullPinyin(name: string): string {
 /**
  * 获取完整名字的无声调拼音
  * @param name - 完整中文名字
+ * @param surnamePinyin - 可选的姓氏拼音
  * @returns 无声调的拼音字符串，如 "Wang Mingzhe"
  */
-export function getFullPinyinWithoutTone(name: string): string {
-  return removeTone(getFullPinyin(name));
+export function getFullPinyinWithoutTone(name: string, surnamePinyin?: string): string {
+  return removeTone(getFullPinyin(name, surnamePinyin));
 }
 
 /**

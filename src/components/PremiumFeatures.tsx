@@ -1,22 +1,391 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 import React, { useState } from 'react';
+import { useLocale } from 'next-intl';
 import { GeneratedName } from '../lib/name-generator';
 import { Button } from './ui/Button';
 import { HanziWriterComponent } from './HanziWriterComponent';
+import styles from './PremiumFeatures.module.css';
 
 interface PremiumFeaturesProps {
   data: GeneratedName;
   t: (key: string, values?: any) => string;
+  isOwner?: boolean;
 }
 
 type TabType = 'seal' | 'wallpaper' | 'strokes' | 'report' | 'zodiac';
 
-export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
-  const [activeTab, setActiveTab] = useState<TabType>('seal');
+type BgType = 'image' | 'procedural';
+
+interface WallpaperDef {
+  name: string;
+  bg: string;
+  bgType: BgType;
+  fontColor: string;
+  decoration: string;
+  isDark: boolean;
+  previewGradient: string;
+}
+
+const WALLPAPERS: WallpaperDef[] = [
+  {
+    name: 'Rice Paper (米白宣纸)',
+    bg: 'rice_paper',
+    bgType: 'procedural',
+    fontColor: '#2C1810',
+    decoration: '📜',
+    isDark: false,
+    previewGradient: 'linear-gradient(135deg, #F5EFE0 0%, #E8DCC8 50%, #F0E6D3 100%)',
+  },
+  {
+    name: 'Winter Plum (寒梅傲雪)',
+    bg: 'winter_plum',
+    bgType: 'procedural',
+    fontColor: '#2C1810',
+    decoration: '🌸',
+    isDark: false,
+    previewGradient: 'linear-gradient(180deg, #FAF8F5 0%, #F0EBE3 100%)',
+  },
+  {
+    name: 'Forbidden Palace (紫禁宫殿)',
+    bg: '/images/wallpapers/wp_palace.webp',
+    bgType: 'image',
+    fontColor: '#F5E6C8',
+    decoration: '🏯',
+    isDark: true,
+    previewGradient: 'linear-gradient(160deg, #8B1A1A 0%, #5A0E0E 40%, #2C0606 100%)',
+  },
+  {
+    name: 'Ink Wash Painting (水墨丹青)',
+    bg: '/images/wallpapers/wp_ink_painting.webp',
+    bgType: 'image',
+    fontColor: '#1A1A1A',
+    decoration: '🖌️',
+    isDark: false,
+    previewGradient: 'linear-gradient(180deg, #F5F2EC 0%, #C8C2B5 60%, #6B6558 100%)',
+  },
+  {
+    name: 'Distant Mountains (远山黛色)',
+    bg: '/images/wallpapers/wp_distant_mountains.webp',
+    bgType: 'image',
+    fontColor: '#2C3E50',
+    decoration: '🏔️',
+    isDark: false,
+    previewGradient: 'linear-gradient(180deg, #E8EDF2 0%, #B5C0CC 50%, #7D8A99 100%)',
+  },
+  {
+    name: 'City Sunset (城市晚霞)',
+    bg: '/images/wallpapers/wp_city_sunset.webp',
+    bgType: 'image',
+    fontColor: '#2C1810',
+    decoration: '🌇',
+    isDark: false,
+    previewGradient: 'linear-gradient(180deg, #FFB088 0%, #D85A4A 50%, #5A3A4A 100%)',
+  },
+  {
+    name: 'Great Wall (长城雄关)',
+    bg: '/images/wallpapers/wp_great_wall.webp',
+    bgType: 'image',
+    fontColor: '#F5E6C8',
+    decoration: '🏯',
+    isDark: true,
+    previewGradient: 'linear-gradient(180deg, #8B7355 0%, #5A4A3A 50%, #2C1810 100%)',
+  },
+  {
+    name: 'River Village (水岸人家)',
+    bg: '/images/wallpapers/wp_river_village.webp',
+    bgType: 'image',
+    fontColor: '#1A2C3E',
+    decoration: '🛶',
+    isDark: false,
+    previewGradient: 'linear-gradient(180deg, #D8E4E8 0%, #88A5B5 50%, #4A6A7A 100%)',
+  },
+];
+
+const ZODIAC_KEYS = [
+  "rat", "ox", "tiger", "rabbit", "dragon", "snake",
+  "horse", "goat", "monkey", "rooster", "dog", "pig"
+];
+
+// ============================================================
+//  太极图 SVG 图标
+//  用 inline SVG 替代 ☯️ emoji,避免在 Android/Chrome 上被
+//  渲染成带紫色背景的彩色 emoji,保证黑白配色
+// ============================================================
+function TaijiIcon({ size = 14 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 100 100"
+      aria-hidden="true"
+      style={{ display: 'inline-block', verticalAlign: 'middle', flexShrink: 0 }}
+    >
+      <circle cx="50" cy="50" r="46" fill="#FFFFFF" stroke="#1A1A1A" strokeWidth="3" />
+      <path d="M50,4 A46,46 0 0,1 50,96 A23,23 0 0,1 50,50 A23,23 0 0,0 50,4 Z" fill="#1A1A1A" />
+      <circle cx="50" cy="27" r="6" fill="#FFFFFF" />
+      <circle cx="50" cy="73" r="6" fill="#1A1A1A" />
+    </svg>
+  );
+}
+
+// 将字符串开头的 ☯️ emoji 替换为 inline SVG 太极图
+function renderWithTaiji(text: string, size = 14): React.ReactNode {
+  if (text.startsWith('☯️')) {
+    return (
+      <>
+        <TaijiIcon size={size} />
+        <span style={{ marginLeft: 6 }}>{text.replace(/^☯️\s*/, '')}</span>
+      </>
+    );
+  }
+  return text;
+}
+
+// Build the 2x2 seal character grid.
+// 2-char names become "之 姓 / 印 名"; 3-char names become "名3 姓 / 印 名2".
+function buildSealChars(fullName: string): string[] {
+  const char1 = fullName[0] || '';
+  const char2 = fullName[1] || '';
+  if (fullName.length === 2) {
+    return ['之', char1, '印', char2];
+  }
+  return [fullName[2] || '印', char1, '印', char2];
+}
+
+// ============================================================
+//  程序化壁纸背景生成器（Canvas 绘制，零图片资源）
+// ============================================================
+
+function mulberry32(seed: number) {
+  return function () {
+    let t = (seed += 0x6d2b79f5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function drawRicePaper(ctx: CanvasRenderingContext2D, W: number, H: number) {
+  // 基础米色渐变
+  const grad = ctx.createRadialGradient(W * 0.5, H * 0.4, 100, W * 0.5, H * 0.5, Math.max(W, H));
+  grad.addColorStop(0, '#F8F2E4');
+  grad.addColorStop(0.6, '#F0E6D0');
+  grad.addColorStop(1, '#E5D7B9');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // 纤维纹理（确定性随机，保证同一壁纸风格一致）
+  const rand = mulberry32(42);
+  ctx.globalAlpha = 0.08;
+  for (let i = 0; i < 400; i++) {
+    const x = rand() * W;
+    const y = rand() * H;
+    const len = 20 + rand() * 80;
+    const angle = rand() * Math.PI * 0.5 - Math.PI * 0.25;
+    const thickness = 0.5 + rand() * 1.5;
+    ctx.strokeStyle = rand() > 0.5 ? '#C4A87A' : '#B8956E';
+    ctx.lineWidth = thickness;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + Math.cos(angle) * len, y + Math.sin(angle) * len);
+    ctx.stroke();
+  }
+
+  // 颗粒噪点
+  ctx.globalAlpha = 0.04;
+  for (let i = 0; i < 8000; i++) {
+    const x = Math.floor(rand() * W);
+    const y = Math.floor(rand() * H);
+    ctx.fillStyle = rand() > 0.5 ? '#8B6914' : '#A08050';
+    ctx.fillRect(x, y, 1, 1);
+  }
+  ctx.globalAlpha = 1;
+
+  // 四角轻微暗角
+  const vignette = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.75);
+  vignette.addColorStop(0, 'rgba(0,0,0,0)');
+  vignette.addColorStop(1, 'rgba(80,50,20,0.18)');
+  ctx.fillStyle = vignette;
+  ctx.fillRect(0, 0, W, H);
+}
+
+function drawWinterPlum(ctx: CanvasRenderingContext2D, W: number, H: number) {
+  // 素白背景
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#FBF9F6');
+  bg.addColorStop(1, '#F2EDE5');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // 飞雪
+  ctx.globalAlpha = 0.6;
+  const rand = mulberry32(77);
+  ctx.fillStyle = '#FFFFFF';
+  for (let i = 0; i < 120; i++) {
+    const x = rand() * W;
+    const y = rand() * H;
+    const r = 2 + rand() * 5;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 右下角梅枝（从右下斜向上）
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = '#3A2A1A';
+  ctx.lineCap = 'round';
+
+  // 主枝
+  ctx.lineWidth = 14;
+  ctx.beginPath();
+  ctx.moveTo(W - 40, H + 50);
+  ctx.bezierCurveTo(W - 120, H - 200, W - 200, H - 400, W - 300, H - 550);
+  ctx.stroke();
+
+  // 侧枝1
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.moveTo(W - 180, H - 320);
+  ctx.bezierCurveTo(W - 280, H - 380, W - 360, H - 350, W - 440, H - 300);
+  ctx.stroke();
+
+  // 侧枝2
+  ctx.beginPath();
+  ctx.moveTo(W - 250, H - 480);
+  ctx.bezierCurveTo(W - 340, H - 520, W - 400, H - 490, W - 480, H - 420);
+  ctx.stroke();
+
+  // 侧枝3（小枝）
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(W - 380, H - 360);
+  ctx.bezierCurveTo(W - 440, H - 390, W - 480, H - 380, W - 520, H - 350);
+  ctx.stroke();
+
+  // 梅花（红色花朵）
+  const plumPositions = [
+    { x: W - 300, y: H - 550, s: 1.0 },
+    { x: W - 440, y: H - 300, s: 0.9 },
+    { x: W - 480, y: H - 420, s: 0.85 },
+    { x: W - 520, y: H - 350, s: 0.7 },
+    { x: W - 200, y: H - 100, s: 1.1 },
+    { x: W - 380, y: H - 250, s: 0.75 },
+    { x: W - 340, y: H - 550, s: 0.65 },
+    { x: W - 100, y: H + 20, s: 0.95 },
+  ];
+
+  plumPositions.forEach(pos => {
+    const { x, y, s } = pos;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+
+    // 五瓣花
+    ctx.fillStyle = '#C41E3A';
+    for (let p = 0; p < 5; p++) {
+      const angle = (p * Math.PI * 2) / 5 - Math.PI / 2;
+      const px = Math.cos(angle) * 14;
+      const py = Math.sin(angle) * 14;
+      ctx.beginPath();
+      ctx.ellipse(px, py, 12, 10, angle, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // 花心
+    ctx.fillStyle = '#FFD700';
+    ctx.beginPath();
+    ctx.arc(0, 0, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  });
+
+  // 飘落的花瓣
+  ctx.globalAlpha = 0.7;
+  for (let i = 0; i < 8; i++) {
+    const px = W - 200 - rand() * 350;
+    const py = H - 200 + rand() * 400;
+    const s = 0.3 + rand() * 0.4;
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.rotate(rand() * Math.PI);
+    ctx.scale(s, s);
+    ctx.fillStyle = '#D6304A';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 10, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.globalAlpha = 1;
+
+  // 左上角印章感装饰（淡）
+  ctx.globalAlpha = 0.06;
+  ctx.fillStyle = '#D32F2F';
+  ctx.fillRect(60, 80, 90, 90);
+  ctx.globalAlpha = 1;
+}
+
+// 统一的壁纸背景绘制入口
+function drawWallpaperBackground(
+  ctx: CanvasRenderingContext2D,
+  W: number,
+  H: number,
+  styleKey: string
+) {
+  switch (styleKey) {
+    case 'rice_paper':
+      drawRicePaper(ctx, W, H);
+      break;
+    case 'winter_plum':
+      drawWinterPlum(ctx, W, H);
+      break;
+    default:
+      ctx.fillStyle = '#FAF9F6';
+      ctx.fillRect(0, 0, W, H);
+  }
+}
+
+/**
+ * 程序化壁纸的预览背景:在小尺寸 canvas 上绘制与下载图相同的纹理,
+ * 保证预览所见即下载所得。使用 2x 超采样保证清晰度。
+ */
+function ProceduralBg({ bgKey }: { bgKey: string }) {
+  const canvasRef = React.useRef<HTMLCanvasElement>(null);
+  React.useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    // 2x 超采样(预览容器约 240×420,实际渲染 480×840)
+    drawWallpaperBackground(ctx, 480, 840, bgKey);
+  }, [bgKey]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      width={480}
+      height={840}
+      aria-hidden="true"
+      style={{
+        position: 'absolute',
+        inset: 0,
+        width: '100%',
+        height: '100%',
+        zIndex: 0,
+        pointerEvents: 'none',
+      }}
+    />
+  );
+}
+
+export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesProps) {
+  const locale = useLocale();
+  const [activeTab, setActiveTab] = useState<TabType>('report');
   const [selectedWallpaper, setSelectedWallpaper] = useState<number>(0);
-  const [isPrinting, setIsPrinting] = useState<boolean>(false);
   const [birthYear, setBirthYear] = useState<string>('2000');
   const [birthMonth, setBirthMonth] = useState<string>('1');
   const [birthDay, setBirthDay] = useState<string>('1');
+  const [isDownloading, setIsDownloading] = useState<boolean>(false);
+  const [downloadStatus, setDownloadStatus] = useState<string>('');
   const [zodiacResult, setZodiacResult] = useState<{
     zodiac: string;
     key: string;
@@ -47,440 +416,404 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
     })
   ];
 
+  const sealChars = buildSealChars(data.fullName);
+
   // Helper to trigger printing of report
   const handlePrint = () => {
-    setIsPrinting(true);
-    setTimeout(() => {
-      window.print();
-      setIsPrinting(false);
-    }, 500);
+    setTimeout(() => window.print(), 500);
   };
-  
+
   // Clientside canvas rendering to generate 1080x1920 HD calligraphy wallpaper
   const handleDownloadWallpaper = (styleIndex: number) => {
-    const wp = wallpapers[styleIndex];
-    // Strip bg url('...') structure to get raw path
-    const bgPath = wp.bg.replace(/^url\(['"]?/, '').replace(/['"]?\)$/, '');
-    
+    if (isDownloading) return;
+    setIsDownloading(true);
+    setDownloadStatus('');
+
+    const wp = WALLPAPERS[styleIndex];
+    const W = 1080, H = 1920;
+
+    // iOS Safari 不支持 a.download,需要在新标签页打开图片让用户长按保存
+    const isIOS = typeof navigator !== 'undefined' &&
+      (/iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1));
+
+    const finishWithError = (msg: string) => {
+      setIsDownloading(false);
+      setDownloadStatus(msg);
+      // 5 秒后清空提示
+      setTimeout(() => setDownloadStatus(''), 5000);
+    };
+
     const canvas = document.createElement('canvas');
-    canvas.width = 1080;
-    canvas.height = 1920;
+    canvas.width = W;
+    canvas.height = H;
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) {
+      finishWithError(t('premium.downloadError') || 'Download failed. Please try again.');
+      return;
+    }
 
-    const img = new Image();
-    img.crossOrigin = 'anonymous'; // Prevent canvas tainted security errors
-    img.src = bgPath;
-    
-    img.onload = () => {
-      // 1. Draw Background Image
-      ctx.drawImage(img, 0, 0, 1080, 1920);
-
-      // 2. Draw Calligraphy Name (Vertical)
+    const drawForeground = () => {
+      // 书法名字（竖排）
       ctx.fillStyle = wp.fontColor;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      
-      // Load 'Zhi Mang Xing' font, fall back to serif if it is still loading
-      ctx.font = "160px 'Zhi Mang Xing', serif";
-      
-      const chars = [...data.fullName];
-      const startY = 960 - ((chars.length - 1) * 190) / 2 - 100; // Centered but shifted up slightly
+      ctx.font = "170px 'Zhi Mang Xing', 'Ma Shan Zheng', 'STKaiti', 'Songti SC', serif";
 
-      // Apply photorealistic drop shadow
-      ctx.shadowColor = wp.isDark ? 'rgba(0,0,0,0.65)' : 'rgba(255,255,255,0.95)';
-      ctx.shadowBlur = wp.isDark ? 20 : 8;
+      const chars = [...data.fullName];
+      const startY = H / 2 - ((chars.length - 1) * 210) / 2 - 60;
+
+      ctx.shadowColor = wp.isDark ? 'rgba(0,0,0,0.5)' : 'rgba(0,0,0,0.08)';
+      ctx.shadowBlur = wp.isDark ? 16 : 3;
       ctx.shadowOffsetX = 0;
-      ctx.shadowOffsetY = wp.isDark ? 6 : 3;
+      ctx.shadowOffsetY = wp.isDark ? 4 : 1;
 
       chars.forEach((char, index) => {
-        const y = startY + index * 190;
-        ctx.fillText(char, 540, y);
+        const y = startY + index * 210;
+        ctx.fillText(char, W / 2, y);
       });
 
-      // 3. Draw Pinyin text
-      ctx.shadowColor = wp.isDark ? 'rgba(0,0,0,0.7)' : 'rgba(255,255,255,0.95)';
-      ctx.shadowBlur = wp.isDark ? 10 : 5;
+      // 拼音
+      ctx.shadowColor = wp.isDark ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.06)';
+      ctx.shadowBlur = wp.isDark ? 8 : 2;
       ctx.shadowOffsetX = 0;
-      ctx.shadowOffsetY = wp.isDark ? 3 : 2;
-      ctx.fillStyle = wp.isDark ? '#FAF9F6' : '#333333';
-      ctx.font = "bold 42px sans-serif";
-      
-      const pinyinY = startY + chars.length * 190;
-      ctx.fillText(pinyinList.join(' '), 540, pinyinY);
+      ctx.shadowOffsetY = wp.isDark ? 2 : 1;
+      ctx.fillStyle = wp.isDark ? '#FAF9F6' : '#5A4A3A';
+      ctx.font = "bold 44px sans-serif";
 
-      // 4. Draw Traditional Square 朱砂印章 (Zhongguo Stamp)
-      ctx.shadowBlur = 24;
-      ctx.shadowColor = 'rgba(0,0,0,0.25)';
-      ctx.shadowOffsetX = 0;
-      ctx.shadowOffsetY = 8;
-      ctx.fillStyle = '#D32F2F';
+      const pinyinY = startY + chars.length * 210 + 30;
+      ctx.fillText(pinyinList.join(' '), W / 2, pinyinY);
 
-      const sealX = 670;
-      const sealY = startY + (chars.length - 1) * 190 - 60; // Dynamic placement next to name bottom
+      // 4. 绘制“中国”古篆朱砂印章 (镂空红线红字，居中位于拼音下方，大小为 52x92)
+      ctx.save();
 
-      // Draw rounded rectangle for seal base
-      ctx.beginPath();
+      const sealW = 58;
+      const sealH = 100;
+      const sealX = W / 2 - sealW / 2;
+      const sealY = pinyinY + 70;
+
+      ctx.strokeStyle = '#D32F2F';
+      ctx.lineWidth = 4;
+
       if (typeof ctx.roundRect === 'function') {
-        ctx.roundRect(sealX, sealY, 68, 120, 8);
+        ctx.beginPath();
+        ctx.roundRect(sealX + 2, sealY + 2, sealW - 4, sealH - 4, 5);
+        ctx.stroke();
       } else {
-        ctx.rect(sealX, sealY, 68, 120);
+        ctx.strokeRect(sealX + 2, sealY + 2, sealW - 4, sealH - 4);
       }
-      ctx.fill();
 
-      // Draw vector seal script inside seal base (Zhongguo curve path)
-      const sealSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 80" width="68" height="120">
-        <path d="M20 6v28" stroke="white" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-        <path d="M12 13c0-4 4-5 8-5s8 1 8 5v12c0 4-4 5-8 5s-8-1-8-5V13z" stroke="white" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-        <path d="M9 44c0-3 3-4 11-4s11 1 11 4v26c0 3-3 4-11 4S9 73 9 70V44z" stroke="white" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-        <path d="M14 49h12" stroke="white" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-        <path d="M14 57h12" stroke="white" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-        <path d="M20 46v22" stroke="white" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-        <path d="M14 65h12" stroke="white" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      </svg>`;
+      ctx.translate(sealX + 9.5, sealY + 12);
+      ctx.scale(0.95, 0.95);
+      ctx.strokeStyle = '#D32F2F';
+      ctx.lineWidth = 5.0;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
 
-      const sealBlob = new Blob([sealSvg], { type: 'image/svg+xml;charset=utf-8' });
-      const sealUrl = URL.createObjectURL(sealBlob);
-      const sealImg = new Image();
-      sealImg.src = sealUrl;
-      
-      sealImg.onload = () => {
-        // Reset drop shadow for the white inner paths of seal
-        ctx.shadowBlur = 0;
-        ctx.shadowOffsetX = 0;
-        ctx.shadowOffsetY = 0;
-        
-        ctx.drawImage(sealImg, sealX, sealY, 68, 120);
-        
-        // 5. Export to PNG blob and trigger automatic browser file download
-        canvas.toBlob((blob) => {
-          if (!blob) return;
-          const downloadUrl = URL.createObjectURL(blob);
+      // 中
+      const path1 = new Path2D("M20 6v28");
+      const path2 = new Path2D("M12 13c0-4 4-5 8-5s8 1 8 5v12c0 4-4 5-8 5s-8-1-8-5V13z");
+      // 國
+      const path3 = new Path2D("M9 44c0-3 3-4 11-4s11 1 11 4v26c0 3-3 4-11 4S9 73 9 70V44z");
+      const path4 = new Path2D("M14 49h12");
+      const path5 = new Path2D("M14 57h12");
+      const path6 = new Path2D("M20 46v22");
+      const path7 = new Path2D("M14 65h12");
+
+      ctx.stroke(path1);
+      ctx.stroke(path2);
+      ctx.stroke(path3);
+      ctx.stroke(path4);
+      ctx.stroke(path5);
+      ctx.stroke(path6);
+      ctx.stroke(path7);
+
+      ctx.restore();
+
+      // 导出
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          finishWithError(t('premium.downloadError') || 'Download failed. Please try again.');
+          return;
+        }
+        const downloadUrl = URL.createObjectURL(blob);
+        const fileName = `${data.fullName}_Wallpaper.png`;
+
+        if (isIOS) {
+          // iOS Safari 不支持 a.download,在新标签页打开图片,提示用户长按保存
+          const win = window.open(downloadUrl, '_blank');
+          if (win) {
+            setDownloadStatus(t('premium.downloadIOSHint') || 'Image opened in new tab — long press and choose "Save Image".');
+            setIsDownloading(false);
+            setTimeout(() => setDownloadStatus(''), 8000);
+          } else {
+            // 弹窗被拦截,回退到当前页跳转
+            window.location.href = downloadUrl;
+            setIsDownloading(false);
+          }
+          // 延迟释放 URL,确保图片已加载
+          setTimeout(() => URL.revokeObjectURL(downloadUrl), 60000);
+        } else {
           const a = document.createElement('a');
           a.href = downloadUrl;
-          a.download = `${data.fullName}_Wallpaper.png`;
+          a.download = fileName;
+          document.body.appendChild(a);
           a.click();
-          
-          // Free memory
+          document.body.removeChild(a);
           URL.revokeObjectURL(downloadUrl);
-          URL.revokeObjectURL(sealUrl);
-        }, 'image/png');
-      };
+          setIsDownloading(false);
+          setDownloadStatus(t('premium.downloadSuccess') || 'Wallpaper downloaded.');
+          setTimeout(() => setDownloadStatus(''), 3000);
+        }
+      }, 'image/png');
     };
-  };
 
+    if (wp.bgType === 'procedural') {
+      try {
+        drawWallpaperBackground(ctx, W, H, wp.bg);
+        drawForeground();
+      } catch (e) {
+        finishWithError(t('premium.downloadError') || 'Download failed. Please try again.');
+      }
+    } else {
+      const bgPath = wp.bg.replace(/^url\(['"]?/, '').replace(/['"]?\)$/, '');
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        try {
+          // cover 模式:等比缩放并居中裁剪,避免不同比例图片被拉伸变形
+          const imgRatio = img.width / img.height;
+          const canvasRatio = W / H;
+          let sx = 0, sy = 0, sw = img.width, sh = img.height;
+          if (imgRatio > canvasRatio) {
+            // 图片更宽,左右裁剪
+            sw = img.height * canvasRatio;
+            sx = (img.width - sw) / 2;
+          } else if (imgRatio < canvasRatio) {
+            // 图片更高,上下裁剪
+            sh = img.width / canvasRatio;
+            sy = (img.height - sh) / 2;
+          }
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
 
-  // SVG Paths for seal characters (Zhongguo style seal script curves)
-  // These represent simplified Qin dynasty seal script aesthetics
-  const getSealScriptCharPath = (char: string): React.ReactNode => {
-    switch (char) {
-      // Common characters mapped to unique seal script geometric paths
-      default:
-        return (
-          <g stroke="currentColor" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round">
-            {/* Fallback elegant seal-like shape */}
-            <rect x="6" y="6" width="18" height="18" rx="2" />
-            <path d="M15 6v18M6 15h18" />
-          </g>
-        );
+          // 深色壁纸叠加一层半透明暗角,让浅色文字更易读
+          if (wp.isDark) {
+            const overlay = ctx.createLinearGradient(0, 0, 0, H);
+            overlay.addColorStop(0, 'rgba(0,0,0,0.25)');
+            overlay.addColorStop(0.5, 'rgba(0,0,0,0.15)');
+            overlay.addColorStop(1, 'rgba(0,0,0,0.35)');
+            ctx.fillStyle = overlay;
+            ctx.fillRect(0, 0, W, H);
+          }
+
+          drawForeground();
+        } catch (e) {
+          finishWithError(t('premium.downloadError') || 'Download failed. Please try again.');
+        }
+      };
+      img.onerror = () => {
+        finishWithError(t('premium.downloadError') || 'Download failed. Please try again.');
+      };
+      img.src = bgPath;
     }
   };
 
-  // Render 2x2 Traditional Chinese square seal with realistic 3D views
-  const renderSquareSeal = () => {
-    const char1 = data.fullName[0] || ''; // Surname (Top Right)
-    const char2 = data.fullName[1] || ''; // Given 1 (Bottom Right or Top Left)
-    const char3 = data.fullName[2] || '印'; // Given 2 or '印' (Bottom Left)
-
-    // For 2-character names (e.g., 许梓), we add '之' and '印' to make it '许梓之印'
-    // Right column: char1, char2. Left column: '之', '印'
-    // Grid: [Top-Left, Top-Right, Bottom-Left, Bottom-Right]
-    const sealChars = data.fullName.length === 2 
-      ? ['之', char1, '印', char2] 
-      : [data.fullName[2], char1, '印', char2]; 
-
-    return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '30px', width: '100%' }}>
-        
-        {/* Three Views Container */}
-        <div style={{ 
-          display: 'flex', 
-          flexDirection: 'row', 
-          justifyContent: 'center', 
-          alignItems: 'center', 
-          gap: '40px',
-          flexWrap: 'wrap',
-          width: '100%'
-        }}>
-          
-          {/* View 1: The Stamped Impression (Front) */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
-            <div id="personal-seal" style={{
-              width: '140px',
-              height: '140px',
-              border: '8px solid var(--primary-color)',
-              borderRadius: '6px',
-              padding: '6px',
-              backgroundColor: '#FAF9F6',
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gridTemplateRows: '1fr 1fr',
-              gap: '6px',
-              color: 'var(--primary-color)',
-              boxShadow: '0 8px 24px rgba(211,47,47,0.15)',
-            }}>
-              {[0, 1, 2, 3].map((i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none' }}>
-                  <svg viewBox="0 0 32 32" width="48" height="48">
-                    <text 
-                      x="16" 
-                      y="26" 
-                      fontSize="26" 
-                      textAnchor="middle" 
-                      fill="currentColor"
-                      style={{ fontFamily: 'var(--font-calligraphy)' }}
-                    >
-                      {sealChars[i]}
-                    </text>
-                  </svg>
-                </div>
-              ))}
-            </div>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 500 }}>{t('premium.sealStamped')}</span>
-          </div>
-
-          {/* View 2: Upright Jade Seal (Photorealistic) */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
-            <div style={{ width: '160px', height: '160px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-              <img 
-                src="/images/jade_seal_upright.png" 
-                alt="Upright Jade Seal" 
-                style={{ 
-                  width: '100%', 
-                  height: '100%', 
-                  objectFit: 'contain', 
-                  mixBlendMode: 'multiply',
-                  filter: 'drop-shadow(0px 10px 15px rgba(0,0,0,0.1))'
-                }} 
-              />
-            </div>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 500 }}>{t('premium.sealUpright')}</span>
-          </div>
-
-          {/* View 3: Seal on its side (Raw bottom view) */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
-            <div style={{ width: '160px', height: '160px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-              <img 
-                src="/images/jade_seal_side.png" 
-                alt="Jade Seal Bottom" 
-                style={{ 
-                  width: '100%', 
-                  height: '100%', 
-                  objectFit: 'contain', 
-                  mixBlendMode: 'multiply',
-                  filter: 'drop-shadow(0px 10px 15px rgba(0,0,0,0.15))'
-                }} 
-              />
-            </div>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 500 }}>{t('premium.sealBottom')}</span>
-          </div>
-
-        </div>
-        
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'center', maxWidth: '600px', marginTop: '10px' }}>
-          <p style={{ fontSize: '0.95rem', color: 'var(--text-primary)', textAlign: 'justify', lineHeight: 1.6, margin: 0 }}>
-            {t('premium.sealDesc1')}
-          </p>
-          <p style={{ fontSize: '0.95rem', color: 'var(--text-primary)', textAlign: 'justify', lineHeight: 1.6, margin: 0 }}>
-            {t('premium.sealDesc2')}
-          </p>
-          <p style={{ fontSize: '0.95rem', color: 'var(--text-primary)', textAlign: 'justify', lineHeight: 1.6, margin: 0 }}>
-            {t('premium.sealDesc3')}
-          </p>
-        </div>
-
-        <Button onClick={() => {
-          const char1 = data.fullName[0] || '';
-          const char2 = data.fullName[1] || '';
-          const char3 = data.fullName[2] || '印';
-          const sealChars = data.fullName.length === 2 
-            ? ['之', char1, '印', char2] 
-            : [data.fullName[2], char1, '印', char2];
-
-          const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
-  <defs>
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&amp;display=swap');
-    </style>
-  </defs>
+  // Download the personal seal as a standalone SVG file
+  const handleDownloadSeal = () => {
+    const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
   <!-- Outer border -->
-  <rect x="5" y="5" width="170" height="170" fill="#FAF9F6" stroke="#D32F2F" stroke-width="10" rx="8" />
+  <rect x="7.5" y="7.5" width="165" height="165" fill="#FAF9F6" stroke="#D32F2F" stroke-width="12" />
   <!-- Characters -->
-  <text x="50" y="70" font-family="'Zhi Mang Xing', cursive" font-size="44" text-anchor="middle" fill="#D32F2F">${sealChars[0]}</text>
-  <text x="130" y="70" font-family="'Zhi Mang Xing', cursive" font-size="44" text-anchor="middle" fill="#D32F2F">${sealChars[1]}</text>
-  <text x="50" y="150" font-family="'Zhi Mang Xing', cursive" font-size="44" text-anchor="middle" fill="#D32F2F">${sealChars[2]}</text>
-  <text x="130" y="150" font-family="'Zhi Mang Xing', cursive" font-size="44" text-anchor="middle" fill="#D32F2F">${sealChars[3]}</text>
+  <text x="58" y="58" font-family="'Zhi Mang Xing', cursive" font-size="64" text-anchor="middle" dominant-baseline="central" fill="#D32F2F">${sealChars[0]}</text>
+  <text x="122" y="58" font-family="'Zhi Mang Xing', cursive" font-size="64" text-anchor="middle" dominant-baseline="central" fill="#D32F2F">${sealChars[1]}</text>
+  <text x="58" y="122" font-family="'Zhi Mang Xing', cursive" font-size="64" text-anchor="middle" dominant-baseline="central" fill="#D32F2F">${sealChars[2]}</text>
+  <text x="122" y="122" font-family="'Zhi Mang Xing', cursive" font-size="64" text-anchor="middle" dominant-baseline="central" fill="#D32F2F">${sealChars[3]}</text>
 </svg>`;
 
-          const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `${data.fullName}_Seal.svg`;
-          a.click();
-          URL.revokeObjectURL(url);
-        }} size="sm">
-          {t('premium.downloadSeal')}
-        </Button>
-      </div>
-    );
+    const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${data.fullName}_Seal.svg`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
-  // Wallpapers data
-  const wallpapers = [
-    { name: 'Road Mist (松林雪山)', bg: "url('/images/wallpapers/wp_road.jpg')", fontColor: '#FFFFFF', decoration: '🏔️', isDark: true },
-    { name: 'Watercolor Blue (蓝色水彩)', bg: "url('/images/wallpapers/wp_watercolor.jpg')", fontColor: '#000000', decoration: '💧', isDark: false },
-    { name: 'Boat in Mist (晨雾小舟)', bg: "url('/images/wallpapers/wp_boat.jpg')", fontColor: '#000000', decoration: '⛵', isDark: false },
-    { name: 'Panda Forest (大熊猫)', bg: "url('/images/wallpapers/wp_panda.jpg')", fontColor: '#FFFFFF', decoration: '🐼', isDark: true },
-    { name: 'Lake & Mountain (草屋翠山)', bg: "url('/images/wallpapers/wp_lake.jpg')", fontColor: '#000000', decoration: '🏡', isDark: false },
+  const TABS: { key: TabType; label: string }[] = [
+    { key: 'report', label: t('premium.tabReport') },
+    { key: 'seal', label: t('premium.tabSeal') },
+    { key: 'strokes', label: t('premium.tabStrokes') },
+    { key: 'wallpaper', label: t('premium.tabWallpaper') },
+    { key: 'zodiac', label: t('premium.tabZodiac') },
   ];
 
   return (
-    <div style={{ marginTop: '40px', background: 'var(--glass-bg)', borderRadius: 'var(--radius-md)', padding: '32px', boxShadow: 'var(--shadow-md)' }}>
-      {/* Tabs Header */}
-      <div style={{ display: 'flex', borderBottom: '1px solid var(--border-color)', marginBottom: '24px', gap: '8px', overflowX: 'auto', paddingBottom: '8px' }}>
-        <button 
-          onClick={() => setActiveTab('seal')}
-          style={{
-            padding: '10px 16px',
-            background: activeTab === 'seal' ? 'rgba(211,47,47,0.08)' : 'transparent',
-            color: activeTab === 'seal' ? 'var(--primary-color)' : 'var(--text-secondary)',
-            border: 'none',
-            borderBottom: activeTab === 'seal' ? '2px solid var(--primary-color)' : 'none',
-            fontWeight: 600,
-            cursor: 'pointer',
-            borderRadius: '4px 4px 0 0',
-            whiteSpace: 'nowrap'
-          }}
-        >
-          {t('premium.tabSeal')}
-        </button>
-        <button 
-          onClick={() => setActiveTab('wallpaper')}
-          style={{
-            padding: '10px 16px',
-            background: activeTab === 'wallpaper' ? 'rgba(211,47,47,0.08)' : 'transparent',
-            color: activeTab === 'wallpaper' ? 'var(--primary-color)' : 'var(--text-secondary)',
-            border: 'none',
-            borderBottom: activeTab === 'wallpaper' ? '2px solid var(--primary-color)' : 'none',
-            fontWeight: 600,
-            cursor: 'pointer',
-            borderRadius: '4px 4px 0 0',
-            whiteSpace: 'nowrap'
-          }}
-        >
-          {t('premium.tabWallpaper')}
-        </button>
-        <button 
-          onClick={() => setActiveTab('strokes')}
-          style={{
-            padding: '10px 16px',
-            background: activeTab === 'strokes' ? 'rgba(211,47,47,0.08)' : 'transparent',
-            color: activeTab === 'strokes' ? 'var(--primary-color)' : 'var(--text-secondary)',
-            border: 'none',
-            borderBottom: activeTab === 'strokes' ? '2px solid var(--primary-color)' : 'none',
-            fontWeight: 600,
-            cursor: 'pointer',
-            borderRadius: '4px 4px 0 0',
-            whiteSpace: 'nowrap'
-          }}
-        >
-          {t('premium.tabStrokes')}
-        </button>
-        <button 
-          onClick={() => setActiveTab('report')}
-          style={{
-            padding: '10px 16px',
-            background: activeTab === 'report' ? 'rgba(211,47,47,0.08)' : 'transparent',
-            color: activeTab === 'report' ? 'var(--primary-color)' : 'var(--text-secondary)',
-            border: 'none',
-            borderBottom: activeTab === 'report' ? '2px solid var(--primary-color)' : 'none',
-            fontWeight: 600,
-            cursor: 'pointer',
-            borderRadius: '4px 4px 0 0',
-            whiteSpace: 'nowrap'
-          }}
-        >
-          {t('premium.tabReport')}
-        </button>
-        <button 
-          onClick={() => setActiveTab('zodiac')}
-          style={{
-            padding: '10px 16px',
-            background: activeTab === 'zodiac' ? 'rgba(211,47,47,0.08)' : 'transparent',
-            color: activeTab === 'zodiac' ? 'var(--primary-color)' : 'var(--text-secondary)',
-            border: 'none',
-            borderBottom: activeTab === 'zodiac' ? '2px solid var(--primary-color)' : 'none',
-            fontWeight: 600,
-            cursor: 'pointer',
-            borderRadius: '4px 4px 0 0',
-            whiteSpace: 'nowrap'
-          }}
-        >
-          {t('premium.tabZodiac')}
-        </button>
+    <section className={`editorial-layout ${styles.shell}`} style={{ padding: '32px 0' }}>
+      {/* Tab navigation — underline style */}
+      <div className={`${styles.tabBar} no-print`}>
+        {TABS.map(tab => (
+          <button
+            key={tab.key}
+            className={activeTab === tab.key ? styles.tabActive : styles.tab}
+            onClick={() => setActiveTab(tab.key)}
+          >
+            {tab.key === 'report' ? renderWithTaiji(tab.label, 14) : tab.label}
+          </button>
+        ))}
       </div>
 
       {/* Tab Content */}
-      <div style={{ minHeight: '300px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        
-        {/* TAB 1: PERSONAL SEAL */}
+      <div className={styles.tabContent}>
+
+        {/* =========================================
+            TAB 1: PERSONAL SEAL
+            ========================================= */}
         {activeTab === 'seal' && (
-          <div style={{ textAlign: 'center' }}>
-            <h4 style={{ fontSize: '1.2rem', color: 'var(--text-primary)', marginBottom: '16px' }}>{t('premium.sealTitle')}</h4>
-            {renderSquareSeal()}
+          <div style={{ position: 'relative' }}>
+            <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>印</span>
+            <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Seal of Identity · 个人印章</span>
+            <h4 className={styles.sectionTitle} style={{ margin: '16px 0 8px 0' }}>{t('premium.sealTitle')}</h4>
+
+            {/* Three Views */}
+            <div className={styles.sealViews}>
+              {/* View 1: The Stamped Impression (Front) */}
+              <div className={styles.sealViewCol}>
+                <div id="personal-seal" className={styles.sealStamp}>
+                  {sealChars.map((ch, i) => (
+                    <div key={i} className={styles.sealStampCell}>
+                      <svg viewBox="0 0 32 32" width="48" height="48">
+                        <text
+                          x="16"
+                          y="16"
+                          fontSize="30"
+                          textAnchor="middle"
+                          dominantBaseline="central"
+                          fill="currentColor"
+                          style={{ fontFamily: 'var(--font-calligraphy)' }}
+                        >
+                          {ch}
+                        </text>
+                      </svg>
+                    </div>
+                  ))}
+                </div>
+                <span className={styles.sealViewLabel}>{t('premium.sealStamped')}</span>
+              </div>
+
+              {/* View 2: Upright Jade seal */}
+              <div className={styles.sealViewCol}>
+                <div className={styles.sealViewBox}>
+                  <img
+                    src="/images/jade_seal_upright.webp"
+                    alt="Upright Jade Seal"
+                    className={styles.sealViewImg}
+                    loading="lazy"
+                    decoding="async"
+                    width={160}
+                    height={160}
+                  />
+                </div>
+                <span className={styles.sealViewLabel}>{t('premium.sealUpright')}</span>
+              </div>
+
+              {/* View 3: Seal on its side */}
+              <div className={styles.sealViewCol}>
+                <div className={styles.sealViewBox}>
+                  <img
+                    src="/images/jade_seal_side.webp"
+                    alt="Jade Seal Bottom"
+                    className={styles.sealViewImg}
+                    loading="lazy"
+                    decoding="async"
+                    width={160}
+                    height={160}
+                  />
+                </div>
+                <span className={styles.sealViewLabel}>{t('premium.sealBottom')}</span>
+              </div>
+            </div>
+
+            <div className={styles.sealNoticeCallout}>
+              <p className={styles.bodyText} style={{ margin: 0, display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+                <span style={{ color: '#D32F2F', fontWeight: 'bold', fontSize: '1.1rem', lineHeight: 1.6, flexShrink: 0 }}>ℹ</span>
+                <span>{t('premium.sealDesc1')}</span>
+              </p>
+            </div>
+
+            <div className={styles.sealDescGroup}>
+              <p className={styles.bodyText}>{t('premium.sealDesc2')}</p>
+              <p className={styles.bodyText}>{t('premium.sealDesc3')}</p>
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '10px' }}>
+              {isOwner ? (
+                <Button onClick={handleDownloadSeal} variant="primary" size="sm">
+                  {t('premium.downloadSeal')}
+                </Button>
+              ) : (
+                <a href={`/${locale}/generate`} style={{ textDecoration: 'none' }}>
+                  <Button variant="primary" size="sm" style={{ borderRadius: '0' }}>
+                    ✨ Get Your Custom Seal Stamp · 制作专属印章
+                  </Button>
+                </a>
+              )}
+            </div>
           </div>
         )}
 
-        {/* TAB 2: WALLPAPERS */}
+        {/* =========================================
+            TAB 2: WALLPAPERS
+            ========================================= */}
         {activeTab === 'wallpaper' && (
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '24px' }}>
-            <h4 style={{ fontSize: '1.2rem', color: 'var(--text-primary)', margin: 0 }}>{t('premium.wallpaperTitle')}</h4>
-            
+          <div className={styles.wpCol} style={{ position: 'relative' }}>
+            <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>壁</span>
+            <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Calligraphy Wallpaper · 书法壁纸</span>
+            <h4 className={styles.sectionTitle} style={{ margin: '16px 0 0 0' }}>{t('premium.wallpaperTitle')}</h4>
+
             {/* Phone simulator preview */}
-            <div style={{
-              width: '240px',
-              height: '420px',
-              borderRadius: '24px',
-              border: '8px solid #333',
-              background: wallpapers[selectedWallpaper].bg,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              position: 'relative',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '40px 20px',
-              boxShadow: '0 12px 36px rgba(0,0,0,0.15)',
-              overflow: 'hidden',
-              transition: 'background 0.3s'
-            }}>
+            <div
+              className={styles.phoneMockup}
+              style={{
+                // image 类型用真实图片,procedural 类型用 canvas 渲染(见下方 ProceduralBg)
+                backgroundImage: WALLPAPERS[selectedWallpaper].bgType === 'image'
+                  ? `url(${WALLPAPERS[selectedWallpaper].bg})`
+                  : undefined,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                boxShadow: '0 12px 36px rgba(0,0,0,0.15)',
+              }}
+            >
+              {/* procedural 壁纸的真实纹理(canvas 绘制,与下载图同源) */}
+              {WALLPAPERS[selectedWallpaper].bgType === 'procedural' && (
+                <ProceduralBg bgKey={WALLPAPERS[selectedWallpaper].bg} />
+              )}
+
+              {/* 深色壁纸叠加半透明暗角,与下载图的处理保持一致,提升浅色文字可读性 */}
+              {WALLPAPERS[selectedWallpaper].isDark && (
+                <div aria-hidden="true" style={{
+                  position: 'absolute',
+                  inset: 0,
+                  zIndex: 1,
+                  pointerEvents: 'none',
+                  background: 'linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.35) 100%)',
+                }} />
+              )}
+
               {/* Clock simulation */}
-              <div style={{ 
-                display: 'flex', 
-                flexDirection: 'column', 
-                alignItems: 'center', 
-                color: wallpapers[selectedWallpaper].fontColor, 
-                opacity: 0.8, 
-                fontFamily: 'sans-serif', 
+              <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                color: WALLPAPERS[selectedWallpaper].fontColor,
+                opacity: 0.8,
+                fontFamily: 'sans-serif',
                 zIndex: 2,
-                textShadow: wallpapers[selectedWallpaper].isDark 
-                  ? '0 1px 3px rgba(0,0,0,0.8)' 
-                  : '0 1px 2px rgba(255,255,255,0.8)'
+                textShadow: WALLPAPERS[selectedWallpaper].isDark
+                  ? '0 1px 3px rgba(0,0,0,0.8)'
+                  : '0 1px 2px rgba(0,0,0,0.1)'
               }}>
                 <span style={{ fontSize: '1.8rem', fontWeight: 600 }}>12:30</span>
-                <span style={{ fontSize: '0.75rem' }}>{t('premium.wallpaperDate')}</span>
+                <span style={{ fontSize: '0.95rem' }}>{t('premium.wallpaperDate')}</span>
               </div>
 
               {/* Calligraphy Name in Wallpaper */}
@@ -488,96 +821,88 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
-                color: wallpapers[selectedWallpaper].fontColor,
-                fontFamily: "'Zhi Mang Xing', cursive",
+                color: WALLPAPERS[selectedWallpaper].fontColor,
+                fontFamily: "'Zhi Mang Xing', 'Ma Shan Zheng', 'STKaiti', 'Songti SC', serif",
                 fontSize: '3.5rem',
-                lineHeight: 1.1,
-                letterSpacing: '6px',
-                textShadow: wallpapers[selectedWallpaper].isDark 
-                  ? '0 2px 8px rgba(0,0,0,0.6), 0 1px 2px rgba(0,0,0,0.4)' 
-                  : '0 1px 3px rgba(255,255,255,0.9), 0 1px 1px rgba(255,255,255,0.7)',
+                lineHeight: 1.2,
+                letterSpacing: '4px',
+                writingMode: 'vertical-rl',
+                textOrientation: 'upright',
+                textShadow: WALLPAPERS[selectedWallpaper].isDark
+                  ? '0 2px 8px rgba(0,0,0,0.6), 0 1px 2px rgba(0,0,0,0.4)'
+                  : '0 1px 2px rgba(0,0,0,0.1)',
                 margin: 'auto 0',
                 zIndex: 2,
                 position: 'relative'
               }}>
                 {data.fullName}
-                
+
+                <span style={{
+                  fontSize: '1rem',
+                  fontFamily: 'sans-serif',
+                  opacity: 0.8,
+                  letterSpacing: '2px',
+                  marginTop: '8px',
+                  textShadow: WALLPAPERS[selectedWallpaper].isDark
+                    ? '0 1px 3px rgba(0,0,0,0.8)'
+                    : '0 1px 2px rgba(0,0,0,0.1)'
+                }}>
+                  {pinyinList.join(' ')}
+                </span>
+
                 {/* "中国" 古篆朱砂印章 */}
                 <div style={{
-                  position: 'absolute',
-                  bottom: '14px',
-                  right: '-28px',
+                  marginTop: '16px',
                   width: '18px',
                   height: '32px',
-                  backgroundColor: '#D32F2F',
-                  borderRadius: '2px',
+                  border: '1.5px solid #D32F2F',
+                  borderRadius: '3px',
+                  backgroundColor: 'transparent',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  boxShadow: '0 2px 6px rgba(0,0,0,0.2)',
-                  padding: '2px',
+                  boxShadow: '0 2px 6px rgba(211,47,47,0.08)',
                   boxSizing: 'border-box'
                 }}>
                   <svg viewBox="0 0 40 80" width="12" height="24">
                     {/* 中 */}
-                    <path d="M20 6v28" stroke="white" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                    <path d="M12 13c0-4 4-5 8-5s8 1 8 5v12c0 4-4 5-8 5s-8-1-8-5V13z" stroke="white" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                    
+                    <path d="M20 6v28" stroke="#D32F2F" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                    <path d="M12 13c0-4 4-5 8-5s8 1 8 5v12c0 4-4 5-8 5s-8-1-8-5V13z" stroke="#D32F2F" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+
                     {/* 國 */}
-                    <path d="M9 44c0-3 3-4 11-4s11 1 11 4v26c0 3-3 4-11 4S9 73 9 70V44z" stroke="white" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                    <path d="M14 49h12" stroke="white" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                    <path d="M14 57h12" stroke="white" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                    <path d="M20 46v22" stroke="white" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                    <path d="M14 65h12" stroke="white" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                    <path d="M9 44c0-3 3-4 11-4s11 1 11 4v26c0 3-3 4-11 4S9 73 9 70V44z" stroke="#D32F2F" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                    <path d="M14 49h12" stroke="#D32F2F" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                    <path d="M14 57h12" stroke="#D32F2F" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                    <path d="M20 46v22" stroke="#D32F2F" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                    <path d="M14 65h12" stroke="#D32F2F" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
                   </svg>
                 </div>
-
-                <span style={{ 
-                  fontSize: '1rem', 
-                  fontFamily: 'sans-serif', 
-                  opacity: 0.8, 
-                  letterSpacing: '2px', 
-                  marginTop: '8px',
-                  textShadow: wallpapers[selectedWallpaper].isDark 
-                    ? '0 1px 3px rgba(0,0,0,0.8)' 
-                    : '0 1px 2px rgba(255,255,255,0.8)'
-                }}>
-                  {pinyinList.join(' ')}
-                </span>
               </div>
 
               {/* Decorative Icon only */}
-              <div style={{ 
-                display: 'flex', 
-                alignItems: 'center', 
-                color: wallpapers[selectedWallpaper].fontColor, 
-                opacity: 0.5, 
-                fontSize: '1.25rem', 
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                color: WALLPAPERS[selectedWallpaper].fontColor,
+                opacity: 0.5,
+                fontSize: '1.25rem',
                 zIndex: 2,
-                textShadow: wallpapers[selectedWallpaper].isDark 
-                  ? '0 1px 3px rgba(0,0,0,0.8)' 
-                  : '0 1px 2px rgba(255,255,255,0.8)'
+                textShadow: WALLPAPERS[selectedWallpaper].isDark
+                  ? '0 1px 3px rgba(0,0,0,0.8)'
+                  : '0 1px 2px rgba(0,0,0,0.1)'
               }}>
-                <span>{wallpapers[selectedWallpaper].decoration}</span>
+                <span>{WALLPAPERS[selectedWallpaper].decoration}</span>
               </div>
             </div>
 
             {/* Background options */}
-            <div style={{ display: 'flex', gap: '12px' }}>
-              {wallpapers.map((wp, i) => (
-                <button 
+            <div className={styles.wpSwatches}>
+              {WALLPAPERS.map((wp, i) => (
+                <button
                   key={i}
                   onClick={() => setSelectedWallpaper(i)}
-                  style={{
-                    padding: '8px 16px',
-                    borderRadius: '20px',
-                    border: selectedWallpaper === i ? '2px solid var(--primary-color)' : '1px solid var(--border-color)',
-                    background: wp.bg,
-                    color: wp.fontColor,
-                    cursor: 'pointer',
-                    fontWeight: 500,
-                    fontSize: '0.85rem'
-                  }}
+                  className={selectedWallpaper === i ? styles.wpSwatchActive : styles.wpSwatch}
+                  style={{ background: wp.previewGradient, color: wp.fontColor }}
                 >
                   {wp.name}
                 </button>
@@ -585,44 +910,71 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
             </div>
 
             {/* Download wallpaper button */}
-            <Button size="sm" onClick={() => handleDownloadWallpaper(selectedWallpaper)}>
-              {t('premium.downloadWallpaper')}
-            </Button>
+            {isOwner ? (
+              <>
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={() => handleDownloadWallpaper(selectedWallpaper)}
+                  isLoading={isDownloading}
+                  aria-busy={isDownloading}
+                >
+                  {isDownloading
+                    ? (t('premium.downloading') || 'Generating...')
+                    : t('premium.downloadWallpaper')}
+                </Button>
+                {downloadStatus && (
+                  <span
+                    role="status"
+                    aria-live="polite"
+                    style={{
+                      fontSize: '0.95rem',
+                      color: downloadStatus.includes('fail') || downloadStatus.includes('错误')
+                        ? 'var(--primary-color)'
+                        : 'var(--text-secondary)',
+                      textAlign: 'center',
+                      maxWidth: '100%',
+                      lineHeight: 1.4,
+                    }}
+                  >
+                    {downloadStatus}
+                  </span>
+                )}
+              </>
+            ) : (
+              <a href="/generate" style={{ textDecoration: 'none' }}>
+                <Button variant="primary" size="sm" style={{ borderRadius: '0' }}>
+                  ✨ Design Your Calligraphy Wallpaper · 制作专属壁纸
+                </Button>
+              </a>
+            )}
           </div>
         )}
 
-        {/* TAB 3: WRITING GUIDE */}
+        {/* =========================================
+            TAB 3: WRITING GUIDE
+            ========================================= */}
         {activeTab === 'strokes' && (
-          <div style={{ textAlign: 'center' }}>
-            <h4 style={{ fontSize: '1.2rem', color: 'var(--text-primary)', marginBottom: '8px' }}>{t('premium.strokeTitle')}</h4>
-            <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '24px' }}>
+          <div style={{ position: 'relative' }}>
+            <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>笔</span>
+            <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Stroke Guide · 笔顺指引</span>
+            <h4 className={styles.sectionTitle} style={{ margin: '16px 0 8px 0' }}>{t('premium.strokeTitle')}</h4>
+            <p className={styles.bodyText} style={{ marginBottom: '24px' }}>
               {t('premium.strokeDesc')}
             </p>
 
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '24px', flexWrap: 'wrap' }}>
+            <div className={styles.strokeGrid}>
               {[...data.fullName].map((char, index) => (
-                <div key={index} style={{
-                  background: 'var(--surface-color)',
-                  border: '1px solid var(--border-color)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '20px',
-                  width: '160px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  boxShadow: 'var(--shadow-sm)'
-                }}>
+                <div key={index} className={styles.strokeCell}>
                   <div style={{ marginBottom: '16px' }}>
                     <HanziWriterComponent character={char} />
                   </div>
-                  
-                  {/* Step by step stroke indicators */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', width: '100%', borderTop: '1px solid var(--border-color)', paddingTop: '12px' }}>
-                    <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--primary-color)', textAlign: 'center' }}>
+                  <div className={styles.strokeCellFooter}>
+                    <div className={styles.strokeCellLabel}>
                       {t('premium.strokeCharPrefix')} {index + 1}
                     </div>
-                    <div style={{ fontSize: '0.85rem', color: 'var(--text-primary)', fontWeight: 500 }}>
-                      "{char}"
+                    <div className={styles.strokeCellChar}>
+                      &ldquo;{char}&rdquo;
                     </div>
                   </div>
                 </div>
@@ -631,16 +983,14 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
           </div>
         )}
 
-        {/* TAB 4: WU XING REPORT */}
+        {/* =========================================
+            TAB 4: WU XING REPORT (print/PDF-safe — keep hardcoded light colors)
+            ========================================= */}
         {activeTab === 'report' && (() => {
           // 1. Calculate Dynamic Yin-Yang based on Name properties (Strokes / Tones)
-          // Tones count: 1, 2 = Yang (Ping/Rising), 3, 4 = Yin (Entering/Falling)
-          // Stroke sum: Odd = Yang, Even = Yin
-          // Use nameId or character values to build stable mock calculation
-          const totalLength = data.fullName.length;
           const charCodes = [...data.fullName].map(c => c.charCodeAt(0));
           const strokeSum = charCodes.reduce((acc, code) => acc + (code % 12 + 3), 0);
-          
+
           let yangPercentage = 40 + (strokeSum % 5) * 10;
           if (yangPercentage > 70) yangPercentage = 70;
           if (yangPercentage < 30) yangPercentage = 30;
@@ -661,14 +1011,14 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
           // 2. Identify Wu Xing Interactions (Generating/Overcoming cycle)
           const elements = data.givenName.map(c => c.element);
           let interactionAnalysis = "";
-          
+
           if (elements.length === 2) {
             const [e1, e2] = elements;
             const transE1 = t(`elements.${e1}`) || e1;
             const transE2 = t(`elements.${e2}`) || e2;
 
             // Generating Cycle (相生)
-            const isGenerating = 
+            const isGenerating =
               (e1 === 'wood' && e2 === 'fire') || (e2 === 'wood' && e1 === 'fire') ||
               (e1 === 'fire' && e2 === 'earth') || (e2 === 'fire' && e1 === 'earth') ||
               (e1 === 'earth' && e2 === 'metal') || (e2 === 'earth' && e1 === 'metal') ||
@@ -676,7 +1026,7 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
               (e1 === 'water' && e2 === 'wood') || (e2 === 'water' && e1 === 'wood');
 
             // Overcoming Cycle (相克)
-            const isOvercoming = 
+            const isOvercoming =
               (e1 === 'wood' && e2 === 'earth') || (e2 === 'wood' && e1 === 'earth') ||
               (e1 === 'earth' && e2 === 'water') || (e2 === 'earth' && e1 === 'water') ||
               (e1 === 'water' && e2 === 'fire') || (e2 === 'water' && e1 === 'fire') ||
@@ -697,36 +1047,27 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
 
           return (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px' }}>
-              <div id="wuxing-report" style={{
-                width: '100%',
-                maxWidth: '620px',
-                padding: '28px',
-                background: '#FAF9F6',
-                border: '2px solid rgba(211,47,47,0.12)',
-                borderRadius: 'var(--radius-md)',
-                color: '#333',
-                boxShadow: '0 8px 24px rgba(0,0,0,0.02)'
-              }}>
+              <div id="wuxing-report" className={styles.reportCard}>
                 {/* Header */}
-                <div style={{ borderBottom: '2px solid #D32F2F', paddingBottom: '16px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <h5 style={{ fontSize: '1.35rem', margin: 0, color: '#D32F2F', fontWeight: 700 }}>
-                    {t('premium.reportTitle')}
+                <div className={styles.reportHead}>
+                  <h5 className={styles.reportHeadTitle}>
+                    {renderWithTaiji(t('premium.reportTitle'), 20)}
                   </h5>
-                  <span style={{ fontSize: '0.9rem', color: '#666', fontWeight: 600 }}>{t('premium.reportNameLabel')}: {data.fullName}</span>
+                  <span className={styles.reportHeadName}>{t('premium.reportNameLabel')}: {data.fullName}</span>
                 </div>
 
                 {/* Yin Yang Ratio */}
-                <div style={{ marginBottom: '24px' }}>
-                  <h6 style={{ fontSize: '1.05rem', margin: '0 0 10px 0', fontWeight: 700, color: '#111' }}>{t('premium.yinYangBalanceTitle')}</h6>
-                  <div style={{ display: 'flex', height: '26px', borderRadius: '13px', overflow: 'hidden', border: '1px solid #ccc', marginBottom: '12px' }}>
-                    <div style={{ width: `${yinPercentage}%`, background: '#111', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 600 }}>
+                <div className={styles.reportBlock}>
+                  <h6 className={styles.reportBlockTitle}>{t('premium.yinYangBalanceTitle')}</h6>
+                  <div className={styles.yinYangBar}>
+                    <div className={styles.yinYangBarSeg} style={{ width: `${yinPercentage}%`, background: '#111', color: 'white' }}>
                       {t('premium.yinLabel')} ({yinPercentage}%)
                     </div>
-                    <div style={{ width: `${yangPercentage}%`, background: '#FAF9F6', color: '#111', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 600 }}>
+                    <div className={styles.yinYangBarSeg} style={{ width: `${yangPercentage}%`, background: '#F8FAFC', color: '#111' }}>
                       {t('premium.yangLabel')} ({yangPercentage}%)
                     </div>
                   </div>
-                  <p style={{ margin: 0, fontSize: '0.9rem', color: '#555', lineHeight: 1.5 }}>
+                  <p style={{ margin: 0, fontSize: '1rem', color: '#3A4550', lineHeight: 1.7 }}>
                     {yangPercentage === 50 ? (
                       t('premium.yinYangEquilibrium')
                     ) : yangPercentage > 50 ? (
@@ -738,23 +1079,13 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
                 </div>
 
                 {/* I Ching Annotation */}
-                <div style={{ 
-                  background: 'rgba(211,47,47,0.03)', 
-                  borderLeft: '4px solid #D32F2F', 
-                  padding: '20px', 
-                  borderRadius: '6px',
-                  marginBottom: '24px',
-                  display: 'flex',
-                  gap: '20px',
-                  alignItems: 'center',
-                  flexWrap: 'wrap'
-                }}>
+                <div className={styles.ichingCallout}>
                   {/* Bagua & Taiji & Trigrams Vector diagram */}
-                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', background: 'white', padding: '12px', borderRadius: '6px', border: '1px solid rgba(211,47,47,0.1)' }}>
+                  <div className={styles.ichingDiagram}>
                     <svg viewBox="0 0 120 120" width="80" height="80">
                       {/* Outer Bagua Octagon container */}
                       <polygon points="60,5 99,21 115,60 99,99 60,115 21,99 5,60 21,21" fill="none" stroke="#D32F2F" strokeWidth="1" opacity="0.4" />
-                      
+
                       {/* Inner Taiji Circle */}
                       <circle cx="60" cy="60" r="30" fill="none" stroke="#111" strokeWidth="1" />
                       {/* Dark half of Taiji */}
@@ -797,45 +1128,32 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
                         )}
                       </g>
                     </svg>
-                    <span style={{ fontSize: '0.65rem', fontWeight: 'bold', color: '#D32F2F', marginTop: '6px' }}>{t('premium.trigramLabel')}</span>
+                    <span className={styles.ichingDiagramLabel}>{t('premium.trigramLabel')}</span>
                   </div>
 
-                  <div style={{ flex: 1, minWidth: '240px' }}>
-                    <h6 style={{ fontSize: '1rem', margin: '0 0 6px 0', fontWeight: 700, color: '#D32F2F' }}>
+                  <div className={styles.ichingBody}>
+                    <h6 className={styles.ichingHeading}>
                       {t('premium.ichingReading')} {hexagramName}
                     </h6>
-                    <p style={{ margin: 0, fontSize: '0.9rem', color: '#444', lineHeight: 1.5, fontStyle: 'italic' }}>
-                      "{hexagramText}"
+                    <p className={styles.ichingQuote}>
+                      &ldquo;{hexagramText}&rdquo;
                     </p>
                   </div>
                 </div>
 
                 {/* Wu Xing breakdown */}
-                <div style={{ marginBottom: '24px' }}>
-                  <h6 style={{ fontSize: '1.05rem', margin: '0 0 12px 0', fontWeight: 700, color: '#111' }}>{t('premium.wuxingProfileTitle')}</h6>
-                  
-                  <div style={{ display: 'flex', gap: '16px', marginBottom: '16px', flexWrap: 'wrap' }}>
+                <div className={styles.reportBlock}>
+                  <h6 className={styles.reportBlockTitle}>{t('premium.wuxingProfileTitle')}</h6>
+
+                  <div className={styles.elementChips}>
                     {data.givenName.map((char, index) => (
-                      <div key={index} style={{ 
-                        flex: 1, 
-                        minWidth: '120px', 
-                        background: '#FFF', 
-                        border: '1px solid #E0E0E0', 
-                        borderRadius: '6px', 
-                        padding: '12px', 
-                        textAlign: 'center' 
-                      }}>
-                        <div style={{ fontSize: '0.8rem', color: '#666', marginBottom: '4px' }}>{t('premium.charPrefix')} {index + 1}</div>
-                        <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#111', marginBottom: '6px' }}>{char.character}</div>
-                        <span style={{ 
-                          fontSize: '0.75rem', 
-                          padding: '3px 10px', 
-                          borderRadius: '10px',
-                          background: `var(--element-${char.element})`,
-                          color: 'white',
-                          fontWeight: 700,
-                          textTransform: 'uppercase'
-                        }}>
+                      <div key={index} className={styles.elementChip}>
+                        <div className={styles.elementChipLabel}>{t('premium.charPrefix')} {index + 1}</div>
+                        <div className={styles.elementChipChar}>{char.character}</div>
+                        <span
+                          className={styles.elementChipBadge}
+                          style={{ background: `var(--element-${char.element})` }}
+                        >
                           {t(`elements.${char.element}`) || char.element}
                         </span>
                       </div>
@@ -843,18 +1161,18 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
                   </div>
 
                   {/* The interactive SVG Pentagram demonstrating generating (outer circle) and overcoming (inner star) relations */}
-                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '20px 0', background: 'rgba(0,0,0,0.01)', padding: '16px', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.03)' }}>
-                    <svg viewBox="0 0 200 200" width="180" height="180" style={{ overflow: 'visible' }}>
+                  <div className={styles.pentagramWrap}>
+                    <svg viewBox="-25 -5 250 210" width="100%" style={{ maxWidth: '260px', height: 'auto', display: 'block', margin: '0 auto' }}>
                       <defs>
                         {/* Shimmer animations and markers */}
                         <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                           <path d="M 0 2 L 10 5 L 0 8 z" fill="#D32F2F" />
                         </marker>
                       </defs>
-                      
+
                       {/* Pentagram Nodes coords: Wood(100,20), Fire(176,75), Earth(147,165), Metal(53,165), Water(24,75) */}
-                      {/* Inner Overcoming Star lines (相克) */}
-                      <g stroke="#E0E0E0" strokeWidth="1" strokeDasharray="3" fill="none">
+                      {/* Inner Overcoming Star lines (相克) — 虚线,冷灰色,加粗以清晰可见 */}
+                      <g stroke="#7A8B9C" strokeWidth="1.6" strokeDasharray="5 3" fill="none" strokeLinecap="round">
                         <line x1="100" y1="30" x2="147" y2="155" /> {/* Wood -> Earth */}
                         <line x1="147" y1="155" x2="24" y2="75" />  {/* Earth -> Water */}
                         <line x1="24" y1="75" x2="176" y2="75" />   {/* Water -> Fire */}
@@ -862,17 +1180,17 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
                         <line x1="53" y1="155" x2="100" y2="30" />  {/* Metal -> Wood */}
                       </g>
 
-                      {/* Outer Generating Circle lines (相生) */}
-                      <circle cx="100" cy="100" r="72" stroke="#E0E0E0" strokeWidth="1.5" fill="none" strokeDasharray="2" />
+                      {/* Outer Generating Circle (相生) — 实线,与相克虚线形成区分 */}
+                      <circle cx="100" cy="100" r="72" stroke="#7A8B9C" strokeWidth="1.6" fill="none" />
 
                       {/* Active Connection highlight overlay if name elements match */}
                       {elements.length === 2 && (() => {
-                        const coords: Record<string, {x: number, y: number}> = {
-                          wood: {x: 100, y: 30},
-                          fire: {x: 176, y: 75},
-                          earth: {x: 147, y: 155},
-                          metal: {x: 53, y: 155},
-                          water: {x: 24, y: 75}
+                        const coords: Record<string, { x: number, y: number }> = {
+                          wood: { x: 100, y: 30 },
+                          fire: { x: 176, y: 75 },
+                          earth: { x: 147, y: 155 },
+                          metal: { x: 53, y: 155 },
+                          water: { x: 24, y: 75 }
                         };
                         const p1 = coords[elements[0]];
                         const p2 = coords[elements[1]];
@@ -884,45 +1202,45 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
                         return null;
                       })()}
 
-                      {/* Five Element Nodes */}
+                      {/* Five Element Nodes — 加大半径与描边,中文加粗放大 */}
                       {/* Wood */}
-                      <circle cx="100" cy="30" r="14" fill={elements.includes('wood') ? 'var(--element-wood)' : '#FFF'} stroke={elements.includes('wood') ? '#FFF' : '#8E8D8A'} strokeWidth="2" />
-                      <text x="100" y="34" fontSize="10" fontWeight="bold" textAnchor="middle" fill={elements.includes('wood') ? '#FFF' : '#333'}>木</text>
-                      <text x="100" y="12" fontSize="8" textAnchor="middle" fill="#888">{t('elements.wood')}</text>
+                      <circle cx="100" cy="30" r="15" fill={elements.includes('wood') ? 'var(--element-wood)' : '#FFF'} stroke={elements.includes('wood') ? '#FFF' : '#5A6878'} strokeWidth="2" />
+                      <text x="100" y="35" fontSize="14" fontWeight="bold" textAnchor="middle" fill={elements.includes('wood') ? '#FFF' : '#1A1A1A'}>木</text>
+                      <text x="100" y="10" fontSize="13" fontWeight="600" textAnchor="middle" fill="#3A4550">{t('elements.wood')}</text>
 
                       {/* Fire */}
-                      <circle cx="176" cy="75" r="14" fill={elements.includes('fire') ? 'var(--element-fire)' : '#FFF'} stroke={elements.includes('fire') ? '#FFF' : '#8E8D8A'} strokeWidth="2" />
-                      <text x="176" y="79" fontSize="10" fontWeight="bold" textAnchor="middle" fill={elements.includes('fire') ? '#FFF' : '#333'}>火</text>
-                      <text x="202" y="78" fontSize="8" textAnchor="middle" fill="#888">{t('elements.fire')}</text>
+                      <circle cx="176" cy="75" r="15" fill={elements.includes('fire') ? 'var(--element-fire)' : '#FFF'} stroke={elements.includes('fire') ? '#FFF' : '#5A6878'} strokeWidth="2" />
+                      <text x="176" y="80" fontSize="14" fontWeight="bold" textAnchor="middle" fill={elements.includes('fire') ? '#FFF' : '#1A1A1A'}>火</text>
+                      <text x="200" y="79" fontSize="13" fontWeight="600" textAnchor="middle" fill="#3A4550">{t('elements.fire')}</text>
 
                       {/* Earth */}
-                      <circle cx="147" cy="155" r="14" fill={elements.includes('earth') ? 'var(--element-earth)' : '#FFF'} stroke={elements.includes('earth') ? '#FFF' : '#8E8D8A'} strokeWidth="2" />
-                      <text x="147" y="159" fontSize="10" fontWeight="bold" textAnchor="middle" fill={elements.includes('earth') ? '#FFF' : '#333'}>土</text>
-                      <text x="165" y="172" fontSize="8" textAnchor="middle" fill="#888">{t('elements.earth')}</text>
+                      <circle cx="147" cy="155" r="15" fill={elements.includes('earth') ? 'var(--element-earth)' : '#FFF'} stroke={elements.includes('earth') ? '#FFF' : '#5A6878'} strokeWidth="2" />
+                      <text x="147" y="160" fontSize="14" fontWeight="bold" textAnchor="middle" fill={elements.includes('earth') ? '#FFF' : '#1A1A1A'}>土</text>
+                      <text x="167" y="178" fontSize="13" fontWeight="600" textAnchor="middle" fill="#3A4550">{t('elements.earth')}</text>
 
                       {/* Metal */}
-                      <circle cx="53" cy="155" r="14" fill={elements.includes('metal') ? 'var(--element-metal)' : '#FFF'} stroke={elements.includes('metal') ? '#FFF' : '#8E8D8A'} strokeWidth="2" />
-                      <text x="53" y="159" fontSize="10" fontWeight="bold" textAnchor="middle" fill={elements.includes('metal') ? '#FFF' : '#333'}>金</text>
-                      <text x="35" y="172" fontSize="8" textAnchor="middle" fill="#888">{t('elements.metal')}</text>
+                      <circle cx="53" cy="155" r="15" fill={elements.includes('metal') ? 'var(--element-metal)' : '#FFF'} stroke={elements.includes('metal') ? '#FFF' : '#5A6878'} strokeWidth="2" />
+                      <text x="53" y="160" fontSize="14" fontWeight="bold" textAnchor="middle" fill={elements.includes('metal') ? '#FFF' : '#1A1A1A'}>金</text>
+                      <text x="33" y="178" fontSize="13" fontWeight="600" textAnchor="middle" fill="#3A4550">{t('elements.metal')}</text>
 
                       {/* Water */}
-                      <circle cx="24" cy="75" r="14" fill={elements.includes('water') ? 'var(--element-water)' : '#FFF'} stroke={elements.includes('water') ? '#FFF' : '#8E8D8A'} strokeWidth="2" />
-                      <text x="24" y="79" fontSize="10" fontWeight="bold" textAnchor="middle" fill={elements.includes('water') ? '#FFF' : '#333'}>水</text>
-                      <text x="-2" y="78" fontSize="8" textAnchor="middle" fill="#888">{t('elements.water')}</text>
+                      <circle cx="24" cy="75" r="15" fill={elements.includes('water') ? 'var(--element-water)' : '#FFF'} stroke={elements.includes('water') ? '#FFF' : '#5A6878'} strokeWidth="2" />
+                      <text x="24" y="80" fontSize="14" fontWeight="bold" textAnchor="middle" fill={elements.includes('water') ? '#FFF' : '#1A1A1A'}>水</text>
+                      <text x="0" y="79" fontSize="13" fontWeight="600" textAnchor="middle" fill="#3A4550">{t('elements.water')}</text>
                     </svg>
-                    <span style={{ fontSize: '0.75rem', color: '#888', marginTop: '12px' }}>{t('premium.wuxingChartCaption')}</span>
+                    <span className={styles.pentagramCaption}>{t('premium.wuxingChartCaption')}</span>
                   </div>
 
-                  <p style={{ margin: 0, fontSize: '0.9rem', color: '#555', lineHeight: 1.5 }}>
+                  <p className={styles.energyFlow}>
                     <strong>{t('premium.energyFlowLabel')}</strong> {interactionAnalysis}
                   </p>
                 </div>
 
                 {/* Weekly Horoscope Forecast */}
                 <div style={{ borderTop: '1px dashed #E0E0E0', paddingTop: '16px', marginBottom: '16px' }}>
-                  <h6 style={{ fontSize: '1.05rem', margin: '0 0 12px 0', fontWeight: 700, color: '#111' }}>{t('premium.weeklyFortuneTitle')}</h6>
-                  
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '6px', textAlign: 'center', marginBottom: '12px' }}>
+                  <h6 className={styles.reportBlockTitle}>{renderWithTaiji(t('premium.weeklyFortuneTitle'), 16)}</h6>
+
+                  <div className={styles.weeklyGrid}>
                     {[
                       t('premium.mon'),
                       t('premium.tue'),
@@ -936,57 +1254,57 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
                       const seed = (strokeSum + i) % 3;
                       const stars = seed === 0 ? "★★★★★" : seed === 1 ? "★★★★☆" : "★★★☆☆";
                       const statusColor = seed === 0 ? '#4CAF50' : seed === 1 ? '#FF9800' : '#2196F3';
-                      
+
                       return (
-                        <div key={i} style={{ padding: '8px 4px', background: '#FFF', border: '1px solid #EAEAEA', borderRadius: '4px' }}>
-                          <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#555', marginBottom: '4px' }}>{day}</div>
-                          <div style={{ fontSize: '0.7rem', color: statusColor, fontWeight: 700 }}>
+                        <div key={i} className={styles.weeklyCell}>
+                          <div className={styles.weeklyDay}>{day}</div>
+                          <div className={styles.weeklyStatus} style={{ color: statusColor }}>
                             {seed === 0 ? t('premium.weeklyStatusPeak') : seed === 1 ? t('premium.weeklyStatusSmooth') : t('premium.weeklyStatusStable')}
                           </div>
-                          <div style={{ fontSize: '0.55rem', color: '#FFD700', marginTop: '2px', letterSpacing: '-0.5px' }}>{stars}</div>
+                          <div className={styles.weeklyStars}>{stars}</div>
                         </div>
                       );
                     })}
                   </div>
-                  
-                  <p style={{ margin: 0, fontSize: '0.85rem', color: '#555', lineHeight: 1.5 }}>
+
+                  <p className={styles.weeklyGuidance}>
                     <strong>{t('premium.weeklyGuidanceLabel')}</strong> {t('premium.weeklyGuidanceDesc')}
                   </p>
                 </div>
 
                 {/* Cultural Advice */}
                 <div style={{ borderTop: '1px dashed #E0E0E0', paddingTop: '16px' }}>
-                  <h6 style={{ fontSize: '1rem', margin: '0 0 6px 0', fontWeight: 700, color: '#111' }}>{t('premium.harmonizerAdviceTitle')}</h6>
-                  <p style={{ margin: 0, fontSize: '0.85rem', color: '#666', lineHeight: 1.5 }}>
+                  <h6 className={styles.sectionTitle} style={{ fontSize: '1.15rem', margin: '0 0 8px 0', color: '#111' }}>{t('premium.harmonizerAdviceTitle')}</h6>
+                  <p style={{ margin: 0, fontSize: '1rem', color: '#555', lineHeight: 1.7 }}>
                     {t('premium.harmonizerAdviceDesc', { elements: data.givenName.map(c => t(`elements.${c.element}`) || c.element).join(' & ') })}
                   </p>
                 </div>
 
                 {/* Cultural Foundations Glossary (阴阳五行与易经八卦的国学文化科普) */}
                 <div style={{ borderTop: '2px solid rgba(211,47,47,0.15)', marginTop: '24px', paddingTop: '20px' }}>
-                  <h6 style={{ fontSize: '1.05rem', margin: '0 0 12px 0', fontWeight: 700, color: 'var(--primary-color)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <h6 className={styles.sectionTitle} style={{ fontSize: '1.4rem', margin: '0 0 16px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     {t('premium.culturalFoundationsTitle')}
                   </h6>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: '0.82rem', color: '#666', lineHeight: 1.6 }}>
-                    <div style={{ padding: '10px 14px', background: 'rgba(0,0,0,0.01)', borderRadius: '6px', borderLeft: '3px solid #111' }}>
-                      <strong style={{ color: '#111', fontSize: '0.88rem', display: 'block', marginBottom: '4px' }}>{t('premium.whatIsYinyangTitle')}</strong>
+                  <div className={styles.glossary}>
+                    <div className={styles.glossaryItemInk}>
+                      <strong className={styles.glossaryTitle}>{t('premium.whatIsYinyangTitle')}</strong>
                       {t('premium.whatIsYinyangDesc')}
                     </div>
-                    
-                    <div style={{ padding: '10px 14px', background: 'rgba(0,0,0,0.01)', borderRadius: '6px', borderLeft: '3px solid var(--primary-color)' }}>
-                      <strong style={{ color: '#111', fontSize: '0.88rem', display: 'block', marginBottom: '4px' }}>{t('premium.whatIsWuxingTitle')}</strong>
+
+                    <div className={styles.glossaryItemRed}>
+                      <strong className={styles.glossaryTitle}>{t('premium.whatIsWuxingTitle')}</strong>
                       {t('premium.whatIsWuxingDesc')}
                     </div>
-                    
-                    <div style={{ padding: '10px 14px', background: 'rgba(0,0,0,0.01)', borderRadius: '6px', borderLeft: '3px solid var(--secondary-color)' }}>
-                      <strong style={{ color: '#111', fontSize: '0.88rem', display: 'block', marginBottom: '4px' }}>{t('premium.originIchingTitle')}</strong>
+
+                    <div className={styles.glossaryItemGold}>
+                      <strong className={styles.glossaryTitle}>{t('premium.originIchingTitle')}</strong>
                       {t('premium.originIchingDesc')}
                     </div>
                   </div>
                 </div>
                 {/* PDF 下载报告按钮 */}
-                <div style={{ display: 'flex', justifyContent: 'center', marginTop: '28px' }} className="no-print">
-                  <Button onClick={handlePrint} size="md" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'var(--primary-color)', color: 'white' }}>
+                <div className={`${styles.reportActions} no-print`}>
+                  <Button onClick={handlePrint} variant="primary" size="md" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                       <polyline points="7 10 12 15 17 10" />
@@ -1001,19 +1319,16 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
           );
         })()}
 
-        {/* TAB 5: ZODIAC CALCULATOR */}
+        {/* =========================================
+            TAB 5: ZODIAC CALCULATOR (keep light for consistency with report)
+            ========================================= */}
         {activeTab === 'zodiac' && (() => {
-          const zodiacKeys = [
-            "rat", "ox", "tiger", "rabbit", "dragon", "snake", 
-            "horse", "goat", "monkey", "rooster", "dog", "pig"
-          ];
-
           const calculateZodiac = () => {
             const yearNum = parseInt(birthYear, 10);
             if (isNaN(yearNum) || yearNum < 1900) return;
             const index = (yearNum - 1900) % 12;
             const idx = index >= 0 ? index : index + 12;
-            const key = zodiacKeys[idx];
+            const key = ZODIAC_KEYS[idx];
             const chineseNames = ["鼠", "牛", "虎", "兔", "龙", "蛇", "马", "羊", "猴", "鸡", "狗", "猪"];
             setZodiacResult({
               zodiac: chineseNames[idx],
@@ -1023,31 +1338,23 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
 
           return (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px' }}>
-              <div style={{
-                width: '100%',
-                maxWidth: '620px',
-                padding: '28px',
-                background: '#FAF9F6',
-                border: '2px solid rgba(211,47,47,0.12)',
-                borderRadius: 'var(--radius-md)',
-                color: '#333',
-                boxShadow: '0 8px 24px rgba(0,0,0,0.02)'
-              }}>
-                <h5 style={{ fontSize: '1.25rem', margin: '0 0 16px 0', color: '#D32F2F', fontWeight: 700, textAlign: 'center' }}>
+              <div className={styles.zodiacCard}>
+                <h5 className={styles.zodiacTitle}>
                   {t('premium.zodiacTitle')}
                 </h5>
-                <p style={{ fontSize: '0.9rem', color: '#666', textAlign: 'center', marginBottom: '24px', lineHeight: 1.5 }}>
+                <p className={styles.zodiacDesc}>
                   {t('premium.zodiacDesc')}
                 </p>
 
                 {/* Date Input selectors */}
-                <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', marginBottom: '24px' }}>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#555' }}>{t('premium.yearLabel')}</label>
-                    <select 
-                      value={birthYear} 
+                <div className={styles.zodiacDateRow}>
+                  <div className={styles.zodiacDateField}>
+                    <label htmlFor="zodiac-year" className={styles.zodiacDateLabel}>{t('premium.yearLabel')}</label>
+                    <select
+                      id="zodiac-year"
+                      value={birthYear}
                       onChange={e => setBirthYear(e.target.value)}
-                      style={{ padding: '8px 12px', borderRadius: '4px', border: '1px solid #ccc', background: 'white', outline: 'none' }}
+                      className={styles.zodiacSelect}
                     >
                       {Array.from({ length: 130 }, (_, i) => 2026 - i).map(year => (
                         <option key={year} value={year}>{year}</option>
@@ -1055,12 +1362,13 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
                     </select>
                   </div>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#555' }}>{t('premium.monthLabel')}</label>
-                    <select 
-                      value={birthMonth} 
+                  <div className={styles.zodiacDateField}>
+                    <label htmlFor="zodiac-month" className={styles.zodiacDateLabel}>{t('premium.monthLabel')}</label>
+                    <select
+                      id="zodiac-month"
+                      value={birthMonth}
                       onChange={e => setBirthMonth(e.target.value)}
-                      style={{ padding: '8px 12px', borderRadius: '4px', border: '1px solid #ccc', background: 'white', outline: 'none' }}
+                      className={styles.zodiacSelect}
                     >
                       {Array.from({ length: 12 }, (_, i) => i + 1).map(m => (
                         <option key={m} value={m}>{m}</option>
@@ -1068,12 +1376,13 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
                     </select>
                   </div>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#555' }}>{t('premium.dayLabel')}</label>
-                    <select 
-                      value={birthDay} 
+                  <div className={styles.zodiacDateField}>
+                    <label htmlFor="zodiac-day" className={styles.zodiacDateLabel}>{t('premium.dayLabel')}</label>
+                    <select
+                      id="zodiac-day"
+                      value={birthDay}
                       onChange={e => setBirthDay(e.target.value)}
-                      style={{ padding: '8px 12px', borderRadius: '4px', border: '1px solid #ccc', background: 'white', outline: 'none' }}
+                      className={styles.zodiacSelect}
                     >
                       {Array.from({ length: 31 }, (_, i) => i + 1).map(d => (
                         <option key={d} value={d}>{d}</option>
@@ -1082,51 +1391,31 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '24px' }}>
-                  <Button onClick={calculateZodiac} style={{ background: '#D32F2F', color: 'white', padding: '10px 24px' }}>
+                <div className={styles.zodiacCalcRow}>
+                  <Button onClick={calculateZodiac} variant="primary" size="md">
                     {t('premium.calculateZodiac')}
                   </Button>
                 </div>
 
                 {zodiacResult && (
-                  <div style={{
-                    borderTop: '2px dashed rgba(211,47,47,0.2)',
-                    paddingTop: '20px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    gap: '16px',
-                    animation: 'fadeIn 0.3s ease-out'
-                  }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                  <div className={styles.zodiacResult}>
+                    <div className={styles.zodiacResultHead}>
                       {/* Big circle showing zodiac glyph */}
-                      <div style={{
-                        width: '80px',
-                        height: '80px',
-                        borderRadius: '50%',
-                        background: '#D32F2F',
-                        color: 'white',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: '3rem',
-                        fontWeight: 'bold',
-                        boxShadow: '0 4px 12px rgba(211,47,47,0.2)'
-                      }}>
+                      <div className={styles.zodiacGlyph}>
                         {zodiacResult.zodiac}
                       </div>
-                      
+
                       <div style={{ display: 'flex', flexDirection: 'column' }}>
-                        <span style={{ fontSize: '1.2rem', fontWeight: 'bold', color: '#111' }}>
+                        <span className={styles.zodiacResultName}>
                           {t('premium.zodiacResultHeader')} {t(`premium.zodiacs.${zodiacResult.key}.name`)}
                         </span>
-                        <span style={{ fontSize: '0.9rem', color: '#666' }}>
+                        <span className={styles.zodiacResultElement}>
                           {t('premium.zodiacElementHeader')} <strong>{t(`premium.zodiacs.${zodiacResult.key}.element`)}</strong>
                         </span>
                       </div>
                     </div>
 
-                    <div style={{ width: '100%', background: 'rgba(0,0,0,0.02)', padding: '16px', borderRadius: '6px', fontSize: '0.9rem', lineHeight: 1.5 }}>
+                    <div className={styles.zodiacProfile}>
                       <div style={{ marginBottom: '8px' }}>
                         <strong>{t('premium.zodiacProfileHeader')}</strong> {t(`premium.zodiacs.${zodiacResult.key}.desc`)}
                       </div>
@@ -1136,16 +1425,7 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
                     </div>
 
                     {/* Zodiac relationship with Name */}
-                    <div style={{
-                      width: '100%',
-                      background: 'rgba(211,47,47,0.03)',
-                      borderLeft: '4px solid #D32F2F',
-                      padding: '12px 16px',
-                      borderRadius: '4px',
-                      fontSize: '0.85rem',
-                      lineHeight: 1.4,
-                      color: '#555'
-                    }}>
+                    <div className={styles.zodiacCompatNote}>
                       <strong>{t('premium.zodiacCompatIndexHeader')}</strong> {t('premium.zodiacCompatIndexDesc', { name: data.fullName, zodiac: t(`premium.zodiacs.${zodiacResult.key}.name`) })}
                     </div>
                   </div>
@@ -1156,6 +1436,6 @@ export function PremiumFeatures({ data, t }: PremiumFeaturesProps) {
         })()}
 
       </div>
-    </div>
+    </section>
   );
 }

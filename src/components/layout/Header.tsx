@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
 import { SignInButton, SignUpButton, UserButton, useUser } from '@clerk/nextjs';
@@ -27,6 +28,7 @@ export default function Header() {
   const locale = useLocale();
   const loginText = loginLabels[locale] || loginLabels.en;
   const { isSignedIn, isLoaded } = useUser();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header className={styles.header}>
@@ -85,8 +87,28 @@ export default function Header() {
               )}
             </>
           )}
+          <button
+            className={styles.hamburger}
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+          >
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
         </div>
       </div>
+      {menuOpen && (
+        <nav className={styles.mobileNav}>
+          <Link href={`/${locale}`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.home')}</Link>
+          <Link href={`/${locale}/generate`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.generate')}</Link>
+          <Link href={`/${locale}/about`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.about')}</Link>
+          <Link href={`/${locale}/pricing`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.pricing')}</Link>
+        </nav>
+      )}
     </header>
   );
 }

@@ -1,0 +1,75 @@
+"use client";
+
+import { useTranslations, useLocale } from 'next-intl';
+import Link from 'next/link';
+
+export default function NotFound() {
+  const t = useTranslations('common');
+  const locale = useLocale();
+
+  return (
+    <div
+      className="container"
+      style={{
+        minHeight: '60vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '80px 24px',
+      }}
+    >
+      <div
+        className="editorial-layout"
+        style={{
+          position: 'relative',
+          textAlign: 'center',
+          alignItems: 'center',
+          maxWidth: '560px',
+        }}
+      >
+        <span
+          className="ghost-character"
+          aria-hidden="true"
+          style={{ fontSize: '260px', right: '-40px', top: '-60px' }}
+        >
+          無
+        </span>
+        <span className="section-eyebrow" style={{ textAlign: 'center' }}>
+          404 · Lost in Translation
+        </span>
+        <h1 className="editorial-title" style={{ fontSize: '2.75rem', marginTop: '8px' }}>
+          Page Not Found
+        </h1>
+        <p
+          style={{
+            color: 'var(--text-secondary)',
+            fontSize: '1.05rem',
+            lineHeight: 1.7,
+            marginTop: '12px',
+          }}
+        >
+          The page you are looking for has wandered off the brushstroke path. It may
+          have been moved, renamed, or never existed.
+        </p>
+        <div className="stroke-divider" style={{ margin: '32px auto' }} />
+        <Link
+          href={`/${locale}`}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: 'var(--primary-color)',
+            color: '#ffffff',
+            fontWeight: 600,
+            padding: '14px 32px',
+            borderRadius: 'var(--radius-full)',
+            textDecoration: 'none',
+            transition: 'all var(--transition-fast)',
+          }}
+        >
+          {t('nav.home')}
+        </Link>
+      </div>
+    </div>
+  );
+}

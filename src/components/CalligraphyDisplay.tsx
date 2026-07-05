@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 import React, { useState, useEffect, useRef } from 'react';
 
 interface CalligraphyDisplayProps {
@@ -43,18 +44,16 @@ export function CalligraphyDisplay({ name }: CalligraphyDisplayProps) {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: `
-        @import url('https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&display=swap');
-
+      <style dangerouslySetInnerHTML={{
+        __html: `
         .scroll-stage {
           width: 100%;
           padding: 40px 16px;
-          background: #f0ede4;
-          background-image: radial-gradient(circle, #f7f4ec 0%, #e6e0d4 100%);
+          background: #FFFFFF;
           border: 1px solid rgba(139, 69, 19, 0.15);
           border-radius: var(--radius-md);
           display: flex;
-          justifyContent: center;
+          justify-content: center;
           align-items: center;
           position: relative;
           overflow: hidden;
@@ -85,8 +84,8 @@ export function CalligraphyDisplay({ name }: CalligraphyDisplayProps) {
           font-size: 26px;
           letter-spacing: 0.18em;
           color: #3d1b18;
-          opacity: 0.3;
-          filter: blur(1.2px);
+          opacity: 0.16;
+          filter: blur(0.6px);
           height: 100%;
           white-space: nowrap;
         }
@@ -108,9 +107,8 @@ export function CalligraphyDisplay({ name }: CalligraphyDisplayProps) {
           bottom: 6px;
           left: 16px;
           right: 16px;
-          background-color: #faf7f0;
-          background-image: radial-gradient(circle at 50% 50%, #fdfcf9 0%, #f5f0e1 100%);
-          box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.05), 0 8px 16px rgba(0, 0, 0, 0.08);
+          background-color: #FFFFFF;
+          box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.03), 0 8px 16px rgba(0, 0, 0, 0.08);
           overflow: hidden;
           z-index: 5;
           clip-path: inset(0 50% 0 50%); /* 初始裁剪为闭合状态 */
@@ -312,9 +310,9 @@ export function CalligraphyDisplay({ name }: CalligraphyDisplayProps) {
           }
         }
       ` }} />
-      <div 
+      <div
         ref={containerRef}
-        className={`scroll-stage ${isVisible ? 'is-visible' : ''}`} 
+        className={`scroll-stage ${isVisible ? 'is-visible' : ''}`}
         key={name}
       >
         {/* 背景虚化毛笔字暗纹，营造写有书法字的纸张背景韵味 */}
@@ -324,33 +322,38 @@ export function CalligraphyDisplay({ name }: CalligraphyDisplayProps) {
           <div className="bg-text-col">映带左右引以为流觞曲水列坐其次虽无丝竹管弦之盛一觞</div>
           <div className="bg-text-col">一咏亦足以畅叙幽情是日也天朗气清惠风和畅仰观宇宙之</div>
           <div className="bg-text-col">大俯察品类之盛所以游目骋怀足以极视听之娱信可乐也</div>
+          <div className="bg-text-col">夫人之相与俯仰一世或取诸怀抱悟言一室之内或因寄所托</div>
+          <div className="bg-text-col">放浪形骸之外虽趣舍万殊静躁不同当其欣于所遇暂得于己</div>
+          <div className="bg-text-col">快然自足不知老之将至及其所之既倦情随事迁感慨系之</div>
+          <div className="bg-text-col">向之所欣俯仰之间已为陈迹犹不能不以之兴怀况修短随化</div>
+          <div className="bg-text-col">终期于尽古人云死生亦大矣岂不痛哉每揽昔人兴感之由若</div>
         </div>
 
         <div className="scroll-wrapper">
           {/* Left Scroll Rod */}
           <div className="scroll-rod scroll-rod-left" />
-          
+
           {/* Scroll Paper */}
           <div className="scroll-paper">
             {/* Background Pattern */}
             <svg className="scroll-bg-pattern" viewBox="0 0 100 100" fill="currentColor">
               <path d="M 50,20 C 58.3,20 65,26.7 65,35 C 65,41.2 61.2,46.5 55.8,48.7 C 58,50 59.5,52.3 59.5,55 C 59.5,59.1 56.1,62.5 52,62.5 C 51.1,62.5 50.3,62.3 49.5,62 C 48.7,62.3 47.9,62.5 47,62.5 C 42.9,62.5 39.5,59.1 39.5,55 C 39.5,52.3 41,50 43.2,48.7 C 37.8,46.5 34,41.2 34,35 C 34,26.7 40.7,20 50,20 Z" />
             </svg>
-            
+
             {/* Content (Name & Seal) */}
             <div className="scroll-content">
               {/* Calligraphy Name */}
               <div className="scroll-text">
                 {name}
               </div>
-              
+
               {/* Red Seal with "中国" (Zhongguo) Seal Script */}
               <div className="scroll-seal">
                 <svg viewBox="0 0 40 80" width="28" height="56" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                   {/* 中 (Top Character in Seal Script) */}
                   <path d="M20 6v28" />
                   <path d="M12 13c0-4 4-5 8-5s8 1 8 5v12c0 4-4 5-8 5s-8-1-8-5V13z" />
-                  
+
                   {/* 國 (Bottom Character in Seal Script) */}
                   {/* Outer Box */}
                   <path d="M9 44c0-3 3-4 11-4s11 1 11 4v26c0 3-3 4-11 4S9 73 9 70V44z" />
@@ -363,7 +366,7 @@ export function CalligraphyDisplay({ name }: CalligraphyDisplayProps) {
               </div>
             </div>
           </div>
-          
+
           {/* Right Scroll Rod */}
           <div className="scroll-rod scroll-rod-right" />
         </div>

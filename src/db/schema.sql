@@ -32,6 +32,35 @@ CREATE TABLE IF NOT EXISTS names_history (
     created_at INTEGER DEFAULT (strftime('%s', 'now')) -- 生成时间戳
 );
 
+-- 名字持久化表（用于分享链接/SEO/用户回访）
+-- 完整 GeneratedName 对象以 JSON 序列化存储,避免扁平化复杂嵌套结构
+CREATE TABLE IF NOT EXISTS names (
+    name_id TEXT PRIMARY KEY,                  -- 业务主键 (GeneratedName.id, 与前端 sessionStorage key 一致)
+    user_id TEXT,                              -- 生成者 ID (匿名用户为 NULL)
+    english_name TEXT NOT NULL,                -- 用户输入的英文名 (用于 SEO/title)
+    chinese_name TEXT NOT NULL,                -- 生成的中文名 (用于 SEO/title)
+    pinyin TEXT NOT NULL,                      -- 拼音 (用于 SEO/description)
+    data_json TEXT NOT NULL,                   -- 完整 GeneratedName JSON
+    created_at INTEGER DEFAULT (strftime('%s', 'now')) -- 生成时间戳
+);
+
 -- 创建索引以加速用户历史与订单查询
 CREATE INDEX IF NOT EXISTS idx_orders_user ON orders(user_id);
 CREATE INDEX IF NOT EXISTS idx_history_user ON names_history(user_id);
+CREATE INDEX IF NOT EXISTS idx_names_created ON names(created_at);
+
+-- 名字生成限流表（按客户端 IP + 日期维度，用于非会员每日限额）
+CREATE TABLE IF NOT EXISTS generation_limits (
+    ip TEXT NOT NULL,                         -- 客户端 IP 标识
+    date_key TEXT NOT NULL,                   -- 日期键 (YYYY-MM-DD，UTC)
+    count INTEGER DEFAULT 0,                  -- 当日已生成次数
+    PRIMARY KEY (ip, date_key)
+);
+
+-- TTS 接口限流表（按客户端 IP + 分钟维度，防止滥用 Google Translate 端点）
+CREATE TABLE IF NOT EXISTS tts_limits (
+    ip TEXT NOT NULL,                         -- 客户端 IP 标识
+    minute_key TEXT NOT NULL,                 -- 分钟键 (YYYY-MM-DDTHH-MM，UTC)
+    count INTEGER DEFAULT 0,                  -- 当分钟已请求次数
+    PRIMARY KEY (ip, minute_key)
+);

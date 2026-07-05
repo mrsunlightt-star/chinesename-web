@@ -1,5 +1,6 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 import React, { useState, useEffect } from 'react';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { HistoricalFigure as HistoricalFigureType, HISTORICAL_FIGURES } from '../data/historical-figures';
 import historicalStoriesI18n from '../data/historical-stories-i18n.json';
 
@@ -31,6 +32,8 @@ const getFallbackStory = (name: string, achievement: string, locale: string) => 
 
 export function HistoricalFigure({ figure, t, isPremium = false }: HistoricalFigureProps) {
   const locale = useLocale();
+  const tAll = useTranslations();
+  const figTr = tAll.raw('figures') as Record<string, { description: string; achievement: string; dynasty: string }>;
   const figCode = [...figure.name].map(c => c.charCodeAt(0).toString(16)).join('_');
   const targetSrc = `/images/figures/${figCode}.webp`;
   const [hasImage, setHasImage] = useState<boolean>(true);
@@ -45,81 +48,69 @@ export function HistoricalFigure({ figure, t, isPremium = false }: HistoricalFig
   const stories = (historicalStoriesI18n as Record<string, Record<string, string>>)[figure.name];
   const premiumStory = stories?.[locale] || stories?.['en'] || getFallbackStory(
     figure.name,
-    currentFig.achievements?.[locale] || currentFig.achievement || figure.achievement,
+    figTr?.[figure.name]?.achievement || currentFig.achievement || figure.achievement,
     locale
   );
 
   return (
-    <div style={{ 
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '16px',
-      alignItems: 'stretch',
-      width: '100%',
-      marginBottom: '32px',
-      paddingBottom: '24px',
-      borderBottom: '1px dashed var(--border-color)'
-    }}>
+    <div className="editorial-layout" style={{ marginBottom: '40px' }}>
       {/* 人物肖像/代表文物图 - 仅在图片加载成功时显示 */}
       {hasImage && (
-        <div style={{ 
-          width: '100%',
-          maxHeight: '300px',
-          borderRadius: 'var(--radius-md)',
-          overflow: 'hidden',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.06)',
-          border: '1px solid var(--border-color)',
-          background: '#FAF9F6',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center'
-        }}>
-          <img 
-            src={targetSrc} 
-            alt={figure.name} 
-            onError={() => setHasImage(false)}
-            style={{ width: '100%', height: '100%', maxHeight: '300px', objectFit: 'contain' }} 
-          />
+        <div className="editorial-frame" style={{ width: '100%', maxHeight: '350px' }}>
+          <div className="editorial-image-inner">
+            <img
+              src={targetSrc}
+              alt={figure.name}
+              onError={() => setHasImage(false)}
+              style={{ width: '100%', height: '100%', maxHeight: '350px', objectFit: 'contain' }}
+              loading="lazy"
+              decoding="async"
+              width={400}
+              height={300}
+            />
+          </div>
         </div>
       )}
 
       <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
-          <div>
-            <h4 style={{ fontSize: '1.25rem', color: 'var(--primary-color)', marginBottom: '6px', fontWeight: 600, marginTop: 0 }}>
-              {figure.name} <span style={{ color: 'var(--text-primary)', fontSize: '1rem', fontWeight: 'normal' }}>({figure.pinyin})</span>
-            </h4>
-            <div style={{ display: 'flex', gap: '8px', fontSize: '0.85rem' }}>
-              <span style={{ background: 'rgba(211,47,47,0.05)', color: 'var(--primary-color)', padding: '2px 8px', borderRadius: '4px', fontWeight: 500 }}>
-                {t('dynasty') || 'Dynasty'}: {currentFig.dynasties?.[locale] || currentFig.dynasty || figure.dynasty}
-              </span>
-              <span style={{ color: 'var(--text-secondary)' }}>{figure.era}</span>
-            </div>
+        <div style={{ marginBottom: '16px' }}>
+          <h4 className="editorial-title" style={{ fontSize: '1.75rem', marginBottom: '8px' }}>
+            {figure.name} <span style={{ color: 'var(--text-secondary)', fontSize: '1rem', fontFamily: 'var(--font-sans)', fontWeight: 400 }}>({figure.pinyin})</span>
+          </h4>
+          <div className="editorial-meta">
+            <span className="editorial-meta-tag">
+              {t('dynasty') || 'Dynasty'}: {figTr?.[figure.name]?.dynasty || currentFig.dynasty || figure.dynasty}
+            </span>
+            <span style={{ display: 'inline-block', width: '4px', height: '4px', borderRadius: '50%', background: 'var(--border-color)' }}></span>
+            <span>{figure.era}</span>
           </div>
         </div>
         
-        <p style={{ marginBottom: '12px', fontSize: '1.05rem', lineHeight: 1.6, color: 'var(--text-primary)' }}>
-          {currentFig.descriptions?.[locale] || currentFig.description || figure.description}
+        <p style={{ fontSize: '1.05rem', lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: '16px' }}>
+          {figTr?.[figure.name]?.description || currentFig.description || figure.description}
         </p>
         
-        <div style={{ fontSize: '0.95rem', padding: '12px 16px', background: 'var(--glass-bg)', borderRadius: 'var(--radius-sm)', borderLeft: '3px solid var(--primary-color)', lineHeight: 1.5 }}>
-          <strong style={{ color: 'var(--primary-color)' }}>{t('achievement') || 'Achievement'}:</strong> {currentFig.achievements?.[locale] || currentFig.achievement || figure.achievement}
+        <div className="editorial-h-divider"></div>
+
+        <div style={{ fontSize: '0.95rem', lineHeight: 1.6 }}>
+          <span style={{ color: 'var(--secondary-color)', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', fontSize: '0.8rem', marginRight: '8px' }}>
+            {t('achievement') || 'Achievement'}
+          </span>
+          <span style={{ color: 'var(--text-secondary)' }}>
+            {figTr?.[figure.name]?.achievement || currentFig.achievement || figure.achievement}
+          </span>
         </div>
 
         {/* 会员专属历史人物详细事迹介绍 */}
         {isPremium && (
-          <div style={{ 
-            marginTop: '16px', 
-            padding: '16px', 
-            background: 'rgba(211,47,47,0.03)', 
-            borderRadius: 'var(--radius-sm)', 
-            border: '1px solid rgba(211,47,47,0.12)',
-            lineHeight: 1.6
-          }}>
-            <h5 style={{ margin: '0 0 8px 0', fontSize: '1rem', color: 'var(--primary-color)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
-              {t('premiumStoryTitle') || '👑 Premium Historical Story'}
+          <div className="editorial-callout">
+            <h5 className="editorial-callout-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+              </svg>
+              {t('premiumStoryTitle') || 'Premium Historical Story'}
             </h5>
-            <p style={{ margin: 0, fontSize: '0.95rem', color: 'var(--text-primary)', fontStyle: 'italic' }}>
+            <p className="editorial-callout-text" style={{ fontStyle: 'italic' }}>
               {premiumStory}
             </p>
           </div>

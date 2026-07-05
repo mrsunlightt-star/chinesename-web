@@ -18,6 +18,8 @@ database_name = "chinesename_db"
 database_id = "814c23e0-12e1-480e-927e-df9ae40672a4"
 
 [vars]
+# PayPal API 端点（生产环境）
+# 生产环境的 PayPal/Clerk 密钥由 GitHub Secrets 注入，与此处明文 URL 无关
 PAYPAL_API_URL = "https://api-m.paypal.com"
 
 [observability]

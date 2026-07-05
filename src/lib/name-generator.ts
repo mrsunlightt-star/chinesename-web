@@ -12,6 +12,7 @@ export interface NameInput {
   birthDate?: string;
   wuxingPreference?: 'wood' | 'fire' | 'earth' | 'metal' | 'water';
   yinyangPreference?: 'yin' | 'yang' | 'balanced' | 'none';
+  isPremium?: boolean;
 }
 
 export interface GeneratedName {
@@ -112,11 +113,10 @@ export function generateNames(input: NameInput): GeneratedName[] {
       attempts++;
     }
     
-    const pinyin = getFullPinyin(fullName);
+    const pinyin = getFullPinyin(fullName, surname.pinyin);
     
-    // 3. Construct meaning
-    const givenNameMeaning = givenName.map(c => c.meaning).join(' and ');
-    const meaning = `${surname.meaning} (Family) + ${givenNameMeaning} (Given)`;
+    // 3. 构造连贯通顺、富有诗意与贴切寄托的名字总体寓意祝词
+    const meaning = getFormattedMeaning(surname, givenName);
     
     // 4. Find related historical figures (at most 2: one surname match, one given name virtue match)
     const relatedFigures: HistoricalFigure[] = [];
@@ -141,7 +141,8 @@ export function generateNames(input: NameInput): GeneratedName[] {
     const culturalNote = `This name reflects values of ${categoriesMention}. The elements represented are ${givenName.map(c => c.element).join(' and ')}.`;
     
     // 6. Generate a stable URL-safe ID
-    const id = Buffer.from(encodeURIComponent(fullName)).toString('base64').replace(/=/g, '');
+    const suffix = input.isPremium ? '_p' : '_f';
+    const id = Buffer.from(encodeURIComponent(fullName + suffix)).toString('base64').replace(/=/g, '');
     
     results.push({
       id,
@@ -157,4 +158,114 @@ export function generateNames(input: NameInput): GeneratedName[] {
   }
   
   return results;
+}
+
+export function getPoeticPhrase(meaningStr: string): string[] {
+  const phrases: string[] = [];
+  const m = (meaningStr || '').toLowerCase();
+
+  // 精准匹配意境词 (建立字义到东方诗意英文的意境映射词典)
+  if (m.includes('contain') || m.includes('inclusive')) phrases.push('embracing all with grace');
+  if (m.includes('cultured') || m.includes('refined') || m.includes('elegance')) phrases.push('carrying yourself with quiet refinement');
+  if (m.includes('harvest')) phrases.push("cultivating wisdom through life's harvests");
+  if (m.includes('dynasty name') || m.includes('qin')) phrases.push('the breadth and depth of the Qin land');
+  if (m.includes('wisdom') || m.includes('intelligence') || m.includes('wise') || m.includes('astute') || m.includes('wit')) {
+    phrases.push('navigating the world with profound wisdom');
+  }
+  if (m.includes('bright') || m.includes('clear') || m.includes('enlightened') || m.includes('shine') || m.includes('shining')) {
+    phrases.push('shining with a bright and radiant spirit');
+  }
+  if (m.includes('think') || m.includes('contemplate')) phrases.push('contemplating the deep truths of life');
+  if (m.includes('brave') || m.includes('courage') || m.includes('bold') || m.includes('resolute') || m.includes('determined')) {
+    phrases.push('standing firm with brave and unyielding courage');
+  }
+  if (m.includes('beautiful') || m.includes('beauty') || m.includes('pretty') || m.includes('gorgeous')) {
+    phrases.push('radiating inner beauty and grace');
+  }
+  if (m.includes('strong') || m.includes('firm') || m.includes('power') || m.includes('might')) {
+    phrases.push('moving forward with strength and resolve');
+  }
+  if (m.includes('gentle') || m.includes('kind') || m.includes('pure') || m.includes('tranquil')) {
+    phrases.push('treating the world with gentle kindness');
+  }
+  if (m.includes('morning') || m.includes('celestial') || m.includes('sun') || m.includes('dawn')) {
+    phrases.push('bringing the brightness of a new dawn');
+  }
+  if (m.includes('happy') || m.includes('fortune') || m.includes('joy') || m.includes('luck') || m.includes('prosperity')) {
+    phrases.push('filling your path with joy and abundant fortune');
+  }
+  if (m.includes('broad') || m.includes('extensive') || m.includes('vast') || m.includes('learned')) {
+    phrases.push('possessing a broad and open mind');
+  }
+  if (m.includes('soar') || m.includes('fly') || m.includes('high') || m.includes('aloft')) {
+    phrases.push('soaring high to reach your dreams');
+  }
+  if (m.includes('peace') || m.includes('calm') || m.includes('quiet') || m.includes('serene')) {
+    phrases.push('dwelling in deep and serene peace');
+  }
+  if (m.includes('river') || m.includes('water') || m.includes('rain') || m.includes('lake') || m.includes('stream')) {
+    phrases.push('flowing smoothly like gentle waters');
+  }
+  if (m.includes('forest') || m.includes('wood') || m.includes('tree') || m.includes('bamboo')) {
+    phrases.push('standing tall like a strong forest tree');
+  }
+  if (m.includes('gold') || m.includes('metal') || m.includes('noble')) {
+    phrases.push('gleaming with noble and timeless value');
+  }
+  if (m.includes('fire') || m.includes('passion') || m.includes('warmth')) {
+    phrases.push('burning with a bright and warm passion');
+  }
+  if (m.includes('earth') || m.includes('stone') || m.includes('grounded')) {
+    phrases.push('remaining grounded and steadfast like the earth');
+  }
+
+  return phrases;
+}
+
+export function getFormattedMeaning(surname: Surname, givenName: GivenNameChar[]): string {
+  const surnameChar = surname?.character || '';
+  const surnameMeaning = surname?.meaning || '';
+
+  // 1. 匹配姓氏的诗意意境
+  let poeticFam = '';
+  if (surnameChar === '秦') {
+    poeticFam = 'the breadth and depth of the Qin land';
+  } else {
+    const cleanFam = surnameMeaning.split(';')[0].replace(/\(.*?\)/g, '').trim();
+    poeticFam = `the legacy of ${cleanFam || surnameChar}`;
+  }
+
+  // 匹配姓氏的第二个词（如 harvest 匹配为 "cultivating wisdom through life's harvests"）
+  let famWord2 = 'walking your path with noble honor';
+  if (surnameMeaning.toLowerCase().includes('harvest')) {
+    famWord2 = "cultivating wisdom through life's harvests";
+  }
+
+  // 2. 匹配名字字的诗意意境
+  let givenPhrases: string[] = [];
+  givenName.forEach((char) => {
+    const matches = getPoeticPhrase(char.meaning || '');
+    givenPhrases.push(...matches);
+  });
+
+  // 如果匹配出来的短语太少，基于 categories 或 element 兜底产生诗意词
+  if (givenPhrases.length < 2) {
+    givenName.forEach((char) => {
+      const cleanM = (char.meaning || '').split(';')[0].replace(/\(.*?\)/g, '').trim().toLowerCase();
+      if (cleanM && !givenPhrases.includes(`embodying the qualities of ${cleanM}`)) {
+        givenPhrases.push(`embodying the qualities of ${cleanM}`);
+      }
+    });
+  }
+
+  // 确保至少有两个短语以完成句式平衡
+  if (givenPhrases.length < 2) {
+    givenPhrases.push('living with peace and harmony');
+  }
+
+  const givenWord1 = givenPhrases[0];
+  const givenWord2 = givenPhrases[1];
+
+  // 拼装连贯、富有诗意与贴切美好寄托的国风英文祝词
+  return `May you embody ${poeticFam}—${givenWord1}, ${famWord2}, and ${givenWord2}.`;
 }

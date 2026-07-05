@@ -45,8 +45,24 @@ let scriptLoadPromise: Promise<void> | null = null;
 let instancePromise: Promise<PayPalSDKInstance> | null = null;
 
 /**
+ * 根据配置的 client id 判断当前是 sandbox 还是 live 环境
+ * PayPal sandbox client id 较长（通常 80 字符，以 "A" 开头）；
+ * live client id 较短（约 20 字符，以 "A" 开头）。
+ */
+function isSandboxClient(): boolean {
+  const raw = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || '';
+  // 显式标记优先
+  if (process.env.NEXT_PUBLIC_PAYPAL_ENV === 'sandbox') return true;
+  if (process.env.NEXT_PUBLIC_PAYPAL_ENV === 'live') return false;
+  // 兜底：sandbox id 明显更长
+  return raw.length > 40;
+}
+
+/**
  * 加载 PayPal v6 SDK 脚本
- * 使用正式环境 URL：https://www.paypal.com/web-sdk/v6/core
+ * 根据环境自动切换端点：
+ *   - sandbox: https://www.sandbox.paypal.com/web-sdk/v6/core
+ *   - live:    https://www.paypal.com/web-sdk/v6/core
  */
 function loadPayPalScript(): Promise<void> {
   if (scriptLoadPromise) return scriptLoadPromise;
@@ -54,8 +70,10 @@ function loadPayPalScript(): Promise<void> {
 
   scriptLoadPromise = new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    // 正式环境使用 www.paypal.com，sandbox 使用 www.sandbox.paypal.com
-    script.src = 'https://www.paypal.com/web-sdk/v6/core';
+    const host = isSandboxClient()
+      ? 'https://www.sandbox.paypal.com'
+      : 'https://www.paypal.com';
+    script.src = `${host}/web-sdk/v6/core`;
     script.async = true;
     script.onload = () => resolve();
     script.onerror = () => {

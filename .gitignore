@@ -43,6 +43,9 @@ next-env.d.ts
 # wrangler
 /.wrangler/
 
+# OpenNext build output (Cloudflare Workers)
+/.open-next/
+
 # local logs
 clerk_*.log
 *.log
@@ -53,3 +56,8 @@ clerk_*.log
 /plan.md
 /process_surname_images.py
 /update_translations.py
+
+# IDE / tool caches
+/.qoder/
+/.trae/
+/.vscode/

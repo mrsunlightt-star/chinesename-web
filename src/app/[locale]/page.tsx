@@ -12,10 +12,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   // Using Zhi Mang Xing for display text
   return (
     <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&display=swap');
-      `}</style>
-
       {/* JSON-LD 结构化数据 (SoftwareApplication) */}
       <script
         type="application/ld+json"
@@ -33,7 +29,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             },
             "description": t('hero.subtitle'),
             "featureList": "Authentic Chinese name generation, Calligraphy templates, Yin-Yang & Five Elements report, Interactive Stroke Guide, Customizable Seals & Wallpapers."
-          })
+          }).replace(/</g, '\\u003c')
         }}
       />
       
@@ -46,7 +42,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 {t('hero.subtitle')}
               </p>
               <div className={styles.ctaGroup + ' animate-fade-in'} style={{ animationDelay: '0.2s' }}>
-                <Link href={`/${locale}/generate`}>
+                <Link href={`/${locale}/generate?new=true`}>
                   <Button size="lg">{t('hero.cta')}</Button>
                 </Link>
                 <Link href={`/${locale}/about`}>
@@ -56,7 +52,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </div>
             
             <div className={styles.heroVisual + ' animate-fade-in'} style={{ animationDelay: '0.3s' }}>
-              <div className="glass-panel" style={{ padding: '48px', textAlign: 'center', position: 'relative' }}>
+              <div className="glass-panel" style={{ padding: 'clamp(16px, 5vw, 48px)', textAlign: 'center', position: 'relative' }}>
                 <div style={{ position: 'absolute', top: 20, right: 20, opacity: 0.9 }}>
                   <div style={{
                     width: '32px',
@@ -83,13 +79,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     </svg>
                   </div>
                 </div>
-                <div 
-                  className="calligraphy-text" 
-                  style={{ fontSize: '120px', color: 'var(--text-primary)', lineHeight: 1 }}
+                <div
+                  className="calligraphy-text"
+                  style={{ fontSize: 'clamp(64px, 18vw, 120px)', color: 'var(--text-primary)', lineHeight: 1 }}
                 >
                   名字
                 </div>
-                <div style={{ fontSize: '24px', color: 'var(--text-secondary)', marginTop: '16px', letterSpacing: '8px' }}>
+                <div style={{ fontSize: 'clamp(16px, 4vw, 24px)', color: 'var(--text-secondary)', marginTop: '16px', letterSpacing: 'clamp(2px, 1.5vw, 8px)' }}>
                   míng zì
                 </div>
               </div>

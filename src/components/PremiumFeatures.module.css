@@ -1,0 +1,729 @@
+/* PremiumFeatures — Editorial style module
+   Conventions: camelCase classes, composes for variants, global tokens via var(--*).
+   Only the Wu Xing report & Zodiac tabs keep hardcoded light colors (print/PDF-safe). */
+
+/* =========================================
+   Shell & Section headers
+   ========================================= */
+.shell {
+  margin-top: var(--space-10);
+  position: relative;
+}
+
+.tabContent {
+  padding-top: var(--space-8);
+  min-height: 300px;
+}
+
+.sectionTitle {
+  /* 与 More to Discover 板块统一的杂志编辑风 */
+  font-size: 1.4rem;
+  color: var(--primary-color);
+  font-family: var(--font-kaiti);
+  font-weight: 700;
+  margin-bottom: var(--space-4);
+}
+
+.bodyText {
+  font-family: var(--font-sans), sans-serif;
+  /* 1.02rem 与 More to Discover / HistoricalFigure 正文一致 */
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--text-primary);
+  text-align: justify;
+}
+
+/* =========================================
+   Tab navigation — underline style
+   ========================================= */
+.tabBar {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab {
+  padding: var(--space-3) var(--space-4);
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  font-weight: 600;
+  /* 0.875rem → 0.95rem:tab 按钮也是核心导航,需清晰可读 */
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+.tab:hover {
+  color: var(--text-primary);
+}
+
+.tabActive {
+  composes: tab;
+  color: var(--primary-color);
+}
+
+/* Red underline indicator sitting on the tab bar baseline */
+.tabActive::after {
+  content: '';
+  position: absolute;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: -1px;
+  height: 2px;
+  background: var(--primary-color);
+}
+
+/* =========================================
+   Seal tab
+   ========================================= */
+.sealViews {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-10);
+  flex-wrap: wrap;
+  width: 100%;
+  margin-bottom: var(--space-8);
+}
+
+.sealViewCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sealViewLabel {
+  /* 0.85rem → 0.95rem:印章视图标签需清晰指明三种状态 */
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.sealViewBox {
+  width: 160px;
+  height: 160px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sealViewImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.12));
+}
+
+.sealStamp {
+  width: 140px;
+  height: 140px;
+  border: 8px solid var(--primary-color);
+  padding: 3px;
+  background-color: #FAF9F6;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1px;
+  color: var(--primary-color);
+  box-shadow: 0 8px 24px rgba(211, 47, 47, 0.15);
+}
+
+.sealStampCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sealDescGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  /* center → flex-start:与 sealNoticeCallout / bodyText 左对齐一致,
+     避免段落被居中后宽度抖动 */
+  align-items: stretch;
+  max-width: 100%;
+}
+
+/* sealDescGroup 内的多段正文:限制可读宽度并居中容器,
+   段落本身左对齐,与 More to Discover / HistoricalFigure 一致 */
+.sealDescGroup .bodyText {
+  text-align: left;
+}
+
+/* =========================================
+   Wallpaper tab
+   ========================================= */
+.wpCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* Phone mockup keeps its device-like rounded bezel intentionally */
+.phoneMockup {
+  /* 流体宽度:小屏收缩到 200px,大屏不超过 240px,避免小屏溢出 */
+  width: min(240px, 70vw);
+  aspect-ratio: 240 / 420;
+  height: auto;
+  border-radius: 24px;
+  border: 8px solid #333;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 36px 18px;
+  overflow: hidden;
+  transition: background 0.3s;
+  box-sizing: border-box;
+}
+
+.wpSwatches {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.wpSwatch {
+  padding: 12px 20px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.9rem;
+  background-size: cover;
+  background-position: center;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.wpSwatchActive {
+  composes: wpSwatch;
+  border: 2px solid var(--primary-color);
+}
+
+/* =========================================
+   Strokes tab
+   ========================================= */
+.strokeGrid {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.strokeCell {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  padding: var(--space-5);
+  /* 使用 minmax 思路:小屏占满,大屏不超过 180px */
+  width: 100%;
+  max-width: 180px;
+  min-width: 0;
+  flex: 1 1 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.strokeCellFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  border-top: 1px solid var(--border-color);
+  padding-top: var(--space-3);
+}
+
+.strokeCellLabel {
+  /* 0.8rem → 0.95rem:"姓/名"标签是关键索引 */
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  text-align: center;
+}
+
+.strokeCellChar {
+  /* 0.85rem → 0.95rem:汉字字符需清晰 */
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* =========================================
+   Wu Xing Report tab — KEEP HARDCODED LIGHT (print/PDF-safe)
+   月白远山配色:似月光下的宣纸,极浅冷白带蓝灰调,
+   与红色印章形成冷暖对比,与水墨黑字呼应,贴合中国风。
+   ========================================= */
+.reportCard {
+  width: 100%;
+  max-width: 100%;
+  padding: 28px;
+  background: linear-gradient(135deg, #F5F7FA 0%, #E8EDF2 100%);
+  border: 2px solid rgba(211, 47, 47, 0.15);
+  border-radius: var(--radius-md);
+  color: #1A1A1A;
+  box-shadow: 0 8px 24px rgba(30, 50, 80, 0.06);
+}
+
+.reportHead {
+  border-bottom: 2px solid #D32F2F;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.reportHeadTitle {
+  /* 与 .sectionTitle 统一:1.4rem 楷体 */
+  font-size: 1.4rem;
+  margin: 0;
+  color: #D32F2F;
+  font-weight: 700;
+  font-family: var(--font-kaiti);
+}
+
+.reportHeadName {
+  /* 0.9rem → 0.95rem:姓名标签需可读 */
+  font-size: 0.95rem;
+  color: #4A5560;
+  font-weight: 600;
+}
+
+.reportBlock {
+  margin-bottom: 24px;
+}
+
+.reportBlockTitle {
+  /* 1.05rem → 1.15rem:子标题与正文形成更明显层次 */
+  font-size: 1.15rem;
+  margin: 0 0 10px 0;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.yinYangBar {
+  display: flex;
+  /* 26px → 32px:容纳更大字号 */
+  height: 32px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #C5D0DA;
+  margin-bottom: 12px;
+}
+
+.yinYangBarSeg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 0.8rem → 0.9rem:阴阳比例标签清晰可读 */
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* I-Ching callout — red left bar on faint moonlit wash */
+.ichingCallout {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding: 20px;
+  background: rgba(30, 60, 90, 0.04);
+  border-left: 4px solid #D32F2F;
+  border-radius: 6px;
+}
+
+.ichingDiagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #F8FAFC;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(30, 60, 90, 0.12);
+}
+
+.ichingDiagramLabel {
+  /* 0.8rem → 0.95rem:"泰卦"等卦名标签需清晰 */
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #D32F2F;
+  margin-top: 6px;
+}
+
+.ichingBody {
+  flex: 1;
+  min-width: 240px;
+}
+
+.ichingHeading {
+  font-size: 1rem;
+  margin: 0 0 6px 0;
+  font-weight: 700;
+  color: #D32F2F;
+}
+
+.ichingQuote {
+  margin: 0;
+  font-size: 1rem;
+  color: #3A4550;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+/* Wu Xing element chips */
+.elementChips {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.elementChip {
+  flex: 1;
+  min-width: 120px;
+  background: #F8FAFC;
+  border: 1px solid #C5D0DA;
+  border-radius: 6px;
+  /* 12px → 14px:配合更大字号 */
+  padding: 14px;
+  text-align: center;
+}
+
+.elementChipLabel {
+  /* 0.8rem → 0.9rem:"Surname Element" 标签 */
+  font-size: 0.9rem;
+  color: #4A5560;
+  margin-bottom: 4px;
+}
+
+.elementChipChar {
+  /* 1.5rem → 1.7rem:五行汉字主体 */
+  font-size: 1.7rem;
+  font-weight: bold;
+  color: #1A1A1A;
+  margin-bottom: 6px;
+}
+
+.elementChipBadge {
+  /* 0.75rem → 0.85rem:五行属性徽章 */
+  font-size: 0.85rem;
+  padding: 3px 10px;
+  border-radius: 10px;
+  color: white;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Pentagram diagram wrapper */
+.pentagramWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px 0;
+  background: rgba(30, 50, 80, 0.03);
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(30, 50, 80, 0.10);
+}
+
+.pentagramCaption {
+  /* 0.75rem → 0.9rem:图示说明文字需可读 */
+  font-size: 0.9rem;
+  color: #6B7680;
+  margin-top: 12px;
+}
+
+.energyFlow {
+  margin: 0;
+  font-size: 1rem;
+  color: #3A4550;
+  line-height: 1.7;
+}
+
+/* Weekly fortune — dashed ruled rows instead of white cards */
+.weeklyGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  /* 6px → 8px:配合更大字号,避免拥挤 */
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.weeklyCell {
+  /* 8px 4px → 10px 6px:cell 内部更宽松 */
+  padding: 10px 6px;
+  background: #F8FAFC;
+  border: 1px solid #C5D0DA;
+  border-radius: 4px;
+}
+
+.weeklyDay {
+  /* 0.85rem → 0.9rem:周一~周日标签 */
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4A5560;
+  margin-bottom: 4px;
+}
+
+.weeklyStatus {
+  /* 0.8rem → 0.85rem:吉/凶状态 */
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.weeklyStars {
+  /* 0.75rem → 0.85rem:星级评分 */
+  font-size: 0.85rem;
+  color: #FFD700;
+  margin-top: 2px;
+  letter-spacing: -0.5px;
+}
+
+.weeklyGuidance {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #3A4550;
+  line-height: 1.7;
+}
+
+/* Cultural foundations glossary */
+.glossary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  /* 0.92rem → 1rem:与 energyFlow / ichingQuote 正文一致 */
+  font-size: 1rem;
+  color: #4A5560;
+  line-height: 1.7;
+}
+
+.glossaryItem {
+  padding: 10px 14px;
+  background: rgba(30, 50, 80, 0.03);
+  border-radius: 6px;
+}
+
+.glossaryItemInk {
+  composes: glossaryItem;
+  border-left: 3px solid #111;
+}
+
+.glossaryItemRed {
+  composes: glossaryItem;
+  border-left: 3px solid var(--primary-color);
+}
+
+.glossaryItemGold {
+  composes: glossaryItem;
+  border-left: 3px solid var(--secondary-color);
+}
+
+.glossaryTitle {
+  color: #111;
+  /* 0.95rem → 1.05rem:词条标题与 reportBlockTitle 一致 */
+  font-size: 1.05rem;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.reportActions {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+/* =========================================
+   Zodiac tab — KEEP HARDCODED LIGHT (consistent with report)
+   ========================================= */
+.zodiacCard {
+  width: 100%;
+  max-width: 100%;
+  padding: 28px;
+  background: #FAF9F6;
+  border: 2px solid rgba(211, 47, 47, 0.12);
+  border-radius: var(--radius-md);
+  color: #333;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+}
+
+.zodiacTitle {
+  /* 与 .sectionTitle 统一:1.4rem 楷体红色 */
+  font-size: 1.4rem;
+  margin: 0 0 16px 0;
+  color: #D32F2F;
+  font-weight: 700;
+  font-family: var(--font-kaiti);
+  text-align: center;
+}
+
+.zodiacDesc {
+  /* 与 .bodyText 视觉重量一致 */
+  font-size: 1rem;
+  color: #555;
+  text-align: center;
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+
+.zodiacDateRow {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.zodiacDateField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.zodiacDateLabel {
+  /* 0.8rem → 0.9rem:Year/Month/Day 标签 */
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.zodiacSelect {
+  padding: 10px 14px;
+  /* select 字号也补齐到 1rem,防 iOS 缩放 */
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  background: white;
+  outline: none;
+  font-family: inherit;
+  min-height: 44px;
+}
+
+.zodiacCalcRow {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.zodiacResult {
+  border-top: 2px dashed rgba(211, 47, 47, 0.2);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.zodiacResultHead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.zodiacGlyph {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #D32F2F;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.zodiacResultName {
+  /* 1.2rem → 1.3rem:生肖结果名是关键信息 */
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #111;
+}
+
+.zodiacResultElement {
+  /* 0.9rem → 0.95rem:五行属性副信息 */
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.zodiacProfile {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.02);
+  padding: 16px;
+  border-radius: 6px;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.zodiacCompatNote {
+  width: 100%;
+  background: rgba(211, 47, 47, 0.03);
+  border-left: 4px solid #D32F2F;
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #555;
+}
+
+.sealNoticeCallout {
+  width: 100%;
+  background: linear-gradient(90deg, rgba(211, 47, 47, 0.045) 0%, rgba(211, 47, 47, 0.005) 100%);
+  /* 3px → 4px:与 .zodiacCompatNote / .ichingCallout 左边竖线粗细统一 */
+  border-left: 4px solid #D32F2F;
+  /* 14px 18px → 16px 20px:与其他 callout padding 一致,呼吸感更好 */
+  padding: 16px 20px;
+  /* 0 6px 6px 0 → 6px:圆角统一为 6px,与 ichingCallout 一致 */
+  border-radius: 6px;
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-4);
+  box-sizing: border-box;
+}
+
+/* Callout 内的正文不强制两端对齐,单段文字左对齐更自然,
+   与 ichingQuote / zodiacCompatNote 一致 */
+.sealNoticeCallout .bodyText {
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .tabBar {
+    gap: 0;
+  }
+
+  .sealViews {
+    gap: var(--space-6);
+  }
+
+  .weeklyGrid {
+    /* 移动端用 7 列保持一周语义,避免 4+3 错位;
+       cell 内容已用响应式字号适配 */
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+  }
+
+  .zodiacDateRow {
+    flex-direction: column;
+  }
+
+  /* 太极八卦图在手机端换行后单独占一行时居中显示,
+     文本块因 flex:1 占满第二行仍保持左对齐 */
+  .ichingCallout {
+    justify-content: center;
+  }
+}

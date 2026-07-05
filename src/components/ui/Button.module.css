@@ -12,6 +12,11 @@
   overflow: hidden;
 }
 
+.button:focus-visible {
+  outline: 2px solid var(--primary-color, #D32F2F);
+  outline-offset: 2px;
+}
+
 .button:disabled {
   opacity: 0.6;
   cursor: not-allowed;

@@ -115,6 +115,8 @@
     "culturalBackground": "Kultureller Hintergrund",
     "historicalFigures": "Berühmte Persönlichkeiten mit Ähnlichen Namen",
     "fiveElements": "Fünf Elemente (Wu Xing)",
+    "notFoundOrExpired": "Dieser Namenslink ist nicht mehr verfügbar oder abgelaufen.",
+    "regenerate": "Neuen Namen generieren",
     "elements": {
       "wood": "Holz",
       "fire": "Feuer",
@@ -140,12 +142,12 @@
     "dynasty": "Dynastie",
     "achievement": "Bemerkenswerte Leistung",
     "premium": {
-      "sealDesc1": "Dies ist Ihr einzigartiges persönliches Siegel. Die Kernfunktion eines Siegels besteht darin, durch Stempeln Identität zu authentifizieren, Dokumente zu autorisieren, Fälschungen zu verhindern und als künstlerisches Eigentumszeichen zu dienen.",
+      "sealDesc1": "Bitte beachten Sie: Dies ist eine hochauflösende digitale Designdatei, kein physisches Produkt. Das Siegeldesign kann als transparente SVG-Vektordatei exportiert werden – ideal für digitale Signaturen, Wasserzeichen oder zur Herstellung eines echten Siegels beim Händler vor Ort.",
       "sealDesc2": "Im alten China war das prestigeträchtigste und wertvollste Siegel das Jadesiegel des Kaisers (Yùxǐ), das höchste Symbol der kaiserlichen Macht. Es entstand in der Qin-Dynastie. Nach der Einigung Chinas befahl Qin Shi Huang Handwerkern, das erste kaiserliche Siegel aus dem berühmten 'He Shi Bi' zu schnitzen. Darauf waren acht von Premierminister Li Si geschriebene Siegelschriftzeichen graviert: 'Vom Himmel mandatiert, möge (der Kaiser) ein langes und wohlhabendes Leben führen.' Danach betrachteten die Kaiser aller Dynastien den Besitz des Jadesiegels als Symbol für das legitime göttliche Recht. Der Kampf um das 'Erbstück-Siegel des Reiches' wurde bei Dynastiewechseln zu einem zentralen Ereignis.",
       "sealDesc3": "Jadesiegel wurden typischerweise aus Edelsteinen wie Hetian-Jade geschnitzt, obwohl einige auch aus Gold, Achat oder anderen Edelsteinen hergestellt wurden. Ihre Form wies normalerweise einen Drachen- oder Tigerdrachen-Knauf auf. Von der Qin- bis zur Qing-Dynastie verwendeten die Kaiser verschiedene offizielle Siegel, aber nur bestimmte, die die 'höchste Autorität des Sohnes des Himmels' repräsentierten, durften 'Xi' (玺) genannt werden, während der Rest meistens 'Bao' (宝) genannt wurde. Mit dem Fall der Qing-Dynastie und dem Ende des kaiserlichen Systems endete auch die historische Mission des Jadesiegels als Symbol kaiserlicher Macht. Die erhaltenen kostbaren Jadesiegel sind zu wichtigen historischen Artefakten geworden, die heute im Palastmuseum und anderen großen Museen untergebracht sind. Dies ist eines der Siegel des letzten Kaisers der letzten regierenden Dynastie Chinas, das heute im Palastmuseum in China aufbewahrt wird.",
       "sealStamped": "Gestempelter Abdruck",
-      "sealUpright": "Aufrechtes Jadesiegel",
-      "sealBottom": "Siegelunterseite",
+      "sealUpright": "Kaisersiegel",
+      "sealBottom": "Kaisersiegel (Unterseite)",
       "downloadSeal": "Transparentes Siegel herunterladen (SVG)",
       "sealTitle": "Ihr personalisierter Namensstempel",
       "wallpaperTitle": "Kalligrafie-Hintergrundbild in hoher Auflösung",
@@ -167,7 +169,7 @@
       "charPrefix": "Zeichen",
       "wuxingChartCaption": "* Die rote Linie zeigt die einzigartige Energieverbindung in Ihrem Namen",
       "energyFlowLabel": "Energiefluss:",
-      "weeklyFortuneTitle": "🔮 Wöchentliche Horoskop-Vorhersage:",
+      "weeklyFortuneTitle": "☯️ Wöchentliche Horoskop-Vorhersage:",
       "weeklyGuidanceLabel": "Wöchentliche Empfehlungen:",
       "weeklyGuidanceDesc": "Diese Woche weisen Ihre Namenselemente auf einen besonders harmonischen Übergang am Montag und Donnerstag hin. Konzentrieren Sie sich an diesen Spitzentagen auf die Umsetzung kreativer Pläne. Halten Sie sich am Wochenende emotional geerdet, um die dynamischen Flüsse auszugleichen.",
       "weeklyStatusPeak": "Spitze",
@@ -300,7 +302,7 @@
       "tabSeal": "🏷️ Persönliches Siegel",
       "tabWallpaper": "📱 Hintergrundbilder",
       "tabStrokes": "✍️ Schreibanleitung",
-      "tabReport": "📊 Wu Xing Bericht",
+      "tabReport": "☯️ Wu Xing Bericht",
       "tabZodiac": "🐉 Sternzeichen-Match",
       "wallpaperDate": "Freitag, 5. Juni",
       "downloadReportPdf": "Vollständigen Bericht herunterladen (PDF)"
@@ -328,9 +330,9 @@
       "cta": "Kostenlos starten"
     },
     "premium": {
-      "name": "Premium Monatlich",
+      "name": "30-Tage-Pass",
       "price": "$4.99",
-      "period": "pro Monat",
+      "period": "30 Tage",
       "features": [
         "Unbegrenzte Namensgenerierungen — keine täglichen Limits",
         "Erweiterte Optionen: Geburtsdatum, Tierkreiszeichen und Namenspräferenzen für die Fünf Elemente/Yin-Yang",
@@ -340,7 +342,7 @@
         "Zugang zu über 100 Nachnamengeschichten",
         "Laden Sie den ausführlichen Yin-Yang- und Fünf-Elemente-Bericht als hochauflösendes PDF herunter"
       ],
-      "cta": "Monatlich abonnieren",
+      "cta": "30-Tage-Pass holen",
       "badge": "Bestens für Power-User"
     },
     "faq": {
@@ -351,8 +353,8 @@
           "answer": "Wir akzeptieren PayPal für alle Transaktionen und bieten sichere, sofortige und bequeme Zahlungen weltweit. Sie können mit Ihrem PayPal-Guthaben oder verknüpften Karten bezahlen."
         },
         {
-          "question": "Was ist der Unterschied zwischen dem 24-Stunden-Tagespass und dem monatlichen Premium?",
-          "answer": "Der 24-Stunden-Tagespass ist eine einmalige Zahlung, die alle Premium-Funktionen für 24 Stunden freischaltet (keine wiederkehrenden Gebühren). Das monatliche Premium ist ein Abonnement, das Ihnen dauerhaften, unbegrenzten Zugriff und unbegrenzte, wasserzeichenfreie Downloads bietet sowie neue Premium-Funktionen freischaltet, sobald diese verfügbar sind."
+          "question": "Was ist der Unterschied zwischen dem 24-Stunden-Tagespass und dem 30-Tage-Pass?",
+          "answer": "Beides sind einmalige, nicht wiederkehrende Zahlungen, die genau dieselben Premium-Funktionen freischalten. Der einzige Unterschied ist die Dauer: Der 24-Stunden-Tagespass gewährt 24 Stunden Zugang (ideal für schnelle Namensgenerierung und Downloads), während der 30-Tage-Pass 30 Tage Zugang gewährt — für Nutzer, die mehr Zeit möchten, um die Kulturanalyse zu erkunden, das Schreiben der Striche zu üben und mehrere Namenskombinationen auszuprobieren."
         },
         {
           "question": "Wie schnell werden die Premium-Funktionen nach der Zahlung freigeschaltet?",
@@ -360,7 +362,7 @@
         },
         {
           "question": "Wird mir nach Ablauf meines Tarifs automatisch etwas berechnet?",
-          "answer": "Absolut nicht. Alle unsere Tarife (einschließlich des monatlichen Premium-Tarifs und des 24-Stunden-Tagespasses) sind strikt einmalige Zahlungen. Wir unterstützen keine automatischen Verlängerungen oder wiederkehrenden Gebühren, und Ihnen wird niemals automatisch etwas berechnet. Wenn Ihr Zugangszeitraum endet, wird Ihr Konto einfach auf den kostenlosen Tarif zurückgestuft."
+          "answer": "Absolut nicht. Sowohl der 24-Stunden-Tagespass als auch der 30-Tage-Pass sind strikt einmalige, nicht wiederkehrende Zahlungen. Wir unterstützen keine automatischen Verlängerungen oder wiederkehrenden Gebühren, und Ihnen wird niemals automatisch etwas berechnet. Wenn Ihr Zugangszeitraum endet, wird Ihr Konto einfach auf den kostenlosen Tarif zurückgestuft. Um fortzufahren, kaufen Sie einfach einen neuen Pass."
         }
       ]
     },
@@ -386,61 +388,1588 @@
       "oneTimePayment": "* Einmalige Zahlung, kein Abonnement",
       "successMessage": "Zahlung erfolgreich! Premium-Funktionen werden freigeschaltet und Sie werden weitergeleitet...",
       "errorMessage": "Fehler: ",
-      "wuxingTitle": "☯️ I-Ging & Fünf-Elemente-Analyse",
+      "wuxingTitle": "I-Ging & Fünf-Elemente-Analyse",
       "wuxingDesc1": "Schalten Sie einen personalisierten Tiefenbericht frei, der die Yin-Yang-Balance und die Energie-Interaktionen Ihrer Namenszeichen analysiert.",
       "wuxingDesc2": "Unser System berechnet Ihr einzigartiges Energieverhältnis basierend auf Strichzahl und Ton, ordnet Ihren Namen einem der alten I-Ging-Hexagramme zu und prognostiziert ein wöchentliches Horoskop.",
       "wuxingTrigram": "Trigramm",
-      "sealTitle": "🎨 Personalisierter Namensstempel",
-      "sealDesc1": "Bringen Sie Ihren chinesischen Namen mit einem maßgeschneiderten digitalen Namensstempel in die physische Realität.",
-      "sealDesc2": "Sie schalten drei Ansichten Ihres Siegels frei: gestempelter Tinte-Effekt in Rot (Zhi Mang Xing Stil), ein fotorealistisches Jade-Siegel-Mockup und eine Unteransicht. Exportierbar als transparente SVG-Vektordatei.",
+      "sealTitle": "Personalisierter Namensstempel",
+      "sealDesc1": "Erhalten Sie ein hochwertiges digitales Siegeldesign für Ihren chinesischen Namen, ideal für Wasserzeichen oder persönliches Branding.",
+      "sealDesc2": "Bitte beachten Sie: Dies ist ein digitales Design-Asset, kein physisches Produkt. Sie erhalten drei Darstellungen: einen hochauflösenden roten Stempeltinte-Effekt (im Zhi-Mang-Xing-Kalligrafiestil), eine 3D-Mockup-Vorschau eines kaiserlichen Jadesiegels und eine Ansicht der Siegelunterseite. Das Design kann als transparente SVG-Vektordatei exportiert werden – ideal für digitale Signaturen, Wasserzeichen oder zur physischen Herstellung des Siegels.",
       "sealStamped": "Gestempelt",
-      "sealUpright": "Aufrecht",
-      "sealBottom": "Siegelunterseite",
-      "wallpaperTitle": "🖼️ Hochauflösende Kalligrafie-Hintergrundbilder",
+      "sealUpright": "Kaisersiegel",
+      "sealBottom": "Kaisersiegel (Unterseite)",
+      "wallpaperTitle": "Hochauflösende Kalligrafie-Hintergrundbilder",
       "wallpaperDesc1": "Drücken Sie Ihre kulturelle Identität in der digitalen Welt mit maßgeschneiderten Hintergrundbildern aus.",
       "wallpaperDesc2": "Erhalten Sie Zugriff auf hochauflösende Handy-Hintergründe mit eleganter vertikaler Kalligrafie. Verfügbar in fünf künstlerischen Themen, kombiniert mit Ihrer Textfarbe und dem Stempellogo.",
-      "strokeTitle": "✍️ Anleitung zur Strichreihenfolge",
+      "strokeTitle": "Anleitung zur Strichreihenfolge",
       "strokeDesc1": "Lernen Sie, Ihren chinesischen Namen in der richtigen Pinselreihenfolge zu schreiben.",
       "strokeDesc2": "Lernen Sie die Struktur jedes Zeichens durch glatte Vektoranimationen statt statischer Grafiken. Abspielen, pausieren und wiederholen, um den perfekten Pinselstrich zu erlernen.",
       "play": "Abspielen",
       "pause": "Pause",
-      "customNamingTitle": "⚙️ Premium-Optionen zur Namensanpassung",
+      "customNamingTitle": "Premium-Optionen zur Namensanpassung",
       "customNamingDesc1": "Schalten Sie erweiterte Steuerelemente frei, um einen perfekt abgestimmten chinesischen Namen zu entwerfen.",
       "customNamingDesc2": "Premium-Mitglieder können ihren chinesischen Namen anpassen, indem sie ihr genaues Geburtsdatum für die Tierkreiszeichen-Kompatibilität angeben, das bevorzugte Yin-Yang-Verhältnis anpassen und ein bestimmtes Element der Fünf Elemente (Metall, Holz, Wasser, Feuer, Erde) auswählen."
     }
   },
   "about": {
-    "title": "Die Kunst Chinesischer Namen",
-    "subtitle": "Eine der ältesten Namenstraditionen der Welt verstehen",
+    "title": "Die Kunst chinesischer Namen",
+    "subtitle": "Eine der ältesten Namensgebungstraditionen der Welt verstehen",
     "sections": {
       "tradition": {
-        "title": "Eine 5.000 Jahre Alte Tradition",
-        "content": "Chinesische Namen tragen eine tiefe kulturelle Bedeutung. Anders als westliche Namen hat jedes chinesische Schriftzeichen eine bestimmte Bedeutung, und die Kombination der Zeichen in einem Namen erzählt eine Geschichte über die Hoffnungen und Wünsche, die Eltern für ihre Kinder haben."
+        "metaTag": "Namensgebungstradition · The Naming Tradition",
+        "chapter": "Kapitel Eins · Weg des Erbes",
+        "title": "Eine 5.000-jährige Tradition",
+        "italic": "Wo jeder Name mit einem Segen beginnt, der vor dreitausend Jahren geflüstert wurde.",
+        "content": "Ein chinesischer Name ist niemals nur ein Etikett. Er ist ein sorgfältig komponiertes Geschenk, das in seinen wenigen Zeichen eine ganze Welt an Bedeutung in sich trägt, die über Jahrtausende hinweg verfeinert wurde.\n\nDie Tradition beginnt mit der Reihenfolge selbst: Der Familienname steht immer an erster Stelle. Diese kleine Regel spiegelt einen grundlegenden Glauben wider: Wir werden in eine Familie hineingeboren, bevor wir als Individuen dastehen. Die frühesten Familiennamen gehen auf alte matriarchale Clans zurück, wobei Zeichen wie Jiang (姜) und Yao (姚) immer noch das Radikal für „Frau“ (女) als leise Erinnerung an diese ferne Vergangenheit tragen. Im Laufe der Jahrhunderte, als sich die Gesellschaft weiterentwickelte, begannen Nachnamen, die Abstammung durch Lehen, offizielle Titel und die Heimat der Vorfahren nachzuzeichnen, wodurch ein riesiges Netz gemeinsamer Ursprünge in der gesamten Bevölkerung gewebt wurde.\n\nRufnamen sind der Ort, an dem sich die Kunst wahrhaft entfaltet. Jedes Zeichen wird mit Bedacht ausgewählt – für seinen Klang, seine Form und die Geschichte, die es erzählt. Eltern können aus den Tugenden des konfuzianischen Denkens, den Bildern der klassischen Poesie oder den elementaren Kräften der Natur schöpfen. Ein Name wie Song (松, Kiefer) ist nicht einfach ein Baum; er ist ein Wunsch nach Widerstandskraft angesichts von Entbehrungen. Ein Name wie Hai (海, Meer) ist ein Segen für ein Herz, das weit genug ist, um die Welt zu umarmen.\n\nHinter der Poesie verbirgt sich eine tiefere philosophische Struktur. Die chinesische Namensgebung orientiert sich oft an den alten Prinzipien von Yin-Yang und den Fünf Elementen (Wu Xing). Ein Name wird nicht nur so gestaltet, dass er schön klingt, sondern um das Individuum in Harmonie mit den Rhythmen des Kosmos zu bringen. Das Gleichgewicht zwischen hell und dunkel, sanft und stark, wird durch die Striche der Zeichen selbst gesucht. Die elementaren Kräfte von Holz, Feuer, Erde, Metall und Wasser werden durch Radikale und Töne eingewoben, wodurch ein Name entsteht, der im Wesentlichen ein kleines Universum im Gleichgewicht darstellt.\n\nIn den folgenden Kapiteln führen wir Sie durch jede Ebene dieser Tradition: von der Struktur eines chinesischen Namens über die antiken Ursprünge der Familiennamen bis hin zu den kosmischen Prinzipien, die die Namensgebungskunst auch heute noch leiten. Indem Sie diese Grundlagen verstehen, werden Sie einen chinesischen Namen als das sehen, was er wirklich ist – nicht nur eine Art, gerufen zu werden, sondern ein Segen, der ganz am Anfang eines Lebens geflüstert wird."
       },
       "structure": {
+        "metaTag": "Namensstruktur · The Naming Structure",
+        "chapter": "Kapitel Zwei · Namensstruktur",
         "title": "Namensstruktur",
-        "content": "Ein chinesischer Name besteht typischerweise aus einem Familiennamen (姓, xìng), gefolgt von einem Vornamen (名, míng). Der Familienname steht an erster Stelle und spiegelt die Bedeutung der Familie in der chinesischen Kultur wider. Vornamen bestehen in der Regel aus ein oder zwei Schriftzeichen, die jeweils sorgfältig nach Bedeutung und Klang ausgewählt werden."
-      },
-      "fiveElements": {
-        "title": "Die Fünf Elemente",
-        "content": "Die traditionelle chinesische Namensgebung berücksichtigt oft die Fünf Elemente (五行, wǔ xíng): Holz, Feuer, Erde, Metall und Wasser. Jedes Element ist mit bestimmten Eigenschaften und Schriftzeichen verbunden und schafft ein harmonisches Gleichgewicht im Namen."
-      },
-      "calligraphy": {
-        "title": "Kalligrafie & Namen",
-        "content": "Chinesische Kalligrafie verwandelt Namen in Kunst. Jeder Strich trägt Absicht und Bedeutung und macht einen geschriebenen chinesischen Namen nicht nur zu einem Etikett, sondern zu einem Stück kulturellen Ausdrucks."
+        "italic": "Die Familie vor dem Selbst – die Reihenfolge eines Namens erzählt die erste Geschichte.",
+        "content": "Die Familie vor dem Selbst\n\nIn der westlichen Tradition steht das Individuum an erster Stelle: John Smith. Im Chinesischen ist es genau umgekehrt: Smith John. Diese Umkehrung ist nicht willkürlich. Sie kodiert eine kulturelle Wahrheit, die die chinesische Gesellschaft seit Jahrtausenden leitet – wir werden in eine Familie hineingeboren, in eine Abstammung, in eine Geschichte, die bereits im Gange ist, bevor wir jemals als Individuen vortreten.\n\nDer Familienname: Ein gemeinsames Erbe\n\nDer Familienname (姓, xìng) is der Anker. Er verbindet Sie mit einer ununterbrochenen Kette von Vorfahren, die Jahrtausende zurückreicht. Im Gegensatz zu Nachnamen in vielen Kulturen, die erfunden oder leicht geändert werden können, wird ein chinesischer Familienname mit einem tiefen Gefühl der Kontinuität und Ehrfurcht behandelt. Er wird selten geändert, denn seinen Nachnamen zu ändern bedeutet, sich von seinen Wurzeln abzuschneiden. Heute teilen sich die hundert häufigsten Nachnamen über 85 % der Bevölkerung – was bedeutet, dass zwei Menschen, wenn sie feststellen, dass sie denselben Nachnamen haben, eine Verbindung erkennen, die älter sein kann als die geschriebene Geschichte.\n\nDer Rufname: Ein persönlicher Segen\n\nWenn der Familienname zurückblickt, blickt der Rufname (名, míng) nach vorne. Dies ist der Raum, in dem Eltern ihre Liebe, ihre Hoffnungen und ihre Philosophie ausschütten. Ein Rufname besteht in der Regel aus ein oder zwei Zeichen – niemals mehr –, weil in der chinesischen Ästhetik Zurückhaltung mehr Macht besitzt als Fülle. Jedes Zeichen ist eine Welt für sich: ein Wort, ein Bild, ein Klang und eine Bedeutung, die alle in ein einziges Quadrat gefaltet sind. Wenn zwei Zeichen kombiniert werden, stehen sie nicht einfach nebeneinander; sie unterhalten sich. Sie schaffen eine neue Bedeutung, die größer ist als die Summe ihrer Teile – ein Miniaturgedicht, ein komprimierter Wunsch.\n\nDie ungesprochene Grammatik\n\nInnerhalb vieler Familien regelt eine verborgene Struktur den Rufnamen: das Generationszeichen (辈字, bèi zì). Dies ist ein einzelnes Zeichen, das sich alle Cousins derselben Generation teilen, wie ein geheimes Passwort, das sofort verrät, wohin man im riesigen Stammbaum gehört. Ein Name handelt also nicht nur davon, wer man ist – er handelt davon, wo man in dem langen Zug der eigenen Abstammung steht, zwischen Vorfahren, die vor einem kamen, und Nachkommen, die noch geboren werden.",
+        "subheadings": {
+          "familyBeforeSelf": "Die Familie vor dem Selbst",
+          "sharedInheritance": "Der Familienname: Ein gemeinsames Erbe",
+          "personalBlessing": "Der Rufname: Ein persönlicher Segen",
+          "unspokenGrammar": "Die ungesprochene Grammatik"
+        },
+        "familyName": "Familienname (姓)",
+        "familyNameDesc": "Von den Vorfahren geerbt",
+        "givenName": "Rufname (名)",
+        "givenNameDesc": "Sorgfältig nach Bedeutung ausgewählt"
       },
       "surnameOrigin": {
-        "title": "Ursprung der Nachnamen",
-        "content": "Chinesische Nachnamen (Xing und Shi) entstanden vor über 5.000 Jahren während der matriarchalischen und patriarchalischen Stammeszeit. In der Antike stand 'Xing' (姓) für die mütterliche Abstammung und die Herkunft des Clans (daher das Radikal 'Frau' (女) im Schriftzeichen), während 'Shi' (氏) Zweige, Titel, Lehen oder Berufe bezeichnete, die über die väterliche Linie vererbt wurden. Während der Qin- und Han-Dynastien verschmolzen diese beiden Konzepte zum modernen System der Familiennamen."
+        "metaTag": "Herkunft der Nachnamen · Surname Origin",
+        "chapter": "Kapitel Drei · Herkunft der Nachnamen",
+        "title": "Herkunft der Nachnamen",
+        "italic": "Von matriarchalen Clans bis hin zu kaiserlichen Lehen – die Wurzeln der Zugehörigkeit nachzeichnen.",
+        "content": "Die Wurzeln der Zugehörigkeit\n\nLange bevor China Kaiser, Städte oder eine geschriebene Geschichte hatte, hatte es Clans. Und in diesen alten Clans beginnt die Geschichte der chinesischen Nachnamen – nicht mit den Vätern, sondern mit den Müttern.\n\nDie Mütter der Erinnerung\n\nDie ältesten chinesischen Familiennamen tragen ein Radikal, das selbst Nicht-Leser des Chinesischen leicht erkennen können: 女 (nǚ), was „Frau“ bedeutet. Nachnamen wie Jiang (姜), Yao (姚) und Ji (姬) – Namen, die später Königen und Dynastien gehören sollten – tragen alle dieses Zeichen. Es ist ein in die Schriftsprache eingebettetes Fossil, eine leise Aufzeichnung einer Zeit, in der die Abstammung mütterlicherseits verfolgt wurde. In diesen matriarchalen Gemeinschaften verstanden sich die Menschen als Kinder einer Stammmutter, und ihr Name erklärte diese Zugehörigkeit der Welt. Das Zeichen für „Nachname“ selbst – 姓 (xìng) – setzt sich aus den Radikalen für „Frau“ (女) und „Geburt“ (生) zusammen. Ein Nachname bedeutet an seiner Wurzel „von einer Frau geboren“.\n\nDer Aufstieg der väterlichen Linie\n\nAls die Gesellschaft komplexer wurde – mit Landwirtschaft, Besiedlung und der Anhäufung von Eigentum –, verlagerte sich die Verfolgung der Abstammung allmählich auf die väterliche Linie. Ein neues Konzept entstand neben dem alten xìng: das shì (氏). Während xìng die gemeinsame Blutlinie eines mütterlichen Clans darstellte, markierte shì einen Zweig innerhalb dieses Clans, der oft ein bestimmtes Lehen, einen offiziellen Titel oder einen erblichen Beruf bezeichnete. Ein Adliger konnte sowohl ein xìng als auch ein shì tragen – das eine verankerte ihn in seinen alten mütterlichen Ursprüngen, das andere erklärte seinen Rang, sein Land oder sein Handwerk. Sima (司马) zum Beispiel begann nicht als Name, sondern als Titel: der „Marschall“, der die Armee befehligte. Über Generationen hinweg wurde „Marschall“ zu einem Familiennamen, der mit Stolz von Nachkommen getragen wurde, die zwar keine Truppen mehr führten, aber immer noch die Last dieser Ehre ihrer Vorfahren trugen.\n\nDie große Verschmelzung\n\nÜber tausend Jahre lang liefen diese beiden Systeme – xìng und shì – nebeneinander her, ein doppeltes Erbe von Mutter und Vater, Blut und Land. Dann, während der Qin- und Han-Dynastien, vor über zwei Jahrtausenden, begann sich der Unterschied aufzulösen. Die beiden Begriffe verschmolzen zu einem einzigen concept, das wir heute einfach als „Familienname“ übersetzen. Aber was an Komplexität verloren ging, wurde an Universalität gewonnen: Nachnamen breiteten sich über den Adel hinaus auf jede Familie im Reich aus. Ein Bauer, ein Händler, ein Gelehrter – alle trugen nun einen Nachnamen, der sie mit einer gemeinsamen Herkunftsgeschichte verband.\n\nEine in Namen geschriebene Karte\n\nWenn Sie sich heute eine Liste chinesischer Nachnamen ansehen, sehen Sie eine Karte einer alten Welt. Chen (陈) erinnert an ein verlorenes Königreich in den zentralen Ebenen. Lin (林) beschwört weite Wälder herauf, in denen sich einst Vorfahren niederließen. Ma (马) flüstert von einem Vorfahren, der Pferde für ein Adelshaus pflegte. Jeder Nachname ist ein komprimiertes Stück Geographie, ein in Klang versteinerter Beruf, eine Erinnerung, die Imperien und Jahrhunderte überlebt hat, um immer noch lebendig auf der Zunge eines lebenden Menschen anzukommen.",
+        "subheadings": {
+          "rootsOfBelonging": "Die Wurzeln der Zugehörigkeit",
+          "mothersOfMemory": "Die Mütter der Erinnerung",
+          "riseOfFather": "Der Aufstieg der väterlichen Linie",
+          "greatMerging": "Die große Verschmelzung",
+          "mapInNames": "Eine in Namen geschriebene Karte"
+        },
+        "xingTitle": "姓 (Xing) · Mütterlicher Ursprung",
+        "xingDesc": "Repräsentierte die Blutlinie des mütterlichen Clans. Alte Familiennamen wie 姬 (Ji), 姜 (Jiang) und 姚 (Yao) tragen alle das Radikal 女 (Frau), was ihren matriarchalen Ursprung widerspiegelt.",
+        "shiTitle": "氏 (Shi) · Väterliche Zweige",
+        "shiDesc": "Repräsentierte soziale Klasse, Lehen, offizielle Titel oder Berufe. Sie verschmolzen während der Qin-Han-Ära mit „Xing“ zu modernen Familiennamen."
       },
       "yinyangOrigin": {
+        "metaTag": "Yin-Yang-Ursprung · Yin-Yang Origin",
+        "chapter": "Kapitel Vier · Yin-Yang und Fünf Elemente",
         "title": "Ursprung von Yin-Yang & Fünf Elementen",
-        "content": "Yin-Yang repräsentiert die dualen, komplementären Kräfte des Universums (hell und dunkel, aktiv und passiv), die aus den antiken Beobachtungen von Tag-, Nacht- und Jahreszeitenzyklen im I Ging (Buch der Änderungen) hervorgegangen sind. Die Fünf Elemente (Wu Xing: Holz, Feuer, Erde, Metall, Wasser) stammen aus der Beobachtung der grundlegenden Materialien und natürlichen Transformationen des Kosmos."
+        "italic": "Licht und Dunkelheit, Bewegung und Stille – der kosmische Tanz, der ein Leben formt.",
+        "content": "Der Tanz der kosmischen Kräfte\n\nJeder chinesische Name ist ein Universum im Miniaturformat. Und wie das Universum selbst wird ein Name vom ältesten Gesetz der chinesischen Philosophie regiert: dem Zusammenspiel von Yin und Yang.\n\nWas ist Yin-Yang?\n\nBevor es zu einem Symbol auf T-Shirts und Meditations-Apps wurde, war Yin-Yang eine Art, die Welt zu sehen. Beobachter im alten China blickten in die Natur und sahen keine isolierten Objekte, sondern Beziehungen. Der Tag weicht der Nacht. Der Sommer weicht dem Winter. Das Einatmen kann ohne das Ausatmen nicht existieren. Dies sind keine gegnerischen Kräfte im Krieg – sie sind Partner in einem einzigen, unaufhörlichen Rhythmus. Yin (阴) ist das Rezeptive, das Sanfte, das Leise, das Dunkle, das Mondbeschienene. Yang (阳) ist das Aktive, das Starke, das Helle, das Sonnenbeschienene, das Expressive. Keines ist besser. Keines kann alleine existieren. Ein Berg hat seine sonnenbeschienene Seite und seine schattige Seite, und er ist nur ganz, weil er beides hat.\n\nWarum Yin-Yang in einem Namen wichtig ist\n\nEin chinesischer Name wird nicht nur wegen der Bedeutung gestaltet. Er wird für das Gleichgewicht gestaltet. Die Striche der chinesischen Zeichen – jede Linie, jede Kurve – tragen einen numerischen Wert, und diese Zahlen werden entweder als Yin (gerade Striche) oder Yang (ungerade Striche) klassifiziert. Ein Name, der ausschließlich aus Yang-Zeichen besteht, könnte sich zu scharf, zu aggressiv, zu sehr der Sonne ausgesetzt anfühlen. Ein Name, der nur aus Yin-Strichen besteht, könnte sich zu zurückgezogen, zu sehr im Schatten verborgen anfühlen. Die Kunst der Namensgebung liegt in der Verschmelzung von beidem – ein Yang-lastiger Familienname, der durch ein Yin-Zeichen im Rufnamen ausgeglichen wird, oder ein fließender Wechsel von ungeraden und geraden Strichen, der einen Rhythmus erzeugt, der so natürlich ist wie das Atmen.\n\nDas Gleichgewicht als Segen\n\nDies ist kein Aberglaube. Es ist eine Philosophie der Harmonie. Einem Kind einen Namen zu geben, in dem Yin und Yang miteinander tanzen, bedeutet, ihm ein Leben zu wünschen, in dem Stärke und Sanftheit, Handeln und Nachdenken, Licht und Schatten gleichermaßen ihren Platz haben. Der Name wird zu einem leisen Lehrer, der seine Lektion flüstert, wann immer er gesprochen wird: Du musst nicht nur eine Sache sein. Du kannst ganz sein.",
+        "subheadings": {
+          "danceOfForces": "Der Tanz der kosmischen Kräfte",
+          "whyYinYangMatters": "Warum Yin-Yang in einem Namen wichtig ist",
+          "balanceAsBlessing": "Das Gleichgewicht als Segen"
+        },
+        "universeTitle": "Komplementäres Universum · Yin-Yang-Kosmos",
+        "universeDesc": "Yin (dunkel, passiv, weich) und Yang (hell, aktiv, stark) stehen nicht im Konflikt, sondern erzeugen einander. Dieser kosmische Fluss ist die Grundlage der traditionellen chinesischen Philosophie und ist direkt in die Namensstrukturen eingebettet."
+      },
+      "fiveElements": {
+        "metaTag": "Fünf Elemente · Five Elements",
+        "chapter": "Kapitel Fünf · Das Wesen der Fünf Elemente",
+        "title": "Die Fünf Elemente",
+        "italic": "Holz, Feuer, Erde, Metall, Wasser – die fünf Kräfte, die durch jeden Namen fließen.",
+        "content": "Die Fünf Elemente in Ihrem Namen\n\nWenn Yin und Yang der Herzschlag des Kosmos sind, dann sind die Fünf Elemente – Wu Xing (五行) – sein Atem. Sie stehen nicht einfach starr nebeneinander. Sie bewegen sich. Sie nähren. Sie formen einander in einem ewigen Zyklus von Schöpfung und Transformation.\n\nDie Fünf Elemente verstehen\n\nStellen Sie sich einen Wald vor. Holz (木, mù) ist der Baum, der aus dem Boden emporragt – Wachstum, Vitalität, das Streben nach oben zum Licht. Verbrennen Sie dieses Holz, und Sie haben Feuer (火, huǒ) – Leidenschaft, Wärme, das Lodern der Transformation. Das Feuer brennt zu Asche nieder und bereichert die Erde darunter – Erde (土, tǔ), die Ernährerin, der stabile Boden, der alle Dinge trägt. Tief in der Erde bildet sich Metall (金, jīn) – Klarheit, precision, die Adern, die Struktur und Schärfe durch die Welt tragen. Und Metall sammelt, wenn es erhitzt wird, Tau auf seiner Oberfläche – Wasser (水, shuǐ), das Element der Weisheit, der Fluidität und der stillen Tiefen.\n\nDies ist der „Hervorbringungszyklus“: Holz nährt Feuer, Feuer erschafft Erde, Erde bringt Metall hervor, Metall trägt Wasser, Wasser nährt Holz. Jedes Element bringt ein anderes hervor, wie eine Mutter ein Kind. Es gibt auch einen „Überwindungszyklus“ – Holz teilt Erde, Erde absorbiert Wasser, Wasser löscht Feuer, Feuer schmilzt Metall, Metall schneidet Holz – aber dies ist kein Zyklus der Zerstörung; es ist ein Zyklus der Mäßigung, der das gesamte System in einem gesunden Gleichgewicht hält.\n\nDie im Namen verborgenen Elemente\n\nWie finden diese fünf Kräfte also ihren Weg in einen chinesischen Namen? Die Antwort liegt in den Zeichen selbst.\n\nJedes chinesische Zeichen kann mit einem der Fünf Elemente verknüpft werden. Manchmal ist es offensichtlich – ein Zeichen wie 林 (lín, Wald) trägt Holz in seiner Form, wobei das Radikal Holz 木 nebeneinander wiederholt wird. Ein Zeichen wie 海 (hǎi, Meer) trägt das Wasser-Radikal 氵 auf der linken Seite. Zeichen mit dem Radikal Feuer (火) oder 灬 (die „vier Feuerpunkte“ unten) brennen mit der Energie der Flamme. Das Erde-Radikal 土 verleiht einem Zeichen Stabilität. Das Metall-Radikal 钅 (eine vereinfachte Form von 金) verleiht Zeichen eine scharfe, präzise Qualität.\n\nIn anderen Fällen ist die Verbindung subtiler – ein Zeichen wird aufgrund seiner Bedeutung, seiner phonetischen Komponente oder seines Platzes in den alten Wörterbüchern des chinesischen Denkens mit einem Element assoziiert. Ein Name, der unter Berücksichtigung der Fünf Elemente ausgewählt wird, ist nicht nur ein Etikett; es ist ein kleiner, präziser Akt ökologischen Designs.\n\nWarum das Gleichgewicht wichtig ist\n\nIm traditionellen chinesischen Denken wird jeder Mensch mit einer einzigartigen elementaren Konstitution geboren – einem kosmischen Fingerabdruck, der durch sein Geburtsdiagramm oder Bazi (八字) enthüllt wird. Einige sind von Natur aus reich an Holz-Energie, aber es mangelt ihnen an Wasser. Andere tragen starkes Feuer in sich, benötigen aber Erde, um ihre Flammen zu erden. Wenn Eltern die Fünf Elemente konsultieren, um einen Namen zu wählen, folgen sie nicht einfach dem Aberglauben. Sie suchen nach einer Art elementarer Medizin – ein einzelnes Zeichen, das feinfühlig in einen Namen platziert wird, um das Fehlende zu nähren und das Übermäßige zu mildern.\n\nEin Kind mit zu viel Feuer könnte einen Namen mit Wasser erhalten, wodurch die Glut zu einem stetigen, wärmenden Glanz abgekühlt wird. Ein Kind, das Wachstum benötigt, könnte ein Zeichen erhalten, das reich an Holz ist, wie ein stilles Gebet, dass es im Leben hoch und tief verwurzelt heranwachsen möge. Dies ist die Kunst in ihrer intimsten Form: ein Name als Geschenk des Gleichgewichts, ein Wunsch, der im Namen einer neugeborenen Seele in den Kosmos geflüstert wird.\n\nDie Fünf Elemente und die Fünf Tugenden\n\nDie alten Chinesen haben die Fünf Elemente auch in das moralische Gefüge eines Lebens eingewoben. Jedes Element korrespondiert mit einer konfuzianischen Tugend: Holz mit Wohlwollen (仁, rén), der Güte, die wie ein schützender Baum wächst; Feuer mit Anstand (礼, lǐ), der Wärme der richtigen Beziehung; Erde mit Treue (信, xìn), der Beständigkeit festen Bodens; Metall mit Rechtschaffenheit (义, yì), der scharfen Klarheit moralischer Überzeugung; und Wasser mit Weisheit (智, zhì), der tiefen, reflektierenden Stille eines ruhigen Sees. Ein Element für einen Namen zu wählen, bedeutete also nicht nur, die Energien des Körpers auszugebleichen – es bedeutete, den Samen des Charakters zu säen, eine Hoffnung auf die Art von Mensch, die das Kind werden könnte.\n\nEin Kreis, keine Liste\n\nEs gibt eine wunderschöne Wahrheit im Herzen der Fünf Elemente: Nichts steht alleine. Holz wächst nicht ohne Wasser. Feuer brennt nicht ohne Holz. Erde wird nicht ohne Feuer genährt. Metall bildet sich nicht ohne Erde. Wasser wird nicht ohne Metall getragen. Ein Name, der mit dieser Weisheit gebaut wurde, ist eine Erinnerung daran, dass auch das Kind zu einem Geflecht von Beziehungen gehört – genährt von der Familie, wiederum andere nährend, ewig fließend durch die Zyklen einer lebendigen Welt.",
+        "subheadings": {
+          "elementsInName": "Die Fünf Elemente in Ihrem Namen",
+          "understandingElements": "Die Fünf Elemente verstehen",
+          "elementsHidden": "Die im Namen verborgenen Elemente",
+          "whyBalanceMatters": "Warum das Gleichgewicht wichtig ist",
+          "elementsAndVirtues": "Die Fünf Elemente und die Fünf Tugenden",
+          "circleNotList": "Ein Kreis, keine Liste"
+        }
+      },
+      "calligraphy": {
+        "title": "Calligraphy & Names",
+        "content": "Chinese calligraphy transforms names into art. Each stroke carries intention and meaning, making a written Chinese name not just a label, but a piece of cultural expression."
       },
       "namingAssociation": {
-        "title": "Verbindung mit Namen",
-        "content": "In der chinesischen Namenskultur soll ein Name die persönliche Energie eines Individuums harmonisieren. Die Yin-Yang-Balance wird durch die Strichzahl der Schriftzeichen erreicht (ungerade Strichzahlen sind Yang, gerade sind Yin). Die Fünf Elemente werden durch Schriftzeichen-Radikale (wie 木 für Holz, 水 für Wasser) und phonetische Töne integriert, die den fünf antiken Musiknoten (Gong, Shang, Jue, Zhi, Yu) entsprechen. Dadurch gleicht ein Name Defizite im Geburtshoroskop (Bazi) aus."
+        "metaTag": "Namensgebungsmethoden · Naming Methods",
+        "chapter": "Kapitel Sechs · Die Methoden der Namensgebung",
+        "title": "Die Kunst der Namensgebung",
+        "italic": "Wo Poesie auf Philosophie trifft – die Kunst, einen Namen in kosmischer Harmonie zu gestalten.",
+        "content": "Die Kunst, einen Namen zu gestalten\n\nMittlerweile haben Sie die verschiedenen Ebenen eines chinesischen Namens durchquert: die antiken Ursprünge der Familiennamen, die Struktur, bei der die Familie an erster Stelle steht, den Tanz von Yin und Yang und den nährenden Zyklus der Fünf Elemente. In diesem letzten Kapitel führen wir alles zusammen, um zu zeigen, wie ein Name tatsächlich entsteht – nicht in der Theorie, sondern in der Praxis.\n\nDie drei Harmonien\n\nEin meisterhaft gestalteter chinesischer Name erreicht drei Harmonien. Die erste ist die Harmonie des Klangs. Chinesisch ist eine Tonsprache, und ein gut gewählter Name fließt wie eine musikalische Phrase – steigt und fällt, öffnet und schließt sich mit einem Rhythmus, der dem Ohr schmeichelt. Ein Name sollte sich auf der Zunge gut anfühlen und in der Luft resonieren, so als ob er immer dazu bestimmt gewesen wäre, laut ausgesprochen zu werden.\n\nDie zweite ist die Harmonie der Form. Chinesische Zeichen sind keine abstrakten Buchstaben; sie sind visuelle Kompositionen aus Strichen und Radikalen. Ein ausgewogener Name steht anmutig auf der Seite, seine Zeichen sind weder zu dicht noch zu spärlich, ihre Strukturen ergänzen sich, anstatt miteinander zu konkurrieren. Die Kalligraphie verwandelt diese visuelle Harmonie in Kunst – ein Name, der von einer geschickten Hand auf Papier gebrushed wird, wird zu einem Gemälde für sich.\n\nDie dritte und tiefste ist die Harmonie der Bedeutung. Hier unterhalten sich die Zeichen. Ein Name wie Haining (海宁) paart „Meer“ mit „Frieden“ – die Weite des Ozeans und die Stille ruhigen Wassers, ein Wunsch nach einem Leben, das sowohl expansiv als auch heiter ist. Ein Name wie Zhiyuan (知远) verbindet „wissen“ mit „weit“ – eine leise Hoffnung, dass die Weisheit des Kindes große Entfernungen erreichen wird. Die besten Namen schreien ihre Bedeutung nicht heraus; sie flüstern sie und laden zu einer lebenslangen Entdeckung ein.\n\nDie Kunst der Auswahl\n\nWie wählen Eltern also tatsächlich aus? Einige schöpfen aus dem riesigen Schatz der klassischen Poesie – dem Buch der Lieder, den Gesängen von Chu, den Versen der Tang- und Song-Dynastien – finden eine Zeile, die ihr Gefühl einfängt, und pflücken zwei Zeichen daraus wie reife Früchte von einem Zweig. Andere konsultieren die Fünf Elemente und arbeiten mit einem Namensexperten zusammen, um festzustellen, welche elementaren Energien gestärkt werden müssen, und wählen Zeichen aus, deren Radikale und Strichzahlen die kosmischen Energien des Kindes ins Gleichgewicht bringen. Wieder andere lassen sich von der Familientradition leiten und ehren das Generationszeichen, das Geschwister und Cousins über die Zweige eines Stammbaums hinweg verbindet.\n\nIn der modernen Ära sind zu den alten Überlegungen neue hinzugekommen. Eltern suchen Namen, die unverwechselbar sind – nicht so alltäglich, dass ein Kind sie mit einem Dutzend Klassenkameraden teilt, und doch nicht so obskur, dass sie zu einer Last werden. Eltern achten auf Namen, die auf Mandarin und in den lokalen Dialekten ihrer Heimatregion schön klingen. Sie wählen Zeichen, die sich leicht auf einer Tastatur tippen und anmutig mit einem Stift schreiben lassen. Die Tradition ist alt, aber sie ist auch lebendig, entwickelt sich weiter, atmet noch.\n\nEin Name ist ein Geschenk\n\nEin chinesischer Name ist mehr als nur eine Art, gerufen zu werden. Er ist ein Segen, der einem Kind ganz am Anfang seines Lebens auf die Schultern gelegt wird, eine Kompassnadel, die in eine erhoffte Zukunft zeigt. Er ist eine Brücke, die das Kind mit den Vorfahren verbindet, die vor ihm kamen, und mit den Nachkommen, die folgen werden. Er ist ein winziges Kunstwerk, komponiert aus den Rohstoffen von Sprache, Philosophie und Liebe.\n\nWenn Sie einen chinesischen Namen wählen – für sich selbst, für ein Kind oder für eine Figur in einer Geschichte –, treten Sie in eine Tradition ein, die seit Jahrtausenden praktiziert wird. Sie wählen nicht einfach Wörter aus. Sie flüstern eine Hoffnung in das Universum und vertrauen darauf, dass die richtige Kombination aus Klang, Form und Bedeutung im Laufe eines Lebens irgendwie dazu beiträgt, dass diese Hoffnung wahr wird.",
+        "subheadings": {
+          "artOfCrafting": "Die Kunst, einen Namen zu gestalten",
+          "threeHarmonies": "Die drei Harmonien",
+          "artOfSelection": "Die Kunst der Auswahl",
+          "nameIsGift": "Ein Name ist ein Geschenk"
+        },
+        "strokeTitle": "Strichzahl und Yin-Yang · Stroke Count",
+        "strokeDesc": "Ungerade Strichzahlen repräsentieren Yang-Energie, gerade Strichzahlen stehen für Yin-Energie. Das Strichgleichgewicht beeinflusst den gesamten Energielauf.",
+        "radicalTitle": "Radikale der Fünf Elemente · Radicals",
+        "radicalDesc": "Zeichen mit Radikalen wie 木 (Holz), 火 (Feuer), 土 (Erde), 金 (Metall) oder 氵 (Wasser) leiten diese elementaren Kräfte direkt.",
+        "toneTitle": "Töne und die Fünf Musiknoten · Tones",
+        "toneDesc": "Die 声调 (Töne) entsprechen den fünf alten Musiktonleitern (Gong, Shang, Jue, Zhi, Yu) und harmonieren schwingungsmäßig mit den Fünf Elementen."
       }
+    }
+  },
+  "surnames": {
+    "王": {
+      "meaning": "König, Monarch",
+      "origin": "Der Nachname Wang bedeutet wörtlich „König“ oder „Monarch“. Er stammt von Nachkommen königlicher Familien der Zhou-Dynastie ab, die den Titel ihrer Vorfahren als Nachnamen annahmen. Historisch gesehen wird es mit dem großen Kalligraphen Wang Xizhi in Verbindung gebracht, dessen „Lanting Xu“ als Höhepunkt der chinesischen Laufschrift gefeiert wird. Dieser Nachname ist kulturell mit dem **Mao Gong Ding (毛公鼎)** verbunden, einem bronzenen Dreibeinschiff der Zhou-Dynastie, das dafür bekannt ist, die längste Bronzeinschrift der Welt zu tragen, die königliches Mandat und frühe chinesische Regierungsführung symbolisiert."
+    },
+    "李": {
+      "meaning": "Pflaumenbaum",
+      "origin": "Der Nachname Li ist legendär und geht auf Li Er (Laozi) zurück, den Begründer des Daoismus und Autor des Tao Te Ching. Während der goldenen Tang-Dynastie, die von Kaiser Li Shimin gegründet wurde, wurde es zum königlichen Nachnamen. Ursprünglich leitete sich der Name vom Gerichtstitel „Li“ (理) ab, was „Richter“ bedeutet, bevor er den homophonen Pflaumenbaumcharakter annahm. Kulturell wird dieser Nachname durch die **glasierten Sancai-Pferde (唐三彩馬)** der Tang-Dynastie symbolisiert, die die Vitalität, militärische Stärke und den offenen kosmopolitischen Charakter des Tang-Reiches widerspiegeln."
+    },
+    "张": {
+      "meaning": "Dehnen, öffnen (eine Verbeugung)",
+      "origin": "Die Figur Zhang stellt eine Hand dar, die einen Bogen spannt. Es stammt von Hui, einem Enkel des legendären Gelben Kaisers, der Pfeil und Bogen erfunden hat. Als Belohnung wurde ihm der Nachname Zhang verliehen. Zu den bemerkenswerten historischen Persönlichkeiten zählen Zhang Qian, der Diplomat, der die Seidenstraße eröffnete, und Zhang Heng, der Universalgelehrte, der das erste Seismoskop der Welt erfand. Sein kulturelles Artefakt ist das **Gansu Bronze Running Horse (馬踏飛燕)**, das die Geschwindigkeit, das Können des Bogenschießens und den Pioniergeist antiker Entdecker repräsentiert."
+    },
+    "刘": {
+      "meaning": "Zum Töten, Streitaxt",
+      "origin": "Der Nachname Liu steht für die kaiserliche Führung und ist die herrschende Familie der von Liu Bang gegründeten Han-Dynastie. Die Han-Dynastie legte die kulturellen und philosophischen Grundlagen Chinas. Historisch gesehen repräsentiert es militärische Macht und administrative Weisheit. Es ist eng mit dem **mit Golddraht genähten Jade-Leichentuch (金縷玉衣)** verbunden, einem außergewöhnlichen kaiserlichen Grabgewand aus der Han-Dynastie, das aus Tausenden von Jadestücken besteht und Unsterblichkeit und höchste Handwerkskunst der Han-Aristokratie symbolisiert."
+    },
+    "陈": {
+      "meaning": "Zum Ausstellen, uralt",
+      "origin": "Der Familienname Chen stammt aus dem antiken Bundesstaat Chen während der Zhou-Dynastie. Seine Nachkommen wanderten schließlich nach Süden aus und machten Chen zu einem der bekanntesten Nachnamen in Südchina und Übersee. Eine legendäre Figur ist Xuanzang (geb. Chen Yi), der buddhistische Mönch der Tang-Dynastie, dessen historische Reise nach Indien den klassischen Roman „Reise in den Westen“ inspirierte. Ihr repräsentatives Artefakt ist die **Longquan Celadon Vase (龍泉窯青瓷)**, die südliche Eleganz und jadeartige Glasurperfektion repräsentiert."
+    },
+    "杨": {
+      "meaning": "Pappelbaum",
+      "origin": "Yang stammt aus dem alten Herzogtum Yang während der Zhou-Dynastie und wurde zum kaiserlichen Nachnamen der Sui-Dynastie, die China wieder vereinte und den Canal Grande baute. Es ist auch berühmt für die „Generäle der Yang-Familie“, eine Linie von Militärkommandanten, die für ihre extreme Loyalität und Verteidigung der Song-Dynastie bekannt sind. Kulturell wird es mit den **Steinreliefs und Ziegeln des Großen Kanals** in Verbindung gebracht, die das technische Wunderwerk der Sui-Dynastie und den widerstandsfähigen Geist des Yang-Clans repräsentieren."
+    },
+    "赵": {
+      "meaning": "Schnell gehen, sich beeilen",
+      "origin": "Der Vorfahre von Zhao war Zaofu, ein legendärer Wagenlenker von König Mu von Zhou, dem für seine Tapferkeit die Stadt Zhao verliehen wurde. Zhao wurde zum königlichen Familiennamen der Song-Dynastie. Im klassischen Buch „Hundert Familiennamen“ (百家姓) wird es aufgrund der kaiserlichen Schirmherrschaft von Song an erster Stelle aufgeführt. Die Song-Dynastie war eine Ära höchster künstlerischer Raffinesse, repräsentiert durch **Song Ru Ware Porcelain (汝窯青瓷)**, eine seltene, himmelblaue Glasur von minimalistischer Schönheit, die den intellektuellen Geist und den imperialen Geschmack der Zhao-Dynastie repräsentiert."
+    },
+    "黄": {
+      "meaning": "Gelb, Gold",
+      "origin": "Huang ist eng mit dem Gelben Fluss und dem legendären Gelben Kaiser (Huangdi), dem mythologischen Vorfahren des chinesischen Volkes, verbunden. Es entstand im alten Bundesstaat Huang während der Zhou-Dynastie. Gelb steht in der chinesischen Kultur für Erde, Gold und kaiserliche Autorität. Sein repräsentatives Artefakt ist das **neolithische bemalte Keramikbecken mit menschlicher Maske und Fischmuster (人面魚紋彩陶盆)** aus der Yangshao-Kultur, das die frühen Flussbewohnerwurzeln des Huang-Clans darstellt."
+    },
+    "周": {
+      "meaning": "Zyklus, komplett, Zhou-Dynastie",
+      "origin": "Dieser Nachname ehrt direkt die Zhou-Dynastie, die am längsten bestehende Dynastie in der chinesischen Geschichte und die Wiege des Konfuzianismus, Daoismus und klassischer Ritualsysteme. Historisch gesehen mit Zhou Gong (Herzog von Zhou) verbunden, der die Rituale und das Musiksystem etablierte. Sein kulturelles Artefakt ist das **He Zun (何尊)**, ein rituelles Bronzegefäß aus der Zhou-Dynastie, das die früheste bekannte schriftliche Erwähnung des Begriffs „Zhongguo“ (Reich der Mitte/China) enthält und den kulturellen Kern des Namens Zhou symbolisiert."
+    },
+    "吴": {
+      "meaning": "Alter Bundesstaat Wu",
+      "origin": "Der Familienname Wu stammt aus dem alten Bundesstaat Wu im Jangtse-Delta. Es repräsentiert die reiche Wasserkultur im Südosten Chinas. Zu den bemerkenswerten Persönlichkeiten gehört Sun Wu (besser bekannt als Sun Tzu), der General, der im Bundesstaat Wu „Die Kunst des Krieges“ schrieb. Der Nachname wird kulturell durch das **Schwert von Goujian (越王勾踐劍)** repräsentiert, ein legendäres Bronzeschwert aus der Wu-Yue-Region, das auch nach 2.500 Jahren noch unglaublich scharf und makellos ist und ein Beweis für fortschrittliche antike Metallurgie ist."
+    },
+    "徐": {
+      "meaning": "Langsam, sanft, gelassen",
+      "origin": "Der Familienname Xu stammt aus dem alten Staat Xu, der von Boyi gegründet wurde, einem Minister, der während der Xia-Dynastie zur Kontrolle der Großen Flut beitrug. Der Charakter steht für Gelassenheit und ein ruhiges Auftreten. Eine berühmte historische Figur ist Xu Fu, der Hofzauberer, der von Kaiser Qin Shi Huang geschickt wurde, um das Elixier der Unsterblichkeit zu finden, und der schließlich nach Japan segelte. Sein kulturelles Artefakt sind die **Bronze-Ding-Gefäße des Staates Xu**, die mit zarten geometrischen Mustern und Schlangenmustern verziert sind und die einzigartige Kultur der Huai-Flussregion repräsentieren."
+    },
+    "孙": {
+      "meaning": "Enkel, Nachkomme",
+      "origin": "Sun stammt aus der königlichen Familie der Qi- und Wei-Staaten im Frühling und Herbst und steht für Kontinuität und Vermächtnis der Abstammung. Zu den bemerkenswerten Persönlichkeiten zählen der große Militärstratege Sun Tzu und Sun Yat-sen, der Gründervater des modernen China. Sein kulturelles Artefakt sind die **Linyi Yinqueshan-Bambusstreifen aus Sun Tzus Kriegskunst (銀雀山漢簡)**, eine Entdeckung, die die Authentizität alter Militärtexte und die zeitlose strategische Weisheit des Namens Sonne bestätigte."
+    },
+    "胡": {
+      "meaning": "Rücksichtslos, wild; Wamme",
+      "origin": "Der Familienname Hu geht auf Herzog Hu von Chen zurück, einen Nachkommen des legendären Kaisers Shun, der während der Zhou-Dynastie den Staat Chen gründete. Er war für seinen moralischen Charakter bekannt. Der Charakter wird historisch auch mit nördlichen Nomadenkulturen in Verbindung gebracht. Der Nachname ist kulturell mit dem **Chen Hou Yin Ci Yan (陳侯因[次]甗)** verbunden, einem antiken Dampfschiff aus Bronze, das meisterhafte Handwerkskunst zeigt und die Abstammungslinie der Nachkommen des Herzogs Hu darstellt."
+    },
+    "朱": {
+      "meaning": "Zinnoberrot, leuchtendes Rot",
+      "origin": "Der Nachname Zhu bedeutet Zinnoberrot oder leuchtendes Rot und war der königliche Familienname der von Zhu Yuanzhang gegründeten Ming-Dynastie. Rot steht in der chinesischen Kultur für Glück, Energie und kaiserliches Feuer. Auch der neokonfuzianische Philosoph Zhu Xi machte diesen Nachnamen weltweit populär. Sein kulturelles Artefakt ist das unterglasurblaue und kupferrote Porzellan der Ming-Dynastie (青花釉裏紅)**, das kobaltblaue und zinnoberrote Glasuren in einem einzigen Ofenbrand kombiniert und das künstlerische Prestige der Ming-Dynastie repräsentiert."
+    },
+    "高": {
+      "meaning": "Groß, hoch, erhaben",
+      "origin": "Gao stammt aus der Aristokratie des Qi-Staates und stammt vom legendären Jiang Ziya ab. Es bedeutet groß, erhaben oder erhaben und steht für Ehrgeiz und edle Ideale. Es war der königliche Nachname der Nördlichen Qi-Dynastie. Kulturell wird es durch **Wachttürme aus glasiertem Ton der Han-Dynastie (綠釉陶望樓)** repräsentiert, die in Gräbern begraben wurden, um die hohen Aussichtspunkte, die Verteidigung und die architektonische Höhe der Ära darzustellen und die erhabene Bedeutung des Namens widerzuspiegeln."
+    },
+    "林": {
+      "meaning": "Wald, Hain",
+      "origin": "Der Nachname Lin stammt von Jian, dem Sohn des loyalen Prinzen Bi Gan aus der Shang-Dynastie, der in einen Wald floh, um der Unterdrückung zu entgehen. König Wu von Zhou verlieh ihm später den Nachnamen Lin (Wald), um an seine Herkunft aus dem Wald zu erinnern. Es steht für Natur, Integrität und Erneuerung. Sehr häufig an den Küsten von Fujian und Taiwan. Sein kulturelles Artefakt sind die **kaiserlichen Jadewaldschnitzereien der Qing-Dynastie (碧玉山水林木擺件)**, die üppige Bäume, Berge und Gelehrte zeigen und die friedliche Integrität des Namens Lin symbolisieren."
+    },
+    "何": {
+      "meaning": "Was, was (abgeändert von Han)",
+      "origin": "Der Nachname He hat einen faszinierenden Ursprung. Der königliche Nachname Han (韓) wurde während der Qin-Dynastie abgeändert, um Clanmitgliedern zu helfen, politischer Verfolgung zu entgehen, und übernahm das homophone „He“, was „Was“ bedeutet. Es steht für Anpassungsfähigkeit, Überleben und Intellekt. Kulturell ist es mit dem **Gold- und Silberschatzschatz der Hejiacun Tang-Dynastie (何家村唐代遺寶)** verbunden, einer legendären Sammlung von Gold-, Silber- und Jadegefäßen, die in Xi'an entdeckt wurden und höchste Eleganz und internationalen Luxus repräsentieren."
+    },
+    "郭": {
+      "meaning": "Außenmauer einer Stadt",
+      "origin": "Guo bezieht sich auf die äußere Stadtmauer, die Befestigung, Verteidigung und zivilisatorische Sicherheit symbolisiert. Es entstand aus Lehen, die in der Zhou-Dynastie in der Nähe von Stadtbefestigungen gewährt wurden. Zu den bemerkenswerten Persönlichkeiten gehört Guo Ziyi, der General der Tang-Dynastie, der das Reich während der An-Lushan-Rebellion rettete. Seine kulturelle Repräsentation sind die **Ziegel der antiken Stadtmauer von Xi'an (西安城牆磚)**, die monumentale Militärarchitektur, Schutz und die Beständigkeit chinesischer Kulturgemeinschaften repräsentieren."
+    },
+    "马": {
+      "meaning": "Pferd",
+      "origin": "Der Nachname Ma stammt von Zhao She, einem berühmten General des Staates Zhao während der Zeit der Streitenden Reiche, dem der Titel „Ma Fu Jun“ (Herr des Pferdehelfers) verliehen wurde. Seine Nachkommen nahmen Ma als Nachnamen an. Es ist auch ein sehr verbreiteter Nachname bei der Hui-Muslim-Minderheit in China. Sein kulturelles Artefakt sind die **Pferdeskulpturen der Qin-Terrakotta-Armee (秦兵馬俑俑馬)**, die die imperiale Einheit, Stärke, Loyalität und die wichtige Rolle der Pferde im antiken Handel und Transportwesen darstellen."
+    },
+    "罗": {
+      "meaning": "Seidengaze, Netz",
+      "origin": "Abgeleitet aus dem antiken Staat Luo während der Zhou-Dynastie, dessen Vorfahren für die Herstellung feiner Netze und leichter Seidenstoffe berühmt waren. Es steht für Weben, Handwerkskunst und Verbindung. Kulturell wird es durch das **Mawangdui Plain Gaze Gown (直裾素紗襌衣)** repräsentiert, ein ultraleichtes, halbtransparentes Seidenkleidungsstück aus der Han-Dynastie mit einem Gewicht von nur 49 Gramm, das den absoluten Höhepunkt der alten chinesischen Seidenweberei darstellt."
+    },
+    "梁": {
+      "meaning": "Brücke, Balken, Stütze",
+      "origin": "Der Nachname Liang stammt aus dem alten Bundesstaat Liang während der Frühlings- und Herbstperiode und wurde den Qin-Vorfahren für ihre technischen und militärischen Beiträge verliehen. Es steht für Brücken, Stützpfeiler und Verbindungen. Historisch gesehen mit Liang Qichao, dem modernen Reformator, verbunden. Sein kulturelles Artefakt sind die **Stereliefs von Brücken aus der Han-Dynastie (東漢畫像石拱橋)**, die architektonische Wunderwerke und mythologische Szenen darstellen und das Erbe der Unterstützung des Liang-Clans darstellen."
+    },
+    "宋": {
+      "meaning": "Lied (Name der Dynastie); Residenz",
+      "origin": "Der Familienname Song wurde von Nachkommen des Königshauses der Shang-Dynastie gegründet, denen während der Zhou-Dynastie der Staat Song verliehen wurde. Später wurde daraus der Name der Song-Dynastie, die für ihre Literatur, Landschaftsmalerei und Drucktechnologie berühmt war. Sein kulturelles Artefakt sind die hängenden Schriftrollen aus der Song-Dynastie (宋代山水畫畫軸)**, die die philosophische Tiefe, die taoistische Natur und den künstlerischen Höhepunkt des Song-Namens repräsentieren."
+    },
+    "唐": {
+      "meaning": "Tang (Name der Dynastie); großartig, großartig",
+      "origin": "Der Familienname Tang wird mit dem legendären Kaiser Yao in Verbindung gebracht, der ein Gebiet namens Tang regierte. Es ist auch der Name der glorreichen Tang-Dynastie, die weithin als das goldene Zeitalter des chinesischen Kosmopolitismus, der Poesie und des Außenhandels gilt. Sein kulturelles Artefakt ist der vergoldete achteckige Silberbecher der Tang-Dynastie mit Musikern und Tänzern (鎏金仕女狩獵紋八瓣銀杯)**, der die wohlhabende, multiethnische und künstlerische Kultur der Tang-Ära widerspiegelt."
+    },
+    "许": {
+      "meaning": "Integrität versprechen, zulassen",
+      "origin": "Der Familienname Xu stammt aus dem alten Bundesstaat Xu, der von Nachkommen des legendären Kaisers Shennong gegründet wurde. Der Charakter steht für Versprechen, Ehrlichkeit und Übereinstimmung mit der Wahrheit. Zu den bemerkenswerten Persönlichkeiten gehört Xu Shen, der Gelehrte der Han-Dynastie, der das erste chinesische Wörterbuch (Shuowen Jiezi) verfasste. Sein kulturelles Artefakt sind die **Zhou-Dynastie-Bronze-Zun-Ritual-Weingefäße (周代青銅尊)**, die feierliche Eide, rituelle Integrität und Gastfreundschaft repräsentieren."
+    },
+    "韩": {
+      "meaning": "Alter Han-Staat",
+      "origin": "Der Familienname Han stammt aus dem alten Staat Han, einem der sieben mächtigen Staaten während der Zeit der Streitenden Reiche. Es steht für Belastbarkeit, Ingenieurskunst und Handwerkskunst. Zu den berühmten Persönlichkeiten zählen Han Feizi, der legalistische Philosoph, und Han Xin, der brillante Militärgeneral, der zur Gründung der Han-Dynastie beitrug. Sein kulturelles Artefakt sind die **Bronzeschwerter der Streitenden Reiche von Han (韓國青銅劍)**, die hochrangige Stahlherstellung und militärische Exzellenz demonstrieren."
+    },
+    "冯": {
+      "meaning": "Galoppieren, hohe Geschwindigkeit",
+      "origin": "Der Familienname Feng geht auf das alte Lehen Feng zurück, das während der Zhou-Dynastie an königliche Nachkommen vergeben wurde. Die Figur zeigt ein galoppierendes Pferd und steht für schnellen Fortschritt, Ehrgeiz und dynamische Energie. Zu den bemerkenswerten Persönlichkeiten gehört Feng Menglong, der Schriftsteller der Ming-Dynastie. Seine kulturelle Darstellung sind die **Han-Dynastie-Grabsteine ​​mit galoppierendem Pferd Relievo (東漢畫像磚奔馬)**, die die Energie, Freiheit und Geschwindigkeit des Feng-Clans einfangen."
+    },
+    "邓": {
+      "meaning": "Alter Bundesstaat Deng",
+      "origin": "Deng geht auf den antiken Staat Deng während der Shang-Dynastie (1600–1046 v. Chr.) zurück und ist einer der ältesten Nachnamen in China. Historisch gesehen mit Deng Xiaoping verbunden, der die Wirtschaftsreform und Öffnung Chinas leitete. Sein kulturelles Artefakt sind die **Deng State Bronze Ritual Vessels (鄧國青銅器)**, die komplizierte Tiermaskenmuster (Taotie) zeigen und die langlebige Abstammungslinie des Deng-Clans aus der Bronzezeit darstellen."
+    },
+    "曹": {
+      "meaning": "Eine Gruppe, Abteilung, Firma",
+      "origin": "Der Nachname Cao stammt aus dem Bundesstaat Cao, der von einem Bruder von König Wu von Zhou gegründet wurde. Es ist historisch berühmt für Cao Cao, den Kriegsherrn, Strategen und Dichter der Zeit der Drei Königreiche, und Cao Xueqin, Autor des Meisterwerks „Traum von der Roten Kammer“. Sein kulturelles Artefakt sind die **Offiziellen Siegel aus Jade und Stein aus der Zeit der Drei Königreiche (三國玉印)**, die staatliche Verwaltung, Literatenkultur und strategische Autorität repräsentieren."
+    },
+    "彭": {
+      "meaning": "Alter Bundesstaat Peng; Langlebigkeit",
+      "origin": "Der Nachname Peng geht auf die legendäre Figur Peng Zu zurück, der während der Shang-Dynastie der Staat Peng verliehen wurde und über 800 Jahre gelebt haben soll, was Langlebigkeit und Gesundheit symbolisiert. Sein kulturelles Artefakt sind die **Grabwandgemälde aus der Han-Dynastie, die die Königinmutter des Westens und Pfirsiche der Langlebigkeit (漢代王母西王母蟠桃壁畫)** darstellen und Langlebigkeit, Gesundheit und mythologische Vitalität symbolisieren."
+    },
+    "曾": {
+      "meaning": "Einmal, früher; Vorfahren",
+      "origin": "Der Nachname Zeng stammt aus dem alten Staat Zeng, der von königlichen Nachkommen der Xia-Dynastie gegründet wurde. Es ist eng mit Zengzi (Meister Zeng) verbunden, einem bedeutenden Schüler von Konfuzius, der den „Klassiker der kindlichen Frömmigkeit“ schrieb und „The Great Learning“ herausgab. Sein kulturelles Artefakt sind die **Glocken des Marquis Yi von Zeng (曾侯乙編鐘)**, ein monumentaler Satz von 65 Bronzeglocken, die den Höhepunkt der alten chinesischen Akustik, Ritualmusik und Gießereitechnologie darstellen."
+    },
+    "谢": {
+      "meaning": "Zum Dank, Dankbarkeit",
+      "origin": "Der Familienname Xie stammt aus dem antiken Bundesstaat Xie während der Zhou-Dynastie. Während der östlichen Jin-Dynastie erlangte es große Bedeutung, da es mit Xie An, dem Staatsmann, der die Schlacht am Fei-Fluss gewann, und Xie Lingyun, dem Vater der Landschaftspoesie, in Verbindung gebracht wurde. Es steht für Eleganz, Diplomatie und Dankbarkeit. Sein kulturelles Artefakt sind die **Eastern Jin Kalligraphie Rubbings (東晉王謝墓誌拓片)**, die an die kulturelle Raffinesse des Xie-Clans erinnern."
+    },
+    "萧": {
+      "meaning": "Wermut; ruhig, trostlos",
+      "origin": "Der Familienname Xiao entstand im Frühling und Herbst im Bundesstaat Xiao und wurde einem Adligen des Song-Staates für seine Treue verliehen. Während der Zeit der Südlichen und Nördlichen Dynastien wurde es zum königlichen Familiennamen der Qi- und Liang-Dynastien und war berühmt für die kaiserliche Förderung des Buddhismus und der Literatur. Seine kulturelle Repräsentation sind die **Grabmauern aus Ziegelsteinen der Südlichen Dynastien (南朝畫像磚竹林七賢)**, die den intellektuellen, ruhigen und daoistischen Geist der Xiao-Ära repräsentieren."
+    },
+    "田": {
+      "meaning": "Feld, Ackerland",
+      "origin": "Der Nachname Tian stammt von der Adelsfamilie Chen ab, die in den Staat Qi floh und später ihren Nachnamen in Tian änderte, um ihre Herrschaft über die landwirtschaftlichen Felder zu kennzeichnen. Es steht für Natur, Wachstum und landwirtschaftlichen Reichtum. Historisch gesehen mit Tian Dan verbunden, dem Militärstrategen, der Qi rettete. Sein kulturelles Artefakt ist das **Glasierte Terrakotta-Ackerlandmodell der Han-Dynastie (漢代綠釉陶水田池塘)**, das alte Bewässerungssysteme und ländlichen Wohlstand darstellt."
+    },
+    "董": {
+      "meaning": "Anweisen, beaufsichtigen, Vorgesetzter",
+      "origin": "Historisch gesehen entstand der Nachname Dong aus dem offiziellen Titel von Tierpflegern und königlichen Chronisten in der Xia- und Zhou-Dynastie. Dong bedeutet, die tiefen Wurzeln der Dinge zu leiten, zu überwachen oder zu verstehen. Verbunden mit Dong Zhongshu, dem Han-Philosophen, der den Konfuzianismus in die Theorie des imperialen Staates integrierte. Sein kulturelles Artefakt ist die **Han-Dynastie-Jade-Bi-Scheibe mit Dracheninschriften (漢代玉璧)**, die kosmische Ordnung, Aufsicht und Himmel-Erde-Verbindung darstellt."
+    },
+    "袁": {
+      "meaning": "Langes Gewand, Gewandornament",
+      "origin": "Der Familienname Yuan entstand während der Frühlings- und Herbstperiode aus dem Adelsclan des Bundesstaates Chen. Die Figur stellt einen würdevollen Herrn dar, der ein langes, fließendes Gewand trägt. Historisch bedeutend während der östlichen Han- und Tang-Dynastie. Sein kulturelles Artefakt ist der **Seidendamast und Brokat aus der Tang-Dynastie (唐代絲绸織錦)**, der entlang der Seidenstraße entdeckt wurde und den Luxus, die Eleganz und die fließenden Gewänder des alten Adels repräsentiert."
+    },
+    "潘": {
+      "meaning": "Wasser, wirbelnder Bach",
+      "origin": "Der Familienname Pan geht auf die königliche Familie der Zhou-Dynastie zurück, die ein Lehen in der Nähe des Pan-Flusses gewährte. Die Figur stellt Wasser dar und steht für Fließfähigkeit, Klarheit und Anpassung. Historisch gesehen mit Pan An verbunden, der in der chinesischen Folklore als Archetyp männlicher körperlicher Schönheit und literarischen Charmes gefeiert wurde. Sein kulturelles Artefakt ist der **geschnitzte Wassertropfen aus weißer Jade der Qing-Dynastie (白玉雕山水洗)**, der für klares Wasser und wissenschaftliche Raffinesse steht."
+    },
+    "于": {
+      "meaning": "In, in, zu gehen, Frieden",
+      "origin": "Der Nachname Yu stammt aus der königlichen Ji-Familie der Zhou-Dynastie, als König Wu von Zhou seinem zweiten Sohn ein Lehen namens Yu verlieh. Es steht für Frieden, räumliche Präsenz und Harmonie. Historisch gesehen mit Yu Qian verbunden, dem loyalen Minister der Ming-Dynastie, der Peking verteidigte. Sein kulturelles Artefakt ist das **Zhou-Dynastie-Bronze-Zun-Gefäß mit drachenförmigen Griffen (周代青銅龍耳尊)**, das königliches Vertrauen und Stabilität symbolisiert."
+    },
+    "蒋": {
+      "meaning": "Wildreis, Schilf",
+      "origin": "Der Nachname Jiang stammt aus dem Staat Jiang, einem Vasallenstaat während der Zhou-Dynastie in Zentralchina. Es steht für Natur, Flexibilität und Belastbarkeit. Historisch gesehen mit Jiang Wan verbunden, einem Premierminister von Shu Han während der Zeit der Drei Königreiche. Sein kulturelles Artefakt sind die **lackierten und holzgeschnitzten Teller des Chu-Staates (楚國黑漆朱繪漆器)**, die die künstlerische Raffinesse der alten südlichen Regionen repräsentieren, in denen Jiang seinen Ursprung hat."
+    },
+    "蔡": {
+      "meaning": "Schildkrötenpanzer (zur Wahrsagerei); wildes Gras",
+      "origin": "Der Familienname Cai stammt aus dem Bundesstaat Cai und wurde Ji Du, einem Bruder von König Wu von Zhou, verliehen. Der Name ist historisch mit Cai Lun verbunden, dem Gerichtsbeamten der Han-Dynastie, der die moderne Papierherstellung erfand und damit die globale Wissenschaft und Literatur revolutionierte. Sein kulturelles Artefakt sind die **Frühen Papierbögen der östlichen Han-Dynastie (東漢蔡侯紙)**, die die Erfindung des Papiers, der Kommunikation und der intellektuellen Aufzeichnung darstellen."
+    },
+    "余": {
+      "meaning": "Ich, ich; Überschuss, Fülle",
+      "origin": "Der Nachname Yu stammt von You Yu, einem berühmten Premierminister des Staates Qin während der Frühlings- und Herbstperiode. Das Zeichen steht in der chinesischen Kultur auch homophon für „Überschuss“ oder „Überfluss“ und symbolisiert Reichtum. Sein kulturelles Artefakt ist das **Bronzebecken aus der Han-Dynastie mit Fischinschriften (雙魚紋青銅洗)**, das Fische (Yu) und den kulturellen Wunsch nach ständigem Überschuss und Wohlstand darstellt."
+    },
+    "杜": {
+      "meaning": "Birnbaum; verhindern, schließen",
+      "origin": "Der Familienname Du stammt aus dem antiken Bundesstaat Tangdu während der Zhou-Dynastie. Es ist historisch mit Du Fu verbunden, der weithin als einer der größten Dichter Chinas gilt und dessen realistische Verse den Übergang der Tang-Dynastie einfingen. Sein kulturelles Artefakt sind die **Sets aus Tintensteinen und Tintenstiften aus der Tang-Dynastie (唐代端硯)**, die das wissenschaftliche Engagement, die Poesie und die kalligraphische Exzellenz repräsentieren, die mit dem Namen Du verbunden sind."
+    },
+    "叶": {
+      "meaning": "Blatt, Seite",
+      "origin": "Der Nachname Ye stammt von Shen Zhiliang, einem Militärkommandanten des Staates Chu während der Frühlings- und Herbstperiode, dem das Lehen von Ye (heute in Henan) verliehen wurde. Er war als Herzog von Ye bekannt. Der Charakter steht für Wachstum, natürliche Schönheit und Dokumentation. Sein kulturelles Artefakt ist das **Tang-Dynastie-Teeservice aus vergoldetem Silber (唐代法門寺茶具)**, das Wertschätzung für Blatttee, Zen-Buddhismus und Ruhe symbolisiert."
+    },
+    "陆": {
+      "meaning": "Land, Kontinent; hoch, steil",
+      "origin": "Der Familienname Lu entstand in der Frühlings- und Herbstperiode im alten Gebiet von Lu und wurde den Qi-Nachkommen verliehen. Zu den bemerkenswerten Persönlichkeiten gehört Lu Yu, der „Weise des Tees“, der das klassische Buch „Der Klassiker des Tees“ (Cha Jing) geschrieben hat. Sein kulturelles Artefakt sind die **Tang-Dynastie Celadon Yue Ware Tea Bowls (越窯青瓷茶盞)**, die grüne Jade imitieren und die ruhige Teekultur präsentieren, die durch Lu Yu populär gemacht wurde."
+    },
+    "魏": {
+      "meaning": "Hoch, erhaben, gewaltig",
+      "origin": "Der Nachname Wei stammt aus dem alten Staat Wei, einem der drei Staaten, die durch die Teilung von Jin während der Zeit der Streitenden Reiche entstanden und später zu einem großen Königreich wurden. Das Zeichen steht für gewaltige Größe, Macht und Majestät. Historisch gesehen mit Wei Zheng, dem ausgesprochenen Tang-Berater, verbunden. Sein kulturelles Artefakt sind die **Steinskulpturen der Nördlichen Wei-Dynastie (北魏石窟佛像)**, die monumentale Kunst, gewaltige Ausmaße und ein tiefes spirituelles Erbe repräsentieren."
+    },
+    "苏": {
+      "meaning": "Wiederbeleben, aufwachen; Perillakraut",
+      "origin": "Der Familienname Su stammt aus dem alten Bundesstaat Su während der Zhou-Dynastie. Historisch verbunden mit Su Shi (Su Dongpo), dem Universalgelehrten, Dichter, Kalligraphen und Gastrologen der Song-Dynastie, der für seine optimistische Philosophie bekannt ist. Sein kulturelles Artefakt sind die **Song Dynasty Handscrolls of Red Cliff (赤壁赋图卷)**, die literarische Freiheit, optimistische Philosophie und künstlerische Meisterschaft repräsentieren."
+    },
+    "贾": {
+      "meaning": "Kaufmann, Händler; Wert",
+      "origin": "Der Nachname Jia stammt aus dem alten Bundesstaat Jia und wurde einem Sohn von König Kang von Zhou verliehen. Im alten China bezeichnete das Schriftzeichen auch Händler und geschätzte Schätze. Historisch gesehen mit Jia Yi verbunden, dem Dichter und politischen Schriftsteller der Han-Dynastie. Sein kulturelles Artefakt sind die **Münzformen aus Bronze und Ban-Liang-Münzen (半兩錢銅範) aus der Han-Dynastie**, die den frühen Handel, den Handelsreichtum und die Standardisierung nationaler Standards repräsentieren."
+    },
+    "程": {
+      "meaning": "Reise, Zeitplan; Regel, Standard",
+      "origin": "Der Nachname Cheng stammt aus dem Bundesstaat Cheng während der Zhou-Dynastie, wo Vorfahren königliche Astronomen und Zeitnehmer waren. Cheng steht für Reisen, Standards und Regeln. Historisch gesehen mit den Cheng-Brüdern (Cheng Hao und Cheng Yi) verbunden, den Begründern des Song-Neokonfuzianismus. Sein kulturelles Artefakt sind die **Zeichnungen des astronomischen Uhrturms der Song-Dynastie (水運儀象台圖)**, die Präzision, Kosmologie und Zeitmessung repräsentieren."
+    },
+    "沈": {
+      "meaning": "Tief, tiefgründig; Waschbecken",
+      "origin": "Der Nachname Shen stammt aus dem alten Staat Shen, der von einem Sohn von König Wen von Zhou gegründet wurde. Es steht für Tiefe, tiefe Gedanken und Wasserfluss. Historisch gesehen mit Shen Kuo verbunden, dem Wissenschaftler der Song-Dynastie, der den Magnetkompass und die Geologie dokumentierte. Sein kulturelles Artefakt ist der **Song Dynasty Mariner's Compass (宋代羅盤)**, der wissenschaftliche Entdeckungen, Erkundungen und tiefes Naturverständnis repräsentiert."
+    },
+    "姜": {
+      "meaning": "Ingwer; Jiang-Fluss",
+      "origin": "Jiang ist einer der ältesten mütterlichen Nachnamen in China und geht auf den legendären Shennong (den göttlichen Bauern) zurück, der in der Nähe des Flusses Jiang lebte. Historisch berühmt für Jiang Ziya, den Militärstrategen, der König Wu beim Sturz der Shang-Dynastie half. Sein kulturelles Artefakt sind die **Bronze-Ge-Dolche der westlichen Zhou-Dynastie (西周青銅戈)**, die die militärischen Strategien und Verteidigungsmaßnahmen repräsentieren, die die Zhou-Dynastie unter der Führung von Jiang Ziya gründeten."
+    },
+    "范": {
+      "meaning": "Muster, Modell, Grenze",
+      "origin": "Der Familienname Fan entstand aus dem Lehen Fan während der Zhou-Dynastie, das den Nachkommen von Kaiser Yao verliehen wurde. Das Zeichen stellt Muster, Formen oder edle Modelle dar. Historisch verbunden mit Fan Zhongyan, dem Staatsmann der Song-Dynastie, der den Satz prägte: „Seien Sie der Erste, der sich um die Angelegenheiten des Staates kümmert, und der Letzte, der seine Annehmlichkeiten genießt.“ Sein kulturelles Artefakt ist die **weiß glasierte Keramik aus der Song-Dynastie (宋代白瓷)**, die Reinheit und das moralische Modell des gelehrten Beamten darstellt."
+    },
+    "谭": {
+      "meaning": "Zu reden, zu diskutieren, riesig",
+      "origin": "Der Familienname Tan stammt aus dem Bundesstaat Tan, einem Vasallenstaat im Frühling und Herbst im modernen Shandong. Der Charakter steht für Kommunikation, Diskussion und Aufgeschlossenheit. Historisch gesehen mit Tan Sitong, dem Reformator der Qing-Dynastie, verbunden. Sein kulturelles Artefakt sind die **bemalten Keramikfiguren von Geschichtenerzählern (東漢說唱俑) aus der Han-Dynastie**, die mündliche Überlieferung, Performance-Kunst und offene Diskussion repräsentieren."
+    },
+    "廖": {
+      "meaning": "Leer, still, geräumig",
+      "origin": "Der Familienname Liao stammt aus dem Bundesstaat Liao (auch Liu genannt) während der Zhou-Dynastie im Zentrum von Henan. Der Charakter steht für Weite, Ruhe und innere Konzentration. Historisch gesehen mit Liao Hua verbunden, einem loyalen General von Shu Han während der Zeit der Drei Königreiche. Sein kulturelles Artefakt sind die Seidenmanuskripte des Staates Chu mit gemalten Sternbildern (楚國帛書)**, die das riesige Universum, Sterne und frühe kosmologische Studien darstellen."
+    },
+    "石": {
+      "meaning": "Stein, Fels; Firma",
+      "origin": "Der Familienname Shi entstand im Frühling und Herbst im Bundesstaat Wey, wo ein Adliger den Namen annahm, um Festigkeit und Zuverlässigkeit zu symbolisieren. Es steht für Stärke, felsenfeste Entschlossenheit und Erde. Historisch gesehen mit Shi Tao, dem Ming-Qing-Mönchsmaler, verbunden. Sein kulturelles Artefakt sind die **Steingrottengemälde der Mogao-Höhlen (莫高窟石窟壁畫)**, die Felskunst, Spiritualität und geologische Beständigkeit repräsentieren."
+    },
+    "金": {
+      "meaning": "Gold, Metall; Geld",
+      "origin": "Der Nachname Jin stammt vom Shao Hao-Clan (legendärer alter König) und auch von Jin Midi, einem Xiongnu-Prinzen, dem Kaiser Wu von Han aufgrund seiner Integrität den Nachnamen Jin verlieh. Gold steht für Reichtum, Unbestechlichkeit und Licht. Historisch gesehen mit Jin Shengtan, dem Literaturkritiker, verbunden. Sein kulturelles Artefakt ist das vergoldete Bronzepferd der Han-Dynastie (漢代鎏金銅馬)**, das den kaiserlichen Reichtum und die raffinierte Verarbeitung von Metallkunst repräsentiert."
+    },
+    "韦": {
+      "meaning": "Weiches Leder; umgebende Verteidigung",
+      "origin": "Der Nachname Wei stammt aus dem antiken Staat Shiwei während der Xia-Dynastie, dessen Mitglieder Lederverarbeitungsmeister und Verteidiger waren. Die Figur stellt umgebendes Leder dar, das für Schutz, Flexibilität und Sicherheit steht. Historisch gesehen mit Wei Sili, einem Tang-Premierminister, verbunden. Sein kulturelles Artefakt sind die **bemalten Lederschilde und -sättel der Tang-Dynastie**, die militärische Verteidigung, Pferdeausrüstung und Lederverarbeitung repräsentieren."
+    },
+    "侯": {
+      "meaning": "Marquis, Adliger; Ziel",
+      "origin": "Der Nachname Hou stammt von der königlichen Ji-Familie der Zhou-Dynastie, die den Adelstitel „Marquis“ (Hou) als Nachnamen annahm. Das Zeichen bedeutete im Altertum auch ein Bogenschießziel. Es steht für Adel, Ziel und Führung. Sein kulturelles Artefakt sind die **Bronze-Weingefäße des Marquis der Zhou-Dynastie (曾侯青銅器)**, die edle Feste, rituelles Trinken und das elitäre Hofleben repräsentieren."
+    },
+    "白": {
+      "meaning": "Weiß, rein, klar",
+      "origin": "Der Nachname Bai stammt von Aristokraten des Qin-Staates, die vom legendären General Bai Qi abstammen. Der Charakter steht für Reinheit, Licht und Transparenz. Historisch verbunden mit Bai Juyi, dem Dichter der Tang-Dynastie, dessen einfache, schöne Gedichte von jedem verstanden wurden. Sein kulturelles Artefakt sind die **Krüge aus weißem Xing-Ware-Porzellan der Tang-Dynastie (邢窯白瓷執壺)**, die die reinweiße, jadeartige Klarheit des frühen Hochtemperaturporzellans darstellen."
+    },
+    "崔": {
+      "meaning": "Hoch aufragender Berg, Gipfel",
+      "origin": "Der Nachname Cui stammt aus dem königlichen Jiang-Clan des Staates Qi, wo einem Prinzen das Lehen Cui (hoch aufragender Berg) verliehen wurde. Die Figur stellt einen Vogel auf einem Berg dar und repräsentiert Perspektive, Höhe und Stabilität. Historisch gesehen mit Cui Hao verbunden, dem Tang-Dichter, der das berühmte Gedicht „Yellow Crane Tower“ schrieb. Sein kulturelles Artefakt sind die **Dreifarbig glasierten Keramikberge (三彩山子)** aus der Tang-Dynastie, die majestätische Gipfel und daoistische Bergspiritualität repräsentieren."
+    },
+    "康": {
+      "meaning": "Gesundheit, Frieden, Fülle",
+      "origin": "Der Familienname Kang stammt aus der königlichen Ji-Familie der Zhou-Dynastie und wurde Kang Shu (Herzog von Kang) verliehen, der für seine friedliche Regierungsführung gelobt wurde. Kang steht für Gesundheit, Wohlstand und Frieden. Historisch gesehen mit Kang Youwei verbunden, dem Philosophen und politischen Reformer der Qing-Dynastie. Sein kulturelles Artefakt sind die **Bronzespiegel der Han-Dynastie mit Inschriften von Gesundheit und Frieden (漢代五銖神獸鏡)**, die den kulturellen Wunsch nach Wohlbefinden repräsentieren."
+    },
+    "汪": {
+      "meaning": "Riesiger Ozean, Gewässer",
+      "origin": "Der Nachname Wang (mit Wasserrest) stammt aus dem Bundesstaat Lu während der Frühlings- und Herbstperiode, wo einem Prinzen ein Lehen namens Wang gewährt wurde. Der Charakter repräsentiert eine riesige Wasserfläche, tiefe Weisheit und Großmut. Historisch gesehen mit Wang Shiduo verbunden, einem Gelehrten aus der Qing-Dynastie. Sein kulturelles Artefakt sind die **Jingdezhen-Qingbai-Wasservasen der südlichen Song-Dynastie (景德鎮青白瓷水注)**, die wässrige Reinheit und Porzellaneleganz repräsentieren."
+    },
+    "孟": {
+      "meaning": "Erstens der Älteste; Anfang",
+      "origin": "Der Nachname Meng stammt aus dem Bundesstaat Lu während der Zhou-Dynastie. Es repräsentiert das älteste Kind oder den Neuanfang. Historisch gesehen mit Mencius (Meng Ke) verbunden, dem zweitwichtigsten konfuzianischen Philosophen, der dafür plädierte, dass die menschliche Natur grundsätzlich gut sei. Sein kulturelles Artefakt sind die **Rubbings of Mencius Temple Stone Steles (孟子廟碑拓片)**, die die Verbreitung der konfuzianischen Ethikphilosophie und der Güte der Menschheit darstellen."
+    },
+    "龙": {
+      "meaning": "Drachen; kaiserlich",
+      "origin": "Der Nachname Long stammt von Huanlong, einer antiken mythologischen Figur, die während der Xia-Dynastie Drachen für den Kaiser trainierte. Der Drache ist in China das ultimative Symbol für Stärke, Wasser, Regen und kosmische Harmonie. Sein kulturelles Artefakt ist der **Hongshan Culture Jade Dragon (紅山文化玉豬龍)**, der 5.000 Jahre alt ist und die frühesten Ursprünge der Drachenverehrung und des Jadehandwerks darstellt."
+    },
+    "秦": {
+      "meaning": "Qin (Name der Dynastie); Ernte",
+      "origin": "Der Nachname Qin stammt aus dem Staat Qin, der China vereinte und die Qin-Dynastie (221–206 v. Chr.) unter Kaiser Qin Shi Huang gründete. Es repräsentiert landwirtschaftlichen Überfluss (Ernte) und imperiale Einheit. Historisch gesehen mit Qin Liangyu verbunden, einer weiblichen Militärgeneralin der Ming-Dynastie. Sein kulturelles Artefakt sind die **Bronzen und Streitwagen der Terrakotta-Armee (兵馬俑青銅兵器)**, die militärische Technologie, Disziplin und imperiale Organisation repräsentieren."
+    },
+    "阎": {
+      "meaning": "Tor eines Dorfes; Straße",
+      "origin": "Der Nachname Yan stammt aus der königlichen Ji-Familie der Zhou-Dynastie und wurde einem Prinzen verliehen, der ein Lehen in der Nähe des Dorftors (Yan) regierte. Der Charakter repräsentiert Gemeinschaften, Eingänge und lokale Regierungsführung. Historisch gesehen mit Yan Liben verbunden, dem Meister-Hofmaler der Tang-Dynastie. Sein kulturelles Artefakt ist das von Yan Liben geschaffene Gemälde „Kaiser Taizong empfängt den tibetischen Gesandten“ (步辇图) aus der Tang-Dynastie, das Diplomatie und klassische Hofmalerei darstellt."
+    },
+    "薛": {
+      "meaning": "Artemisia-Kraut; antiken Bundesstaat Xue",
+      "origin": "Der Nachname Xue stammt aus dem alten Bundesstaat Xue, der von Xi Zhong gegründet wurde, einem legendären Minister während der Xia-Dynastie, der die Pferdekutsche erfand. Es steht für Innovation, Bewegung und Erbe. Historisch gesehen mit Xue Tao verbunden, einer Dichterin der Tang-Dynastie. Sein kulturelles Artefakt sind die **Steinreliefs aus der Han-Dynastie, die Pferdekutschen (漢代畫像石車馬圖)** zeigen und die Erfindung des Transportwesens durch die Xue-Vorfahren ehren."
+    },
+    "尹": {
+      "meaning": "Herrschen, regieren, verwalten",
+      "origin": "Der Nachname Yin entstand aus den offiziellen Titeln der Premierminister und Verwaltungsdirektoren während der Shang- und Zhou-Dynastien. Die Figur stellt eine Hand dar, die ein Zepter der Autorität hält und Herrschaft, Gerechtigkeit und Ordnung repräsentiert. Historisch gesehen mit Yin Jifu, einem Zhou-General, verbunden. Sein kulturelles Artefakt ist das **Bronze-Ding-Gefäß aus der Zhou-Dynastie mit Verwaltungsinschriften (西周大克鼎)**, das die Rechtsstaatlichkeit und die Gerichtsordnung repräsentiert."
+    },
+    "万": {
+      "meaning": "Zehntausend; Unendlichkeit",
+      "origin": "Der Nachname Wan entstand im Frühling und Herbst im Bundesstaat Jin, wo ein Adliger den Nachnamen annahm, nachdem er ein Lehen erhalten hatte, das zehntausend Soldaten unterstützte. Es repräsentiert enormen Reichtum, Unendlichkeit und Ausmaß. Historisch gesehen mit Wan Baochang verbunden, einem Musiker aus der Sui-Dynastie. Ihr kulturelles Artefakt ist die **Lampe aus vergoldeter Bronze der Han-Dynastie (長信宮燈)**, die Licht, Wärme und die ewige Kontinuität des Lebens symbolisiert."
+    },
+    "段": {
+      "meaning": "Abschnitt, Absatz; Metall schmieden",
+      "origin": "Der Familienname Duan entstand im Frühling und Herbst im Bundesstaat Zheng, wo ihn Gongshu Duan (ein Prinz) übernahm. In der Antike bezeichnete das Schriftzeichen auch das Schmieden von Metall. Es steht für Struktur, Präzision und Handwerkskunst. Historisch gesehen mit der Herrscherfamilie des Dali-Königreichs in Yunnan verbunden. Sein kulturelles Artefakt sind die **Guanyin-Statuen aus vergoldeter Bronze des Dali-Königreichs (大理國金銅觀音像)**, die südbuddhistische Kunst und Metallguss repräsentieren."
+    },
+    "钱": {
+      "meaning": "Geld, Münze; Spatenwerkzeug",
+      "origin": "Der Nachname Qian stammt von Peng Zus Nachkomme Fu, der während der Zhou-Dynastie als königlicher Schatzmeister (offiziell Qian Fu genannt) diente. Er nahm Qian als seinen Nachnamen an. Historisch gesehen mit der Herrscherfamilie des Wuyue-Königreichs (Ära der Song-Dynastie) verbunden. Sein kulturelles Artefakt sind die **Pikmünzen und Bronzemünzenbäume der Han-Dynastie (漢代搖錢樹)**, die für finanziellen Wohlstand, Handel und Metallverarbeitung stehen."
+    },
+    "汤": {
+      "meaning": "Suppe, heiße Quelle; Tang von Shang",
+      "origin": "Der Nachname Tang geht auf Cheng Tang (Tang der Vollenderer) zurück, den tugendhaften Gründer der Shang-Dynastie (1600–1046 v. Chr.), der den korrupten Xia-Herrscher stürzte. Es steht für Reinigung, Wohlwollen und dynastisches Fundament. Sein kulturelles Artefakt ist das **Bronze-Weingefäß aus der Shang-Dynastie in Form einer Eule (婦好鴞尊)**, das den Höhepunkt des Bronzegusses der Shang-Dynastie, rituelle Feste und militärische Macht darstellt."
+    },
+    "黎": {
+      "meaning": "Morgendämmerung, schwarz; viele, zahlreich",
+      "origin": "Der Nachname Li stammt aus dem alten Staat Li während der Shang-Dynastie und auch von den Neun Li-Stämmen (Jiuli) unter Chiyou, einem mythologischen Anführer. Die Figur repräsentiert die Morgendämmerung, zahlreiche Menschen und den Boden. Historisch gesehen mit Li Yuan-hung, einem modernen Staatsmann, verbunden. Sein kulturelles Artefakt sind die **neolithischen Jade-Axtköpfe (良渚文化玉鉞)**, die die frühe Stammeseinheit, Macht und den Beginn der chinesischen Geschichte darstellen."
+    },
+    "易": {
+      "meaning": "Einfach; Veränderung, Austausch; Buch der Veränderungen",
+      "origin": "Der Familienname Yi stammt aus der königlichen Ji-Familie der Zhou-Dynastie und wurde einem Adligen in der Nähe des Yi-Flusses verliehen. Die Figur ist eng mit dem „I Ging“ (Buch der Veränderungen) verbunden und steht für fließenden Wandel, Anpassungsfähigkeit und kosmische Weisheit. Historisch gesehen mit Yi Ya, dem Frühlings- und Herbstkoch, verbunden. Sein kulturelles Artefakt sind die **Zhou-Dynastie-Schildkrötenpanzer zur Wahrsagerei (周代占卜甲骨)**, die die Suche nach kosmischem Gleichgewicht und die Philosophie des Wandels repräsentieren."
+    },
+    "常": {
+      "meaning": "Konstant, dauerhaft, gewöhnlich",
+      "origin": "Der Nachname Chang stammt von Chang Xian, einem legendären Minister unter dem Gelben Kaiser, der die Flagge und das System der Regierungsbanner erfand. Es steht für Beständigkeit, Beständigkeit und Zuverlässigkeit. Historisch gesehen mit Chang Yuchun verbunden, einem Gründungsgeneral der Ming-Dynastie. Sein kulturelles Artefakt sind die **Bronzebanner und -flaggen der Han-Dynastie (漢代羽人飛仙銅板)**, die militärische Signale und dauerhafte Loyalität darstellen."
+    },
+    "武": {
+      "meaning": "Militärisch, kriegerisch; mutig",
+      "origin": "Der Nachname Wu stammt aus der königlichen Familie der Zhou-Dynastie, insbesondere vom Sohn von König Ping von Zhou, der große Kampfkünste zeigte. Die Figur stellt das Anhalten einer Waffe dar und steht für Verteidigungsstärke und Frieden. Historisch gesehen mit Wu Zetian verbunden, der einzigen offiziellen weiblichen regierenden Kaiserin von China. Sein kulturelles Artefakt sind die **Qianling-Steinstatuen (乾陵石雕) aus der Tang-Dynastie**, die die Macht, das Ausmaß und das imperiale Erbe der Herrschaft von Wu Zetian repräsentieren."
+    },
+    "乔": {
+      "meaning": "Groß, hoch; Brücke",
+      "origin": "Der Nachname Qiao stammt aus Qiaoshan, der Grabstätte des Gelben Kaisers, wo Nachkommen Qiao adoptierten, um die letzte Ruhestätte ihres Vorfahren zu ehren. Der Charakter steht für Größe, Stabilität und Erinnerung. Historisch gesehen mit Qiao Ji, dem Dramatiker der Yuan-Dynastie, verbunden. Sein kulturelles Artefakt sind die **Steinreliefs der Han-Dynastie zur Verehrung des Gelben Kaisers (漢代畫像石黃帝升仙圖)**, die die Erinnerung an die Vorfahren darstellen."
+    },
+    "贺": {
+      "meaning": "Zum Gratulieren, zum Feiern",
+      "origin": "Der Nachname He stammt aus der Aristokratie des Qing-Staates und wurde während der Han-Dynastie aufgrund kaiserlicher Namenstabus von Qing (慶) geändert. Er meint, zu gratulieren, Geschenke zu bringen und zu feiern. Historisch gesehen mit He Zhizhang, dem Dichter und Kalligraphen der Tang-Dynastie, verbunden. Sein kulturelles Artefakt ist der vergoldete Silberteller der Tang-Dynastie mit Festinschriften (唐代鎏金雙獅紋銀盤)**, der kaiserliche Bankette, Musik und Feierlichkeiten darstellt."
+    },
+    "赖": {
+      "meaning": "Sich darauf verlassen, abhängen; Nutzen",
+      "origin": "Der Nachname Lai stammt aus dem Bundesstaat Lai, einem Vasallenstaat in der Frühlings- und Herbstperiode in Henan. Es steht für Abhängigkeit, Vertrauen in die Gemeinschaft und gegenseitigen Nutzen. Historisch gesehen mit Lai Kang, einem Philosophen, verbunden. Sein kulturelles Artefakt sind die **Bronzekessel der Zhou-Dynastie mit Abstammungsaufzeichnungen (西周青銅鬲)**, die Familientreffen, Kochen und gemeinschaftliche Unterstützung repräsentieren."
+    },
+    "龚": {
+      "meaning": "Respektieren, höflich; bereitzustellen",
+      "origin": "Der Familienname Gong entstand im alten Bundesstaat Gong während der Frühlings- und Herbstperiode. Der Charakter steht für Respekt, Höflichkeit und die Unterstützung der Vorfahren. Historisch gesehen mit Gong Zizhen, dem Reformdichter der Qing-Dynastie, verbunden. Sein kulturelles Artefakt ist das **Gelehrtengemälde „Literati Gathering“ (宋代文會圖) aus der Song-Dynastie**, das Respekt, akademischen Austausch und höfliche wissenschaftliche Rituale symbolisiert."
+    },
+    "文": {
+      "meaning": "Kultur, Schreiben, Literatur; raffiniert",
+      "origin": "Der Nachname Wen stammt von Nachkommen von König Wen von Zhou (Zhou Wen Wang), der die kulturellen und philosophischen Grundlagen der Zhou-Dynastie legte. Die Figur repräsentiert Literatur, raffinierte Kultur und Schrift. Historisch gesehen mit Wen Tianxiang verbunden, dem loyalen General der Song-Dynastie, der „Lied der Gerechtigkeit“ schrieb. Sein kulturelles Artefakt sind die **handgeschnitzten Tintensteine ​​aus der Song-Dynastie (宋代龍紋端硯)**, die die Gelehrtenkultur und das Schreiben repräsentieren."
+    },
+    "庞": {
+      "meaning": "Riesig, riesig, großartig; Gesicht",
+      "origin": "Der Nachname Pang stammt aus der königlichen Ji-Familie der Zhou-Dynastie und wurde einem Adligen verliehen, der ein Lehen mit großen Bergen regierte. Der Charakter steht für Weite, Großartigkeit und Aufgeschlossenheit. Historisch gesehen mit Pang Tong verbunden, einem Strategen während der Zeit der Drei Königreiche. Sein kulturelles Artefakt sind die **Grabornamente aus Jade aus der Han-Dynastie (漢代玉衣飾)**, die den großen Umfang und Luxus der Han-Kaiserfamilie repräsentieren."
+    },
+    "樊": {
+      "meaning": "Zaun, Hecke; Käfig",
+      "origin": "Der Nachname Fan entstand aus dem Lehen Fan während der Zhou-Dynastie, das Zhong Shanfu, einem legendären Minister, verliehen wurde. Der Charakter repräsentiert Zäune, Schutz und landwirtschaftliche Grenzen. Historisch gesehen mit Fan Kuai verbunden, dem General, der Liu Bang während des Festes am Hong Gate rettete. Sein kulturelles Artefakt sind die **Bronze-Weinbehälter aus der Han-Dynastie mit Tiermotiven (漢代銅鍪)**, die Treue und Festlichkeit symbolisieren."
+    },
+    "兰": {
+      "meaning": "Orchidee; elegant",
+      "origin": "Der Familienname Lan stammt aus der königlichen Ji-Familie des Bundesstaates Zheng während der Frühlings- und Herbstzeit, wo ein Prinz aufgrund eines Traums von Orchideen den Namen Lan (Orchidee) erhielt. Die Orchidee steht für Eleganz, Reinheit und gelehrte Tugend. Historisch gesehen mit Lan Mao verbunden, einem Botaniker der Ming-Dynastie. Sein kulturelles Artefakt sind die **Albumblattgemälde von Orchideen aus der Song-Dynastie (宋代蘭花圖頁)**, die die elegante, ruhige Schönheit der Blume darstellen."
+    },
+    "殷": {
+      "meaning": "Yin (späte Shang-Dynastie); reich, reichlich",
+      "origin": "Der Nachname Yin stammt aus der späten Shang-Dynastie, auch bekannt als Yin-Dynastie (in Yin, in der Nähe von Anyang gelegen). Es repräsentiert alte Geschichte, reiche Kultur und Fülle. Historisch gesehen mit Yin Wuji, einem General, verbunden. Sein kulturelles Artefakt ist das **Shang-Dynastie Simuwu Ding (司母戊鼎)**, das schwerste jemals gefundene Bronzegefäß, das den Höhepunkt der Yin-Shang-Zivilisation aus der Bronzezeit darstellt."
+    },
+    "施": {
+      "meaning": "Um auszuführen, führen Sie aus; schenken, geben",
+      "origin": "Der Familienname Shi entstand in der Frühlings- und Herbstzeit aus der königlichen Familie des Bundesstaates Lu. Der Charakter repräsentiert das Schenken, Wohltätigkeit und die Erfüllung von Pflichten. Historisch verbunden mit Shi Nai'an, Autor des klassischen Romans „Water Margin“. Sein kulturelles Artefakt sind die **Holzschnitte klassischer Romane aus der Song-Dynastie (宋代木刻版畫)**, die die gedruckte Verbreitung von Literatur darstellen."
+    },
+    "陶": {
+      "meaning": "Töpferwaren, Keramik; Freude",
+      "origin": "Der Familienname Tao geht auf den antiken mythologischen Herrscher Kaiser Yao zurück, der in seiner Jugend ein Töpfermeister war. Es steht für Ton, Töpferkunst und Freude. Historisch verbunden mit Tao Yuanming, dem östlichen Jin-Dichter, der „Der Pfirsichblütenfrühling“ schrieb und Pionier der pastoralen Poesie war. Sein kulturelles Artefakt ist der **Seladon-Wassertropfen aus der Tang-Dynastie in Form einer Kröte (唐代越窯蟾蜍青瓷水注)**, der Töpferkunst und pastorale Freude symbolisiert."
+    },
+    "洪": {
+      "meaning": "Überschwemmung, riesige Welle; großartig",
+      "origin": "Der Nachname Hong stammt von Gonggong, dem mythologischen Wassergott, der die Überschwemmungen kontrollierte. Der Charakter repräsentiert riesige Wellen, große Reichweite und Stärke. Historisch gesehen mit Hong Xiuquan, dem Anführer der Taiping-Rebellion, verbunden. Sein kulturelles Artefakt ist der **Bronzespiegel aus der Han-Dynastie mit Wellenmotiven (漢代水波紋鏡)**, der die kraftvolle Energie und Lichtreflexion riesiger Gewässer darstellt."
+    },
+    "翟": {
+      "meaning": "Fasanenvogel; alten Bundesstaat Zhai",
+      "origin": "Der Nachname Zhai stammt aus dem alten Staat Zhai während der Zhou-Dynastie, dessen Volk für die Ausbildung exotischer Vögel berühmt war. Die Figur stellt einen Fasan mit langem Schwanz dar, der Federn, Geschwindigkeit und Natur symbolisiert. Historisch gesehen mit Zhai Xiang, einem Ming-Premierminister, verbunden. Sein kulturelles Artefakt sind die **Seidenstickereien von Phönix und Fasan (唐代雙雉花鳥綉品)** aus der Tang-Dynastie, die Vogelmuster in kaiserlichen Textilien darstellen."
+    },
+    "颜": {
+      "meaning": "Gesicht, Farbe; Yan-Clan von Lu",
+      "origin": "Der Nachname Yan stammt aus dem Bundesstaat Lu und stammt von der Familie des Herzogs von Zhou ab. Historisch verbunden mit Yan Hui, dem Lieblingsschüler von Konfuzius, der in Armut lebte, sich aber Freude am Lernen bewahrte, und Yan Zhenqing, dem Kalligrafiemeister der Tang-Dynastie, dessen Handschrift Rechtschaffenheit darstellt. Sein kulturelles Artefakt sind die **Tang-Dynastie-Reibungen der Yan-Zhenqing-Kalligraphie (顏真卿書祭姪文稿)**, die hohe Moral und Kalligraphie repräsentieren."
+    },
+    "莫": {
+      "meaning": "Nein, nicht; Dämmerung, Sonnenuntergang",
+      "origin": "Der Familienname Mo stammt aus dem alten Bundesstaat Mo (auch Mumu genannt) während der Zhou-Dynastie. Die Figur stellte ursprünglich den Sonnenuntergang hinter Gras dar und symbolisierte Dämmerung, Ruhe und Dämmerungsmeditation. Historisch gesehen mit Mo Qi, einem General, verbunden. Sein kulturelles Artefakt sind die Seidenfächergemälde der Sonnenuntergangsberge (宋代落日山水紈扇) aus der Song-Dynastie, die eine ruhige Abenddämmerung und Landschaftsästhetik darstellen."
+    },
+    "邢": {
+      "meaning": "Alter Bundesstaat Xing; Form",
+      "origin": "Der Nachname Xing stammt aus dem Bundesstaat Xing und wurde dem vierten Sohn des Herzogs von Zhou verliehen. Es repräsentiert Form, Strukturen und Ordnung. Historisch gesehen mit Xing Bing verbunden, einem Klassiker der Song-Dynastie. Sein kulturelles Artefakt sind die in Hebei entdeckten **Xing-State-Bronzegefäße mit feinen Griffen (邢國青銅器)**, die die hohe Gussqualität des frühen Xing-Vasallenstaates repräsentieren."
+    },
+    "邱": {
+      "meaning": "Hügel, Hügel (zu Ehren von Konfuzius)",
+      "origin": "Der Nachname Qiu wurde während der Qing-Dynastie historisch von Qiu (丘, was Hügel bedeutet) abgeändert, um die Verwendung des persönlichen Namens Konfuzius (Kong Qiu) zu vermeiden und damit höchsten Respekt vor dem Weisen zu demonstrieren. Es repräsentiert Hügel, Natur und Bildungserbe. Historisch gesehen mit Qiu Chuji verbunden, dem taoistischen Meister, der Dschingis Khan traf. Sein kulturelles Artefakt ist der **geschnitzte Jadeberg der Weisenversammlungen (清代雕玉山子) aus der Qing-Dynastie**."
+    },
+    "骆": {
+      "meaning": "Kamel; schwarzes Pferd mit weißer Mähne",
+      "origin": "Der Nachname Luo stammt von Jiang Ziyas Nachkommen, der den Namen Luo annahm, und auch von Seidenstraßenhändlern, die Kamele verwalteten. Der Charakter repräsentiert Kamele, Karawanen und Handelsverbindungen. Historisch gesehen mit Luo Binwang verbunden, einem der „Vier Großen der frühen Tang“-Poesie. Sein kulturelles Artefakt ist das **Sancai-Keramikkamel aus der Tang-Dynastie mit Musikertruppe (三彩載樂駱駝)**, das den Seidenstraßenaustausch darstellt."
+    },
+    "丁": {
+      "meaning": "Ding (himmlischer Stamm); erwachsener Mann; T-förmig",
+      "origin": "Der Nachname Ding stammt vom Herzog Ding von Qi während der Zhou-Dynastie. Der Charakter repräsentiert die Stärke, das strukturelle Gleichgewicht und die Integrität eines Erwachsenen. Historisch gesehen mit Ding Jing verbunden, dem Siegelschnitzer der Qing-Dynastie, der die Xiling-Gesellschaft gründete. Sein kulturelles Artefakt sind die Siegelsteinschnitzereien der Qing-Dynastie (西泠印社篆刻印章)**, die die Identität erwachsener Gelehrter, Siegelkunst und Literatur repräsentieren."
+    },
+    "戴": {
+      "meaning": "Auf dem Kopf tragen, respektieren, unterstützen",
+      "origin": "Der Nachname Dai stammt vom Herzog Dai von Song (Zhou-Dynastie), dessen Nachkommen den Titel annahmen, um seine tugendhafte Herrschaft zu ehren. Der Charakter steht für Unterstützung, Respekt und Kronenornamente. Historisch gesehen mit Dai Zhen, dem Philosophen und Mathematiker der Qing-Dynastie, verbunden. Sein kulturelles Artefakt sind die **Kronenornamente aus Jade aus der Han-Dynastie (漢代玉笄玉冠)**, die königlichen Respekt, Unterstützung und Kronenschmuck symbolisieren."
+    },
+    "夏": {
+      "meaning": "Sommer; Xia-Dynastie (großartig)",
+      "origin": "Der Nachname Xia stammt aus der Xia-Dynastie (2070–1600 v. Chr.), der legendären ersten Dynastie Chinas, die von Yu dem Großen gegründet wurde, der die Überschwemmungen kontrollierte. Es steht für Sommerwärme, Landwirtschaft und dynastische Gründung. Historisch gesehen mit Xia Gui, dem Song-Landschaftsmaler, verbunden. Sein kulturelles Artefakt sind die **mit Türkis eingelegten bronzenen Drachentafeln der Erlitou-Kultur (二里頭綠松石龍形器)** aus der Xia-Ära."
+    },
+    "钟": {
+      "meaning": "Glocke, Uhr; Konzentration",
+      "origin": "Der Nachname Zhong geht auf die offizielle Stellung königlicher Glöckner und Musiker während der Zhou-Dynastie zurück. Die Figur repräsentiert Bronzeglocken, Musik, Konzentration und Konzentration. Historisch gesehen mit Zhong Ziqi verbunden, dem legendären Musikhörer, der die Seele von Bo Yas Guqin-Spiel verstand. Sein kulturelles Artefakt sind die **Zong-Glocken aus Bronze (西周青銅鐘) aus der Zhou-Dynastie**, die rituelle Musik und Seelenverbindung repräsentieren."
+    },
+    "卢": {
+      "meaning": "Alter Bundesstaat Lu; schwarzer Topf",
+      "origin": "Der Nachname Lu entstand aus dem Lehen von Lu im Qi-Staat während der Frühlings- und Herbstperiode, das einem Adligen des Jiang-Clans verliehen wurde. Es repräsentiert antikes Erbe, Erde und Stabilität. Historisch gesehen mit Lu Zhi verbunden, einem Gelehrten und General der Han-Dynastie. Sein kulturelles Artefakt sind die **Bronzestative aus der Han-Dynastie mit eingeschriebenen Texten (漢代青銅鼎)**, die die Haushaltskochgefäße und die Stabilität der Familie Lu darstellen."
+    },
+    "郝": {
+      "meaning": "Altes Lehen von Hao; hell",
+      "origin": "Der Nachname Hao entstand aus dem Lehen von Hao während der Shang-Dynastie, das königlichen Nachkommen verliehen wurde. Der Charakter steht für Helligkeit, klares Bild und regionale Stärke. Historisch gesehen mit Hao Chu, einem General der Tang-Dynastie, verbunden. Sein kulturelles Artefakt sind die **Bronze-Weingefäße aus der Shang-Dynastie mit Blattmotiven (商代饕餮紋尊)**, die königliche Bankette und glänzenden Metallguss der Shang-Dynastie darstellen."
+    },
+    "熊": {
+      "meaning": "Tragen; mutig, hell",
+      "origin": "Der Familienname Xiong stammt aus der königlichen Herrscherfamilie des Staates Chu (Zhou-Dynastie), deren Vorfahren angeblich vom legendären Feuergott Zhurong abstammen und den Bären (Symbol der Stärke) als Totem verwendeten. Es steht für Mut, Feuer und südliche Macht. Sein kulturelles Artefakt ist die **bemalte Lackware des Staates Chu mit Tigern und Bären (楚國漆雙虎鼓架)**, die Chus ausgeprägten künstlerischen Schamanismus repräsentiert."
+    },
+    "邵": {
+      "meaning": "Alter Bundesstaat Shao; hohen Stellenwert",
+      "origin": "Der Nachname Shao stammt vom Herzog von Shao (Shao Gong Shi), einem Bruder von König Wu von Zhou, der den Staat Shao gründete. Er war berühmt für sein Wohlwollen. Es steht für hohen Status, moralische Regierungsführung und Adel. Historisch gesehen mit Shao Yong, dem Kosmologen und Philosophen der Song-Dynastie, verbunden. Sein kulturelles Artefakt sind die **Bronzegefäße der Zhou-Dynastie mit Shao-Inschriften (召公青銅簋)**, die frühe moralische Regierungsführung darstellen."
+    }
+  },
+  "givenNames": {
+    "睿": {
+      "meaning": "Klug, scharfsinnig, scharfsinnig"
+    },
+    "智": {
+      "meaning": "Weisheit, Intelligenz, Witz"
+    },
+    "慧": {
+      "meaning": "Intelligent, klug, klug"
+    },
+    "哲": {
+      "meaning": "Philosoph, weiser Mensch"
+    },
+    "聪": {
+      "meaning": "Clever, schlagfertig"
+    },
+    "思": {
+      "meaning": "Zum Nachdenken, zum Nachdenken"
+    },
+    "敏": {
+      "meaning": "Schnell, flink, agil"
+    },
+    "博": {
+      "meaning": "Umfangreich, breit, gelehrt"
+    },
+    "颖": {
+      "meaning": "Clever, herausragend, talentiert"
+    },
+    "明": {
+      "meaning": "Hell, klar, erleuchtet"
+    },
+    "学": {
+      "meaning": "Lernen, Wissenschaft"
+    },
+    "知": {
+      "meaning": "Wissen, Wissen"
+    },
+    "悟": {
+      "meaning": "Begreifen, erkennen"
+    },
+    "达": {
+      "meaning": "Erreichen, erreichen; aufgeschlossen"
+    },
+    "文": {
+      "meaning": "Literatur, Kultur, verfeinert"
+    },
+    "识": {
+      "meaning": "Wissen, erkennen"
+    },
+    "灵": {
+      "meaning": "Clever, spirituell, flink"
+    },
+    "启": {
+      "meaning": "Aufklären, inspirieren"
+    },
+    "彦": {
+      "meaning": "Versierte, talentierte Person"
+    },
+    "辰": {
+      "meaning": "Morgen, Himmelskörper; Zeit"
+    },
+    "勇": {
+      "meaning": "Mutig, mutig, mutig"
+    },
+    "毅": {
+      "meaning": "Entschlossen, zielstrebig, ausdauernd"
+    },
+    "刚": {
+      "meaning": "Stark, fest, unnachgiebig"
+    },
+    "威": {
+      "meaning": "Macht, Macht, Prestige"
+    },
+    "豪": {
+      "meaning": "Heroisch, mutig, herausragend"
+    },
+    "凯": {
+      "meaning": "Triumphierend, siegreich"
+    },
+    "骏": {
+      "meaning": "Feines Pferd, hervorragend, gutaussehend"
+    },
+    "锐": {
+      "meaning": "Scharfsinnig, scharfsinnig, temperamentvoll"
+    },
+    "杰": {
+      "meaning": "Herausragend, heroisch, bemerkenswert"
+    },
+    "雄": {
+      "meaning": "Heroisch, mächtig, großartig"
+    },
+    "志": {
+      "meaning": "Ehrgeiz, Anspruch, Wille"
+    },
+    "虎": {
+      "meaning": "Tiger; mutig und wild"
+    },
+    "龙": {
+      "meaning": "Drachen; imperial, mächtig"
+    },
+    "美": {
+      "meaning": "Schön, gut, gut"
+    },
+    "丽": {
+      "meaning": "Schön, wunderschön, elegant"
+    },
+    "婷": {
+      "meaning": "Anmutig, schlank, elegant"
+    },
+    "娜": {
+      "meaning": "Anmutig, zart"
+    },
+    "倩": {
+      "meaning": "Hübsch, attraktiv, gewinnend"
+    },
+    "媛": {
+      "meaning": "Schöne Frau, anmutige Dame"
+    },
+    "瑶": {
+      "meaning": "Kostbare Jade, wunderschöner Edelstein"
+    },
+    "妍": {
+      "meaning": "Wunderschön, herrlich"
+    },
+    "姿": {
+      "meaning": "Aussehen, Haltung, Charme"
+    },
+    "秀": {
+      "meaning": "Elegant, schön, ausgezeichnet"
+    },
+    "彤": {
+      "meaning": "Rot, Zinnoberrot; strahlend"
+    },
+    "嫣": {
+      "meaning": "Fesselnd, wunderschön, charmant"
+    },
+    "璇": {
+      "meaning": "Wunderschöne Jade, Sternbild"
+    },
+    "海": {
+      "meaning": "Meer, Ozean, riesig"
+    },
+    "山": {
+      "meaning": "Berg, Hügel"
+    },
+    "林": {
+      "meaning": "Wald, Wald"
+    },
+    "云": {
+      "meaning": "Wolke, hoch"
+    },
+    "风": {
+      "meaning": "Wind, Stil, Manieren"
+    },
+    "雪": {
+      "meaning": "Schnee, reines Weiß"
+    },
+    "霜": {
+      "meaning": "Frost; rein, klar"
+    },
+    "月": {
+      "meaning": "Mond, Monat"
+    },
+    "星": {
+      "meaning": "Stern, Himmelskörper"
+    },
+    "阳": {
+      "meaning": "Sonne, positiv, hell"
+    },
+    "泽": {
+      "meaning": "Sumpf, Anmut, Glanz"
+    },
+    "川": {
+      "meaning": "Fluss, Bach, Ebene"
+    },
+    "岩": {
+      "meaning": "Fels, Klippe, Klippe"
+    },
+    "松": {
+      "meaning": "Kiefer; ausdauernd"
+    },
+    "竹": {
+      "meaning": "Bambus; aufrecht, bescheiden"
+    },
+    "兰": {
+      "meaning": "Orchidee; raffiniert, edel"
+    },
+    "荷": {
+      "meaning": "Lotus; rein, unbefleckt"
+    },
+    "梅": {
+      "meaning": "Pflaumenblüte; belastbare Schönheit"
+    },
+    "菊": {
+      "meaning": "Chrysantheme; edler Einsiedler"
+    },
+    "桐": {
+      "meaning": "Paulownia-Baum; glückverheißend"
+    },
+    "萱": {
+      "meaning": "Taglilie; unbeschwert, fröhlich"
+    },
+    "露": {
+      "meaning": "Tau; rein, frisch"
+    },
+    "春": {
+      "meaning": "Frühling; Vitalität, Jugend"
+    },
+    "晨": {
+      "meaning": "Morgen, Morgendämmerung"
+    },
+    "旭": {
+      "meaning": "Aufgehende Sonne, strahlende Morgendämmerung"
+    },
+    "福": {
+      "meaning": "Segen, Glück, Glück"
+    },
+    "瑞": {
+      "meaning": "Ein glückverheißendes, glückliches Omen"
+    },
+    "祥": {
+      "meaning": "Verheißungsvoll, günstig"
+    },
+    "庆": {
+      "meaning": "Feier, Glückseligkeit"
+    },
+    "安": {
+      "meaning": "Friedlich, sicher, ruhig"
+    },
+    "康": {
+      "meaning": "Gesund, reichlich, wohlhabend"
+    },
+    "宁": {
+      "meaning": "Friedlich, gelassen, ruhig"
+    },
+    "禄": {
+      "meaning": "Offizielles Gehalt; Wohlstand"
+    },
+    "寿": {
+      "meaning": "Langlebigkeit, langes Leben"
+    },
+    "嘉": {
+      "meaning": "Ausgezeichnet, verheißungsvoll, gut"
+    },
+    "盛": {
+      "meaning": "Blühend, üppig, großartig"
+    },
+    "昌": {
+      "meaning": "Wohlhabend, blühend"
+    },
+    "裕": {
+      "meaning": "Reichlich, wohlhabend, reichlich"
+    },
+    "恩": {
+      "meaning": "Gnade, Freundlichkeit, Gunst"
+    },
+    "熙": {
+      "meaning": "Wohlhabend, prächtig, strahlend"
+    },
+    "强": {
+      "meaning": "Stark, kraftvoll, kraftvoll"
+    },
+    "坚": {
+      "meaning": "Fest, solide, standhaft"
+    },
+    "磊": {
+      "meaning": "Gestapelte Steine; offen und aufrecht"
+    },
+    "峰": {
+      "meaning": "Gipfel, Gipfel, Gipfel"
+    },
+    "伟": {
+      "meaning": "Großartig, mächtig, bemerkenswert"
+    },
+    "鹏": {
+      "meaning": "Mythischer Riesenvogel (Roc); großer Ehrgeiz"
+    },
+    "铭": {
+      "meaning": "Inschrift; eingravieren, sich erinnern"
+    },
+    "钢": {
+      "meaning": "Stahl; unnachgiebig"
+    },
+    "鑫": {
+      "meaning": "Wohlhabend (dreifaches Gold); Fülle"
+    },
+    "昊": {
+      "meaning": "Riesiger Himmel, riesiger Himmel"
+    },
+    "宇": {
+      "meaning": "Universum, Kosmos, Weltraum"
+    },
+    "翔": {
+      "meaning": "Aufsteigen, hoch fliegen"
+    },
+    "和": {
+      "meaning": "Harmonie, Frieden, sanft"
+    },
+    "平": {
+      "meaning": "Flach, eben, friedlich"
+    },
+    "静": {
+      "meaning": "Ruhig, ruhig, ruhig"
+    },
+    "怡": {
+      "meaning": "Freude, Glück, Zufriedenheit"
+    },
+    "悦": {
+      "meaning": "Zufrieden, erfreut, freudig"
+    },
+    "融": {
+      "meaning": "Zum Verschmelzen, zum Harmonisieren"
+    },
+    "睦": {
+      "meaning": "Harmonisch, freundlich, freundschaftlich"
+    },
+    "顺": {
+      "meaning": "Geschmeidig, wohlwollend, gehorsam"
+    },
+    "雅": {
+      "meaning": "Elegant, raffiniert, ordentlich"
+    },
+    "淑": {
+      "meaning": "Tugendhaft, sanft, freundlich"
+    },
+    "温": {
+      "meaning": "Warm, sanft, mild"
+    },
+    "韵": {
+      "meaning": "Reim, Charme, Anmut"
+    },
+    "璐": {
+      "meaning": "Wunderschöne Jade, Edelstein"
+    },
+    "琪": {
+      "meaning": "Feine Jade, exquisit"
+    },
+    "珊": {
+      "meaning": "Koralle; elegant, anmutig"
+    },
+    "琳": {
+      "meaning": "Wunderschöne Jade, das Klingen von Jade"
+    },
+    "瑾": {
+      "meaning": "Feine Jade; Schönheit des Charakters"
+    },
+    "瑜": {
+      "meaning": "Feine Jade; Tugend, Exzellenz"
+    },
+    "轩": {
+      "meaning": "Hoch, erhaben; elegante Kutsche"
+    },
+    "逸": {
+      "meaning": "Unbeschwert, gemächlich, hervorragend"
+    },
+    "涵": {
+      "meaning": "Eindämmen, inklusiv, kultiviert"
+    },
+    "玥": {
+      "meaning": "Mythische Perle, die vom Mond gehalten wird"
+    },
+    "珩": {
+      "meaning": "Top-Jade eines zeremoniellen Anhängers"
+    },
+    "瀚": {
+      "meaning": "Riesig, grenzenlos (wie Wüste oder Meer)"
+    },
+    "德": {
+      "meaning": "Tugend, Moral, Ethik"
+    },
+    "仁": {
+      "meaning": "Wohlwollen, Freundlichkeit, Menschlichkeit"
+    },
+    "义": {
+      "meaning": "Gerechtigkeit, Gerechtigkeit, Loyalität"
+    },
+    "礼": {
+      "meaning": "Anstand, Riten, Manieren"
+    },
+    "信": {
+      "meaning": "Vertrauen, Glaube, Aufrichtigkeit"
+    },
+    "诚": {
+      "meaning": "Aufrichtig, ehrlich, wahrhaftig"
+    },
+    "孝": {
+      "meaning": "Kindliche Frömmigkeit, Hingabe an die Eltern"
+    },
+    "忠": {
+      "meaning": "Loyal, treu, hingebungsvoll"
+    },
+    "善": {
+      "meaning": "Gut, freundlich, tugendhaft"
+    },
+    "贤": {
+      "meaning": "Würdig, tugendhaft, talentiert"
+    },
+    "廉": {
+      "meaning": "Ehrlich, unbestechlich, sauber"
+    },
+    "谦": {
+      "meaning": "Bescheiden, bescheiden, bescheiden"
+    },
+    "慈": {
+      "meaning": "Freundlich, mitfühlend, liebevoll"
+    },
+    "洁": {
+      "meaning": "Sauber, rein, makellos"
+    },
+    "琴": {
+      "meaning": "Zither, Saiteninstrument"
+    },
+    "书": {
+      "meaning": "Buch, Kalligraphie, Schreiben"
+    },
+    "画": {
+      "meaning": "Malen, Zeichnen, Bild"
+    },
+    "诗": {
+      "meaning": "Poesie, Vers, Gedicht"
+    },
+    "墨": {
+      "meaning": "Tinte; Lernen, Literatur"
+    },
+    "歌": {
+      "meaning": "Lied, Gesang, Gesang"
+    },
+    "舞": {
+      "meaning": "Tanzen, tanzen"
+    },
+    "翰": {
+      "meaning": "Schreibpinsel; literarisches Talent"
+    },
+    "章": {
+      "meaning": "Kapitel, Komposition, Muster"
+    },
+    "才": {
+      "meaning": "Talent, Können, gerade jetzt"
+    },
+    "艺": {
+      "meaning": "Kunst, Können, Handwerk"
+    },
+    "典": {
+      "meaning": "Klassisch, Kanon, Zeremonie"
+    },
+    "浩": {
+      "meaning": "Riesig, großartig, mächtig"
+    },
+    "天": {
+      "meaning": "Himmel, Himmel, Tag"
+    },
+    "子": {
+      "meaning": "Kind, Samen; ein Titel des Respekts"
+    },
+    "一": {
+      "meaning": "Eins, zuerst, Einheit"
+    },
+    "梓": {
+      "meaning": "Catalpa-Baum; Heimat"
+    },
+    "若": {
+      "meaning": "Als ob; sanft"
+    },
+    "欣": {
+      "meaning": "Glücklich, fröhlich, erfolgreich"
+    },
+    "然": {
+      "meaning": "Also, so; natürlich"
+    },
+    "辉": {
+      "meaning": "Pracht, Strahlkraft, Brillanz"
+    },
+    "华": {
+      "meaning": "Großartig, großartig; China"
+    },
+    "国": {
+      "meaning": "Land, Nation, Staat"
+    },
+    "新": {
+      "meaning": "Neu, frisch, modern"
+    },
+    "建": {
+      "meaning": "Bauen, etablieren"
+    },
+    "成": {
+      "meaning": "Etwas erreichen, erfolgreich sein"
+    },
+    "光": {
+      "meaning": "Licht, Strahl, Herrlichkeit"
+    },
+    "永": {
+      "meaning": "Ewig, ewig, für immer"
+    },
+    "正": {
+      "meaning": "Aufrecht, richtig, gerecht"
+    },
+    "清": {
+      "meaning": "Klar, rein, sauber"
+    },
+    "玉": {
+      "meaning": "Jade; kostbar, schön"
+    },
+    "蕊": {
+      "meaning": "Blumenstempel; zarte Schönheit"
+    },
+    "馨": {
+      "meaning": "Duftend, süßlich riechend; tugendhaft"
+    },
+    "芷": {
+      "meaning": "Engelwurz; duftendes Kraut, rein"
+    },
+    "柔": {
+      "meaning": "Sanft, sanft, zart"
+    },
+    "岚": {
+      "meaning": "Bergnebel; ätherische Schönheit"
+    },
+    "晗": {
+      "meaning": "Licht vor der Morgendämmerung; hoffnungsvoll"
+    },
+    "皓": {
+      "meaning": "Hell, weiß, leuchtend"
+    },
+    "煜": {
+      "meaning": "Strahlend, brillant, leuchtend"
+    },
+    "奕": {
+      "meaning": "Großartig, reichlich vorhanden; strahlend"
+    },
+    "悠": {
+      "meaning": "Fern, lang, gemächlich"
+    },
+    "恒": {
+      "meaning": "Konstant, beharrlich, ewig"
+    },
+    "航": {
+      "meaning": "Segeln, navigieren"
+    },
+    "远": {
+      "meaning": "Weit, fern; ehrgeizig"
+    },
+    "晴": {
+      "meaning": "Sonniges, klares Wetter"
+    },
+    "梦": {
+      "meaning": "Traum, Wunsch"
+    },
+    "禾": {
+      "meaning": "Getreide, Reispflanze; Ernte"
+    },
+    "晖": {
+      "meaning": "Sonnenschein, Pracht"
+    },
+    "弘": {
+      "meaning": "Großartig, weitläufig, liberal"
+    }
+  },
+  "figures": {
+    "王羲之": {
+      "description": "Er wird weithin als „Weiser der Kalligraphie“ (书圣) verehrt und ist der einflussreichste Kalligraph in der chinesischen Geschichte. Seine Kunst verwandelte das geschriebene chinesische Schriftzeichen in eine erhabene Ausdrucksform.",
+      "achievement": "Er schuf das Meisterwerk „Vorwort zum Orchideenpavillon“ (兰亭集序), das als das größte Werk der Laufschriftkalligraphie gefeiert wird.",
+      "dynasty": "Östliche Jin-Dynastie"
+    },
+    "李白": {
+      "description": "Der „Unsterbliche Dichter“ (诗仙) Chinas, der weithin als der größte romantische Dichter der chinesischen Literatur gilt. Seine Poesie wird für ihre lebhafte Fantasie, daoistische Freiheit und natürliche Anmut gefeiert.",
+      "achievement": "Verfasste über 1.000 zeitlose Gedichte, die Natur, Freundschaft und spirituelle Freiheit einfangen und den hohen Tang-Literaturstil definieren.",
+      "dynasty": "Tang-Dynastie"
+    },
+    "张衡": {
+      "description": "Ein legendärer Universalgelehrter, Astronom, Mathematiker und Erfinder. Während der Han-Dynastie leistete er bahnbrechende Beiträge zu Wissenschaft, Literatur und Geographie.",
+      "achievement": "Erfand das weltweit erste Seismoskop zur Erkennung von Erdbeben und eine wasserbetriebene Armillarsphäre. Über 2.500 Sterne katalogisiert.",
+      "dynasty": "Östliche Han-Dynastie"
+    },
+    "刘邦": {
+      "description": "Der Gründungskaiser der Han-Dynastie (Kaiser Gaozu). Als Bauer geboren, vereinte er China durch militärische Strategie und diplomatische Weisheit und begründete damit eines der größten goldenen Zeitalter Chinas.",
+      "achievement": "Gründung der Han-Dynastie, die die grundlegende kulturelle, rechtliche und ethnische Identität des chinesischen Volkes (Han-Ethnie) bildete.",
+      "dynasty": "Han-Dynastie"
+    },
+    "陈寿": {
+      "description": "Ein angesehener Historiker, der die monumentale historische Aufzeichnung der Zeit der Drei Königreiche verfasst hat und für seine objektive und lebendige biografische Erzählung gefeiert wird.",
+      "achievement": "Verfasste die „Aufzeichnungen der drei Königreiche“ (三国志), den wichtigsten historischen Text, der die Helden, Strategen und Ereignisse dieser Ära definiert.",
+      "dynasty": "Westliche Jin-Dynastie"
+    },
+    "杨万里": {
+      "description": "Einer der „Vier Meister der südlichen Liedpoesie“, bekannt für seine frischen, natürlichen und äußerst aufmerksamen Gedichte, in denen er Natur, Teiche und Sommerblumen beschreibt.",
+      "achievement": "Er schuf den „Chengzhai-Stil“ der Poesie und schrieb über 4.000 Gedichte, in denen er Landschaften, Lotusblumen und das rustikale Landleben feierte.",
+      "dynasty": "Song-Dynastie"
+    },
+    "赵匡胤": {
+      "description": "Der Gründungskaiser der Song-Dynastie (Kaiser Taizu), der das Chaos der fünf Dynastien beendete und eine große Ära der Kultur, Bildung und zivilen Regierungsführung einleitete.",
+      "achievement": "Das wiedervereinigte China, die friedliche Zentralisierung des Militärkommandos über den Wein und die Festlegung von Richtlinien, die Gelehrten und zivilen Prüfungen Vorrang einräumen.",
+      "dynasty": "Song-Dynastie"
+    },
+    "黄庭坚": {
+      "description": "Ein gefeierter Dichter, Kalligraph und Schriftsteller der Song-Dynastie. Einer der „Vier Meister der Song-Dynastie“ der Kalligraphie, berühmt für seine wilden und rhythmischen Pinselstriche.",
+      "achievement": "Er gründete die Jiangxi School of Poetry und schuf monumentale Kalligraphiewerke, die für ihre Struktur, Stärke und ihren poetischen Fluss gelobt wurden.",
+      "dynasty": "Song-Dynastie"
+    },
+    "周敦颐": {
+      "description": "Ein wegweisender neokonfuzianischer Philosoph und Kosmologe. Er verband daoistische Konzepte mit der konfuzianischen Ethik und lobte die Lotusblume als Symbol für die Integrität eines Gentlemans.",
+      "achievement": "Autor des „Taiji Tushuo“ (Erklärung des Taiji-Diagramms) und des beliebten literarischen Essays „Über die Liebe zum Lotus“ (爱莲说).",
+      "dynasty": "Song-Dynastie"
+    },
+    "吴承恩": {
+      "description": "Ein legendärer Romanautor und Dichter aus der Ming-Dynastie, weithin bekannt als Autor von „Reise in den Westen“, einem der vier großen klassischen Romane der chinesischen Literatur.",
+      "achievement": "Schrieb „Reise in den Westen“ (西游记) und schuf die ikonische, rebellische und mächtige Figur von Sun Wukong (Der Affenkönig).",
+      "dynasty": "Ming-Dynastie"
+    },
+    "徐霞客": {
+      "description": "Ein wegweisender Geograph, Reiseschriftsteller und Entdecker, der 30 Jahre lang zu Fuß durch China reiste und Höhlen, Flüsse und Berge dokumentierte.",
+      "achievement": "Verfasser von „Die Reisetagebücher von",
+      "dynasty": "Ming-Dynastie"
+    },
+    "孙武": {
+      "description": "Weltweit bekannt als Sun Tzu, war er ein legendärer Militärgeneral, Stratege und Philosoph, dessen Lehren zur Strategie bis heute weltweit großen Einfluss haben.",
+      "achievement": "Er schrieb „Die Kunst des Krieges“ (孙子兵法), die einflussreichste militärische Abhandlung der Geschichte, und studierte an Akademien, in Unternehmen und in Strategiekursen.",
+      "dynasty": "Frühlings- und Herbstperiode"
+    },
+    "胡适": {
+      "description": "Ein bedeutender Philosoph, Essayist, Diplomat und Pädagoge. Er war ein Anführer der New Culture Movement und setzte sich für die Verwendung der chinesischen Schriftsprache ein.",
+      "achievement": "Verfechter der Vernacular Literature Movement, die die moderne chinesische Bildung, Literatur und den intellektuellen Diskurs veränderte.",
+      "dynasty": "Republik China"
+    },
+    "朱熹": {
+      "description": "Ein monumentaler neokonfuzianischer Philosoph, dessen Synthese des konfuzianischen Denkens über 600 Jahre lang zur orthodoxen Staatsphilosophie Chinas wurde.",
+      "achievement": "Systematisierte den Neokonfuzianismus und gab die „Vier Bücher“ heraus, die als offizieller Lehrplan für kaiserliche Beamtenprüfungen dienten.",
+      "dynasty": "Song-Dynastie"
+    },
+    "高适": {
+      "description": "Ein prominenter Dichter und Militärgouverneur der Tang-Dynastie, der für seine kraftvolle Grenzpoesie gefeiert wird, in der er Wüstensand, Soldaten und Patriotismus schildert.",
+      "achievement": "Einer der Meister der Tang-Grenzpoesie (边塞诗), der Verse voller kriegerischer Energie, Mut und Landschaftsbeschreibungen schreibt.",
+      "dynasty": "Tang-Dynastie"
+    },
+    "林则徐": {
+      "description": "Ein verehrter Gelehrter und Staatsmann aus der Qing-Dynastie, der für seine kompromisslose Haltung gegen den ausländischen Drogenhandel und seinen tiefen Patriotismus gefeiert wird.",
+      "achievement": "Führte die Vernichtung des Opiums in Humen an und wurde zum Nationalhelden, der für Integrität, Mut und Widerstand gegen ausländische Ausbeutung steht.",
+      "dynasty": "Qing-Dynastie"
+    },
+    "何占豪": {
+      "description": "Ein berühmter zeitgenössischer Komponist und Musikprofessor, der dafür bekannt ist, traditionelle chinesische Melodien mit westlichen klassischen Orchestrierungen zu verbinden.",
+      "achievement": "Co-Komponist des legendären Violinkonzerts „The Butterfly Lovers“ (梁祝), eines der berühmtesten Werke der modernen chinesischen klassischen Musik.",
+      "dynasty": "Volksrepublik China"
+    },
+    "郭守敬": {
+      "description": "Ein legendärer Astronom, Hydrologe und Mathematiker, der fortschrittliche astronomische Instrumente entwarf und die Länge des Jahres mit äußerster Präzision berechnete.",
+      "achievement": "Erstellte den Shoushi-Kalender (berechnete das Jahr entsprechend dem Gregorianischen Kalender auf 365,2425 Tage) und plante den Abschnitt des Canal Grande in Peking.",
+      "dynasty": "Yuan-Dynastie"
+    },
+    "马致远": {
+      "description": "Einer der „Vier großen Dramatiker des Yuan-Zaju-Dramas“, gefeiert für seine Lyrik, in der er Herbstlandschaften, Pferde und philosophische Distanz einfängt.",
+      "achievement": "Schrieb das poetische Meisterwerk „Herbstgedanken“ (天净沙·秋思), das nach wie vor das berühmteste Herbstlyrikgedicht in der chinesischen Geschichte ist.",
+      "dynasty": "Yuan-Dynastie"
+    },
+    "罗贯中": {
+      "description": "Ein Meisterromanautor und Dramatiker, der das Epos „Romanze der drei Königreiche“ zusammengestellt und geschrieben hat und so das kulturelle Gedächtnis des chinesischen Heldentums und der chinesischen Strategie geprägt hat.",
+      "achievement": "Autor von „Romance of the Three Kingdoms“ (三国演义) und Erschaffung unsterblicher Figuren wie Zhuge Liang, Cao Cao und Guan Yu.",
+      "dynasty": "Ming-Dynastie"
+    },
+    "梁启超": {
+      "description": "Ein prominenter Philosoph, Reformführer, Journalist und Pädagoge, der Pionier der modernen intellektuellen Aufklärung und Jugendbildung Chinas war.",
+      "achievement": "Leitete die Wuxu-Reformbewegung und verfasste den einflussreichen Aufsatz „Ode an das junge China“ (少年中国说), der Generationen moderner Jugendlicher inspirierte.",
+      "dynasty": "Spätes Qing / Republik China"
+    },
+    "宋慈": {
+      "description": "Ein brillanter Richter und forensischer Wissenschaftler, der weltweit als „Vater der forensischen Medizin“ gilt und systematische Methoden zur Untersuchung von Tatorten entwickelt.",
+      "achievement": "Verfasste „Gesammelte Fälle von Reinigungsritualen“ (洗冤集录), die weltweit erste systematische Abhandlung über forensische Medizin und Autopsien.",
+      "dynasty": "Song-Dynastie"
+    },
+    "唐寅": {
+      "description": "Berühmt unter seinem Höflichkeitsnamen Tang Bohu, war er einer der „Vier Meister der Ming-Dynastie“ in der Malerei, bekannt für seine romantischen Gedichte, Kalligraphien und Tuschemalereien.",
+      "achievement": "Er schuf meisterhafte Tuschemalereien und Gedichte, in denen er das Leben, die Berge und die Blumen feierte, und wurde zu einer kulturellen Ikone der romantischen Freiheit.",
+      "dynasty": "Ming-Dynastie"
+    },
+    "许慎": {
+      "description": "Ein bekannter Philologe, Linguist und Gelehrter, der das weltweit erste etymologische Wörterbuch erstellte und den Ursprung und die Zusammensetzung chinesischer Schriftzeichen erklärte.",
+      "achievement": "Autor von „Shuowen Jiezi“ (说文解字), der die Zeichenanalyse standardisierte und das radikale System schuf, das noch immer zur Organisation chinesischer Wörterbücher verwendet wird.",
+      "dynasty": "Han-Dynastie"
+    },
+    "韩非": {
+      "description": "Ein brillanter Philosoph und Prinz des Staates Han, der die legalistische Philosophie (Fa, Shu, Shi) zusammenfasste und dabei Rechtsstaatlichkeit und Staatsmacht betonte.",
+      "achievement": "Verfasser des „Han Feizi“ (韩非子), das Kaiser Qin Shi Huang als wichtigster Verwaltungsleitfaden für die Vereinigung und Regierung Chinas diente.",
+      "dynasty": "Zeit der Streitenden Reiche"
+    },
+    "冯梦龙": {
+      "description": "Ein gefeierter Schriftsteller und Dichter, der volkssprachliche Kurzgeschichten zusammenstellte und herausgab und so das tägliche Leben, die Volksweisheiten und Liebesromane der späten Ming-Gesellschaft bewahrte.",
+      "achievement": "Zusammenstellung der Kurzgeschichtensammlung „Sanyan“ (三言), die den Höhepunkt der altchinesischen volkssprachlichen Kurzgeschichtenliteratur darstellt.",
+      "dynasty": "Ming-Dynastie"
+    },
+    "邓稼先": {
+      "description": "Ein legendärer Kernphysiker und Akademiker, der als „Vater des chinesischen Nuklearprogramms“ verehrt wird, da er die Entwicklung der Atom- und Wasserstoffbomben Chinas leitete.",
+      "achievement": "Leitete den Entwurf und die erfolgreichen Tests der chinesischen Atombombe (1964) und der Wasserstoffbombe (1967) und sicherte so die Landesverteidigung.",
+      "dynasty": "VR China"
+    },
+    "曹操": {
+      "description": "Ein legendärer Kriegsherr, politischer Stratege und Dichter, der den Grundstein für den Staat Cao Wei legte. Er ist einer der fähigsten und komplexesten Führer in der chinesischen Geschichte.",
+      "achievement": "Vereinigte Nordchina, führte staatliche Agrarreformen ein und verfasste Kriegs- und Naturgedichte, die den Jian'an-Literaturstil definierten.",
+      "dynasty": "Drei Königreiche"
+    },
+    "彭祖": {
+      "description": "Eine mythologische Figur und ein Vorfahre, die dem Staat Peng verliehen wurden. In der chinesischen Folklore ist er das ultimative Symbol für Langlebigkeit, Gesundheit und Qigong-Kultivierung.",
+      "achievement": "In der Folklore wird es seit über 800 Jahren gelebt und etabliert frühe Prinzipien der Ernährungstherapie, der daoistischen Atmung und der Kultivierung der körperlichen Gesundheit.",
+      "dynasty": "Shang-Dynastie"
+    },
+    "曾国藩": {
+      "description": "Ein monumentaler konfuzianistischer Staatsmann, General und Schriftsteller. Er reformierte die kaiserliche Armee und wurde für seine strenge Selbstdisziplin und seine erzieherischen Familienbriefe gefeiert.",
+      "achievement": "Verteidigte die Qing-Dynastie, startete die Selbststärkungsbewegung (frühe Industrialisierung) und hinterließ „Zeng Guofans Familienbriefe“ (曾国藩家书).",
+      "dynasty": "Qing-Dynastie"
+    },
+    "谢安": {
+      "description": "Ein eleganter Staatsmann und General, der bekanntermaßen eine riesige Invasionsarmee in der Schlacht am Fei-Fluss besiegte, während er ruhig Go spielte, was für absolute Gelassenheit steht.",
+      "achievement": "Erfolgreiche Verteidigung Südchinas in der Schlacht am Fei-Fluss (淝水之战) unter Bewahrung des südlichen Kulturerbes.",
+      "dynasty": "Östliche Jin-Dynastie"
+    },
+    "萧统": {
+      "description": "Ein Kronprinz, Gelehrter und Literaturmäzen, der für die Zusammenstellung der ersten erhaltenen Anthologie der klassischen chinesischen Literatur gefeiert wurde und damit jahrhundertelang literarische Kriterien definierte.",
+      "achievement": "Zusammenstellung der „Wen Xuan“ (文选 – Auswahl raffinierter Literatur) unter Bewahrung früher chinesischer Poesie, Rhapsodien und klassischer Prosa.",
+      "dynasty": "Liang-Dynastie"
+    },
+    "田单": {
+      "description": "Ein legendärer General des Staates Qi, der sein Land mit kreativen Militärtaktiken und psychologischer Kriegsführung vor der totalen Eroberung rettete.",
+      "achievement": "Besiegte die Yan-Armee mit der berühmten Taktik der „Feuerochsenkavallerie“ (火牛阵) und eroberte über 70 verlorene Städte für den Staat Qi zurück.",
+      "dynasty": "Zeit der Streitenden Reiche"
+    },
+    "董仲舒": {
+      "description": "Ein prominenter Philosoph und Berater, der die konfuzianische Ethik mit Yin-Yang und der Kosmologie verband und den Konfuzianismus zur offiziellen Staatsideologie Chinas machte.",
+      "achievement": "Unter Kaiser Wu von Han wurde vorgeschlagen, den Konfuzianismus zur einzigen Staatsphilosophie zu machen und eine nationale Universität und einen zivilen Lehrplan einzuführen.",
+      "dynasty": "Westliche Han-Dynastie"
+    },
+    "袁枚": {
+      "description": "Ein berühmter Dichter, Literaturkritiker und Gastronom. Er setzte sich für emotionale Freiheit in der Poesie ein und schrieb einen berühmten Leitfaden für chinesische Küche und Rezepte.",
+      "achievement": "Verfasser der Poesietheorie „Suiyuan Shidian“ und der kulinarischen Bibel „Suiyuan Shidan“ (随园食单) zur Dokumentation der Gastronomie der Qing-Dynastie.",
+      "dynasty": "Qing-Dynastie"
+    },
+    "潘安": {
+      "description": "Ein Schriftsteller und Dichter, der in der chinesischen Kultur und Folklore historisch als Archetyp männlicher körperlicher Schönheit und literarischer Eleganz gefeiert wurde.",
+      "achievement": "Schrieb wunderschöne Elegien und Naturgedichte; Sein Name „Pan An“ wurde in der chinesischen Sprache zur gebräuchlichen Metapher für einen äußerst gutaussehenden Herrn.",
+      "dynasty": "Westliche Jin-Dynastie"
+    },
+    "于谦": {
+      "description": "Ein hochgeschätzter Verteidigungsminister und Dichter, der dafür gefeiert wird, Peking gegen die Invasion zu verteidigen und Gedichte zu schreiben, die seine unerschütterliche moralische Integrität zum Ausdruck bringen.",
+      "achievement": "Verteidigte Peking während der Tumu-Krise und bewahrte die Ming-Dynastie. Autor des berühmten Gedichts „Ode an Lime“ (石灰吟), in dem er Unbestechlichkeit zum Ausdruck bringt.",
+      "dynasty": "Ming-Dynastie"
+    },
+    "蒋捷": {
+      "description": "Ein gefeierter Lyriker, der wegen seiner wunderschönen und melancholischen Verse, in denen er wechselnde Jahreszeiten, Zeiten und Landschaftsdetails einfängt, als „Cherry-Artemisia-Gelehrter“ bekannt ist.",
+      "achievement": "Er schuf herausragende Song-Ci-Poesie, die den Übergang von Dynastien mit tiefer emotionaler und poetischer Resonanz einfängt.",
+      "dynasty": "Song-Dynastie"
+    },
+    "蔡伦": {
+      "description": "Ein Gerichtsbeamter, der allgemein als Erfinder der modernen Papierherstellung gilt und den Prozess des Kochens von Rinde, Hanf und Netzen zur Herstellung von Papierbögen entwickelte.",
+      "achievement": "Standardisierte den Papierherstellungsprozess (蔡侯纸) und revolutionierte damit weltweit Bildung, Wissenschaft, Literatur und Aufzeichnungen.",
+      "dynasty": "Han-Dynastie"
+    },
+    "余靖": {
+      "description": "Ein prominenter Diplomat, Gelehrter und Staatsmann, der für seine erfolgreichen Verhandlungen mit nördlichen Reichen und die Verteidigung der südlichen Grenzen mit hoher Intelligenz gefeiert wurde.",
+      "achievement": "Diente als wichtiger Botschafter der Liao-Dynastie, war an der Ausarbeitung von Verträgen beteiligt und verfasste wichtige historische und diplomatische Aufzeichnungen.",
+      "dynasty": "Song-Dynastie"
+    },
+    "杜甫": {
+      "description": "Der „weise Dichter“ (诗圣) Chinas, dessen realistische Poesie die sozialen Tragödien und das menschliche Leid während des Niedergangs der Tang-Dynastie einfing.",
+      "achievement": "Hinterließ etwa 1.500 Gedichte, die als poetische Geschichte des Tang-Reiches dienten und den strukturierten, regulierten Vers (Lushi) perfektionierten.",
+      "dynasty": "Tang-Dynastie"
+    },
+    "叶圣陶": {
+      "description": "Ein angesehener moderner Pädagoge, Romanautor und Verleger, der Pionierarbeit bei modernen Grundschullehrbüchern leistete, Kindermärchen schrieb und sich für die Spracherziehung einsetzte.",
+      "achievement": "Verfasser der ersten modernen Märchensammlung Chinas („Die Vogelscheuche“) und Herausgeber nationaler Standardlehrbücher.",
+      "dynasty": "Moderne VR China"
+    },
+    "陆羽": {
+      "description": "Wird als „Weiser des Tees“ (茶圣) verehrt, weil er das weltweit erste Buch über den Teeanbau, die Zubereitungsmethoden und die Philosophie der Wertschätzung von Tee geschrieben hat.",
+      "achievement": "Autor von „The Classic of Tea“ (茶经), in dem er die kulturellen, spirituellen und ästhetischen Traditionen der chinesischen Teezeremonie begründet.",
+      "dynasty": "Tang-Dynastie"
+    },
+    "魏征": {
+      "description": "Ein legendärer Berater von Kaiser Taizong von Tang, der für seinen Mut gefeiert wurde, seine Stimme zu erheben und die Verwaltungsfehler des Kaisers zu korrigieren, wobei er als moralischer Spiegel fungierte.",
+      "achievement": "Hat geholfen, die „Zhenguan-Herrschaft“ (贞观之治) von Tang zu leiten. Berühmt für Taizongs Zitat: „Wenn man einen Mann als Spiegel benutzt, kann man seine Vorzüge und Fehler erkennen.“",
+      "dynasty": "Tang-Dynastie"
+    },
+    "苏轼": {
+      "description": "Berühmt als Su Dongpo, war er ein Universalgelehrter, Dichter, Kalligraph, Maler und Staatsmann der Song-Dynastie, der für seine optimistische daoistische Philosophie gefeiert wurde.",
+      "achievement": "Beherrschte mehrere Kunstformen; Seine Ci-Poesie revolutionierte die Liedliteratur. Bau des Su Causeway am West Lake.",
+      "dynasty": "Song-Dynastie"
+    },
+    "贾谊": {
+      "description": "Ein brillanter Dichter und Staatsmann aus der Han-Dynastie, berühmt für seine frühe Prosa, in der er den Zusammenbruch der Qin-Dynastie analysierte und Maßnahmen für den sozialen Frieden empfahl.",
+      "achievement": "Verfasste den berühmten Aufsatz „Finding Fault with Qin“ (过秦论) und die Rhapsodie „Ode an die Eule“ (鵩鸟赋) und begründete damit die politische Prosa der Han-Dynastie.",
+      "dynasty": "Westliche Han-Dynastie"
+    },
+    "程颢": {
+      "description": "Ein führender Philosoph des Neokonfuzianismus der Song-Dynastie, der betonte, dass das Prinzip (Li) des Universums in allen Dingen vorhanden ist und durch ruhiges Studium verstanden werden kann.",
+      "achievement": "Mitbegründer der „Cheng-Zhu-Schule“ des Konfuzianismus, die die ostasiatische Moralphilosophie, Ethik und bürgerliche Bildung prägte.",
+      "dynasty": "Song-Dynastie"
+    },
+    "沈括": {
+      "description": "Einer der größten wissenschaftlichen Köpfe Chinas, ein Universalgelehrter, der die Deklination des magnetischen Kompasses, die Fossilienbildung und astronomische Beobachtungen dokumentierte.",
+      "achievement": "Verfasser von „Dream Pool Essays“ (梦溪笔谈), in denen frühe Formeln für Schießpulver, Metallurgie, Astronomie und Geomantie detailliert beschrieben werden.",
+      "dynasty": "Song-Dynastie"
+    },
+    "姜子牙": {
+      "description": "Ein legendärer Militärstratege und Berater, der geduldig mit einem geraden Haken fischte und auf einen rechtschaffenen Anführer wartete, um König Wu beim Sturz der Shang-Dynastie zu helfen.",
+      "achievement": "Diente als Premierminister von Zhou, bereitete den militärischen Sieg bei Muye vor und wird als Patron der Strategie verehrt.",
+      "dynasty": "Westliche Zhou-Dynastie"
+    },
+    "范仲淹": {
+      "description": "Ein monumentaler konfuzianistischer Staatsmann, General und Schriftsteller, berühmt für seine Reformpolitik und seine Definition der moralischen Verantwortung des idealen Gelehrten.",
+      "achievement": "Prägte den Satz: „Seien Sie der Erste, der sich um die Angelegenheiten des Staates kümmert, und der Letzte, der seine Annehmlichkeiten genießt“ im „Yueyang Tower“ (岳阳楼记).",
+      "dynasty": "Song-Dynastie"
+    },
+    "谭嗣同": {
+      "description": "Ein mutiger Reformer und Philosoph, der während der Hundert-Tage-Reform bereitwillig sein Leben opferte, um das Erwachen der chinesischen Nation anzustoßen.",
+      "achievement": "Autor von „Ren Xue“ (Studie der Wohltätigkeit), der sich für Freiheit und Wissenschaft einsetzt; wurde einer der „Sechs Herren von Wuxu“ (戊戌六君子).",
+      "dynasty": "Qing-Dynastie"
+    },
+    "廖化": {
+      "description": "Ein General des Staates Shu Han, berühmt für seine Langlebigkeit und seinen Dienst von der Gelben Turban-Rebellion bis zum Fall von Shu Han mit beständiger Loyalität.",
+      "achievement": "Diente als General unter Guan Yu und Zhuge Liang und wurde zum Symbol für Zuverlässigkeit und Erfahrung im Kampf.",
+      "dynasty": "Drei Königreiche"
+    },
+    "石涛": {
+      "description": "Ein legendärer buddhistischer Mönchsmaler und Kunsttheoretiker, der das Kopieren klassischer Meister ablehnte und sich für einen freien, individualistischen Pinselstrich („einzelner Tuschestrich“) einsetzte.",
+      "achievement": "Er schuf Landschaftsgemälde von höchster Originalität und schrieb „Dialoge über die Malerei“, die die Ästhetik der modernen Tuschekunst definierten.",
+      "dynasty": "Qing-Dynastie"
+    },
+    "金圣叹": {
+      "description": "Ein brillanter Literaturkritiker und Autor, der einheimische Romane (wie Water Margin und West Chamber) auf den gleichen hohen Stellenwert wie klassische Poesie erhob.",
+      "achievement": "Herausgeber und Kritiker der „Six Genius Books“ und Etablierung einer systematischen Literaturkritik für Romane und Dramen in China.",
+      "dynasty": "Ming/Qing-Dynastie"
+    },
+    "韦应物": {
+      "description": "Ein gefeierter Dichter der Tang-Dynastie, bekannt für seine ruhige, pastorale Poesie, die Flüsse, Regenfälle und Berge mit tiefer daoistischer Ruhe einfängt.",
+      "achievement": "Schrieb das berühmte Gedicht „Chuzhou West Gate“ (滁州西涧), in dem er ruhige, natürliche Landschaften mit zarter poetischer Stimmung einfängt.",
+      "dynasty": "Tang-Dynastie"
+    },
+    "侯方域": {
+      "description": "Ein prominenter Schriftsteller und Gelehrter während des Ming-Qing-Übergangs, bekannt als einer der „Vier jungen Meister der Jinling-Schule“, dessen Romanze berühmte Dramen inspirierte.",
+      "achievement": "Schrieb brillante klassische Essays; seine Romanze mit Li Xiangjun wurde in dem klassischen Stück „The Peach Blossom Fan“ (桃花扇) dramatisiert.",
+      "dynasty": "Qing-Dynastie"
+    },
+    "白居易": {
+      "description": "Ein gefeierter Dichter der Tang-Dynastie, dessen einfache, direkte und sozialkritische Gedichte von Kindern und älteren Menschen gleichermaßen verstanden wurden.",
+      "achievement": "Verfasser der legendären Erzählgedichte „Lied des ewigen Bedauerns“ (长恨歌) und „Lied der Pipa“ (琵琶行), in denen er Musik und Liebe feiert.",
+      "dynasty": "Tang-Dynastie"
+    },
+    "崔颢": {
+      "description": "Ein Dichter aus der Tang-Dynastie, dessen Meisterwerk, das den Gelben Kranichturm beschreibt, von Li Bai als so perfekt gelobt wurde, dass keine weitere Poesie damit mithalten könne.",
+      "achievement": "Schrieb den „Yellow Crane Tower“ (黄鹤楼), der von vielen klassischen Kritikern als das größte siebenstellige Gedicht in der chinesischen Geschichte angesehen wird.",
+      "dynasty": "Tang-Dynastie"
+    },
+    "康有为": {
+      "description": "Ein bedeutender Philosoph, Kalligraph und politischer Reformer, der die Hundert-Tage-Reform anführte, um Chinas politisches und Bildungssystem zu modernisieren.",
+      "achievement": "Leitete die Wuxu-Reform, entwarf Verfassungsreformvorschläge und verfasste „Das Buch der großen Harmonie“ (大同书), das eine utopische globale Vision vorstellte.",
+      "dynasty": "Qing-Dynastie"
+    },
+    "汪曾祺": {
+      "description": "Ein beliebter moderner Romanautor, Essayist und Dramatiker, der für seine warme, einfache und humorvolle Prosa gefeiert wird, in der er Lebensmittel, Pflanzen und lokale Charaktere beschreibt.",
+      "achievement": "Schrieb moderne Meisterwerke der Kurzgeschichten wie „Der buddhistische Tempel“ (受戒) und ausführliche Essays über die regionale Gastronomie und Bräuche Chinas.",
+      "dynasty": "VR China"
+    },
+    "孟子": {
+      "description": "Bekannt als Menzius, war er der zweitwichtigste konfuzianistische Philosoph (der „Zweite Weise“) und berühmt dafür, dass er argumentierte, dass die menschliche Natur grundsätzlich gut sei.",
+      "achievement": "Verfasser des „Mencius“ (孟子), in dem er Theorien über wohlwollende Regierungsführung (Ren Zheng) und moralische Kultivierung aufstellte.",
+      "dynasty": "Zeit der Streitenden Reiche"
+    },
+    "龙启瑞": {
+      "description": "Ein bekannter Gelehrter, Linguist und Pädagoge, der als Bildungsbeauftragter fungierte und für seine Strukturstudien zur antiken Phonologie bekannt war.",
+      "achievement": "Verfasste Meisterwerke über chinesische Phonologie und Literatur und leitete lokale Akademien mit hoher moralischer und pädagogischer Integrität.",
+      "dynasty": "Qing-Dynastie"
+    },
+    "秦观": {
+      "description": "Ein gefeierter Lyriker aus der Song-Dynastie, berühmt für seine eleganten, melancholischen und romantischen Verse, in denen er tiefe Liebe, Trennung und Herbststerne beschreibt.",
+      "achievement": "Einer der „Vier Gelehrten von Su Dongpo“, dessen romantische Ci-Gedichte für ihre sprachliche Schönheit und emotionale Tiefe gefeiert werden.",
+      "dynasty": "Song-Dynastie"
+    },
+    "阎立本": {
+      "description": "Ein legendärer Hofmaler und Architekt, der die kaiserliche Majestät der Tang-Dynastie durch realistische Porträts und historische Ereignisse einfing.",
+      "achievement": "Malte die ikonischen Schriftrollen „Kaiser Taizong empfängt den tibetischen Gesandten“ (步辇图) und die „Schriftrolle der dreizehn Kaiser“ (历代帝王图).",
+      "dynasty": "Tang-Dynastie"
+    },
+    "薛涛": {
+      "description": "Eine angesehene Dichterin, Kalligraphin und Schriftstellerin. Sie ist berühmt für die Erfindung des „Xue Tao-Papiers“, eines rot gefärbten, zarten Papiers, das zum Schreiben von Gedichten verwendet wird.",
+      "achievement": "Verfasste Hunderte von Gedichten; erfand das personalisierte „Xue Tao Poetry Paper“ (薛涛笺), das zu einem beliebten Standard in der chinesischen Literaturgeschichte wurde.",
+      "dynasty": "Tang-Dynastie"
+    },
+    "尹吉甫": {
+      "description": "Ein prominenter General und Premierminister, der die Zhou-Dynastie vor nomadischen Invasionen verteidigte und frühe klassische Poesie verfasste.",
+      "achievement": "Verehrt als Verfasser/Herausgeber früher Gedichte im „Klassiker der Poesie“ (诗经). Kommandierte wichtige militärische Verteidigungsanlagen des Königs.",
+      "dynasty": "Westliche Zhou-Dynastie"
+    },
+    "万斯同": {
+      "description": "Ein prominenter Historiker, der die offizielle Geschichte der Ming (Ming Shi) mit äußerster Hingabe zusammenstellte und dafür ein Regierungsgehalt verweigerte, um die historische Genauigkeit aufrechtzuerhalten.",
+      "achievement": "Entwarf die umfangreiche „Geschichte der Ming“ (明史) in 316 Bänden und setzte damit einen Maßstab für historische Integrität und Sorgfalt.",
+      "dynasty": "Qing-Dynastie"
+    },
+    "段玉裁": {
+      "description": "Ein legendärer Philologe und Linguist, der 30 Jahre lang die Shuowen Jiezi erforschte und Charakterentwicklungen mit mathematischer Präzision erklärte.",
+      "achievement": "Autor von „Kommentar zu Shuowen Jiezi“ (说文解字注), dem maßgeblichen Nachschlagewerk über alte chinesische Schriftzeichen und Phonetik.",
+      "dynasty": "Qing-Dynastie"
+    },
+    "钱学森": {
+      "description": "Ein legendärer Luft- und Raumfahrtingenieur und Physiker, der als „Vater der chinesischen Raketentechnik“ für die Leitung des chinesischen Raumfahrtprogramms verehrt wird.",
+      "achievement": "Mitbegründer des Jet Propulsion Laboratory am Caltech; leitete die Konstruktion der frühen Satelliten- und Raketensysteme Chinas.",
+      "dynasty": "VR China"
+    },
+    "汤显祖": {
+      "description": "Ein brillanter Dramatiker und Dichter, der wegen seiner lyrischen und romantischen Dramen über Träume und Liebe weithin als „Shakespeare Chinas“ verehrt wird.",
+      "achievement": "Schrieb das Meisterdrama „Der Pfingstrosenpavillon“ (牡丹亭), ein Denkmal der Kunqu-Oper, das den Triumph der Liebe über den Tod feiert.",
+      "dynasty": "Ming-Dynastie"
+    },
+    "黎民伟": {
+      "description": "Ein wegweisender Filmregisseur und Produzent, der allgemein als „Vater des Hongkonger Kinos“ für die Gründung früher Filmstudios geehrt wird.",
+      "achievement": "Produzierte Chinas erste Langfilme und Kriegsdokumentationen und entwickelte das Kino als modernes Kulturmedium.",
+      "dynasty": "VR China"
+    },
+    "易顺鼎": {
+      "description": "Ein brillanter Dichter und Gelehrter während des Übergangs von Qing zur Republik, berühmt für seinen romantischen Stil und seine Landschaftspoesie.",
+      "achievement": "Veröffentlichte zahlreiche Bände klassischer Lyrik; war ein einflussreicher Pädagoge und Literaturkritiker.",
+      "dynasty": "Späte Qing-Dynastie"
+    },
+    "常遇春": {
+      "description": "Ein legendärer General, der Kaiser Zhu Yuanzhang bei der Gründung der Ming-Dynastie half und für seinen Mut, seine Marschgeschwindigkeit und seine ungeschlagene Bilanz gefeiert wird.",
+      "achievement": "Leitete Kampagnen zur Wiederherstellung der nördlichen Grenzen; für seine herausragenden militärischen Leistungen als Herzog von Kaiping geehrt.",
+      "dynasty": "Ming-Dynastie"
+    },
+    "武则天": {
+      "description": "Die einzige offizielle Kaiserin in der chinesischen Geschichte. Sie stieg von einer Hofdame auf und leitete über 40 Jahre lang mit hoher Intelligenz das Reich.",
+      "achievement": "Sie gründete ihre eigene Zhou-Dynastie, reformierte die kaiserliche Prüfung zur Förderung von Talenten und erweiterte die Grenzen des Tang-Reiches.",
+      "dynasty": "Tang/Zhou-Dynastie"
+    },
+    "乔吉": {
+      "description": "Ein prominenter Dramatiker und Dichter der Yuan-Dynastie, berühmt für seine lyrischen Lieder und Zaju-Dramen, in denen romantische Landschaften gefeiert werden.",
+      "achievement": "Er schrieb populäre Dramen und über 200 lyrische Lieder (Sanqu) und prägte damit den künstlerischen Stil des Theaters der Yuan-Dynastie.",
+      "dynasty": "Yuan-Dynastie"
+    },
+    "贺知章": {
+      "description": "Ein beliebter Dichter und Kalligraph aus der Tang-Dynastie, einer der „Acht Unsterblichen des Weinpokals“, berühmt für seine romantische und freigeistige Art.",
+      "achievement": "Er schrieb das berühmte Gedicht „Rückkehr in meine Heimat“ (回乡偶书) und entdeckte das Talent von Li Bai, indem er ihn einen „verbannten Unsterblichen“ nannte.",
+      "dynasty": "Tang-Dynastie"
+    },
+    "赖布衣": {
+      "description": "Ein legendärer Feng-Shui-Meister und Geograph der Song-Dynastie, dessen Vorhersagen und geografische Schriften ihn zu einer legendären Kulturfigur machten.",
+      "achievement": "Verfasser früher Geomantietexte; In der Folklore wird er als Weiser gefeiert, der Städte beschützte und die landwirtschaftliche Bewässerung leitete.",
+      "dynasty": "Song-Dynastie"
+    },
+    "龚自珍": {
+      "description": "Ein prominenter Reformer, Denker und Dichter der Qing-Dynastie, dessen Gedichte den sozialen Niedergang kritisierten und sich für nationale Reformen einsetzten.",
+      "achievement": "Schrieb die „Jihai-Gedichte“ (己亥杂诗), in denen er den Himmel aufforderte, neue Talente herabzuschicken, um das Reich zu reformieren.",
+      "dynasty": "Qing-Dynastie"
+    },
+    "文天祥": {
+      "description": "Ein verehrter Premierminister und General der späten Song-Dynastie. Er weigerte sich, sich dem mongolischen Reich zu ergeben und zog den Tod vor, um seine Integrität zu bewahren.",
+      "achievement": "Schrieb das klassische Gedicht „Lied der Gerechtigkeit“ (正气歌), das nach wie vor Chinas ultimatives Symbol für nationale Loyalität und moralische Integrität bleibt.",
+      "dynasty": "Song-Dynastie"
+    },
+    "庞统": {
+      "description": "Ein brillanter Militärstratege von Shu Han während der Zeit der Drei Königreiche. Bekannt als der „junge Phönix“ (凤雏), war er intellektuell so ebenbürtig wie Zhuge Liang.",
+      "achievement": "Diente als wichtiger Militärberater von Liu Bei und entwarf Strategien zur Eroberung Sichuans und zur Gründung des Shu-Han-Staates.",
+      "dynasty": "Drei Königreiche"
+    },
+    "樊哙": {
+      "description": "Ein mutiger und mächtiger General, der Liu Bang beim Aufbau der Han-Dynastie half und bekanntermaßen Liu Bangs Leben während des Festes am Hong-Tor rettete.",
+      "achievement": "Wichtiger Militärbefehlshaber der frühen Han-Dynastie. Rettete den zukünftigen Kaiser durch rohen Mut und schnelles Denken vor einem Attentat.",
+      "dynasty": "Han-Dynastie"
+    },
+    "兰茂": {
+      "description": "Ein berühmter Gelehrter, Kräuterkundler und Botaniker aus Yunnan, der reiste, um Heilpflanzen zu dokumentieren und regionale Wörterbücher verfasste.",
+      "achievement": "Verfasser des frühen pharmakologischen Werks „Dannan Benca“ (滇南本草), das ein Jahrhundert älter war als das Compendium of Materia Medica.",
+      "dynasty": "Ming-Dynastie"
+    },
+    "殷仲堪": {
+      "description": "Ein prominenter Staatsmann und gelehrter Beamter während der östlichen Jin-Dynastie, bekannt für seinen moralischen Charakter und sein literarisches Verwaltungsgeschick.",
+      "achievement": "Diente als Gouverneur von Jingzhou, führte wohlwollende Reformen durch und hinterließ elegante philosophische Schriften.",
+      "dynasty": "Östliche Jin-Dynastie"
+    },
+    "施耐庵": {
+      "description": "Ein Meisterromanautor, der traditionell als Autor von „Water Margin“ (Shuihu Zhuan) gilt, einem der vier großen klassischen Romane der chinesischen Literatur.",
+      "achievement": "Er hat „Water Margin“ zusammengestellt und geschrieben und dabei legendäre, mutige Charaktere geschaffen, die für Gerechtigkeit und Loyalität kämpfen.",
+      "dynasty": "Ming-Dynastie"
+    },
+    "陶渊明": {
+      "description": "Ein legendärer Dichter und ehemaliger Beamter, der sein Amt niedergelegt hat, um ein ruhiges Leben als Landwirt zu führen. Er ist der Pionier der chinesischen Pastoral- und Feldpoesie.",
+      "achievement": "Schrieb den poetischen Aufsatz „Der Pfirsichblütenfrühling“ (桃花源记) und Gedichte, in denen das Landleben, Kiefern und Chrysanthemen gefeiert werden.",
+      "dynasty": "Östliche Jin-Dynastie"
+    },
+    "洪升": {
+      "description": "Ein brillanter Dramatiker und Dichter aus der Qing-Dynastie, der für seine klassischen Dramen gefeiert wird, die Romantik mit historischen Reflexionen verbinden.",
+      "achievement": "Schrieb das Meisterwerk „Der Palast der ewigen Jugend“ (长生殿), eines der größten Werke des klassischen chinesischen Musiktheaters.",
+      "dynasty": "Qing-Dynastie"
+    },
+    "翟灏": {
+      "description": "Ein angesehener Gelehrter und Philologe, bekannt für die Zusammenstellung von Wörterbüchern, die die etymologische Geschichte volkssprachlicher Phrasen erklären.",
+      "achievement": "Autor von „Tongsu Bian“ (通俗编 – Zusammenstellung populärer Redewendungen), der unschätzbare Aufzeichnungen zur modernen chinesischen Sprachgeschichte liefert.",
+      "dynasty": "Qing-Dynastie"
+    },
+    "颜真卿": {
+      "description": "Ein legendärer Staatsmann und Kalligraphiemeister der Tang-Dynastie. Seine kühne, kraftvolle Schrift steht für Rechtschaffenheit, Stärke und Integrität.",
+      "achievement": "Erstellt den „Yan-Stil“ der regulären Schrift. Schrieb „Entwurf eines Requiems für meinen Neffen“ (祭侄文稿), das zweitgrößte Drehbuchwerk.",
+      "dynasty": "Tang-Dynastie"
+    },
+    "莫友芝": {
+      "description": "Ein bekannter Gelehrter, Kalligraph und Bibliophiler, der sein Leben der Bewahrung seltener alter chinesischer Manuskripte und Bücher widmete.",
+      "achievement": "Er stellte detaillierte Kataloge klassischer Bücher zusammen und wurde für seine elegante Siegelschrift-Kalligraphie gefeiert.",
+      "dynasty": "Qing-Dynastie"
+    },
+    "邢昺": {
+      "description": "Ein angesehener Klassiker der Song-Dynastie und kaiserlicher Dozent, der Standardkommentare zu konfuzianischen Klassikern wie den Analekten verfasste.",
+      "achievement": "Verfasste maßgebliche Unterkommentare zu den „Analekten des Konfuzius“ (论语正义) und anderen kanonischen Werken.",
+      "dynasty": "Song-Dynastie"
+    },
+    "邱处机": {
+      "description": "Ein berühmter daoistischer Meister und Anführer der Quanzhen-Sekte, der nach Zentralasien reiste, um Dschingis Khan zu treffen und ihn davon zu überzeugen, die Massenmorde zu stoppen.",
+      "achievement": "Sein historisches Treffen mit Dschingis Khan rettete Millionen von Menschenleben in Nordchina. Gründung des Baiyun-Tempels in Peking.",
+      "dynasty": "Yuan-Dynastie"
+    },
+    "骆宾王": {
+      "description": "Als einer der „Vier Großen des frühen Tang“ (初唐四杰) war er ein Wunderkind, das schon in jungen Jahren berühmte Naturgedichte schrieb.",
+      "achievement": "Schrieb im Alter von sieben Jahren das berühmte Kindergedicht „Ode an die Gans“ (咏鹅), das nach wie vor das erste Gedicht ist, das Kinder in China lernen.",
+      "dynasty": "Tang-Dynastie"
+    },
+    "丁宝桢": {
+      "description": "Ein äußerst fähiger Gouverneur von Sichuan aus der Qing-Dynastie, berühmt für seine Wasserkontrolltechnik, die Reform des Salzhandels und seine persönliche Integrität.",
+      "achievement": "In der kulinarischen Geschichte inspirierte sein Titel „Gongbao“ (Palastwächter) die Benennung des international beliebten Gerichts Kung Pao Chicken (宫保鸡丁).",
+      "dynasty": "Qing-Dynastie"
+    },
+    "戴震": {
+      "description": "Ein bekannter Philosoph, Mathematiker und Philologe, der die starre neokonfuzianische Orthodoxie herausforderte und sich für die emotionalen Menschenrechte der Menschen einsetzte.",
+      "achievement": "Erzielte wichtige Fortschritte in der Geometrie, Astronomie und Etymologie. Verfasster „Kommentar zur Evidential Study of Mencius“.",
+      "dynasty": "Qing-Dynastie"
+    },
+    "夏完淳": {
+      "description": "Ein legendäres Wunderkind, Dichter und patriotischer General, der im Alter von neun Jahren reife klassische Gedichte verfasste und im Alter von 16 Jahren bei der Verteidigung seines Landes starb.",
+      "achievement": "Schrieb Gedichte von außergewöhnlicher Reife und Trauer; wird als Chinas ultimativer jugendlicher Nationalheld und Märtyrer verehrt.",
+      "dynasty": "Ming-Dynastie"
+    },
+    "钟子期": {
+      "description": "Ein Hörer mythologischer Musik, der Bo Yas Guqin-Spiel hören und die inneren Gedanken (Berge und fließendes Wasser) des Musikers perfekt verstehen konnte.",
+      "achievement": "Folklore-Archetyp des „Zhiyin“ (知音 – der Seelenverwandte, der die eigene Musik/den eigenen Geist versteht), der spirituelle Freundschaft feiert.",
+      "dynasty": "Frühlings- und Herbstperiode"
+    },
+    "卢照邻": {
+      "description": "Einer der „Vier Großen des frühen Tang“ (初唐四杰)-Dichters, der für seine langen Erzählpoesien gefeiert wird, die das Leben in der Metropole einfangen.",
+      "achievement": "Perfektionierte frühe Tang-Dichtungsstrukturen und schrieb reichhaltige Verse voller Landschaftsdetails und romantischer Gefühle.",
+      "dynasty": "Tang-Dynastie"
+    },
+    "郝懿行": {
+      "description": "Ein angesehener Klassizist und Naturforscher, der jahrzehntelang alte geografische und landwirtschaftliche Texte erforschte und Pflanzen und Vögel katalogisierte.",
+      "achievement": "Verfasste den maßgeblichen Kommentar zum antiken geografischen Klassiker „Erya“ (尔雅义疏) und förderte damit sprachliche und naturwissenschaftliche Studien.",
+      "dynasty": "Qing-Dynastie"
+    },
+    "熊廷弼": {
+      "description": "Ein bekannter Militärstratege und General, der die nordöstlichen Grenzen mit fortschrittlichen Befestigungsanlagen erfolgreich vor ausländischen Invasionen verteidigte.",
+      "achievement": "Befahl die Verteidigung der Grenzen von Liaodong, baute taktische Festungen und sorgte für regionale militärische Stabilität.",
+      "dynasty": "Ming-Dynastie"
+    },
+    "邵雍": {
+      "description": "Ein bedeutender neokonfuzianischer Philosoph, Kosmologe und Dichter, der auf dem I Ging basierende mathematische Systeme entwickelte, um kosmische Veränderungen zu erklären.",
+      "achievement": "Verfasste den kosmologischen Text „Huangji Jingshi“ und schrieb wunderschöne, philosophische Gedichte, in denen er den Frühling, Blumen und natürliche Harmonie feierte.",
+      "dynasty": "Song-Dynastie"
     }
   }
 }

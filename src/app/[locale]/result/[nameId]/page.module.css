@@ -1,0 +1,359 @@
+/* Result Page — Name is the hero */
+
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-6);
+}
+
+/* Dev banner (same as generate page) */
+.devBanner {
+  background: rgba(211, 47, 47, 0.06);
+  border: 1px dashed var(--primary-color);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-8);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--text-sm);
+}
+
+.devBannerText {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.devBannerBtn {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: var(--text-sm);
+}
+
+/* Page header — open, editorial */
+.header {
+  text-align: center;
+  margin-bottom: var(--space-10);
+  position: relative;
+  overflow: hidden;
+}
+
+.title {
+  font-size: var(--text-4xl);
+  color: var(--primary-color);
+  margin-bottom: var(--space-2);
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: var(--text-lg);
+}
+
+/* Main result area — open layout, no card wrapper */
+.resultCard {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: var(--space-10);
+  box-shadow: none;
+}
+
+/* Name display — hero treatment */
+.nameHero {
+  text-align: center;
+  position: relative;
+  margin-bottom: var(--space-10);
+  padding: var(--space-8) 0;
+}
+
+.nameGhost {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-song);
+  font-size: 280px;
+  color: var(--text-primary);
+  opacity: 0.025;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  z-index: 0;
+}
+
+.nameRow {
+  position: relative;
+  z-index: 1;
+  margin-bottom: var(--space-4);
+}
+
+.nameChars {
+  font-family: var(--font-song);
+  font-size: 120px;
+  color: var(--primary-color);
+  margin: 0;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+/* Pinyin display — each character with its pinyin below */
+.pinyinRow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  gap: var(--space-10);
+  margin-bottom: var(--space-3);
+}
+
+.pinyinItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.pinyinChar {
+  font-family: var(--font-song);
+  font-size: var(--text-2xl);
+  color: var(--text-primary);
+}
+
+.pinyinRoman {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.pinyinBadge {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--primary-color);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.pronounceBtn {
+  background: var(--primary-color);
+  border: none;
+  cursor: pointer;
+  padding: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.pronounceBtn:hover {
+  background: var(--primary-hover);
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+}
+
+/* Calligraphy caption */
+.calligraphyCaption {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  margin-top: 10px;
+  font-style: italic;
+}
+
+/* Section dividers — stroke-divider style */
+.sectionDivider {
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: none;
+  position: relative;
+}
+
+.sectionDivider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-color), transparent);
+  border-radius: 2px;
+  opacity: 0.5;
+}
+
+.sectionTitle {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-3);
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.sectionBody {
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--text-primary);
+  text-align: justify;
+}
+
+/* Surname origin card */
+.surnameCard {
+  margin-bottom: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.surnameImageWrapper {
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border-color);
+  background: #FFFFFF;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-4) 0;
+}
+
+.surnameImage {
+  max-width: 90%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+
+.surnameOriginTitle {
+  margin: 0 0 10px;
+  font-size: var(--text-lg);
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.surnameOriginBody {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--text-primary);
+  text-align: justify;
+}
+
+.culturalNote {
+  color: var(--text-secondary);
+  font-style: italic;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  margin-bottom: var(--space-6);
+}
+
+/* Share / Action area */
+.shareSection {
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  text-align: center;
+}
+
+/* Free user banner */
+.premiumBanner {
+  background: rgba(211, 47, 47, 0.02);
+  border-left: 4px solid var(--primary-color);
+  border-top: 1px solid rgba(211, 47, 47, 0.06);
+  border-right: 1px solid rgba(211, 47, 47, 0.06);
+  border-bottom: 1px solid rgba(211, 47, 47, 0.06);
+  border-radius: var(--radius-sm);
+  padding: var(--space-6) var(--space-6);
+  text-align: left;
+}
+
+.premiumBannerTitle {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-lg);
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.premiumBannerBody {
+  margin: 0 0 var(--space-5);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+/* Premium share actions */
+.shareTitle {
+  font-size: var(--text-xl);
+  color: var(--primary-color);
+  margin-bottom: var(--space-2);
+}
+
+.shareDesc {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-6);
+}
+
+.shareActions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-6);
+}
+
+.shareDivider {
+  border-top: 1px dashed var(--border-color);
+  padding-top: var(--space-4);
+}
+
+.generateAnotherLink {
+  color: var(--primary-color);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Loading state */
+.loadingWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .resultCard {
+    padding: 0;
+  }
+
+  .nameChars {
+    font-size: 80px;
+  }
+
+  .nameGhost {
+    font-size: 180px;
+  }
+
+  .shareActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

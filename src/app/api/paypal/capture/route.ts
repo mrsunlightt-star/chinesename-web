@@ -1,26 +1,6 @@
 import { NextResponse } from 'next/server';
-
-
-// 获取 PayPal 访问 Token
-async function getPayPalAccessToken(clientId: string, clientSecret: string, apiUrl: string) {
-  const authStr = btoa(`${clientId}:${clientSecret}`);
-  const response = await fetch(`${apiUrl}/v1/oauth2/token`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Basic ${authStr}`,
-      'Content-Type': 'application/x-www-form-urlencoded',
-    },
-    body: 'grant_type=client_credentials',
-  });
-
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`Failed to get PayPal access token: ${errorText}`);
-  }
-
-  const data = await response.json() as { access_token: string };
-  return data.access_token;
-}
+import { getD1Database } from '@/lib/cloudflare';
+import { getPayPalConfig, getPayPalAccessToken } from '@/lib/paypal';
 
 // 使用 Clerk Backend REST API 获取用户信息（绕过 createClerkClient 在 Edge Runtime 的兼容性问题）
 async function getClerkUserEmail(userId: string, secretKey: string): Promise<string> {
@@ -77,20 +57,66 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Missing PayPal order ID' }, { status: 400 });
     }
 
-    // 3. 读取并清洗环境变量，安全剔除可能附带的空格、换行或零宽字符 (\u200b 等)，支持 globalThis 兜底
-    const rawClientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || (globalThis as any).NEXT_PUBLIC_PAYPAL_CLIENT_ID || '';
-    const rawClientSecret = process.env.PAYPAL_CLIENT_SECRET || (globalThis as any).PAYPAL_CLIENT_SECRET || '';
-    const clientId = rawClientId.replace(/[^a-zA-Z0-9.\-_+=]/g, '');
-    const clientSecret = rawClientSecret.replace(/[^a-zA-Z0-9.\-_+=]/g, '');
-    const apiUrl = (process.env.PAYPAL_API_URL || (globalThis as any).PAYPAL_API_URL || 'https://api-m.sandbox.paypal.com').trim();
+    // 3. 从统一的 PayPal 模块中读取配置
+    const { clientId, clientSecret, apiUrl } = getPayPalConfig();
 
     if (!clientId || !clientSecret) {
       console.error('PayPal Credentials missing in environment variables or invalid after sanitization');
       return NextResponse.json({ error: 'PayPal configuration error' }, { status: 500 });
     }
 
-    // 4. 获取 Token 并捕获 PayPal 订单
+    // 4. 获取 Token
     const accessToken = await getPayPalAccessToken(clientId, clientSecret, apiUrl);
+
+    // 5. 【安全关键】先 GET 订单校验归属与状态，再决定是否扣款
+    //    防止攻击者用别人的 orderId 触发捕获造成资金损失
+    const orderCheckResponse = await fetch(`${apiUrl}/v2/checkout/orders/${orderId}`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+    });
+
+    if (!orderCheckResponse.ok) {
+      const errBody = await orderCheckResponse.text();
+      console.error('PayPal order pre-check failed:', errBody);
+      return NextResponse.json({ error: 'Order not found or invalid.' }, { status: 400 });
+    }
+
+    const orderCheckData = await orderCheckResponse.json() as {
+      status: string;
+      purchase_units: Array<{
+        custom_id?: string;
+        amount?: { value: string; currency_code: string };
+      }>;
+    };
+
+    // 校验订单状态必须为 APPROVED（未捕获）才可继续
+    if (orderCheckData.status !== 'APPROVED') {
+      return NextResponse.json({
+        error: `Order status is ${orderCheckData.status}, cannot capture.`
+      }, { status: 400 });
+    }
+
+    // 校验订单归属：custom_id（创建订单时写入的 userId）必须与当前鉴权用户匹配
+    const orderCustomId = orderCheckData.purchase_units[0]?.custom_id;
+    if (!orderCustomId || orderCustomId !== userId) {
+      console.error(`Order ownership mismatch: order custom_id=${orderCustomId}, userId=${userId}`);
+      return NextResponse.json({ error: 'Order does not belong to this user' }, { status: 403 });
+    }
+
+    // 预校验金额与币种（与 capture 后再次校验一致，纵深防御）
+    const preAmountValue = orderCheckData.purchase_units[0]?.amount?.value;
+    const preCurrency = orderCheckData.purchase_units[0]?.amount?.currency_code;
+    if (preCurrency !== 'USD') {
+      return NextResponse.json({ error: 'Invalid currency' }, { status: 400 });
+    }
+    if (preAmountValue !== '1.99' && preAmountValue !== '4.99') {
+      return NextResponse.json({ error: 'Invalid payment amount' }, { status: 400 });
+    }
+
+    // 6. 归属与金额均校验通过，发起捕获
     const captureResponse = await fetch(`${apiUrl}/v2/checkout/orders/${orderId}/capture`, {
       method: 'POST',
       headers: {
@@ -102,12 +128,13 @@ export async function POST(request: Request) {
     if (!captureResponse.ok) {
       const errBody = await captureResponse.text();
       console.error('PayPal order capture failed:', errBody);
-      return NextResponse.json({ error: `PayPal Order Capture Error: ${errBody}` }, { status: 500 });
+      return NextResponse.json({ error: 'Payment processing failed. Please try again.' }, { status: 500 });
     }
 
     const captureData = await captureResponse.json() as {
       status: string;
       purchase_units: Array<{
+        custom_id?: string;
         payments?: {
           captures?: Array<{
             id: string;
@@ -118,40 +145,78 @@ export async function POST(request: Request) {
     };
 
     if (captureData.status !== 'COMPLETED') {
-      return NextResponse.json({ 
-        error: `Payment status is ${captureData.status}, not COMPLETED` 
+      return NextResponse.json({
+        error: `Payment status is ${captureData.status}, not COMPLETED`
       }, { status: 400 });
     }
 
-    // 5. 提取支付金额与币种信息
+    // 7. 捕获后再次校验归属与金额（防止 PayPal 端数据被篡改的纵深防御）
+    const captureCustomId = captureData.purchase_units[0]?.custom_id;
+    if (!captureCustomId || captureCustomId !== userId) {
+      console.error(`Post-capture ownership mismatch: custom_id=${captureCustomId}, userId=${userId}`);
+      return NextResponse.json({ error: 'Order does not belong to this user' }, { status: 403 });
+    }
+
     const capture = captureData.purchase_units[0]?.payments?.captures?.[0];
     if (!capture) {
       return NextResponse.json({ error: 'No capture payment found' }, { status: 400 });
     }
 
-    const amount = parseFloat(capture.amount.value);
+    const amountValue = capture.amount.value;
+    const amount = parseFloat(amountValue);
     const currency = capture.amount.currency_code;
 
-    // 6. 获取 Clerk 用户的邮箱（通过原生 REST API 调用，避免 createClerkClient 在 Edge 中崩溃）
+    if (currency !== 'USD') {
+      return NextResponse.json({ error: 'Invalid currency' }, { status: 400 });
+    }
+
+    // 8. 获取 Clerk 用户的邮箱（通过原生 REST API 调用，避免 createClerkClient 在 Edge 中崩溃）
     const clerkSecretKey = process.env.CLERK_SECRET_KEY || (globalThis as any).CLERK_SECRET_KEY || '';
     const email = await getClerkUserEmail(userId, clerkSecretKey);
 
-    // 7. 计算会员有效期时间戳 (1.99 为 24小时 Day Pass, 其他如 4.99 为 30天 Monthly)
-    const isDayPass = amount < 3.0;
+    // 9. 严格校验支付金额并计算会员有效期时间戳
+    //    仅接受 '1.99' (24小时 Day Pass) 或 '4.99' (30天 Monthly)
+    let isDayPass: boolean;
+    if (amountValue === '1.99') {
+      isDayPass = true;
+    } else if (amountValue === '4.99') {
+      isDayPass = false;
+    } else {
+      return NextResponse.json({ error: 'Invalid payment amount' }, { status: 400 });
+    }
     const nowSec = Math.floor(Date.now() / 1000);
-    const premiumUntil = isDayPass 
-      ? nowSec + 24 * 60 * 60 
+    const premiumUntil = isDayPass
+      ? nowSec + 24 * 60 * 60
       : nowSec + 30 * 24 * 60 * 60;
 
-    // 8. 写入 Cloudflare D1 数据库
-    const db = (process.env.DB as any) || (globalThis as any).DB;
-    
+    // 10. 写入 Cloudflare D1 数据库（幂等控制）
+    const db = await getD1Database();
+
     if (!db) {
       console.error('D1 Database binding (DB) is missing in RequestContext');
       return NextResponse.json({ error: 'Database connection failed' }, { status: 500 });
     }
 
-    // 更新用户表为 VIP
+    try {
+      // 优先录入订单表（作为幂等锁：利用 UNIQUE 索引原子地阻止重复处理）
+      await db.prepare(`
+        INSERT INTO orders (id, user_id, amount, currency, status, created_at, updated_at)
+        VALUES (?, ?, ?, ?, 'COMPLETED', strftime('%s', 'now'), strftime('%s', 'now'))
+      `).bind(orderId, userId, amount, currency).run();
+    } catch (err: any) {
+      // 如果插入失败是因为主键冲突，说明订单已被成功处理过，直接幂等返回成功
+      if (err?.message?.includes('UNIQUE') || err?.message?.includes('constraint')) {
+        return NextResponse.json({
+          success: true,
+          tier: isDayPass ? 'day_pass' : 'monthly_premium',
+          premiumUntil: premiumUntil,
+          message: 'Order already processed (idempotent)'
+        });
+      }
+      throw err;
+    }
+
+    // 订单记录插入成功，继续更新用户表为 VIP
     await db.prepare(`
       INSERT INTO users (id, email, is_premium, premium_until, created_at)
       VALUES (?, ?, 1, ?, strftime('%s', 'now'))
@@ -160,13 +225,7 @@ export async function POST(request: Request) {
         premium_until = ?
     `).bind(userId, email, premiumUntil, premiumUntil).run();
 
-    // 录入订单表
-    await db.prepare(`
-      INSERT INTO orders (id, user_id, amount, currency, status, created_at, updated_at)
-      VALUES (?, ?, ?, ?, 'COMPLETED', strftime('%s', 'now'), strftime('%s', 'now'))
-    `).bind(orderId, userId, amount, currency).run();
-
-    // 9. 同步更新 Clerk 用户的 Public Metadata 权限属性
+    // 11. 同步更新 Clerk 用户的 Public Metadata 权限属性
     await updateClerkUserMetadata(userId, clerkSecretKey, {
       isPremium: true,
       premiumUntil: premiumUntil,
@@ -180,6 +239,6 @@ export async function POST(request: Request) {
 
   } catch (error: any) {
     console.error('Error in /api/paypal/capture:', error);
-    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Payment processing failed. Please try again.' }, { status: 500 });
   }
 }

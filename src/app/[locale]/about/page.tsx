@@ -2,153 +2,307 @@ import { useTranslations } from 'next-intl';
 
 export default function AboutPage() {
   const t = useTranslations('about');
+  const tResult = useTranslations('result');
+
+  // Helper to dynamically match subheadings localized values
+  const isSubheading = (paragraph: string, sectionKey: string) => {
+    try {
+      const subheadingsObj = t.raw(`sections.${sectionKey}.subheadings`);
+      if (subheadingsObj && typeof subheadingsObj === 'object') {
+        return Object.values(subheadingsObj).some(
+          (val) => typeof val === 'string' && val.trim() === paragraph.trim()
+        );
+      }
+    } catch (e) {
+      // Fallback
+    }
+    return false;
+  };
 
   return (
-    <div className="container" style={{ padding: '60px 24px', maxWidth: '800px' }}>
-      <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-        <h1 style={{ fontSize: '2.5rem', color: 'var(--primary-color)', marginBottom: '12px' }}>
-          {t('title')}
-        </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem' }}>
-          {t('subtitle')}
+    <div className="editorial-layout" style={{ maxWidth: '860px', margin: '0 auto', padding: '64px 20px' }}>
+      {/* Editorial hero — left aligned, no centering */}
+      <header className="editorial-header" style={{ textAlign: 'left', borderBottom: 'none', paddingBottom: '40px' }}>
+        <span className="ghost-character" aria-hidden="true">名</span>
+        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
+          {t('sections.tradition.metaTag')}
+        </span>
+        <h1 className="editorial-title" style={{ fontSize: '3.5rem', margin: '16px 0' }}>{t('title')}</h1>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', lineHeight: 1.6 }}>{t('subtitle')}</p>
+      </header>
+
+      {/* Tradition */}
+      <section style={{ marginBottom: '80px', position: 'relative' }}>
+        <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>道</span>
+        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
+          {t('sections.tradition.chapter')}
+        </span>
+        <h2 className="editorial-title" style={{ fontSize: '2rem', margin: '16px 0 8px 0' }}>{t('sections.tradition.title')}</h2>
+        <p style={{ fontStyle: 'italic', color: 'var(--text-secondary)', fontSize: '1.1rem', marginBottom: '24px', marginTop: 0, fontWeight: 300, lineHeight: 1.5 }}>
+          {t('sections.tradition.italic')}
         </p>
-      </div>
-
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
-        <section>
-          <h2 style={{ fontSize: '1.8rem', marginBottom: '16px', color: 'var(--primary-color)' }}>
-            {t('sections.tradition.title')}
-          </h2>
-          <p style={{ fontSize: '1.1rem', lineHeight: 1.8, color: 'var(--text-primary)' }}>
-            {t('sections.tradition.content')}
+        {t('sections.tradition.content').split('\n\n').map((paragraph, index) => (
+          <p key={index} style={{ fontSize: '1.1rem', lineHeight: 1.8, color: 'var(--text-primary)', marginBottom: '16px' }}>
+            {paragraph}
           </p>
-        </section>
+        ))}
+      </section>
 
-        <section>
-          <h2 style={{ fontSize: '1.8rem', marginBottom: '16px', color: 'var(--primary-color)' }}>
-            {t('sections.structure.title')}
-          </h2>
-          <p style={{ fontSize: '1.1rem', lineHeight: 1.8, color: 'var(--text-primary)' }}>
-            {t('sections.structure.content')}
-          </p>
-          <div style={{ display: 'flex', gap: '16px', marginTop: '24px', justifyContent: 'center' }}>
-            <div className="glass-panel" style={{ padding: '24px', textAlign: 'center', flex: 1 }}>
-              <div style={{ fontSize: '3rem', fontFamily: 'var(--font-kaiti)', marginBottom: '8px' }}>姓</div>
-              <div style={{ fontWeight: 600 }}>Family Name</div>
-              <div style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Inherited from ancestors</div>
-            </div>
-            <div className="glass-panel" style={{ padding: '24px', textAlign: 'center', flex: 2, borderColor: 'var(--primary-color)' }}>
-              <div style={{ fontSize: '3rem', fontFamily: 'var(--font-kaiti)', marginBottom: '8px', color: 'var(--primary-color)' }}>名</div>
-              <div style={{ fontWeight: 600 }}>Given Name</div>
-              <div style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Carefully chosen for meaning</div>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h2 style={{ fontSize: '1.8rem', marginBottom: '16px', color: 'var(--primary-color)' }}>
-            {t('sections.surnameOrigin.title')}
-          </h2>
-          <p style={{ fontSize: '1.1rem', lineHeight: 1.8, color: 'var(--text-primary)', marginBottom: '24px' }}>
-            {t('sections.surnameOrigin.content')}
-          </p>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginTop: '16px' }}>
-            <div className="glass-panel" style={{ padding: '20px', borderLeft: '4px solid var(--primary-color)' }}>
-              <h3 style={{ fontSize: '1.2rem', marginBottom: '8px', color: 'var(--primary-color)' }}>姓 (Xing) · Maternal Origin</h3>
-              <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                Represented the mother's clan bloodline. Ancient surnames like 姬 (Ji), 姜 (Jiang), and 姚 (Yao) all carry the 女 (woman) radical, reflecting their matriarchal origins.
-              </p>
-            </div>
-            <div className="glass-panel" style={{ padding: '20px', borderLeft: '4px solid var(--secondary-color)' }}>
-              <h3 style={{ fontSize: '1.2rem', marginBottom: '8px', color: 'var(--secondary-color)' }}>氏 (Shi) · Paternal Branches</h3>
-              <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                Represented social class, fiefdoms, official titles, or occupations. They merged with "Xing" during the Qin-Han era, forming modern surnames.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h2 style={{ fontSize: '1.8rem', marginBottom: '16px', color: 'var(--primary-color)' }}>
-            {t('sections.yinyangOrigin.title')}
-          </h2>
-          <p style={{ fontSize: '1.1rem', lineHeight: 1.8, color: 'var(--text-primary)', marginBottom: '24px' }}>
-            {t('sections.yinyangOrigin.content')}
-          </p>
-          <div className="glass-panel" style={{ padding: '24px', display: 'flex', alignItems: 'center', gap: '24px', flexWrap: 'wrap' }}>
-            <svg width="64" height="64" viewBox="0 0 100 100" style={{ color: 'var(--text-primary)', flexShrink: 0, margin: '0 auto' }}>
-              <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" strokeWidth="4"/>
-              <path d="M 50,2 A 24,24 0 0,0 50,50 A 24,24 0 0,1 50,98 A 48,48 0 0,0 50,2" fill="currentColor"/>
-              <circle cx="50" cy="26" r="6" fill="var(--surface-color)" />
-              <circle cx="50" cy="74" r="6" fill="currentColor" />
-            </svg>
-            <div style={{ flex: 1, minWidth: '250px' }}>
-              <h3 style={{ fontSize: '1.3rem', marginBottom: '8px', color: 'var(--primary-color)' }}>Complementary Universe</h3>
-              <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                Yin (dark, passive, soft) and Yang (bright, active, strong) are not in conflict, but generate one another. This cosmic flow is the foundation of traditional Chinese philosophy and is embedded directly into name structures.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h2 style={{ fontSize: '1.8rem', marginBottom: '16px', color: 'var(--primary-color)' }}>
-            {t('sections.fiveElements.title')}
-          </h2>
-          <p style={{ fontSize: '1.1rem', lineHeight: 1.8, color: 'var(--text-primary)', marginBottom: '24px' }}>
-            {t('sections.fiveElements.content')}
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', justifyContent: 'center' }}>
-            {['wood', 'fire', 'earth', 'metal', 'water'].map(el => (
-              <div key={el} style={{ 
-                width: '80px', height: '80px', 
-                borderRadius: '50%', 
-                background: `var(--element-${el})`,
-                color: 'white',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontWeight: 600,
-                boxShadow: 'var(--shadow-md)'
-              }}>
-                {el.charAt(0).toUpperCase() + el.slice(1)}
+      {/* Name Structure */}
+      <section style={{ marginBottom: '80px', position: 'relative' }}>
+        <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>名</span>
+        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
+          {t('sections.structure.chapter')}
+        </span>
+        <h2 className="editorial-title" style={{ fontSize: '2rem', margin: '16px 0 8px 0' }}>{t('sections.structure.title')}</h2>
+        <p style={{ fontStyle: 'italic', color: 'var(--text-secondary)', fontSize: '1.1rem', marginBottom: '24px', marginTop: 0, fontWeight: 300, lineHeight: 1.5 }}>
+          {t('sections.structure.italic')}
+        </p>
+        {t('sections.structure.content').split('\n\n').map((paragraph, index) => {
+          if (isSubheading(paragraph, 'structure')) {
+            return (
+              <h3 key={index} className="editorial-title" style={{ fontSize: '1.4rem', marginTop: '32px', marginBottom: '12px' }}>
+                {paragraph}
+              </h3>
+            );
+          }
+          return (
+            <p key={index} style={{ fontSize: '1.1rem', lineHeight: 1.8, color: 'var(--text-primary)', marginBottom: '24px' }}>
+              {paragraph}
+            </p>
+          );
+        })}
+        
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '32px' }}>
+          <div className="editorial-grid-row" style={{ padding: '24px', alignItems: 'center' }}>
+            <div className="editorial-character-box">姓</div>
+            <div>
+              <div style={{ fontWeight: 600, fontSize: '1.2rem', marginBottom: '8px' }}>
+                {t('sections.structure.familyName')}
               </div>
-            ))}
+              <div style={{ color: 'var(--text-secondary)' }}>
+                {t('sections.structure.familyNameDesc')}
+              </div>
+            </div>
           </div>
-        </section>
+          <div className="editorial-grid-row" style={{ padding: '24px', alignItems: 'center' }}>
+            <div className="editorial-character-box" style={{ color: 'var(--primary-color)' }}>名</div>
+            <div>
+              <div style={{ fontWeight: 600, fontSize: '1.2rem', marginBottom: '8px' }}>
+                {t('sections.structure.givenName')}
+              </div>
+              <div style={{ color: 'var(--text-secondary)' }}>
+                {t('sections.structure.givenNameDesc')}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <section>
-          <h2 style={{ fontSize: '1.8rem', marginBottom: '16px', color: 'var(--primary-color)' }}>
-            {t('sections.namingAssociation.title')}
-          </h2>
-          <p style={{ fontSize: '1.1rem', lineHeight: 1.8, color: 'var(--text-primary)', marginBottom: '24px' }}>
-            {t('sections.namingAssociation.content')}
-          </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px' }}>
-            <div className="glass-panel" style={{ padding: '20px' }}>
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--primary-color)', marginBottom: '12px' }}><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-              <h3 style={{ fontSize: '1.1rem', marginBottom: '8px' }}>Stroke Count & Yin-Yang</h3>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                Odd numbers of strokes represent Yang energy, while even numbers represent Yin energy. A name's stroke balance influences its overall cosmic flow.
-              </p>
-            </div>
-            <div className="glass-panel" style={{ padding: '20px' }}>
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--element-wood)', marginBottom: '12px' }}><path d="M12 2v20"/><path d="m17 12-5-5-5 5"/></svg>
-              <h3 style={{ fontSize: '1.1rem', marginBottom: '8px' }}>Radicals & Five Elements</h3>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                Characters containing radicals like 木 (wood), 火 (fire), 土 (earth), 金 (metal), or 氵 (water) directly channel those elemental forces.
-              </p>
-            </div>
-            <div className="glass-panel" style={{ padding: '20px' }}>
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--secondary-color)', marginBottom: '12px' }}><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-              <h3 style={{ fontSize: '1.1rem', marginBottom: '8px' }}>Phonetics & Tones</h3>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                Pronunciation tones correspond to five ancient musical scales (Gong, Shang, Jue, Zhi, Yu), each vibrationally linked to one of the Five Elements.
-              </p>
-            </div>
+      {/* Surname Origin */}
+      <section style={{ marginBottom: '80px', position: 'relative' }}>
+        <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>姓</span>
+        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
+          {t('sections.surnameOrigin.chapter')}
+        </span>
+        <h2 className="editorial-title" style={{ fontSize: '2rem', margin: '16px 0 8px 0' }}>{t('sections.surnameOrigin.title')}</h2>
+        <p style={{ fontStyle: 'italic', color: 'var(--text-secondary)', fontSize: '1.1rem', marginBottom: '24px', marginTop: 0, fontWeight: 300, lineHeight: 1.5 }}>
+          {t('sections.surnameOrigin.italic')}
+        </p>
+        {t('sections.surnameOrigin.content').split('\n\n').map((paragraph, index) => {
+          if (isSubheading(paragraph, 'surnameOrigin')) {
+            return (
+              <h3 key={index} className="editorial-title" style={{ fontSize: '1.4rem', marginTop: '32px', marginBottom: '12px' }}>
+                {paragraph}
+              </h3>
+            );
+          }
+          return (
+            <p key={index} style={{ fontSize: '1.1rem', lineHeight: 1.8, color: 'var(--text-primary)', marginBottom: '24px' }}>
+              {paragraph}
+            </p>
+          );
+        })}
+        
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '32px' }}>
+          <div className="editorial-frame" style={{ padding: '32px' }}>
+            <h3 className="editorial-title" style={{ fontSize: '1.3rem', marginBottom: '16px' }}>
+              {t('sections.surnameOrigin.xingTitle')}
+            </h3>
+            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7 }}>
+              {t('sections.surnameOrigin.xingDesc')}
+            </p>
           </div>
-        </section>
-      </div>
+          <div className="editorial-frame" style={{ padding: '32px', borderColor: 'var(--primary-color)' }}>
+            <h3 className="editorial-title" style={{ fontSize: '1.3rem', marginBottom: '16px', color: 'var(--primary-color)' }}>
+              {t('sections.surnameOrigin.shiTitle')}
+            </h3>
+            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7 }}>
+              {t('sections.surnameOrigin.shiDesc')}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Yin-Yang Origin */}
+      <section style={{ marginBottom: '80px', position: 'relative' }}>
+        <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>陰</span>
+        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
+          {t('sections.yinyangOrigin.chapter')}
+        </span>
+        <h2 className="editorial-title" style={{ fontSize: '2rem', margin: '16px 0 8px 0' }}>{t('sections.yinyangOrigin.title')}</h2>
+        <p style={{ fontStyle: 'italic', color: 'var(--text-secondary)', fontSize: '1.1rem', marginBottom: '24px', marginTop: 0, fontWeight: 300, lineHeight: 1.5 }}>
+          {t('sections.yinyangOrigin.italic')}
+        </p>
+        {t('sections.yinyangOrigin.content').split('\n\n').map((paragraph, index) => {
+          if (isSubheading(paragraph, 'yinyangOrigin')) {
+            return (
+              <h3 key={index} className="editorial-title" style={{ fontSize: '1.4rem', marginTop: '32px', marginBottom: '12px' }}>
+                {paragraph}
+              </h3>
+            );
+          }
+          return (
+            <p key={index} style={{ fontSize: '1.1rem', lineHeight: 1.8, color: 'var(--text-primary)', marginBottom: '24px' }}>
+              {paragraph}
+            </p>
+          );
+        })}
+        
+        <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <svg width="120" height="120" viewBox="0 0 100 100" style={{ flexShrink: 0 }}>
+            {/* 传统的黑白配色太极图案 */}
+            <circle cx="50" cy="50" r="48" fill="#FFFFFF" stroke="#111111" strokeWidth="3"/>
+            <path d="M 50,2 A 24,24 0 0,0 50,50 A 24,24 0 0,1 50,98 A 48,48 0 0,0 50,2" fill="#111111"/>
+            <circle cx="50" cy="26" r="6" fill="#FFFFFF" />
+            <circle cx="50" cy="74" r="6" fill="#111111" />
+          </svg>
+          <div style={{ flex: 1, minWidth: '300px' }}>
+            <h3 className="editorial-title" style={{ fontSize: '1.5rem', marginBottom: '16px' }}>
+              {t('sections.yinyangOrigin.universeTitle')}
+            </h3>
+            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7, fontSize: '1.05rem' }}>
+              {t('sections.yinyangOrigin.universeDesc')}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Five Elements */}
+      <section style={{ marginBottom: '80px', position: 'relative' }}>
+        <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>元</span>
+        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
+          {t('sections.fiveElements.chapter')}
+        </span>
+        <h2 className="editorial-title" style={{ fontSize: '2rem', margin: '16px 0 8px 0' }}>{t('sections.fiveElements.title')}</h2>
+        <p style={{ fontStyle: 'italic', color: 'var(--text-secondary)', fontSize: '1.1rem', marginBottom: '24px', marginTop: 0, fontWeight: 300, lineHeight: 1.5 }}>
+          {t('sections.fiveElements.italic')}
+        </p>
+        {t('sections.fiveElements.content').split('\n\n').map((paragraph, index) => {
+          if (isSubheading(paragraph, 'fiveElements')) {
+            return (
+              <h3 key={index} className="editorial-title" style={{ fontSize: '1.4rem', marginTop: '32px', marginBottom: '12px' }}>
+                {paragraph}
+              </h3>
+            );
+          }
+          return (
+            <p key={index} style={{ fontSize: '1.1rem', lineHeight: 1.8, color: 'var(--text-primary)', marginBottom: '24px' }}>
+              {paragraph}
+            </p>
+          );
+        })}
+        
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '32px', justifyContent: 'center', marginTop: '40px' }}>
+          {[
+            { key: 'wood', zh: '木' },
+            { key: 'fire', zh: '火' },
+            { key: 'earth', zh: '土' },
+            { key: 'metal', zh: '金' },
+            { key: 'water', zh: '水' },
+          ].map(el => (
+            <div key={el.key} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
+              <div
+                className="editorial-character-box"
+                style={{ width: '72px', height: '72px', fontSize: '2rem', background: 'var(--surface-color)', borderColor: `var(--element-${el.key})`, color: `var(--element-${el.key})` }}
+              >
+                {el.zh}
+              </div>
+              <span className="editorial-meta-tag" style={{ border: 'none', background: 'transparent' }}>
+                {tResult(`elements.${el.key}`)}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Naming Association Methods */}
+      <section style={{ marginBottom: '80px', position: 'relative' }}>
+        <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>法</span>
+        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
+          {t('sections.namingAssociation.chapter')}
+        </span>
+        <h2 className="editorial-title" style={{ fontSize: '2rem', margin: '16px 0 8px 0' }}>{t('sections.namingAssociation.title')}</h2>
+        <p style={{ fontStyle: 'italic', color: 'var(--text-secondary)', fontSize: '1.1rem', marginBottom: '24px', marginTop: 0, fontWeight: 300, lineHeight: 1.5 }}>
+          {t('sections.namingAssociation.italic')}
+        </p>
+        {t('sections.namingAssociation.content').split('\n\n').map((paragraph, index) => {
+          if (isSubheading(paragraph, 'namingAssociation')) {
+            return (
+              <h3 key={index} className="editorial-title" style={{ fontSize: '1.4rem', marginTop: '32px', marginBottom: '12px' }}>
+                {paragraph}
+              </h3>
+            );
+          }
+          return (
+            <p key={index} style={{ fontSize: '1.1rem', lineHeight: 1.8, color: 'var(--text-primary)', marginBottom: '24px' }}>
+              {paragraph}
+            </p>
+          );
+        })}
+        
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '32px' }}>
+          <div className="editorial-frame" style={{ padding: '32px', background: 'var(--surface-elevated)' }}>
+            <div style={{ marginBottom: '16px', color: 'var(--text-primary)' }}>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+              </svg>
+            </div>
+            <h3 className="editorial-title" style={{ fontSize: '1.25rem', marginBottom: '12px' }}>
+              {t('sections.namingAssociation.strokeTitle')}
+            </h3>
+            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, fontSize: '0.95rem' }}>
+              {t('sections.namingAssociation.strokeDesc')}
+            </p>
+          </div>
+          <div className="editorial-frame" style={{ padding: '32px', background: 'var(--surface-elevated)' }}>
+            <div style={{ marginBottom: '16px', color: 'var(--element-wood)' }}>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 2v20"/><path d="m17 12-5-5-5 5"/>
+              </svg>
+            </div>
+            <h3 className="editorial-title" style={{ fontSize: '1.25rem', marginBottom: '12px' }}>
+              {t('sections.namingAssociation.radicalTitle')}
+            </h3>
+            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, fontSize: '0.95rem' }}>
+              {t('sections.namingAssociation.radicalDesc')}
+            </p>
+          </div>
+          <div className="editorial-frame" style={{ padding: '32px', background: 'var(--surface-elevated)' }}>
+            <div style={{ marginBottom: '16px', color: 'var(--secondary-color)' }}>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+              </svg>
+            </div>
+            <h3 className="editorial-title" style={{ fontSize: '1.25rem', marginBottom: '12px' }}>
+              {t('sections.namingAssociation.toneTitle')}
+            </h3>
+            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, fontSize: '0.95rem' }}>
+              {t('sections.namingAssociation.toneDesc')}
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

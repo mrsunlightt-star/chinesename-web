@@ -3,9 +3,10 @@
   align-items: center;
   gap: 8px;
   background: var(--glass-bg);
-  padding: 6px 12px;
+  padding: 10px 16px;
   border-radius: var(--radius-full);
   border: 1px solid var(--border-color);
+  min-height: 44px;
 }
 
 .icon {

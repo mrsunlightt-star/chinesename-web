@@ -1,8 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&display=swap');
-
 @font-face {
   font-family: 'Zhi Mang Xing Local';
-  src: url('/fonts/zhi-mang-xing.woff') format('woff');
+  src: url('/fonts/zhi-mang-xing.subset.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -15,6 +13,7 @@
   --secondary-color: #D4AF37; /* Gold */
   --background-color: #FAFAFA; /* Rice paper white */
   --surface-color: #FFFFFF;
+  --surface-elevated: #F5F5F0;
   --text-primary: #212121; /* Ink black */
   --text-secondary: #757575;
   --border-color: #E0E0E0;
@@ -30,6 +29,31 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-calligraphy: 'Zhi Mang Xing Local', 'Zhi Mang Xing', cursive;
   --font-kaiti: 'Ma Shan Zheng', serif;
+  --font-song: 'STSong', 'Songti SC', 'SimSun', 'Noto Serif CJK SC', serif;
+  
+  /* Font Size Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+  --text-5xl: 3.5rem;
+  
+  /* Spacing Scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
   
   /* Spacing & Layout */
   --radius-sm: 8px;
@@ -41,6 +65,7 @@
   --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
   --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
   --shadow-lg: 0 24px 48px rgba(0,0,0,0.12);
+  --shadow-accent: 0 4px 16px rgba(211,47,47,0.12);
   --glass-bg: rgba(255, 255, 255, 0.7);
   --glass-border: rgba(255, 255, 255, 0.5);
   
@@ -53,11 +78,24 @@
   :root {
     --background-color: #121212;
     --surface-color: #1E1E1E;
+    --surface-elevated: #2A2A2A;
     --text-primary: #F5F5F5;
     --text-secondary: #BDBDBD;
     --border-color: #333333;
     --glass-bg: rgba(30, 30, 30, 0.7);
     --glass-border: rgba(255, 255, 255, 0.1);
+
+    /* Dark mode primary/secondary — brighter for contrast */
+    --primary-color: #EF5350;
+    --primary-hover: #E53935;
+    --secondary-color: #FFD54F;
+
+    /* Five Elements — adjusted for dark backgrounds */
+    --element-wood: #66BB6A;
+    --element-fire: #EF5350;
+    --element-earth: #FFA726;
+    --element-metal: #BDBDBD;
+    --element-water: #42A5F5;
   }
 }
 
@@ -127,8 +165,97 @@ a {
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slowRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 .animate-fade-in {
   animation: fadeIn 0.6s var(--transition-normal) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+/* Ghost Character — Cultural anchor watermark */
+.ghost-character {
+  position: absolute;
+  right: -20px;
+  top: -20px;
+  font-size: 220px;
+  font-family: var(--font-calligraphy);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text-primary);
+  opacity: 0.03;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+@media (max-width: 768px) {
+  .ghost-character {
+    font-size: 140px;
+    right: -10px;
+    top: -10px;
+  }
+
+  /* 结果页分享按钮:移动端纵向拉伸,避免按钮挤在一行 */
+  .share-actions-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .share-actions-row > * {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Section Eyebrow — Editorial chapter heading */
+.section-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+  margin-bottom: var(--space-3);
+}
+
+/* Stroke Divider — Calligraphic brush stroke as separator */
+.stroke-divider {
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), transparent);
+  border-radius: 2px;
+  margin: var(--space-8) 0;
+  opacity: 0.6;
+}
+
+/* Ink Wash Background — Subtle watercolor texture */
+.ink-wash-bg {
+  position: relative;
+}
+.ink-wash-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(211,47,47,0.02) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 20%, rgba(212,175,55,0.02) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+.ink-wash-bg > * {
+  position: relative;
+  z-index: 1;
 }
 
 /* Base Form Elements */
@@ -153,37 +280,230 @@ input, select, textarea {
     print-color-adjust: exact;
   }
 
-  /* Hide all elements on the page by default */
-  body * {
-    visibility: hidden !important;
+  /* 彻底隐藏所有声明了 no-print 的元素及其所有后代，不占位 */
+  .no-print,
+  .no-print * {
+    display: none !important;
   }
 
-  /* Recursively make the Wu Xing report and all its children visible */
-  #wuxing-report,
-  #wuxing-report * {
-    visibility: visible !important;
+  /* 打印专用分页样式 */
+  .print-page-break-after {
+    page-break-after: always !important;
+    break-after: page !important;
   }
 
-  /* Format the report to look like a premium certificate/document on paper */
+  /* 隐藏网站顶层公共布局 */
+  header,
+  footer,
+  nav {
+    display: none !important;
+  }
+
+  /* 优化打印包裹容器，消除多余内边距与投影 */
+  .page,
+  section.shell,
+  .tabContent {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  /* 格式化报告单页铺满纸张，并移除绝对定位，使其靠顶部自然渲染 */
   #wuxing-report {
-    position: absolute;
-    left: 0;
-    top: 0;
+    position: static !important;
     width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
-    padding: 0 !important;
+    padding: 0.5cm !important; /* 适当保留打印页边距 */
     background: #FAF9F6 !important;
     box-shadow: none !important;
     border: none !important;
     overflow: visible !important;
-  }
-
-  /* Explicitly hide unwanted buttons or features inside the report area */
-  .no-print,
-  .no-print * {
-    display: none !important;
-    visibility: hidden !important;
+    page-break-after: avoid;
+    page-break-before: avoid;
   }
 }
 
+/* Reduced Motion — Respect user preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-slide-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   Editorial Design Utilities
+   ========================================= */
+
+.editorial-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.editorial-header {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.editorial-title {
+  font-family: var(--font-kaiti);
+  font-size: var(--text-2xl);
+  color: var(--primary-color);
+  margin-bottom: var(--space-1);
+}
+
+.editorial-meta {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.editorial-meta-tag {
+  border: 1px solid var(--border-color);
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: var(--surface-color);
+}
+
+.editorial-divider {
+  width: 1px;
+  background-color: var(--border-color);
+  margin: 0 var(--space-4);
+  align-self: stretch;
+}
+
+.editorial-h-divider {
+  height: 1px;
+  background-color: var(--border-color);
+  width: 100%;
+  margin: var(--space-4) 0;
+}
+
+.editorial-grid-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-4) 0;
+  border-bottom: 1px dotted var(--border-color);
+}
+
+.editorial-grid-row:last-child {
+  border-bottom: none;
+}
+
+.editorial-character-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-song);
+  /* 流体字号:小屏 36px,大屏 48px,避免在窄屏网格中溢出 */
+  font-size: clamp(36px, 10vw, 48px);
+  line-height: 1;
+  color: var(--text-primary);
+  /* 流体尺寸:与字号协同收缩 */
+  width: clamp(64px, 18vw, 80px);
+  height: clamp(64px, 18vw, 80px);
+  border: 1px solid var(--border-color);
+  background-color: var(--surface-color);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.editorial-character-box::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(211,47,47,0.1);
+  pointer-events: none;
+}
+
+.editorial-frame {
+  padding: var(--space-2);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  position: relative;
+}
+
+.editorial-frame::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--border-color);
+  opacity: 0.5;
+  z-index: -1;
+}
+
+.editorial-image-inner {
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.editorial-callout {
+  margin-top: var(--space-6);
+  padding: var(--space-5) var(--space-6);
+  border-left: 2px solid var(--secondary-color);
+  background: linear-gradient(90deg, rgba(212,175,55,0.05) 0%, transparent 100%);
+  position: relative;
+}
+
+.editorial-callout-title {
+  font-family: var(--font-kaiti);
+  font-size: var(--text-lg);
+  color: var(--secondary-color);
+  margin-bottom: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.editorial-callout-text {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text-primary);
+}
+
+.btn-pronounce {
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-pronounce:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background: rgba(211,47,47,0.05);
+}

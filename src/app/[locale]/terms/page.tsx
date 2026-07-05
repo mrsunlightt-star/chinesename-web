@@ -1,11 +1,12 @@
 "use client";
+/* eslint-disable react/no-unescaped-entities */
 
 import { useLocale } from 'next-intl';
 import Link from 'next/link';
 
 export default function TermsPage() {
   const locale = useLocale();
-  const isEn = locale !== 'zh'; // 默认非中文路由采用英文合规文件
+  const isEn = true; // 项目不支持 zh 路由，统一使用英文合规文件
 
   return (
     <div className="container" style={{ padding: '60px 24px', maxWidth: '800px' }}>
@@ -56,11 +57,12 @@ export default function TermsPage() {
                 3. Payments and Refund Policy
               </h2>
               <p style={{ lineHeight: 1.6, color: 'var(--text-secondary)', margin: '0 0 8px 0' }}>
-                We charge one-time fees (for 24h Day Pass) or recurring subscriptions (for Monthly Premium) to unlock special cultural analysis features and high-resolution assets:
+                We charge one-time fees to unlock special cultural analysis features and high-resolution assets. Both plans below are <strong>one-time, non-recurring payments</strong> — we do not offer auto-renewing subscriptions:
               </p>
               <ul style={{ paddingLeft: '20px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+                <li><strong>24-Hour Day Pass ($1.99):</strong> Unlocks all premium features for 24 hours from the time of purchase.</li>
+                <li><strong>30-Day Pass ($4.99):</strong> Unlocks all premium features for 30 days from the time of purchase. This is a one-time payment and will <strong>not</strong> auto-renew. To continue using premium features after expiration, a new pass must be purchased.</li>
                 <li><strong>No-Refund Policy:</strong> Due to the digital nature of our assets (wallpapers and vector stamps are instantly generated and downloadable), all purchases are final. Once an asset is unlocked or downloaded, we do not issue refunds under standard circumstances.</li>
-                <li><strong>Cancellation of Subscription:</strong> For Monthly Premium subscriptions, you can cancel your subscription at any time via your user dashboard. Upon cancellation, you will retain access to premium features until the end of the current billing cycle.</li>
               </ul>
             </section>
 
@@ -115,11 +117,12 @@ export default function TermsPage() {
                 三、 付费与退款规则
               </h2>
               <p style={{ lineHeight: 1.6, color: 'var(--text-secondary)', margin: '0 0 8px 0' }}>
-                我们通过收取单次费用（如 24小时日卡）或订阅费用（如 按月续费会员）来为您解锁高阶的五行分析报告及高清数字资产下载：
+                我们通过收取单次费用来为您解锁高阶的五行分析报告及高清数字资产下载。以下两种套餐均为<strong>一次性付款，不会自动续费</strong>：
               </p>
               <ul style={{ paddingLeft: '20px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+                <li><strong>24小时日卡（$1.99）：</strong> 自购买时刻起 24 小时内享受全部会员功能。</li>
+                <li><strong>30天通行证（$4.99）：</strong> 自购买时刻起 30 天内享受全部会员功能。这是一次性付款，<strong>不会</strong>自动续费。到期后如需继续使用会员功能，需重新购买。</li>
                 <li><strong>虚拟数字商品不予退款政策：</strong> 由于我们交付的是即时生成并可供下载的虚拟数字商品（壁纸、SVG 印章），所有交易一经付款即为最终决定。一旦资产被解锁或下载，在法律允许的范围内我们不接受退款申请。</li>
-                <li><strong>订阅取消：</strong> 对于按月自动续费的 Premium 会员，您可以随时在用户控制面板中关闭自动续订。关闭后，您仍可享受会员权益直至当前计费周期结束。</li>
               </ul>
             </section>
 

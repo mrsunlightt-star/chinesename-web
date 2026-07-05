@@ -6,11 +6,14 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   error?: string;
 }
 
-export function Input({ label, error, className = '', ...props }: InputProps) {
+export function Input({ label, error, className = '', id, ...props }: InputProps) {
+  const generatedId = React.useId();
+  const inputId = id || generatedId;
   return (
     <div className={`${styles.wrapper} ${className}`}>
-      {label && <label className={styles.label}>{label}</label>}
-      <input 
+      {label && <label htmlFor={inputId} className={styles.label}>{label}</label>}
+      <input
+        id={inputId}
         className={`${styles.input} ${error ? styles.hasError : ''}`}
         {...props}
       />

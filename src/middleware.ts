@@ -4,44 +4,51 @@ import { routing } from './i18n/routing';
 
 const intlMiddleware = createMiddleware(routing);
 
-// 从请求的 Cookie 或 Authorization Header 中安全解码 Clerk userId (sub)
-function getClerkUserId(request: NextRequest): string | null {
+/**
+ * 从请求的 Cookie 或 Authorization Header 中提取 Clerk session token
+ */
+function extractSessionToken(request: NextRequest): string | null {
+  const authHeader = request.headers.get('Authorization');
+  if (authHeader && authHeader.startsWith('Bearer ')) {
+    return authHeader.substring(7);
+  }
+  return request.cookies.get('__session')?.value || null;
+}
+
+/**
+ * 验证 Clerk session token 的签名与有效期，返回可信的 userId (sub)。
+ *
+ * 使用 @clerk/backend 的 verifyToken 做真实签名验证（基于 jose），
+ * 解决了原先仅解码 payload 而不校验签名、导致身份可被伪造的严重安全漏洞。
+ *
+ * 注意：在 Cloudflare Workers / OpenNext 环境下，@clerk/nextjs 的 auth()
+ * 会因依赖 fs 模块而崩溃，因此这里直接在 middleware 中用 verifyToken
+ * 验签后再把 userId 注入下游请求头（x-clerk-user-id）。
+ */
+async function getVerifiedClerkUserId(request: NextRequest): Promise<string | null> {
+  const token = extractSessionToken(request);
+  if (!token) return null;
+
   try {
-    const authHeader = request.headers.get('Authorization');
-    let token = '';
-    if (authHeader && authHeader.startsWith('Bearer ')) {
-      token = authHeader.substring(7);
-    } else {
-      token = request.cookies.get('__session')?.value || '';
-    }
+    // 动态导入，避免在不需要鉴权的请求路径上加载验证逻辑
+    const { verifyToken } = await import('@clerk/backend');
 
-    if (!token) return null;
+    const secretKey =
+      process.env.CLERK_SECRET_KEY ||
+      (globalThis as any).CLERK_SECRET_KEY;
 
-    const parts = token.split('.');
-    if (parts.length !== 3) return null;
-
-    // 解码 JWT Payload (第二部分)
-    const base64Url = parts[1];
-    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-    const jsonPayload = decodeURIComponent(
-      atob(base64)
-        .split('')
-        .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-        .join('')
-    );
-
-    const payload = JSON.parse(jsonPayload);
-    
-    // 校验 Token 是否过期
-    const now = Math.floor(Date.now() / 1000);
-    if (payload.exp && payload.exp < now) {
-      console.warn('Clerk session token is expired');
-      return null;
-    }
+    const payload = await verifyToken(token, {
+      secretKey,
+      // 同时校验 token 来自预期的前端来源，防止 cookie 子域泄露攻击
+      authorizedParties: [
+        'http://localhost:3000',
+        'https://getyourchinesename.com',
+      ].filter(Boolean),
+    });
 
     return payload.sub || null;
   } catch (err) {
-    console.error('Failed to parse Clerk token in middleware:', err);
+    console.error('Clerk token verification failed:', err);
     return null;
   }
 }
@@ -51,9 +58,9 @@ export default async function middleware(request: NextRequest) {
 
   // 需要认证的 PayPal API 路由拦截
   if (pathname.startsWith('/api/paypal')) {
-    const userId = getClerkUserId(request);
+    const userId = await getVerifiedClerkUserId(request);
     if (!userId) {
-      // 未登录时直接返回 401 错误，不进行重定向
+      // 未登录或 token 验签失败时直接返回 401 错误，不进行重定向
       return new NextResponse(
         JSON.stringify({ error: 'Unauthorized' }),
         { status: 401, headers: { 'Content-Type': 'application/json' } }

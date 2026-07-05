@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 import { useEffect, useState } from 'react';
@@ -7,7 +8,6 @@ import { useParams } from 'next/navigation';
 import { GeneratedName } from '@/lib/name-generator';
 import { CalligraphyDisplay } from '@/components/CalligraphyDisplay';
 import { NameAnalysis } from '@/components/NameAnalysis';
-import { PinyinDisplay } from '@/components/PinyinDisplay';
 import { HistoricalFigure } from '@/components/HistoricalFigure';
 import { Button } from '@/components/ui/Button';
 import { PremiumFeatures } from '@/components/PremiumFeatures';
@@ -49,8 +49,8 @@ function SurnameOriginCard({ surname }: { surname: any }) {
           alignItems: 'center',
           padding: '16px 0'
         }}>
-          <img 
-            src={targetSrc} 
+          <img
+            src={targetSrc}
             alt={`${surname.character} Surname Origin`}
             onError={() => setHasImage(false)}
             style={{
@@ -59,6 +59,10 @@ function SurnameOriginCard({ surname }: { surname: any }) {
               display: 'block',
               borderRadius: '6px'
             }}
+            loading="lazy"
+            decoding="async"
+            width={400}
+            height={300}
           />
         </div>
       )}
@@ -84,16 +88,70 @@ export default function ResultPage() {
   
   const { user, isLoaded } = useUser();
   const [data, setData] = useState<GeneratedName | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [loadError, setLoadError] = useState<boolean>(false);
   const [isPremium, setIsPremium] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
-  
+  const [isPlaying, setIsPlaying] = useState<boolean>(false);
+
   useEffect(() => {
-    // In a real app, we would fetch from the database using nameId
-    // Here we load from sessionStorage
-    const stored = sessionStorage.getItem(`name_${nameId}`);
-    if (stored) {
-      setData(JSON.parse(stored));
+    // 名字变更时重置播放状态
+    setIsPlaying(false);
+  }, [data?.fullName]);
+
+  useEffect(() => {
+    // 加载名字数据:先从 sessionStorage(本会话刚生成,最快),
+    // 失败则 fetch D1 兜底(支持分享链接/重新访问/SEO 爬虫)
+    let cancelled = false;
+    setIsLoading(true);
+    setLoadError(false);
+
+    async function loadName() {
+      // 1. sessionStorage (本会话内刚生成)
+      try {
+        const stored = sessionStorage.getItem(`name_${nameId}`);
+        if (stored) {
+          if (!cancelled) {
+            setData(JSON.parse(stored));
+            setIsLoading(false);
+          }
+          return;
+        }
+      } catch {
+        // sessionStorage 不可用或 JSON 解析失败,继续服务端兜底
+      }
+
+      // 2. 服务端兜底 (分享链接/重新访问/爬虫)
+      try {
+        const res = await fetch(`/api/names/${encodeURIComponent(nameId)}`);
+        if (!res.ok) {
+          if (!cancelled) {
+            setLoadError(true);
+            setIsLoading(false);
+          }
+          return;
+        }
+        const json = await res.json();
+        if (!cancelled && json.success && json.data) {
+          setData(json.data as GeneratedName);
+          // 同步写回 sessionStorage,后续刷新走快路径
+          try {
+            sessionStorage.setItem(`name_${nameId}`, JSON.stringify(json.data));
+          } catch {
+            // sessionStorage 满/不可用,忽略
+          }
+          setIsLoading(false);
+        }
+      } catch {
+        if (!cancelled) {
+          setLoadError(true);
+          setIsLoading(false);
+        }
+      }
     }
+
+    loadName();
+    return () => { cancelled = true; };
   }, [nameId]);
 
   useEffect(() => {
@@ -105,10 +163,31 @@ export default function ResultPage() {
     }
   }, [user, isLoaded]);
 
-  if (!data) {
+  if (isLoading) {
     return (
       <div className="container flex-center" style={{ minHeight: '60vh' }}>
         <p>Loading...</p>
+      </div>
+    );
+  }
+
+  if (loadError || !data) {
+    // 数据加载失败:提供友好的恢复路径,而非永远卡在 "Loading..."
+    return (
+      <div className="container flex-center" style={{ minHeight: '60vh', flexDirection: 'column', gap: '20px' }}>
+        <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)' }}>
+          {t('notFoundOrExpired')}
+        </p>
+        <Link href={`/${locale}/generate`} style={{
+          padding: '10px 24px',
+          background: 'var(--primary-color)',
+          color: 'white',
+          borderRadius: 'var(--radius-sm)',
+          textDecoration: 'none',
+          fontWeight: 600,
+        }}>
+          {t('regenerate')}
+        </Link>
       </div>
     );
   }
@@ -130,7 +209,305 @@ export default function ResultPage() {
     }
   };
 
-  const ogImageUrl = `/api/og?name=${encodeURIComponent(data.fullName)}&pinyin=${encodeURIComponent(pinyinList.join(' '))}&meaning=${encodeURIComponent(data.meaning)}`;
+  const handleShareTwitter = () => {
+    if (typeof window === 'undefined') return;
+    const text = encodeURIComponent(`Check out my Chinese name card: ${data.fullName} (${pinyinList.join(' ')})!`);
+    const url = encodeURIComponent(window.location.href);
+    window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleShareFacebook = () => {
+    if (typeof window === 'undefined') return;
+    const url = encodeURIComponent(window.location.href);
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleDownloadCard = async () => {
+    // 确保字体已加载
+    const fontStyles = ['68px "Zhi Mang Xing"', '20px "Inter"', '13px "Inter"'];
+    await Promise.allSettled(fontStyles.map(f => document.fonts.load(f)));
+
+    const canvas = document.createElement('canvas');
+    const W = 800, H = 420;
+    const SCALE = 2;
+    canvas.width = W * SCALE;
+    canvas.height = H * SCALE;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.scale(SCALE, SCALE);
+
+    // === 1. 背景 ===
+    // 填充底色
+    ctx.fillStyle = '#e3ded5';
+    ctx.fillRect(0, 0, W, H);
+    // 径向渐变
+    const bgGrad = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) / 2);
+    bgGrad.addColorStop(0, '#f5f2eb');
+    bgGrad.addColorStop(1, '#d8d3c5');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    const containerTop = 45;
+    const containerBottom = 375;
+    const containerHeight = 330;
+
+    // === 2. 左右轴杆 (Scroll Rods) ===
+    const rodWidth = 16;
+    const rodLeftX = 20;
+    const rodRightX = W - 20 - rodWidth; // 764
+
+    const drawRod = (x: number) => {
+      ctx.save();
+      // 阴影
+      ctx.shadowColor = 'rgba(0,0,0,0.35)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetX = x === rodLeftX ? 2 : -2;
+      ctx.shadowOffsetY = 2;
+
+      // 轴杆渐变色
+      const rodGrad = ctx.createLinearGradient(x, containerTop, x + rodWidth, containerTop);
+      rodGrad.addColorStop(0, '#3d1b18');
+      rodGrad.addColorStop(0.25, '#5a2520');
+      rodGrad.addColorStop(0.5, '#8c3b32');
+      rodGrad.addColorStop(0.75, '#5a2520');
+      rodGrad.addColorStop(1, '#3d1b18');
+      
+      ctx.fillStyle = rodGrad;
+      // 绘制圆角轴杆
+      if (typeof ctx.roundRect === 'function') {
+        ctx.beginPath();
+        ctx.roundRect(x, containerTop, rodWidth, containerHeight, 3);
+        ctx.fill();
+      } else {
+        ctx.fillRect(x, containerTop, rodWidth, containerHeight);
+      }
+      ctx.restore();
+    };
+
+    // 绘制金色旋钮
+    const drawKnob = (x: number, y: number) => {
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.4)';
+      ctx.shadowBlur = 4;
+      ctx.shadowOffsetY = 2;
+
+      const knobGrad = ctx.createLinearGradient(x, y, x, y + 12);
+      knobGrad.addColorStop(0, '#ffd700');
+      knobGrad.addColorStop(0.5, '#b8860b');
+      knobGrad.addColorStop(1, '#ffd700');
+
+      ctx.fillStyle = knobGrad;
+      const knobWidth = 22;
+      const knobHeight = 12;
+      const knobX = x + (rodWidth - knobWidth) / 2; // 居中于轴杆
+
+      if (typeof ctx.roundRect === 'function') {
+        ctx.beginPath();
+        ctx.roundRect(knobX, y, knobWidth, knobHeight, 4);
+        ctx.fill();
+      } else {
+        ctx.fillRect(knobX, y, knobWidth, knobHeight);
+      }
+      ctx.restore();
+    };
+
+    // 绘制左、右轴杆及其旋钮
+    drawRod(rodLeftX);
+    drawKnob(rodLeftX, containerTop);
+    drawKnob(rodLeftX, containerBottom - 12);
+
+    drawRod(rodRightX);
+    drawKnob(rodRightX, containerTop);
+    drawKnob(rodRightX, containerBottom - 12);
+
+    // === 3. 卷轴纸张 (Scroll Paper) ===
+    const paperX = rodLeftX + rodWidth; // 36
+    const paperWidth = rodRightX - paperX; // 728
+    const paperY = containerTop + 8; // 53
+    const paperHeight = containerHeight - 16; // 314
+
+    ctx.save();
+    // 纸张阴影
+    ctx.shadowColor = 'rgba(0,0,0,0.18)';
+    ctx.shadowBlur = 20;
+    ctx.shadowOffsetY = 8;
+
+    // 填充底色
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(paperX, paperY, paperWidth, paperHeight);
+
+    // 纸张渐变背景 (纯白色素纸效果，从纯白过渡到极淡的浅白，保持素雅的纸张光影质感)
+    const paperGrad = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, paperWidth / 2);
+    paperGrad.addColorStop(0, '#ffffff');
+    paperGrad.addColorStop(1, '#fafafa');
+    ctx.fillStyle = paperGrad;
+    ctx.fillRect(paperX, paperY, paperWidth, paperHeight);
+    ctx.restore(); // 恢复以清除纸张阴影
+
+    // 上下红边边框 (12px)
+    ctx.fillStyle = '#8e2a2a';
+    ctx.fillRect(paperX, paperY, paperWidth, 12);
+    ctx.fillRect(paperX, paperY + paperHeight - 12, paperWidth, 12);
+
+    // 金色细线 (2px)
+    ctx.fillStyle = '#d4af37';
+    ctx.fillRect(paperX, paperY + 12, paperWidth, 2);
+    ctx.fillRect(paperX, paperY + paperHeight - 14, paperWidth, 2);
+
+    // === 4. 祥云背景水印 ===
+    ctx.save();
+    ctx.translate(W / 2, H / 2); // 移动到中心
+    ctx.scale(1.3, 1.3); // 缩放 (原 100x100 路径变为 130x130)
+    ctx.translate(-50, -50); // 中心化
+    ctx.fillStyle = '#8e2a2a';
+    ctx.globalAlpha = 0.03;
+    const cloudPath = new Path2D("M 50,20 C 58.3,20 65,26.7 65,35 C 65,41.2 61.2,46.5 55.8,48.7 C 58,50 59.5,52.3 59.5,55 C 59.5,59.1 56.1,62.5 52,62.5 C 51.1,62.5 50.3,62.3 49.5,62 C 48.7,62.3 47.9,62.5 47,62.5 C 42.9,62.5 39.5,59.1 39.5,55 C 39.5,52.3 41,50 43.2,48.7 C 37.8,46.5 34,41.2 34,35 C 34,26.7 40.7,20 50,20 Z");
+    ctx.fill(cloudPath);
+    ctx.restore();
+
+    // === 5. 折行名字含义 (Wrap Meaning) ===
+    const maxWidth = 597; // 728 * 0.82
+    const meaningText = data.meaning || '';
+    
+    ctx.font = '13px "Inter", sans-serif';
+    const wrapMeaningText = (text: string, maxW: number): string[] => {
+      const lines: string[] = [];
+      let currentLine = '';
+      const words = text.split(' ');
+      
+      for (let i = 0; i < words.length; i++) {
+        const word = words[i];
+        const testLine = currentLine ? currentLine + ' ' + word : word;
+        const testWidth = ctx.measureText(testLine).width;
+        if (testWidth > maxW) {
+          if (currentLine) {
+            lines.push(currentLine);
+          }
+          currentLine = word;
+        } else {
+          currentLine = testLine;
+        }
+      }
+      if (currentLine) {
+        lines.push(currentLine);
+      }
+      return lines;
+    };
+    const meaningLines = wrapMeaningText(meaningText, maxWidth);
+
+    // === 6. 精准计算垂直居中与整体绘制 ===
+    const nameHeight = 68;
+    const pinyinHeight = 20;
+    const lineSpacing = 19.5; // 13px * 1.5 lineHeight
+    const meaningHeight = meaningLines.length * lineSpacing;
+
+    const gapNamePinyin = 15;
+    const gapPinyinMeaning = 20;
+
+    const totalHeight = nameHeight + gapNamePinyin + pinyinHeight + gapPinyinMeaning + meaningHeight;
+    const startY = H / 2 - totalHeight / 2; // 整体在 420 逻辑高度的垂直居中起点
+
+    // 绘制书法名字
+    ctx.font = '68px "Zhi Mang Xing", "STKaiti", serif';
+    ctx.fillStyle = '#1c1c1c';
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    const nameChars = [...data.fullName];
+    const charSpacing = 10;
+
+    // 计算名字总宽度，实现完美水平居中
+    let totalNameWidth = 0;
+    const charWidths = nameChars.map(ch => {
+      const w = ctx.measureText(ch).width;
+      totalNameWidth += w;
+      return w;
+    });
+    totalNameWidth += charSpacing * (nameChars.length - 1);
+
+    let currentX = W / 2 - totalNameWidth / 2;
+    const nameY = startY;
+    nameChars.forEach((ch, idx) => {
+      ctx.fillText(ch, currentX, nameY);
+      currentX += charWidths[idx] + charSpacing;
+    });
+
+    // 绘制拼音
+    const pinyinY = nameY + nameHeight + gapNamePinyin;
+    ctx.font = '600 20px "Inter", sans-serif';
+    ctx.fillStyle = '#D32F2F';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText(pinyinList.join(' '), W / 2, pinyinY);
+
+    // 绘制名字含义
+    const meaningStartY = pinyinY + pinyinHeight + gapPinyinMeaning;
+    ctx.font = '13px "Inter", sans-serif';
+    ctx.fillStyle = '#424242';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    meaningLines.forEach((line, idx) => {
+      ctx.fillText(line, W / 2, meaningStartY + idx * lineSpacing);
+    });
+
+    // === 7. 右下角古篆“中国”印章 ===
+    const sealX = 720;
+    const sealY = 303;
+    const sealW = 28;
+    const sealH = 54;
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(201, 42, 42, 0.04)';
+    ctx.strokeStyle = '#c92a2a';
+    ctx.lineWidth = 2;
+    if (typeof ctx.roundRect === 'function') {
+      ctx.beginPath();
+      ctx.roundRect(sealX, sealY, sealW, sealH, 3);
+      ctx.fill();
+      ctx.stroke();
+    } else {
+      ctx.fillRect(sealX, sealY, sealW, sealH);
+      ctx.strokeRect(sealX, sealY, sealW, sealH);
+    }
+
+    // 绘制内嵌 SVG 字形矢量路径
+    ctx.translate(sealX + 5, sealY + 9); // viewBox 居中
+    ctx.scale(0.45, 0.45); // viewBox 40x80 => 18x36 (0.45 缩放)
+    ctx.strokeStyle = '#c92a2a';
+    ctx.lineWidth = 3.5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // 中
+    const path1 = new Path2D("M20 6v28");
+    const path2 = new Path2D("M12 13c0-4 4-5 8-5s8 1 8 5v12c0 4-4 5-8 5s-8-1-8-5V13z");
+    // 國
+    const path3 = new Path2D("M9 44c0-3 3-4 11-4s11 1 11 4v26c0 3-3 4-11 4S9 73 9 70V44z");
+    const path4 = new Path2D("M14 49h12");
+    const path5 = new Path2D("M14 57h12");
+    const path6 = new Path2D("M20 46v22");
+    const path7 = new Path2D("M14 65h12");
+
+    ctx.stroke(path1);
+    ctx.stroke(path2);
+    ctx.stroke(path3);
+    ctx.stroke(path4);
+    ctx.stroke(path5);
+    ctx.stroke(path6);
+    ctx.stroke(path7);
+
+    ctx.restore();
+
+    // === 8. 导出图像 ===
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${data.fullName}_card.png`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }, 'image/png');
+  };
 
   return (
     <div className="container" style={{ padding: '40px 24px', maxWidth: '800px' }}>
@@ -177,87 +554,156 @@ export default function ResultPage() {
         </p>
       </div>
 
-      <div id="shareable-card" style={{ background: 'var(--glass-bg)', borderRadius: 'var(--radius-md)', padding: '40px', marginBottom: '40px', boxShadow: 'var(--shadow-md)', textAlign: 'left' }}>
-        {/* 名字 & 拼音 */}
-        <div style={{ marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
-          <h2 style={{ fontSize: '3.5rem', color: 'var(--primary-color)', margin: 0, lineHeight: 1 }}>
+      <div id="shareable-card" style={{ width: '100%', marginBottom: '40px', textAlign: 'left' }}>
+        {/* 名字 & 拼音 - 经典布局：大红色字 + 水印 + 单字拼音对齐排列 + 圆形红喇叭 */}
+        <div style={{
+          position: 'relative',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '24px 0 40px 0',
+          textAlign: 'center',
+          overflow: 'hidden',
+          width: '100%',
+          marginBottom: '24px',
+          borderBottom: '1px solid var(--border-color)'
+        }}>
+          {/* 背景暗纹大字 (使用 clamp 流体字号,避免小屏溢出视觉失衡) */}
+          <div style={{
+            position: 'absolute',
+            top: '45%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            fontSize: 'clamp(5rem, 18vw, 8.5rem)',
+            fontFamily: 'var(--font-song)',
+            color: '#3d1b18',
+            opacity: 0.03,
+            letterSpacing: '0.15em',
+            paddingLeft: '0.15em',
+            whiteSpace: 'nowrap',
+            pointerEvents: 'none',
+            userSelect: 'none',
+            zIndex: 1
+          }}>
             {data.fullName}
-          </h2>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          </div>
+
+          {/* 大红色字姓名 - 使用 clamp 流体字号,避免 3-4 字姓名在小屏溢出 */}
+          <div style={{
+            fontSize: 'clamp(2.5rem, 12vw, 5rem)',
+            fontFamily: 'var(--font-song)',
+            color: 'var(--primary-color)',
+            fontWeight: 'bold',
+            letterSpacing: '0.05em',
+            lineHeight: 1.2,
+            zIndex: 2,
+            marginBottom: '24px',
+            overflowWrap: 'break-word'
+          }}>
+            {data.fullName}
+          </div>
+
+          {/* 拼音对齐横向排列 (移除了重复显示的汉字行) */}
+          <div style={{
+            display: 'flex',
+            gap: '24px',
+            justifyContent: 'center',
+            zIndex: 2,
+            marginBottom: '24px'
+          }}>
             {pinyinList.map((syl, i) => (
               <span key={i} style={{
                 fontSize: '1.25rem',
-                fontWeight: 600,
-                color: 'var(--primary-color)',
-                background: 'var(--surface-color)',
-                border: '1px solid var(--border-color)',
-                padding: '4px 12px',
-                borderRadius: 'var(--radius-sm)',
-                boxShadow: 'var(--shadow-sm)'
+                color: '#666666',
+                fontFamily: 'var(--font-sans)',
+                fontWeight: 500,
+                letterSpacing: '0.03em'
               }}>
                 {syl}
               </span>
             ))}
-            
-            <button 
-              onClick={() => {
-                if ('speechSynthesis' in window) {
-                  // Cancel any ongoing speech first
-                  window.speechSynthesis.cancel();
-                  
-                  const utterance = new SpeechSynthesisUtterance(data.fullName);
-                  utterance.lang = 'zh-CN';
-                  utterance.rate = 0.8; // 降低语速，使发音清晰且自然
-                  utterance.pitch = 1.0;
-                  
-                  // 动态获取系统的高质量中文语音包 (如 Siri, Google Translate 或 微软晓晓)
-                  const voices = window.speechSynthesis.getVoices();
-                  const zhVoices = voices.filter(v => v.lang.includes('zh') || v.lang.includes('ZH'));
-                  
-                  // 优先选择高质量/自然语音（例如 Mac 下的 Siri Voice 或 Google/微软语音）
-                  const bestVoice = zhVoices.find(v => 
-                    v.name.includes('Siri') || 
-                    v.name.includes('Google') || 
-                    v.name.includes('Natural') || 
-                    v.name.includes('Tingting') ||
-                    v.name.includes('Lili') ||
-                    v.name.includes('Microsoft')
-                  );
-                  
-                  if (bestVoice) {
-                    utterance.voice = bestVoice;
-                  } else if (zhVoices.length > 0) {
-                    utterance.voice = zhVoices[0];
-                  }
-                  
-                  window.speechSynthesis.speak(utterance);
-                }
-              }}
-              style={{
-                background: 'var(--surface-color)',
-                border: '1px solid var(--border-color)',
-                cursor: 'pointer',
-                padding: '8px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--primary-color)',
-                borderRadius: 'var(--radius-sm)',
-                boxShadow: 'var(--shadow-sm)',
-                transition: 'background 0.2s, transform 0.1s',
-              }}
-              aria-label="Pronounce"
-              title="Pronounce"
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(211,47,47,0.05)'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--surface-color)'}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-              </svg>
-            </button>
           </div>
+
+          {/* 圆形红底发音小喇叭按钮 */}
+          <button
+            onClick={() => {
+              if (isPlaying) return;
+              if (!data?.fullName) return;
+              setIsPlaying(true);
+
+              const fullName = data.fullName;
+              const stopPlaying = () => setIsPlaying(false);
+
+              // 生产环境优先走服务端 Google TTS(海外部署,Google TTS 可达,音质更好)
+              // 本地开发环境(localhost)由于网络限制 Google TTS 不可达,回退到浏览器原生语音
+              const isLocalDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+
+              const tryServerTTS = () => {
+                const audioUrl = `/api/tts?text=${encodeURIComponent(fullName)}`;
+                const audio = new Audio(audioUrl);
+                audio.onended = stopPlaying;
+                audio.onerror = () => {
+                  // 服务端 TTS 失败,回退到浏览器原生语音
+                  fallbackToWebSpeech();
+                };
+                audio.play().catch(() => {
+                  fallbackToWebSpeech();
+                });
+              };
+
+              const fallbackToWebSpeech = () => {
+                const synth = window.speechSynthesis;
+                if (!synth) {
+                  stopPlaying();
+                  return;
+                }
+                const utter = new SpeechSynthesisUtterance(fullName);
+                utter.lang = 'zh-CN';
+                utter.rate = 0.8;
+                const voices = synth.getVoices();
+                const zhVoice = voices.find(v => v.lang.startsWith('zh'));
+                if (zhVoice) utter.voice = zhVoice;
+                utter.onend = stopPlaying;
+                utter.onerror = stopPlaying;
+                synth.cancel();
+                synth.speak(utter);
+              };
+
+              if (isLocalDev) {
+                // 本地开发:直接用浏览器原生语音,避免等待超时的 Google TTS 请求
+                fallbackToWebSpeech();
+              } else {
+                // 生产环境:优先 Google TTS,失败再回退
+                tryServerTTS();
+              }
+            }}
+            style={{
+              background: 'var(--primary-color)',
+              border: 'none',
+              cursor: 'pointer',
+              width: '44px',
+              height: '44px',
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#FFFFFF',
+              boxShadow: '0 4px 12px rgba(211,47,47,0.25)',
+              transition: 'transform 0.1s, opacity 0.2s',
+              zIndex: 2,
+            }}
+            onMouseEnter={(e) => e.currentTarget.style.opacity = '0.9'}
+            onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
+            aria-label="Pronounce"
+            title="Pronounce"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
         </div>
 
         {/* 名字解析 */}
@@ -265,7 +711,41 @@ export default function ResultPage() {
           <NameAnalysis data={data} t={t} />
         </div>
 
-        {/* 书法展示 */}
+        {/* 寓意解读 - NAME SIGNIFICANCE (在名字解析下方，毛笔卷轴上方) */}
+        <div style={{
+          marginTop: '32px',
+          marginBottom: '32px',
+          background: 'var(--surface-color)',
+          borderLeft: '4px solid var(--primary-color)',
+          borderTop: '1px solid var(--border-color)',
+          borderRight: '1px solid var(--border-color)',
+          borderBottom: '1px solid var(--border-color)',
+          padding: '24px 28px',
+          borderRadius: 'var(--radius-sm)',
+          boxShadow: 'none'
+        }}>
+          <h3 style={{
+            fontSize: '1rem',
+            color: 'var(--primary-color)',
+            fontWeight: 600,
+            letterSpacing: '0.1em',
+            margin: '0 0 12px 0',
+            textTransform: 'uppercase'
+          }}>
+            NAME SIGNIFICANCE · 寓意解读
+          </h3>
+          <p style={{
+            fontSize: '1.05rem',
+            lineHeight: 1.7,
+            color: 'var(--text-primary)',
+            margin: 0,
+            textAlign: 'justify'
+          }}>
+            {data.meaning}
+          </p>
+        </div>
+
+        {/* 书法展示 - 毛笔卷轴展示 (在寓意解读的下方) */}
         <div style={{ marginBottom: '32px' }}>
           <CalligraphyDisplay name={data.fullName} />
           <p style={{ textAlign: 'center', color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: '10px', fontStyle: 'italic' }}>
@@ -321,7 +801,7 @@ export default function ResultPage() {
           {!isPremium ? (
             // 免费用户状态：软性探索引导
             <div>
-              <Link href={`/${locale}/generate`}>
+              <Link href={`/${locale}/generate?new=true`}>
                 <Button size="lg" style={{ marginBottom: '24px' }}>{t('generateAnother')}</Button>
               </Link>
               
@@ -338,29 +818,37 @@ export default function ResultPage() {
                 textAlign: 'left',
                 margin: '0 auto',
               }}>
-                <h4 style={{ 
-                  margin: '0 0 12px 0', 
-                  fontSize: '1.15rem', 
-                  color: 'var(--primary-color)', 
-                  fontWeight: 600,
-                  textAlign: 'left'
-                }}>
+                <h4
+                  className="editorial-title"
+                  style={{
+                    margin: '0 0 10px 0',
+                    fontSize: '1.4rem',
+                    color: 'var(--primary-color)',
+                    fontWeight: 700,
+                    textAlign: 'left',
+                    fontFamily: 'var(--font-kaiti)',
+                  }}
+                >
                   {t('premiumBannerTitle')}
                 </h4>
-                <p style={{ 
-                  margin: '0 0 20px 0', 
-                  color: 'var(--text-primary)', 
-                  fontSize: '0.93rem', 
-                  lineHeight: 1.7, 
-                  fontWeight: 400, 
-                  whiteSpace: 'pre-line', 
-                  textAlign: 'left' 
+                <span className="editorial-meta-tag" style={{ display: 'inline-block', marginBottom: '14px', border: 'none', padding: 0, letterSpacing: '0.1em' }}>
+                  Premium · 会员专享
+                </span>
+                <p style={{
+                  margin: '0 0 18px 0',
+                  color: 'var(--text-primary)',
+                  fontSize: '1.02rem',
+                  lineHeight: 1.75,
+                  fontWeight: 400,
+                  whiteSpace: 'pre-line',
+                  textAlign: 'left',
                 }}>
                   {t('unlockSharing')}
                 </p>
+                <div className="editorial-h-divider" style={{ marginBottom: '18px' }} />
                 <div style={{ textAlign: 'left' }}>
                   <Link href={`/${locale}/pricing`}>
-                    <Button size="sm" style={{ 
+                    <Button size="sm" style={{
                       fontWeight: 600,
                       padding: '10px 24px',
                     }}>
@@ -380,7 +868,7 @@ export default function ResultPage() {
                 {t('share.description')}
               </p>
               
-              <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap', marginBottom: '24px' }}>
+              <div className="share-actions-row" style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap', marginBottom: '24px' }}>
                 {/* Copy Link Button */}
                 <Button onClick={handleCopyLink} variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -391,50 +879,34 @@ export default function ResultPage() {
                 </Button>
 
                 {/* Download Calligraphy Card Button */}
-                <a href={ogImageUrl} target="_blank" rel="noreferrer" style={{ textDecoration: 'none' }}>
-                  <Button variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                      <polyline points="7 10 12 15 17 10"></polyline>
-                      <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                    {t('share.download')}
-                  </Button>
-                </a>
+                <Button onClick={handleDownloadCard} variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  {t('share.download')}
+                </Button>
 
                 {/* Share to Twitter */}
-                <a 
-                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`Check out my Chinese name card: ${data.fullName} (${pinyinList.join(' ')})!`)}&url=${encodeURIComponent(typeof window !== 'undefined' ? window.location.href : '')}`}
-                  target="_blank" 
-                  rel="noreferrer"
-                  style={{ textDecoration: 'none' }}
-                >
-                  <Button variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                    </svg>
-                    X (Twitter)
-                  </Button>
-                </a>
+                <Button onClick={handleShareTwitter} variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
+                  X (Twitter)
+                </Button>
 
                 {/* Share to Facebook */}
-                <a 
-                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(typeof window !== 'undefined' ? window.location.href : '')}`}
-                  target="_blank" 
-                  rel="noreferrer"
-                  style={{ textDecoration: 'none' }}
-                >
-                  <Button variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
-                    </svg>
-                    Facebook
-                  </Button>
-                </a>
+                <Button onClick={handleShareFacebook} variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
+                  </svg>
+                  Facebook
+                </Button>
               </div>
               
               <div style={{ borderTop: '1px dashed var(--border-color)', paddingTop: '16px' }}>
-                <Link href={`/${locale}/generate`}>
+                <Link href={`/${locale}/generate?new=true`}>
                   <span style={{ color: 'var(--primary-color)', fontWeight: 500, cursor: 'pointer' }}>
                     ← {t('generateAnother')}
                   </span>
@@ -446,7 +918,7 @@ export default function ResultPage() {
       </div>
 
       {isPremium && (
-        <PremiumFeatures data={data} t={t} />
+        <PremiumFeatures data={data} t={t} isOwner={true} />
       )}
     </div>
   );

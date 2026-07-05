@@ -39,6 +39,11 @@
 .navLink {
   font-weight: 500;
   color: var(--text-secondary);
+  /* 触控目标至少 44px,适配触摸屏笔记本 */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0;
 }
 
 .navLink:hover {
@@ -51,8 +56,56 @@
   gap: 16px;
 }
 
+.hamburger {
+  display: none;
+}
+
+.mobileNav {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .nav {
     display: none;
+  }
+
+  .hamburger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    /* 触控目标 44×44,达到 Apple/Google 推荐最小值 */
+    padding: 10px;
+    min-width: 44px;
+    min-height: 44px;
+    color: var(--text-primary);
+  }
+
+  .mobileNav {
+    display: flex;
+    flex-direction: column;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 8px 0;
+  }
+
+  .mobileNavLink {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    /* 触控目标 44px */
+    padding: 14px 24px;
+    min-height: 44px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .mobileNavLink:hover {
+    color: var(--text-primary);
+    background: rgba(0, 0, 0, 0.04);
   }
 }

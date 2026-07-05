@@ -1,8 +1,25 @@
+import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { ClerkProvider } from '@clerk/nextjs';
 import Header from '../../components/layout/Header';
 import Footer from '../../components/layout/Footer';
+import '../globals.css';
+
+// 移动端 viewport 配置:
+// - viewportFit=cover 启用 iPhone 刘海屏/底部安全区 (env(safe-area-inset-*))
+// - themeColor 让移动浏览器顶栏适配品牌色
+// - 不禁用缩放,保留无障碍能力
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FAFAFA' },
+    { media: '(prefers-color-scheme: dark)', color: '#121212' },
+  ],
+};
 
 export async function generateMetadata({
   params
@@ -63,6 +80,7 @@ export async function generateMetadata({
   const baseUrl = "https://getyourchinesename.com";
 
   return {
+    metadataBase: new URL(baseUrl),
     title: currentMeta.title,
     description: currentMeta.description,
     alternates: {
@@ -80,6 +98,27 @@ export async function generateMetadata({
         th: `${baseUrl}/th`,
         ms: `${baseUrl}/ms`
       }
+    },
+    openGraph: {
+      title: currentMeta.title,
+      description: currentMeta.description,
+      url: `${baseUrl}/${locale}`,
+      siteName: 'ChineseName',
+      images: [
+        {
+          url: '/images/og-card.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'ChineseName - Discover Your Chinese Name'
+        }
+      ],
+      type: 'website'
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: currentMeta.title,
+      description: currentMeta.description,
+      images: ['/images/og-card.jpg']
     }
   };
 }
@@ -93,17 +132,43 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   const messages = await getMessages();
+  // Cloudflare Web Analytics token (免费、无 cookie)
+  // 本地开发留空则不注入脚本,避免污染统计
+  const cfAnalyticsToken = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN;
+
+  // Clerk 登录/注册 URL 必须带 locale 前缀,否则会跳到 /sign-in(无 locale)导致 404
+  // 这里在 ClerkProvider 上动态覆盖环境变量,确保所有 openSignIn/openSignUp 调用
+  // 都跳转到正确的本地化路由(如 /en/sign-in)
+  const clerkSignInUrl = `/${locale}/sign-in`;
+  const clerkSignUpUrl = `/${locale}/sign-up`;
 
   return (
-    <ClerkProvider>
-      <NextIntlClientProvider messages={messages}>
-        <Header />
-        <main>
-          {children}
-        </main>
-        <Footer />
-      </NextIntlClientProvider>
-    </ClerkProvider>
+    <html lang={locale}>
+      <body>
+        <ClerkProvider
+          signInUrl={clerkSignInUrl}
+          signUpUrl={clerkSignUpUrl}
+          signInFallbackRedirectUrl={`/${locale}`}
+          signUpFallbackRedirectUrl={`/${locale}`}
+        >
+          <NextIntlClientProvider messages={messages}>
+            <Header />
+            <main>
+              {children}
+            </main>
+            <Footer />
+          </NextIntlClientProvider>
+        </ClerkProvider>
+        {cfAnalyticsToken && (
+          <Script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={`{"token": "${cfAnalyticsToken}"}`}
+            strategy="afterInteractive"
+          />
+        )}
+      </body>
+    </html>
   );
 }
 

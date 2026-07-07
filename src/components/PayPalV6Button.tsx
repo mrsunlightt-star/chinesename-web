@@ -18,26 +18,47 @@ declare global {
 
 // PayPal SDK v6 实例类型
 interface PayPalSDKInstance {
-  findEligibleMethods: (options: { currencyCode: string }) => Promise<{
+  findEligibleMethods: () => Promise<{
     isEligible: (method: string) => boolean;
-    getDetails: (method: string) => any;
+    getDetails?: (method: string) => any;
   }>;
   createPayPalOneTimePaymentSession: (options: PaymentSessionOptions) => PaymentSession;
+  // v6 SDK: 卡字段会话方法名是 createCardFieldsOneTimePaymentSession（无参数）
+  createCardFieldsOneTimePaymentSession: () => CardFieldsOneTimePaymentSession;
 }
 
-// 支付会话选项
+// PayPal 钱包支付会话
 interface PaymentSessionOptions {
-  onApprove: (data: { orderId: string }) => Promise<void>;
+  onApprove: (data: { orderId: string }) => Promise<void> | void;
   onCancel?: (data: any) => void;
   onError?: (error: any) => void;
 }
 
-// 支付会话
 interface PaymentSession {
   start: (
     options: { presentationMode: string },
     orderPromise: Promise<{ orderId: string }>
   ) => Promise<void>;
+}
+
+// 卡字段一次性支付会话（v6 SDK Card Fields）
+interface CardFieldsOneTimePaymentSession {
+  // v6 SDK: createCardFieldsComponent 返回 DOM 元素（不是 Web Component 标签）
+  createCardFieldsComponent: (options: {
+    type: 'number' | 'expiry' | 'cvv';
+    placeholder?: string;
+  }) => HTMLElement;
+  // v6 SDK: submit 接收 orderId 字符串 + billingAddress，返回 { data, state }
+  // state: 'succeeded' | 'canceled' | 'failed'
+  submit: (
+    orderId: string,
+    options?: {
+      billingAddress?: {
+        postalCode?: string;
+        countryCode?: string;
+      };
+    }
+  ) => Promise<{ data: any; state: 'succeeded' | 'canceled' | 'failed' }>;
 }
 
 // 模块级共享：确保 SDK 脚本只加载一次，SDK 实例只创建一次
@@ -88,7 +109,7 @@ function loadPayPalScript(): Promise<void> {
 
 /**
  * 获取 PayPal SDK 实例（单例模式）
- * 按照 v6 文档，使用 clientId 认证（Option A: 推荐方式）
+ * 同时加载 paypal-payments 和 card-fields 两个组件
  */
 function getPayPalInstance(): Promise<PayPalSDKInstance> {
   if (instancePromise) return instancePromise;
@@ -97,17 +118,17 @@ function getPayPalInstance(): Promise<PayPalSDKInstance> {
     if (!window.paypal) throw new Error('PayPal SDK not available');
 
     const rawClientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || '';
-    // 防御性清洗：只保留合规的 Base64 字符，剔除可能附带的空格、换行或零宽不可见字符 (\u200b 等)
+    // 防御性清洗：只保留合规的 Base64 字符
     const clientId = rawClientId.replace(/[^a-zA-Z0-9.\-_+=]/g, '');
     if (!clientId) throw new Error('PayPal Client ID not configured');
 
     return window.paypal.createInstance({
       clientId,
-      components: ['paypal-payments'],
+      components: ['paypal-payments', 'card-fields'],
       pageType: 'checkout',
     });
   }).catch((err) => {
-    instancePromise = null; // 失败时重置，允许重试
+    instancePromise = null;
     throw err;
   });
 
@@ -129,12 +150,14 @@ interface PayPalV6ButtonProps {
 /**
  * PayPal SDK v6 支付按钮组件
  *
- * 按照 PayPal JavaScript SDK v6 文档实现：
- * 1. 加载 v6 SDK 脚本
- * 2. 使用 createInstance() 初始化 SDK
- * 3. 通过 findEligibleMethods() 检查支付可用性
- * 4. 创建 PayPal 一次性支付会话
- * 5. 渲染 <paypal-button> Web Component
+ * 支持：
+ * 1. PayPal 钱包按钮（默认显示）
+ * 2. 信用卡/借记卡直付（点击 "or pay with card" 展开）
+ *
+ * 卡支付通过 PayPal v6 SDK Card Fields 实现：
+ * - 卡号/有效期/CVV 由 PayPal iframe 托管，PCI 合规由 PayPal 承担
+ * - 商家服务器永远不接触卡号
+ * - billing postal code 由用户输入（用于 AVS 地址验证）
  */
 export default function PayPalV6Button({
   tier,
@@ -142,9 +165,21 @@ export default function PayPalV6Button({
   onSuccess,
   onError,
 }: PayPalV6ButtonProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const paypalButtonContainerRef = useRef<HTMLDivElement>(null);
+  const cardNumberRef = useRef<HTMLDivElement>(null);
+  const cardExpiryRef = useRef<HTMLDivElement>(null);
+  const cardCvvRef = useRef<HTMLDivElement>(null);
+  const cardFieldsSessionRef = useRef<CardFieldsOneTimePaymentSession | null>(null);
+  const cardFieldsRenderedRef = useRef(false);
+
   const [isLoading, setIsLoading] = useState(true);
   const [initError, setInitError] = useState<string | null>(null);
+  const [cardSupported, setCardSupported] = useState(false);
+  const [showCardForm, setShowCardForm] = useState(false);
+  const [cardSubmitting, setCardSubmitting] = useState(false);
+  const [cardError, setCardError] = useState<string | null>(null);
+  const [postalCode, setPostalCode] = useState('');
+
   const initializedRef = useRef(false);
 
   // 使用 ref 存储最新的回调，避免闭包陈旧问题
@@ -160,97 +195,92 @@ export default function PayPalV6Button({
 
     async function initPayPal() {
       try {
-        // Step 1: 获取 SDK 实例
         const sdk = await getPayPalInstance();
+        const methods = await sdk.findEligibleMethods();
 
-        // Step 2: 检查支付方式可用性（基于用户地区、货币等）
-        const methods = await sdk.findEligibleMethods({ currencyCode: 'USD' });
+        // 检查 PayPal 钱包是否可用
+        const paypalEligible = methods.isEligible('paypal');
 
-        if (!methods.isEligible('paypal')) {
-          setInitError('PayPal is not available in your region');
-          setIsLoading(false);
-          return;
-        }
+        // v6 SDK: 卡字段的 eligibility key 是 'advanced_cards'（不是 'card'）
+        const isCardEligible = methods.isEligible('advanced_cards');
+        setCardSupported(isCardEligible);
 
-        // Step 3: 创建一次性支付会话，注册回调
-        const paymentSession = sdk.createPayPalOneTimePaymentSession({
-          // 用户批准支付后触发
-          async onApprove(data) {
-            try {
-              const res = await fetch('/api/paypal/capture', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ orderId: data.orderId }),
-              });
+        // PayPal 钱包按钮渲染
+        if (paypalEligible) {
+          const paymentSession = sdk.createPayPalOneTimePaymentSession({
+            async onApprove(data) {
+              try {
+                const res = await fetch('/api/paypal/capture', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ orderId: data.orderId }),
+                });
 
-              if (!res.ok) {
-                const text = await res.text();
-                let errMsg = 'Payment capture failed';
-                try {
-                  const parsed = JSON.parse(text);
-                  errMsg = parsed.error || errMsg;
-                } catch { /* 忽略解析错误 */ }
-                throw new Error(errMsg);
-              }
-
-              const result = await res.json() as { success: boolean };
-              if (result.success) {
-                callbacksRef.current.onSuccess();
-              }
-            } catch (err: any) {
-              callbacksRef.current.onError(err.message || 'Capture failed');
-            }
-          },
-
-          // 用户取消支付
-          onCancel() {
-            console.log('Payment cancelled by user');
-          },
-
-          // 支付过程中出错
-          onError(error) {
-            callbacksRef.current.onError('PayPal payment error occurred');
-            console.error('PayPal payment error:', error);
-          },
-        });
-
-        // Step 4: 创建 <paypal-button> Web Component 并绑定点击事件
-        if (containerRef.current) {
-          const btn = document.createElement('paypal-button');
-          btn.setAttribute('color', color);
-          containerRef.current.appendChild(btn);
-
-          btn.addEventListener('click', async () => {
-            try {
-              // v6 要求：createOrder 必须返回 Promise<{ orderId: string }>
-              const orderPromise = fetch('/api/paypal/create', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ tier }),
-              }).then(async (res) => {
                 if (!res.ok) {
                   const text = await res.text();
-                  let errMsg = 'Failed to create order';
+                  let errMsg = 'Payment capture failed';
                   try {
                     const parsed = JSON.parse(text);
                     errMsg = parsed.error || errMsg;
-                  } catch { /* 忽略解析错误 */ }
+                  } catch { /* 忽略 */ }
                   throw new Error(errMsg);
                 }
-                const data = await res.json() as { id: string };
-                return { orderId: data.id }; // v6 格式要求
-              });
 
-              // 启动支付流程，presentationMode: auto 自动选择最佳展示方式
-              await paymentSession.start(
-                { presentationMode: 'auto' },
-                orderPromise,
-              );
-            } catch (error: any) {
-              console.error('PayPal payment start error:', error);
-              callbacksRef.current.onError(error.message || 'Failed to start payment');
-            }
+                const result = await res.json() as { success: boolean };
+                if (result.success) {
+                  callbacksRef.current.onSuccess();
+                }
+              } catch (err: any) {
+                callbacksRef.current.onError(err.message || 'Capture failed');
+              }
+            },
+            onCancel() { /* 用户取消 */ },
+            onError(error) {
+              callbacksRef.current.onError('PayPal payment error occurred');
+              console.error('PayPal payment error:', error);
+            },
           });
+
+          if (paypalButtonContainerRef.current) {
+            const btn = document.createElement('paypal-button');
+            btn.setAttribute('color', color);
+            paypalButtonContainerRef.current.appendChild(btn);
+
+            btn.addEventListener('click', async () => {
+              try {
+                const orderPromise = fetch('/api/paypal/create', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ tier }),
+                }).then(async (res) => {
+                  if (!res.ok) {
+                    const text = await res.text();
+                    let errMsg = 'Failed to create order';
+                    try {
+                      const parsed = JSON.parse(text);
+                      errMsg = parsed.error || errMsg;
+                    } catch { /* 忽略 */ }
+                    throw new Error(errMsg);
+                  }
+                  const data = await res.json() as { id: string };
+                  return { orderId: data.id };
+                });
+
+                await paymentSession.start(
+                  { presentationMode: 'auto' },
+                  orderPromise,
+                );
+              } catch (error: any) {
+                console.error('PayPal payment start error:', error);
+                callbacksRef.current.onError(error.message || 'Failed to start payment');
+              }
+            });
+          }
+        }
+
+        // 初始化卡字段会话（v6 SDK: createCardFieldsOneTimePaymentSession 无参数）
+        if (isCardEligible) {
+          cardFieldsSessionRef.current = sdk.createCardFieldsOneTimePaymentSession();
         }
 
         setIsLoading(false);
@@ -263,13 +293,142 @@ export default function PayPalV6Button({
 
     initPayPal();
 
-    // 清理：组件卸载时清除容器内容
     return () => {
-      if (containerRef.current) {
-        containerRef.current.innerHTML = '';
+      if (paypalButtonContainerRef.current) {
+        paypalButtonContainerRef.current.innerHTML = '';
       }
+      if (cardNumberRef.current) cardNumberRef.current.innerHTML = '';
+      if (cardExpiryRef.current) cardExpiryRef.current.innerHTML = '';
+      if (cardCvvRef.current) cardCvvRef.current.innerHTML = '';
+      cardFieldsRenderedRef.current = false;
     };
   }, [tier, color]);
+
+  // 用户展开卡表单时，创建并挂载三个卡字段组件
+  useEffect(() => {
+    if (!showCardForm || !cardSupported) return;
+    if (cardFieldsRenderedRef.current) return; // 已渲染过
+
+    const session = cardFieldsSessionRef.current;
+    if (!session) return;
+
+    cardFieldsRenderedRef.current = true;
+
+    // v6 SDK: createCardFieldsComponent 返回 DOM 元素（不是 Web Component 标签）
+    const numberField = session.createCardFieldsComponent({
+      type: 'number',
+      placeholder: 'Card number',
+    });
+    const expiryField = session.createCardFieldsComponent({
+      type: 'expiry',
+      placeholder: 'MM/YY',
+    });
+    const cvvField = session.createCardFieldsComponent({
+      type: 'cvv',
+      placeholder: 'CVV',
+    });
+
+    if (cardNumberRef.current) cardNumberRef.current.appendChild(numberField);
+    if (cardExpiryRef.current) cardExpiryRef.current.appendChild(expiryField);
+    if (cardCvvRef.current) cardCvvRef.current.appendChild(cvvField);
+  }, [showCardForm, cardSupported]);
+
+  // 提交卡支付
+  const handleCardSubmit = async () => {
+    const session = cardFieldsSessionRef.current;
+    if (!session) {
+      setCardError('Card payment not initialized');
+      return;
+    }
+
+    if (!postalCode.trim()) {
+      setCardError('Please enter your billing ZIP / postal code');
+      return;
+    }
+
+    setCardSubmitting(true);
+    setCardError(null);
+
+    try {
+      // 1. 创建订单
+      const createRes = await fetch('/api/paypal/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tier }),
+      });
+
+      if (!createRes.ok) {
+        const text = await createRes.text();
+        let errMsg = 'Failed to create order';
+        try {
+          const parsed = JSON.parse(text);
+          errMsg = parsed.error || errMsg;
+        } catch { /* 忽略 */ }
+        throw new Error(errMsg);
+      }
+
+      const orderData = await createRes.json() as { id: string };
+
+      // 2. 调用 cardFieldsInstance.submit(orderId, { billingAddress })
+      //    返回 { data, state }，state: 'succeeded' | 'canceled' | 'failed'
+      const { data, state } = await session.submit(orderData.id, {
+        billingAddress: {
+          postalCode: postalCode.trim(),
+        },
+      });
+
+      // 3. 根据 state 处理结果
+      switch (state) {
+        case 'succeeded':
+          // 成功后调用 capture 完成扣款
+          try {
+            const captureRes = await fetch('/api/paypal/capture', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ orderId: orderData.id }),
+            });
+
+            if (!captureRes.ok) {
+              const text = await captureRes.text();
+              let errMsg = 'Card payment capture failed';
+              try {
+                const parsed = JSON.parse(text);
+                errMsg = parsed.error || errMsg;
+              } catch { /* 忽略 */ }
+              throw new Error(errMsg);
+            }
+
+            const result = await captureRes.json() as { success: boolean };
+            if (result.success) {
+              callbacksRef.current.onSuccess();
+            }
+          } catch (err: any) {
+            setCardSubmitting(false);
+            setCardError(err.message || 'Card capture failed');
+          }
+          break;
+
+        case 'canceled':
+          // 用户取消 3DS 验证或关闭弹窗
+          setCardSubmitting(false);
+          setCardError('Payment was canceled. Please try again.');
+          break;
+
+        case 'failed':
+          // 验证或处理失败
+          setCardSubmitting(false);
+          setCardError(data?.message || 'Card payment failed. Please check your card details.');
+          break;
+
+        default:
+          setCardSubmitting(false);
+          setCardError('Unexpected payment state. Please try again.');
+      }
+    } catch (error: any) {
+      setCardSubmitting(false);
+      setCardError(error.message || 'Card payment failed');
+    }
+  };
 
   // 初始化错误时显示错误信息
   if (initError) {
@@ -289,7 +448,7 @@ export default function PayPalV6Button({
   }
 
   return (
-    <div style={{ width: '100%', minHeight: '45px' }}>
+    <div style={{ width: '100%' }}>
       {/* 加载状态 */}
       {isLoading && (
         <div style={{
@@ -305,8 +464,195 @@ export default function PayPalV6Button({
           ⏳ Loading PayPal...
         </div>
       )}
-      {/* PayPal 按钮容器 */}
-      <div ref={containerRef} style={{ display: isLoading ? 'none' : 'block' }} />
+
+      {/* PayPal 钱包按钮 */}
+      <div
+        ref={paypalButtonContainerRef}
+        style={{ display: isLoading ? 'none' : 'block', minHeight: '45px' }}
+      />
+
+      {/* "or pay with card" 切换链接 */}
+      {!isLoading && cardSupported && (
+        <>
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            margin: '16px 0',
+            gap: '12px',
+          }}>
+            <div style={{ flex: 1, height: '1px', background: 'var(--border-color)' }} />
+            <span style={{
+              fontSize: '0.8rem',
+              color: 'var(--text-secondary)',
+              letterSpacing: '0.05em',
+            }}>
+              or
+            </span>
+            <div style={{ flex: 1, height: '1px', background: 'var(--border-color)' }} />
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowCardForm(s => !s)}
+            style={{
+              width: '100%',
+              padding: '12px 16px',
+              minHeight: '44px',
+              background: 'transparent',
+              color: showCardForm ? 'var(--primary-color)' : 'var(--text-primary)',
+              border: `1px solid ${showCardForm ? 'var(--primary-color)' : 'var(--border-color)'}`,
+              borderRadius: '8px',
+              cursor: 'pointer',
+              fontSize: '0.95rem',
+              fontWeight: 500,
+              transition: 'all 0.15s ease',
+            }}
+          >
+            {showCardForm ? '− Hide card form' : '💳 Pay with credit/debit card'}
+          </button>
+
+          {/* 卡输入表单 */}
+          {showCardForm && (
+            <div style={{ marginTop: '16px' }}>
+              {/* 卡号 */}
+              <div style={{ marginBottom: '12px' }}>
+                <label style={{
+                  display: 'block',
+                  fontSize: '0.8rem',
+                  color: 'var(--text-secondary)',
+                  marginBottom: '6px',
+                  fontWeight: 500,
+                }}>
+                  Card number
+                </label>
+                <div ref={cardNumberRef} style={{ width: '100%', minHeight: '44px' }} />
+              </div>
+
+              {/* 有效期 + CVV 并排 */}
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: '1fr 1fr',
+                gap: '12px',
+                marginBottom: '12px',
+              }}>
+                <div>
+                  <label style={{
+                    display: 'block',
+                    fontSize: '0.8rem',
+                    color: 'var(--text-secondary)',
+                    marginBottom: '6px',
+                    fontWeight: 500,
+                  }}>
+                    Expiry
+                  </label>
+                  <div ref={cardExpiryRef} style={{ width: '100%', minHeight: '44px' }} />
+                </div>
+                <div>
+                  <label style={{
+                    display: 'block',
+                    fontSize: '0.8rem',
+                    color: 'var(--text-secondary)',
+                    marginBottom: '6px',
+                    fontWeight: 500,
+                  }}>
+                    CVV
+                  </label>
+                  <div ref={cardCvvRef} style={{ width: '100%', minHeight: '44px' }} />
+                </div>
+              </div>
+
+              {/* Billing ZIP / Postal code（AVS 地址验证） */}
+              <div style={{ marginBottom: '12px' }}>
+                <label style={{
+                  display: 'block',
+                  fontSize: '0.8rem',
+                  color: 'var(--text-secondary)',
+                  marginBottom: '6px',
+                  fontWeight: 500,
+                }}>
+                  Billing ZIP / Postal code
+                </label>
+                <input
+                  type="text"
+                  value={postalCode}
+                  onChange={(e) => setPostalCode(e.target.value)}
+                  placeholder="e.g. 95131"
+                  maxLength={10}
+                  autoComplete="postal-code"
+                  style={{
+                    width: '100%',
+                    padding: '12px 16px',
+                    minHeight: '44px',
+                    fontSize: '16px',
+                    border: '1px solid #E0E0E0',
+                    borderRadius: '8px',
+                    boxSizing: 'border-box',
+                    background: '#FFFFFF',
+                    color: '#212121',
+                    fontFamily: "'Inter', -apple-system, sans-serif",
+                  }}
+                />
+              </div>
+
+              {/* 错误提示 */}
+              {cardError && (
+                <div style={{
+                  padding: '10px 12px',
+                  marginBottom: '12px',
+                  background: 'rgba(244,67,54,0.06)',
+                  borderRadius: '6px',
+                  color: 'var(--element-fire, #D32F2F)',
+                  fontSize: '0.85rem',
+                }}>
+                  ⚠️ {cardError}
+                </div>
+              )}
+
+              {/* 提交按钮 */}
+              <button
+                type="button"
+                onClick={handleCardSubmit}
+                disabled={cardSubmitting}
+                style={{
+                  width: '100%',
+                  padding: '14px 16px',
+                  minHeight: '48px',
+                  background: cardSubmitting ? '#ccc' : 'var(--primary-color)',
+                  color: 'white',
+                  border: 'none',
+                  borderRadius: '8px',
+                  cursor: cardSubmitting ? 'not-allowed' : 'pointer',
+                  fontSize: '1rem',
+                  fontWeight: 600,
+                  opacity: cardSubmitting ? 0.7 : 1,
+                }}
+              >
+                {cardSubmitting ? '⏳ Processing...' : `Pay $${tier === 'day_pass' ? '1.99' : '4.99'}`}
+              </button>
+
+              {/* PayPal 合规提示（必需） */}
+              <p style={{
+                marginTop: '12px',
+                fontSize: '0.72rem',
+                color: 'var(--text-secondary)',
+                lineHeight: 1.5,
+                textAlign: 'center',
+              }}>
+                By paying with your card, you acknowledge that your data will be processed by PayPal subject to the{' '}
+                <a
+                  href="https://www.paypal.com/us/webapps/mpp/ua/privacy-full"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: 'var(--primary-color)', textDecoration: 'underline' }}
+                >
+                  PayPal Privacy Statement
+                </a>
+                .
+              </p>
+            </div>
+          )}
+        </>
+      )}
     </div>
   );
 }

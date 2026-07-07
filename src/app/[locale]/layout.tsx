@@ -143,7 +143,7 @@ export default async function LocaleLayout({
   const clerkSignUpUrl = `/${locale}/sign-up`;
 
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
       <body>
         <ClerkProvider
           signInUrl={clerkSignInUrl}

@@ -41,6 +41,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <p className="animate-fade-in" style={{ animationDelay: '0.1s' }}>
                 {t('hero.subtitle')}
               </p>
+              <p className={styles.heroTagline + ' animate-fade-in'} style={{ animationDelay: '0.15s' }}>
+                {t('hero.tagline')}
+              </p>
               <div className={styles.ctaGroup + ' animate-fade-in'} style={{ animationDelay: '0.2s' }}>
                 <Link href={`/${locale}/generate?new=true`}>
                   <Button size="lg">{t('hero.cta')}</Button>

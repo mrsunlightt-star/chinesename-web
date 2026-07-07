@@ -75,8 +75,8 @@ function isSandboxClient(): boolean {
   // 显式标记优先
   if (process.env.NEXT_PUBLIC_PAYPAL_ENV === 'sandbox') return true;
   if (process.env.NEXT_PUBLIC_PAYPAL_ENV === 'live') return false;
-  // 兜底：sandbox id 明显更长
-  return raw.length > 40;
+  // 兜底：由于 PayPal v6 Live Client ID 长度也是 80 字符，默认使用 live，如果包含 sandbox 关键字或明确配置才为 sandbox
+  return raw.toLowerCase().includes('sandbox') || raw.toLowerCase().includes('sb-');
 }
 
 /**

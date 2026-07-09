@@ -43,6 +43,7 @@ async function getVerifiedClerkUserId(request: NextRequest): Promise<string | nu
       authorizedParties: [
         'http://localhost:3000',
         'https://getyourchinesename.com',
+        'https://www.getyourchinesename.com',
         'https://clerk.getyourchinesename.com',
       ].filter(Boolean),
     });

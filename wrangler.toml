@@ -20,8 +20,9 @@ database_id = "814c23e0-12e1-480e-927e-df9ae40672a4"
 [vars]
 # PayPal API 端点（生产环境）
 PAYPAL_API_URL = "https://api-m.paypal.com"
+# 强制使用生产环境 SDK（client id 较长，避免自动误判为 sandbox）
+NEXT_PUBLIC_PAYPAL_ENV = "live"
 # PayPal 客户端 ID（公开密钥，安全可提交）
-# 从 PayPal Developer Dashboard 获取：https://developer.paypal.com/dashboard/applications
 NEXT_PUBLIC_PAYPAL_CLIENT_ID = "AdllCdsHhiNHyWH7McsC6TCpbbDawF6HucJuPuaqzkCuvdSjRrq1mnkxQp-NEHPYhzGkBU9L-C3yc7os"
 
 [observability]

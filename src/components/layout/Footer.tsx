@@ -52,6 +52,14 @@ export default function Footer() {
             <Link href={`/${locale}/privacy`} className={styles.link}>{t('footer.privacy')}</Link>
             <Link href={`/${locale}/terms`} className={styles.link}>{t('footer.terms')}</Link>
           </div>
+
+          {/* Column 3: Contact */}
+          <div className={styles.column}>
+            <h4 className={styles.columnTitle}>{t('footer.contact')}</h4>
+            <a href="mailto:support@getyourchinesename.com" className={styles.link}>
+              support@getyourchinesename.com
+            </a>
+          </div>
         </div>
       </div>
 

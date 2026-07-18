@@ -1,7 +1,8 @@
 import { Surname, SURNAMES } from '../data/surnames';
 import { GivenNameChar, GIVEN_NAME_CHARS } from '../data/given-names';
 import { HistoricalFigure, HISTORICAL_FIGURES } from '../data/historical-figures';
-import { getFullPinyin } from './pinyin';
+import { getFullPinyin, getPinyinWithTone } from './pinyin';
+import { CHINESE_SURNAMES } from '../data/chinese-surnames';
 
 export interface NameInput {
   englishName?: string;
@@ -13,6 +14,8 @@ export interface NameInput {
   wuxingPreference?: 'wood' | 'fire' | 'earth' | 'metal' | 'water';
   yinyangPreference?: 'yin' | 'yang' | 'balanced' | 'none';
   isPremium?: boolean;
+  // 会员自定义姓氏(单字汉字,需通过 CHINESE_SURNAMES 验证)
+  customSurname?: string;
 }
 
 export interface GeneratedName {
@@ -77,9 +80,29 @@ export function generateNames(input: NameInput): GeneratedName[] {
   }
  
   for (let i = 0; i < count; i++) {
-    // 1. Pick a surname randomly
-    const surnameIndex = Math.floor(Math.random() * SURNAMES.length);
-    const surname = SURNAMES[surnameIndex];
+    // 1. Pick a surname — 会员自定义优先,否则随机抽取
+    let surname: Surname;
+    if (input.customSurname && CHINESE_SURNAMES.has(input.customSurname)) {
+      // 自定义姓氏: 先查 100 个详细姓氏(有 origin/meaning)
+      const detailed = SURNAMES.find(s => s.character === input.customSurname);
+      if (detailed) {
+        surname = detailed;
+      } else {
+        // 扩展姓氏: 构造简化对象(拼音首字母大写,与 100 个姓氏格式一致)
+        const rawPinyin = getPinyinWithTone(input.customSurname);
+        const capitalizedPinyin = rawPinyin.charAt(0).toUpperCase() + rawPinyin.slice(1);
+        surname = {
+          character: input.customSurname,
+          pinyin: capitalizedPinyin !== input.customSurname ? capitalizedPinyin : '',
+          meaning: '',
+          origin: '',
+        };
+      }
+    } else {
+      // 随机抽取(原逻辑)
+      const surnameIndex = Math.floor(Math.random() * SURNAMES.length);
+      surname = SURNAMES[surnameIndex];
+    }
     
     // 2. Pick given name characters (apply retry loop for Yin-Yang balance if preferred)
     let givenName: GivenNameChar[] = [];

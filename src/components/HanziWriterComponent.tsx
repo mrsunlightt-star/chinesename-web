@@ -76,9 +76,13 @@ export function HanziWriterComponent({ character }: HanziWriterComponentProps) {
               `https://unpkg.com/hanzi-writer-data@2.0/${char}.json`,
             ];
             return (async () => {
+              // C11 修复: AbortSignal.timeout 在 Safari < 16.4 不支持,做特性检测
+              const signal = typeof AbortSignal.timeout === 'function'
+                ? AbortSignal.timeout(8000)
+                : undefined;
               for (const url of cdnUrls) {
                 try {
-                  const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+                  const res = await fetch(url, signal ? { signal } : {});
                   if (res.ok) {
                     return await res.json();
                   }

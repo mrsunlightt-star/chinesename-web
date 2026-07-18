@@ -1,5 +1,45 @@
 import { NextResponse } from 'next/server';
 import { getPayPalConfig, getPayPalAccessToken } from '@/lib/paypal';
+import { getD1Database } from '@/lib/cloudflare';
+
+// H1 修复: PayPal 接口速率限制(防止耗尽商家 API 配额)
+// 复用 generation_limits 表,用 paypal:{action}:{userId} 作为 ip key
+// 10 分钟窗口内 create 最多 5 次,capture 最多 10 次
+async function checkPayPalRateLimit(
+  userId: string,
+  action: 'create' | 'capture'
+): Promise<boolean> {
+  const db = await getD1Database();
+  if (!db) return false; // fail-closed
+
+  const windowKey = Math.floor(Date.now() / (10 * 60 * 1000)).toString();
+  const ip = `paypal:${action}:${userId}`;
+  const LIMIT = action === 'create' ? 5 : 10;
+
+  try {
+    const row = (await db
+      .prepare(`SELECT count FROM generation_limits WHERE ip = ? AND date_key = ?`)
+      .bind(ip, windowKey)
+      .first()) as { count: number } | null;
+
+    const currentCount = row?.count ?? 0;
+    if (currentCount >= LIMIT) return false;
+
+    await db
+      .prepare(
+        `INSERT INTO generation_limits (ip, date_key, count)
+         VALUES (?, ?, 1)
+         ON CONFLICT(ip, date_key) DO UPDATE SET count = count + 1`
+      )
+      .bind(ip, windowKey)
+      .run();
+
+    return true;
+  } catch (err) {
+    console.error(`PayPal ${action} rate limit check failed:`, err);
+    return false;
+  }
+}
 
 export async function POST(request: Request) {
   try {
@@ -8,6 +48,15 @@ export async function POST(request: Request) {
     const userId = request.headers.get('x-clerk-user-id');
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    // H1 修复: 速率限制(防止循环调用耗尽 PayPal API 配额)
+    const allowed = await checkPayPalRateLimit(userId, 'create');
+    if (!allowed) {
+      return NextResponse.json(
+        { error: 'Too many requests. Please try again later.' },
+        { status: 429 }
+      );
     }
 
     // 2. 解析请求体

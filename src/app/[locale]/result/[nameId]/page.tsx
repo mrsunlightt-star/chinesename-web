@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -17,7 +17,9 @@ import { SURNAMES } from '@/data/surnames';
 function SurnameOriginCard({ surname }: { surname: any }) {
   const locale = useLocale();
   const t = useTranslations('result');
-  const charCode = surname.character.charCodeAt(0).toString(16);
+  // C6 修复: 用 codePointAt 处理 supplementary plane 字符(如罕见姓氏 𠮷)
+  // charCodeAt(0) 对代理对返回高位代理,永远匹配不到文件
+  const charCode = surname.character.codePointAt(0)!.toString(16);
   const targetSrc = `/images/surnames/${charCode}.webp`;
   const [hasImage, setHasImage] = useState<boolean>(true);
 
@@ -99,9 +101,16 @@ export default function ResultPage() {
   const [isPremium, setIsPremium] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  // C3 修复: 跟踪当前 Audio 实例,名字切换时暂停上一个音频
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    // 名字变更时重置播放状态
+    // 名字变更时停止当前播放:暂停 Audio + 取消浏览器原生语音合成
+    audioRef.current?.pause();
+    audioRef.current = null;
+    if (typeof window !== 'undefined' && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
     setIsPlaying(false);
   }, [data?.fullName]);
 
@@ -648,6 +657,8 @@ export default function ResultPage() {
               const tryServerTTS = () => {
                 const audioUrl = `/api/tts?text=${encodeURIComponent(fullName)}`;
                 const audio = new Audio(audioUrl);
+                // C3 修复: 存入 ref 以便名字切换时暂停
+                audioRef.current = audio;
                 audio.onended = stopPlaying;
                 audio.onerror = () => {
                   // 服务端 TTS 失败,回退到浏览器原生语音

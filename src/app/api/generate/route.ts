@@ -78,7 +78,8 @@ async function checkAndIncrementRateLimit(
     const count = (result?.count as number) ?? 1;
     const allowed = count <= FREE_DAILY_LIMIT;
 
-    return { allowed, count: Math.max(0, count - 1), limit: FREE_DAILY_LIMIT };
+    // C10/M4 修复: 返回真实已用次数(原来是 count-1,会显示"0/1 used"误导用户)
+    return { allowed, count, limit: FREE_DAILY_LIMIT };
   } catch (err) {
     console.error('Rate limit check failed:', err);
     // 限流检查出错时 fail-closed：拒绝请求以防止无限访问
@@ -166,14 +167,22 @@ export async function POST(request: Request) {
     // 生产环境：强制通过 Clerk 真实验证，防止伪造会员身份绕过限流
     const host = request.headers.get('host') || '';
     const origin = request.headers.get('origin') || '';
+    // M2 修复: 严格 hostname 匹配,避免 origin.includes('localhost') 被构造请求绕过
+    // (如 Origin: https://attacker.com/?redirect=localhost 会满足 includes 子串匹配)
+    let originHostname = '';
+    try {
+      originHostname = origin ? new URL(origin).hostname : '';
+    } catch {
+      // origin 非合法 URL,留空
+    }
     const isLocalDevRequest =
       process.env.NODE_ENV === 'development' &&
       (host.startsWith('localhost:') ||
         host.startsWith('127.0.0.1:') ||
         host === 'localhost' ||
         host === '127.0.0.1' ||
-        origin.includes('localhost') ||
-        origin.includes('127.0.0.1'));
+        originHostname === 'localhost' ||
+        originHostname === '127.0.0.1');
 
     let isPremium = false;
     if (body.isPremium) {
@@ -201,7 +210,8 @@ export async function POST(request: Request) {
         );
       }
       const trimmedSurname = body.customSurname.trim();
-      if (trimmedSurname.length !== 1 || !CHINESE_SURNAMES.has(trimmedSurname)) {
+      // C7 修复: 用 Array.from 处理代理对,确保 supplementary plane 姓氏也能正确校验长度
+      if (Array.from(trimmedSurname).length !== 1 || !CHINESE_SURNAMES.has(trimmedSurname)) {
         return NextResponse.json(
           { success: false, error: 'Please enter a common Chinese surname.' },
           { status: 400 }
@@ -259,22 +269,22 @@ export async function POST(request: Request) {
         }
 
         // 批量写入(INSERT OR IGNORE 防重复,即便 count>1 多次调用也安全)
+        // P4 修复: 用 db.batch() 替代 Promise.all,将多条 INSERT 打包成一次网络调用
         const stmt = db.prepare(
           `INSERT OR IGNORE INTO names (name_id, user_id, english_name, chinese_name, pinyin, data_json)
            VALUES (?, ?, ?, ?, ?, ?)`
         );
-        await Promise.all(
-          results.map(r =>
-            stmt.bind(
-              r.id,
-              userId,
-              (r.surname.pinyin + ' ' + r.givenName.map(c => c.pinyin).join(' ')).slice(0, 100),
-              r.fullName,
-              r.pinyin,
-              JSON.stringify(r)
-            ).run()
+        const stmts = results.map(r =>
+          stmt.bind(
+            r.id,
+            userId,
+            body.englishName ?? '',
+            r.fullName,
+            r.pinyin,
+            JSON.stringify(r)
           )
         );
+        await db.batch(stmts);
       }
     } catch (err) {
       console.error('Failed to persist names to D1:', err);

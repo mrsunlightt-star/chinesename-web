@@ -6,7 +6,7 @@ interface CalligraphyDisplayProps {
 }
 
 export function CalligraphyDisplay({ name }: CalligraphyDisplayProps) {
-  const bgText = "永和九年岁在癸丑暮春之初会于会稽山阴之兰亭修禊事也群贤毕至少长咸集此地有崇山峻岭茂林修竹又有清流激湍映带左右引以为流觞曲水列坐其次虽无丝竹管弦之盛一觞一咏亦足以畅叙幽情是日也天朗气清惠风和畅仰观宇宙之大俯察品类之盛所以游目骋怀足以极视听之娱信可乐也";
+  // P7 修复: 删除未使用的 bgText 死代码(167字符兰亭集序,从未被引用)
   // 将背景字、名字和“印”字一起去重加载，以确保背景字能成功渲染为行草书法体
   const [isVisible, setIsVisible] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);

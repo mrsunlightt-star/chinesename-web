@@ -20,11 +20,40 @@ export const dynamic = 'force-dynamic';
  *
  * 兜底: 若 D1 不可用或 nameId 不存在,返回 302 重定向到静态 og-card.jpg
  */
+
+// P2 修复: 书法字体模块级缓存
+// Workers isolate 在处理多个请求时会复用此模块作用域,缓存字体 ArrayBuffer 避免每次 HTTP fetch
+// 字体文件不变,缓存安全;首次加载失败会重置标志允许下次重试
+let cachedFontData: ArrayBuffer | null = null;
+let fontFetchAttempted = false;
+
+async function loadCalligraphyFont(request: Request): Promise<ArrayBuffer | null> {
+  if (fontFetchAttempted) return cachedFontData;
+  fontFetchAttempted = true;
+  try {
+    const fontUrl = new URL('/fonts/zhi-mang-xing.subset.woff2', request.url);
+    const fontRes = await fetch(fontUrl);
+    if (fontRes.ok) {
+      cachedFontData = await fontRes.arrayBuffer();
+    }
+  } catch (err) {
+    // 字体加载失败也能渲染,只是中文用默认字体;重置标志允许下次请求重试
+    fontFetchAttempted = false;
+    console.error('OG font load failed:', err);
+  }
+  return cachedFontData;
+}
+
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const nameId = url.searchParams.get('nameId');
 
   if (!nameId) {
+    return redirectToFallback();
+  }
+
+  // M1 修复: 校验 nameId 长度,与 /api/names/[id] 保持一致,避免超长输入消耗查询/渲染资源
+  if (nameId.length > 100) {
     return redirectToFallback();
   }
 
@@ -50,28 +79,20 @@ export async function GET(request: Request) {
         englishName = row.english_name;
       }
     }
-  } catch {
-    // D1 不可用,回退
+  } catch (err) {
+    // C9 修复: D1 不可用时记录日志,便于运维发现配置问题(原来 silent catch)
+    console.error('OG D1 lookup failed:', err);
   }
 
   if (!chineseName || !pinyin) {
     return redirectToFallback();
   }
 
-  // 加载书法字体(用于中文名渲染)
-  // 用项目已有的子集字体,体积小(~几十KB)
-  let calligraphyFontData: ArrayBuffer | null = null;
-  try {
-    const fontUrl = new URL('/fonts/zhi-mang-xing.subset.woff2', request.url);
-    const fontRes = await fetch(fontUrl);
-    if (fontRes.ok) {
-      calligraphyFontData = await fontRes.arrayBuffer();
-    }
-  } catch {
-    // 字体加载失败也能渲染,只是中文用默认字体
-  }
+  // P2 修复: 书法字体模块级缓存,避免每次 OG 请求都发起 HTTP fetch
+  // Workers isolate 复用时可命中缓存,字体文件不变所以缓存安全
+  const calligraphyFontData = await loadCalligraphyFont(request);
 
-  const fonts: Array<{ name: string; data: ArrayBuffer; weight: number }> = [];
+  const fonts: Array<{ name: string; data: ArrayBuffer; weight: 400 }> = [];
   if (calligraphyFontData) {
     fonts.push({
       name: 'ZhiMangXing',
@@ -81,7 +102,7 @@ export async function GET(request: Request) {
   }
 
   try {
-    return new ImageResponse(
+    const response = new ImageResponse(
       (
         <div
           style={{
@@ -171,6 +192,12 @@ export async function GET(request: Request) {
         fonts,
       }
     );
+    // P1 修复: 名字数据不变,长期缓存以避免每次分享预览都触发 D1 查询 + 字体加载
+    response.headers.set(
+      'Cache-Control',
+      'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400'
+    );
+    return response;
   } catch (err) {
     console.error('OG image generation failed:', err);
     return redirectToFallback();

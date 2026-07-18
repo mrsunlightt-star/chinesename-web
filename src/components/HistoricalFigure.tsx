@@ -34,7 +34,8 @@ export function HistoricalFigure({ figure, t, isPremium = false }: HistoricalFig
   const locale = useLocale();
   const tAll = useTranslations();
   const figTr = tAll.raw('figures') as Record<string, { description: string; achievement: string; dynasty: string }>;
-  const figCode = [...figure.name].map(c => c.charCodeAt(0).toString(16)).join('_');
+  // C6 修复: 用 codePointAt 处理 supplementary plane 字符
+  const figCode = [...figure.name].map(c => c.codePointAt(0)!.toString(16)).join('_');
   const targetSrc = `/images/figures/${figCode}.webp`;
   const [hasImage, setHasImage] = useState<boolean>(true);
 

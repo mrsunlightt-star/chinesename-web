@@ -2,7 +2,47 @@ import { NextResponse } from 'next/server';
 import { getD1Database } from '@/lib/cloudflare';
 import { getPayPalConfig, getPayPalAccessToken } from '@/lib/paypal';
 
+// H1 修复: PayPal 接口速率限制(防止耗尽商家 API 配额)
+// 复用 generation_limits 表,用 paypal:{action}:{userId} 作为 ip key
+// 10 分钟窗口内 create 最多 5 次,capture 最多 10 次(允许重试)
+async function checkPayPalRateLimit(
+  userId: string,
+  action: 'create' | 'capture'
+): Promise<boolean> {
+  const db = await getD1Database();
+  if (!db) return false; // fail-closed
+
+  const windowKey = Math.floor(Date.now() / (10 * 60 * 1000)).toString();
+  const ip = `paypal:${action}:${userId}`;
+  const LIMIT = action === 'create' ? 5 : 10;
+
+  try {
+    const row = (await db
+      .prepare(`SELECT count FROM generation_limits WHERE ip = ? AND date_key = ?`)
+      .bind(ip, windowKey)
+      .first()) as { count: number } | null;
+
+    const currentCount = row?.count ?? 0;
+    if (currentCount >= LIMIT) return false;
+
+    await db
+      .prepare(
+        `INSERT INTO generation_limits (ip, date_key, count)
+         VALUES (?, ?, 1)
+         ON CONFLICT(ip, date_key) DO UPDATE SET count = count + 1`
+      )
+      .bind(ip, windowKey)
+      .run();
+
+    return true;
+  } catch (err) {
+    console.error(`PayPal ${action} rate limit check failed:`, err);
+    return false;
+  }
+}
+
 // 使用 Clerk Backend REST API 获取用户信息（绕过 createClerkClient 在 Edge Runtime 的兼容性问题）
+// M5 修复: 获取失败时返回占位符邮箱(unknown-{userId}@no-email.local),避免写入空字符串影响对账
 async function getClerkUserEmail(userId: string, secretKey: string): Promise<string> {
   const res = await fetch(`https://api.clerk.com/v1/users/${userId}`, {
     headers: {
@@ -13,19 +53,21 @@ async function getClerkUserEmail(userId: string, secretKey: string): Promise<str
 
   if (!res.ok) {
     console.error('Clerk user fetch failed:', await res.text());
-    return '';
+    return `unknown-${userId}@no-email.local`;
   }
 
   const user = await res.json() as {
     email_addresses?: Array<{ email_address: string }>;
   };
-  return user.email_addresses?.[0]?.email_address || '';
+  return user.email_addresses?.[0]?.email_address || `unknown-${userId}@no-email.local`;
 }
 
 // 使用 Clerk Backend REST API 更新用户 Metadata
+// H2 修复: 失败时 throw 而非静默吞错,触发前端重试 capture
+// (orders 表 UNIQUE 保证重试不会重复扣款;幂等路径会补跑权益授予)
 async function updateClerkUserMetadata(
-  userId: string, 
-  secretKey: string, 
+  userId: string,
+  secretKey: string,
   publicMetadata: Record<string, unknown>
 ): Promise<void> {
   const res = await fetch(`https://api.clerk.com/v1/users/${userId}/metadata`, {
@@ -38,7 +80,9 @@ async function updateClerkUserMetadata(
   });
 
   if (!res.ok) {
-    console.error('Clerk metadata update failed:', await res.text());
+    const errBody = await res.text();
+    console.error('Clerk metadata update failed:', errBody);
+    throw new Error(`Clerk metadata update failed: ${res.status}`);
   }
 }
 
@@ -51,10 +95,25 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
+    // H1 修复: 速率限制(防止循环调用耗尽 PayPal API 配额)
+    // capture 限制较宽松(10次/10分钟),允许 metadata 失败后的重试
+    const allowed = await checkPayPalRateLimit(userId, 'capture');
+    if (!allowed) {
+      return NextResponse.json(
+        { error: 'Too many requests. Please try again later.' },
+        { status: 429 }
+      );
+    }
+
     // 2. 解析请求体中的 orderId
     const { orderId } = await request.json() as { orderId: string };
     if (!orderId) {
       return NextResponse.json({ error: 'Missing PayPal order ID' }, { status: 400 });
+    }
+    // C8 修复: 校验 orderId 格式(PayPal 订单 ID 格式为 ORDER_ + 17 位大写字母数字)
+    // 防止路径注入(如 orderId 含 ../ 改变 API URL 路径)
+    if (!/^ORDER_[A-Z0-9]{17}$/.test(orderId)) {
+      return NextResponse.json({ error: 'Invalid order ID format' }, { status: 400 });
     }
 
     // 3. 从统一的 PayPal 模块中读取配置
@@ -204,8 +263,37 @@ export async function POST(request: Request) {
         VALUES (?, ?, ?, ?, 'COMPLETED', strftime('%s', 'now'), strftime('%s', 'now'))
       `).bind(orderId, userId, amount, currency).run();
     } catch (err: any) {
-      // 如果插入失败是因为主键冲突，说明订单已被成功处理过，直接幂等返回成功
+      // 如果插入失败是因为主键冲突，说明订单已被成功处理过
       if (err?.message?.includes('UNIQUE') || err?.message?.includes('constraint')) {
+        // C2 修复: 检查权益是否完整授予,补跑之前崩溃中断的步骤
+        // 场景: 订单插入成功后、用户权益更新前 Worker 崩溃,重试时走到这里
+        const userRow = await db.prepare(`
+          SELECT is_premium FROM users WHERE id = ?
+        `).bind(userId).first() as { is_premium: number } | null;
+
+        if (!userRow || userRow.is_premium !== 1) {
+          // 补跑 D1 用户权益更新(之前崩溃中断的步骤)
+          await db.prepare(`
+            INSERT INTO users (id, email, is_premium, premium_until, created_at)
+            VALUES (?, ?, 1, ?, strftime('%s', 'now'))
+            ON CONFLICT(id) DO UPDATE SET
+              is_premium = 1,
+              premium_until = ?
+          `).bind(userId, email, premiumUntil, premiumUntil).run();
+        }
+
+        // 补跑 Clerk metadata(可能之前也失败了)
+        // 幂等路径中 metadata 失败不 throw: D1 已是会员,返回 success
+        // 用户若仍无法生成名字,可联系客服修复 Clerk metadata
+        try {
+          await updateClerkUserMetadata(userId, clerkSecretKey, {
+            isPremium: true,
+            premiumUntil: premiumUntil,
+          });
+        } catch (metadataErr) {
+          console.error('Clerk metadata update failed during idempotent recovery:', metadataErr);
+        }
+
         return NextResponse.json({
           success: true,
           tier: isDayPass ? 'day_pass' : 'monthly_premium',
@@ -226,6 +314,8 @@ export async function POST(request: Request) {
     `).bind(userId, email, premiumUntil, premiumUntil).run();
 
     // 11. 同步更新 Clerk 用户的 Public Metadata 权限属性
+    // H2 修复: metadata 更新失败时 throw,触发前端重试 capture
+    // 重试时进入幂等路径,会补跑 D1(已成功则跳过)和 metadata
     await updateClerkUserMetadata(userId, clerkSecretKey, {
       isPremium: true,
       premiumUntil: premiumUntil,

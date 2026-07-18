@@ -107,7 +107,7 @@
       "customSurnameLabel": "Apellido personalizado (Opcional)",
       "customSurnamePlaceholder": "ej. 王",
       "customSurnameInvalid": "Por favor, introduce un apellido chino común",
-      "customSurnameHint": "Opcional — ingresa un apellido si deseas uno específico, o omítelo para usar uno aleatorio"
+      "customSurnameHint": "Opcional — ingresa un apellido si deseas uno específico, o omítelo"
     },
     "freeLimit": "Los usuarios gratuitos pueden generar una vez al día",
     "upgradeHint": "Actualiza a Premium para generaciones ilimitadas"

@@ -107,7 +107,7 @@
       "customSurnameLabel": "Benutzerdefinierter Nachname (Optional)",
       "customSurnamePlaceholder": "z.B. 王",
       "customSurnameInvalid": "Bitte geben Sie einen häufigen chinesischen Nachnamen ein",
-      "customSurnameHint": "Optional — gib einen Nachnamen ein, wenn du einen bestimmten möchtest, oder überspringe für einen zufälligen"
+      "customSurnameHint": "Optional — gib einen Nachnamen ein, wenn du einen bestimmten möchtest, oder überspringe"
     },
     "freeLimit": "Kostenlose Nutzer können einmal pro Tag generieren",
     "upgradeHint": "Upgrade auf Premium für unbegrenzte Generierungen"

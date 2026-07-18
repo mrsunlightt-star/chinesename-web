@@ -107,7 +107,7 @@
       "customSurnameLabel": "Custom Surname (Optional)",
       "customSurnamePlaceholder": "e.g. 王",
       "customSurnameInvalid": "Please enter a common Chinese surname",
-      "customSurnameHint": "Optional — enter a surname if you want a specific one, or skip to use a random surname"
+      "customSurnameHint": "Optional — enter a surname if you want a specific one, or skip"
     },
     "freeLimit": "Free users can generate once per day",
     "upgradeHint": "Upgrade to Premium for unlimited generations"

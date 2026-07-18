@@ -107,7 +107,7 @@
       "customSurnameLabel": "Nom de famille personnalisé (Optionnel)",
       "customSurnamePlaceholder": "ex. 王",
       "customSurnameInvalid": "Veuillez entrer un nom de famille chinois courant",
-      "customSurnameHint": "Facultatif — entrez un nom de famille si vous en voulez un spécifique, ou ignorez pour un nom aléatoire"
+      "customSurnameHint": "Facultatif — entrez un nom de famille si vous en voulez un spécifique, ou ignorez"
     },
     "freeLimit": "Les utilisateurs gratuits peuvent générer une fois par jour",
     "upgradeHint": "Passez à Premium pour des générations illimitées"

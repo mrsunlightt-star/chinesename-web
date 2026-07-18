@@ -103,7 +103,11 @@
         "balanced": "Perfect Balance (Yin & Yang equal)",
         "yang": "Yang-dominant (Bright & Active)",
         "yin": "Yin-dominant (Quiet & Wise)"
-      }
+      },
+      "customSurnameLabel": "Custom Surname (Optional)",
+      "customSurnamePlaceholder": "e.g. 王",
+      "customSurnameInvalid": "Please enter a common Chinese surname",
+      "customSurnameHint": "Optional — enter a surname if you want a specific one, or skip to use a random surname"
     },
     "freeLimit": "Free users can generate once per day",
     "upgradeHint": "Upgrade to Premium for unlimited generations"
@@ -314,7 +318,8 @@
     "givenNameLabel": "Given Name (名)",
     "originOfSurname": "Origin of the Surname \"{character}\" ({pinyin})",
     "premiumStoryTitle": "👑 Premium Historical Story",
-    "culturalNoteTemplate": "This name reflects values of {categories}. The elements represented are {elements}."
+    "culturalNoteTemplate": "This name reflects values of {categories}. The elements represented are {elements}.",
+    "surnameGenericOrigin": "This is a valid Chinese surname. Detailed origin story is not yet available."
   },
   "pricing": {
     "title": "Choose Your Plan",
@@ -341,7 +346,8 @@
         "Ancient Yin-Yang & Five Elements (Wu Xing) name analysis",
         "Custom wallpapers & personal seal stamps with your name",
         "Stroke-by-stroke writing animation for every character",
-        "Download in-depth Yin-Yang & Wu Xing report as high-fidelity PDF"
+        "Download in-depth Yin-Yang & Wu Xing report as high-fidelity PDF",
+        "Custom surname input — generate names sharing your family's surname"
       ],
       "cta": "Buy Day Pass",
       "badge": "Popular for Quick Names"
@@ -357,7 +363,8 @@
         "Custom wallpapers & personal seal stamps with your name",
         "Stroke-by-stroke writing animation for every character",
         "Access all 100+ surname origin stories",
-        "Download in-depth Yin-Yang & Wu Xing report as high-fidelity PDF"
+        "Download in-depth Yin-Yang & Wu Xing report as high-fidelity PDF",
+        "Custom surname input — generate names sharing your family's surname"
       ],
       "cta": "Get 30-Day Pass",
       "badge": "Best for Power Users"

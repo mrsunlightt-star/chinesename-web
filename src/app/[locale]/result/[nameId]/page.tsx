@@ -71,9 +71,15 @@ function SurnameOriginCard({ surname }: { surname: any }) {
         <h4 style={{ margin: '0 0 10px 0', fontSize: '1.15rem', color: 'var(--primary-color)', fontWeight: 600 }}>
           {t('originOfSurname', { character: surname.character, pinyin: surname.pinyin })}
         </h4>
-        <p style={{ margin: 0, fontSize: '1.05rem', lineHeight: 1.6, color: 'var(--text-primary)', textAlign: 'justify' }}>
-          {currentSurname.origins?.[locale] || currentSurname.origin || surname.origin}
-        </p>
+        {(currentSurname.origins?.[locale] || currentSurname.origin || surname.origin) ? (
+          <p style={{ margin: 0, fontSize: '1.05rem', lineHeight: 1.6, color: 'var(--text-primary)', textAlign: 'justify' }}>
+            {currentSurname.origins?.[locale] || currentSurname.origin || surname.origin}
+          </p>
+        ) : (
+          <p style={{ margin: 0, fontSize: '1.05rem', lineHeight: 1.6, color: 'var(--text-secondary)', fontStyle: 'italic', textAlign: 'justify' }}>
+            {t('surnameGenericOrigin')}
+          </p>
+        )}
       </div>
     </div>
   );

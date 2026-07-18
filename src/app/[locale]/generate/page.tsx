@@ -7,6 +7,8 @@ import { useRouter } from 'next/navigation';
 import { useUser } from '@clerk/nextjs';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
+import { CHINESE_SURNAMES } from '@/data/chinese-surnames';
+import { getPinyinWithTone } from '@/lib/pinyin';
 import styles from './page.module.css';
 
 const CATEGORIES = [
@@ -97,6 +99,10 @@ export default function GeneratePage() {
 
   const [wuxingPreference, setWuxingPreference] = useState<'none' | 'wood' | 'fire' | 'earth' | 'metal' | 'water'>('none');
   const [yinyangPreference, setYinyangPreference] = useState<'none' | 'yin' | 'yang' | 'balanced'>('none');
+  // 自定义姓氏状态
+  const [customSurname, setCustomSurname] = useState('');
+  const [surnameStatus, setSurnameStatus] = useState<'empty' | 'valid' | 'invalid'>('empty');
+  const [surnamePinyin, setSurnamePinyin] = useState('');
   const [isDev, setIsDev] = useState(false);
   const [devIsPremium, setDevIsPremium] = useState<boolean>(true);
   const [isPremiumExpanded, setIsPremiumExpanded] = useState(false);
@@ -128,11 +134,33 @@ export default function GeneratePage() {
   }, [devIsPremium, isLoaded, user]);
 
   const toggleCategory = (cat: string) => {
-    setSelectedCategories(prev => 
-      prev.includes(cat) 
+    setSelectedCategories(prev =>
+      prev.includes(cat)
         ? prev.filter(c => c !== cat)
         : [...prev, cat].slice(0, 3)
     );
+  };
+
+  // 自定义姓氏: 客户端实时验证
+  const handleSurnameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value.trim();
+    setCustomSurname(value);
+
+    if (value.length === 0) {
+      setSurnameStatus('empty');
+      setSurnamePinyin('');
+      return;
+    }
+    if (value.length !== 1 || !CHINESE_SURNAMES.has(value)) {
+      setSurnameStatus('invalid');
+      setSurnamePinyin('');
+      return;
+    }
+    // 有效姓氏: 查拼音用于预览(首字母大写,与 100 个详细姓氏格式一致)
+    const rawPinyin = getPinyinWithTone(value);
+    const capitalized = rawPinyin.charAt(0).toUpperCase() + rawPinyin.slice(1);
+    setSurnameStatus('valid');
+    setSurnamePinyin(capitalized !== value ? capitalized : '');
   };
 
   const handleGenerate = async () => {
@@ -165,6 +193,7 @@ export default function GeneratePage() {
           birthDate: isPremiumUser ? birthDate : undefined,
           wuxingPreference: isPremiumUser && wuxingPreference !== 'none' ? wuxingPreference : undefined,
           yinyangPreference: isPremiumUser && yinyangPreference !== 'none' ? yinyangPreference : undefined,
+          customSurname: isPremiumUser && surnameStatus === 'valid' ? customSurname.trim() : undefined,
           isPremium: isPremiumUser,
         })
       });
@@ -328,6 +357,37 @@ export default function GeneratePage() {
                 )}
 
                 <div className={isPremiumUser ? styles.premiumFields : styles.premiumFieldsDimmed}>
+                  {/* 0. Custom Surname — 会员自定义姓氏 */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    <span className={styles.premiumFieldLabel}>
+                      {t('form.customSurnameLabel')}
+                    </span>
+                    <span style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.4, marginTop: '-4px' }}>
+                      {t('form.customSurnameHint')}
+                    </span>
+                    <input
+                      type="text"
+                      maxLength={1}
+                      value={customSurname}
+                      disabled={!isPremiumUser}
+                      onChange={handleSurnameChange}
+                      placeholder={t('form.customSurnamePlaceholder')}
+                      className={styles.premiumDateInput}
+                      style={{ maxWidth: '120px' }}
+                      aria-label={t('form.customSurnameLabel')}
+                    />
+                    {surnameStatus === 'valid' && (
+                      <span style={{ color: 'var(--element-wood)', fontSize: 'var(--text-sm)' }}>
+                        ✓ {customSurname}{surnamePinyin ? ` · ${surnamePinyin}` : ''}
+                      </span>
+                    )}
+                    {surnameStatus === 'invalid' && (
+                      <span style={{ color: 'var(--primary-color)', fontSize: 'var(--text-sm)' }}>
+                        {t('form.customSurnameInvalid')}
+                      </span>
+                    )}
+                  </div>
+
                   {/* 1. Birthday */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                     <span className={styles.premiumFieldLabel}>

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { generateNames, NameInput } from '../../../lib/name-generator';
 import { getD1Database } from '@/lib/cloudflare';
 import { notifyIndexNow } from '@/lib/indexnow';
+import { CHINESE_SURNAMES } from '@/data/chinese-surnames';
 
 // 非会员每日可免费生成的次数上限
 const FREE_DAILY_LIMIT = 1;
@@ -184,6 +185,32 @@ export async function POST(request: Request) {
     }
 
     body.isPremium = isPremium;
+
+    // 服务端验证 customSurname: 仅会员可用,必须是单个有效中国姓氏汉字
+    if (body.customSurname !== undefined && body.customSurname !== null && body.customSurname !== '') {
+      if (!isPremium) {
+        return NextResponse.json(
+          { success: false, error: 'Custom surname is a premium feature.' },
+          { status: 403 }
+        );
+      }
+      if (typeof body.customSurname !== 'string') {
+        return NextResponse.json(
+          { success: false, error: 'Invalid surname format.' },
+          { status: 400 }
+        );
+      }
+      const trimmedSurname = body.customSurname.trim();
+      if (trimmedSurname.length !== 1 || !CHINESE_SURNAMES.has(trimmedSurname)) {
+        return NextResponse.json(
+          { success: false, error: 'Please enter a common Chinese surname.' },
+          { status: 400 }
+        );
+      }
+      body.customSurname = trimmedSurname;
+    } else {
+      delete body.customSurname;
+    }
 
     // 服务端限流：非会员每日 FREE_DAILY_LIMIT 次
     const rateLimit = await checkAndIncrementRateLimit(request, isPremium);

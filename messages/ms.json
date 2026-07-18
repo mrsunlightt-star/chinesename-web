@@ -103,7 +103,11 @@
         "balanced": "Keseimbangan Sempurna (Yin & Yang sama)",
         "yang": "Dominan Yang (Aktif & Terang)",
         "yin": "Dominan Yin (Tenang & Bijaksana)"
-      }
+      },
+      "customSurnameLabel": "Nama keluarga tersuai (Pilihan)",
+      "customSurnamePlaceholder": "cth. 王",
+      "customSurnameInvalid": "Sila masukkan nama keluarga Cina yang biasa",
+      "customSurnameHint": "Pilihan — masukkan nama keluarga jika mahu yang khusus, atau langkau untuk gunakan secara rawak"
     },
     "freeLimit": "Pengguna percuma boleh menjana sekali sehari",
     "upgradeHint": "Naik taraf ke Premium untuk penjanaan tanpa had"
@@ -314,7 +318,8 @@
     "givenNameLabel": "Nama pertama (名)",
     "originOfSurname": "Asal usul nama keluarga \"{character}\" ({pinyin})",
     "premiumStoryTitle": "👑 Kisah sejarah premium",
-    "culturalNoteTemplate": "Nama ini mencerminkan nilai {categories}. Elemen yang diwakili adalah {elements}."
+    "culturalNoteTemplate": "Nama ini mencerminkan nilai {categories}. Elemen yang diwakili adalah {elements}.",
+    "surnameGenericOrigin": "Ini adalah nama keluarga Cina yang sah. Kisah asal-usul terperinci belum tersedia."
   },
   "pricing": {
     "title": "Pilih Pelan Anda",
@@ -341,7 +346,8 @@
         "Analisis nama Yin-Yang & Lima Elemen (Wu Xing) purba",
         "Kertas dinding tersuai & cop peribadi dengan nama anda",
         "Animasi tulisan strok demi strok untuk setiap watak",
-        "Muat turun laporan terperinci Yin-Yang & Lima Elemen sebagai PDF berkualiti tinggi"
+        "Muat turun laporan terperinci Yin-Yang & Lima Elemen sebagai PDF berkualiti tinggi",
+        "Input nama keluarga tersuai — jana nama yang berkongsi nama keluarga keluarga anda"
       ],
       "cta": "Beli Pas Hari",
       "badge": "Popular untuk Nama Cepat"
@@ -357,7 +363,8 @@
         "Kertas dinding tersuai & cop peribadi dengan nama anda",
         "Animasi tulisan strok demi strok untuk setiap watak",
         "Akses semua 100+ cerita asal usul nama keluarga",
-        "Muat turun laporan terperinci Yin-Yang & Lima Elemen sebagai PDF berkualiti tinggi"
+        "Muat turun laporan terperinci Yin-Yang & Lima Elemen sebagai PDF berkualiti tinggi",
+        "Input nama keluarga tersuai — jana nama yang berkongsi nama keluarga keluarga anda"
       ],
       "cta": "Dapatkan Pas 30 Hari",
       "badge": "Terbaik untuk Pengguna Tegar"

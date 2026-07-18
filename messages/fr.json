@@ -103,7 +103,11 @@
         "balanced": "Équilibre Parfait (Yin & Yang égaux)",
         "yang": "Dominant Yang (Actif & Lumineux)",
         "yin": "Dominant Yin (Calme & Sage)"
-      }
+      },
+      "customSurnameLabel": "Nom de famille personnalisé (Optionnel)",
+      "customSurnamePlaceholder": "ex. 王",
+      "customSurnameInvalid": "Veuillez entrer un nom de famille chinois courant",
+      "customSurnameHint": "Facultatif — entrez un nom de famille si vous en voulez un spécifique, ou ignorez pour un nom aléatoire"
     },
     "freeLimit": "Les utilisateurs gratuits peuvent générer une fois par jour",
     "upgradeHint": "Passez à Premium pour des générations illimitées"
@@ -314,7 +318,8 @@
     "givenNameLabel": "Prénom (名)",
     "originOfSurname": "Origine du nom de famille \"{character}\" ({pinyin})",
     "premiumStoryTitle": "👑 Anecdote historique Premium",
-    "culturalNoteTemplate": "Ce nom reflète les valeurs de {categories}. Les éléments représentés sont {elements}."
+    "culturalNoteTemplate": "Ce nom reflète les valeurs de {categories}. Les éléments représentés sont {elements}.",
+    "surnameGenericOrigin": "Ceci est un nom de famille chinois valide. L'histoire d'origine détaillée n'est pas encore disponible."
   },
   "pricing": {
     "title": "Choisissez votre forfait",
@@ -342,7 +347,8 @@
         "Fonds d'écran personnalisés et sceaux personnels avec votre nom",
         "Animation trait par trait pour apprendre à écrire votre nom",
         "Accès à plus de 100 histoires de noms de famille",
-        "Téléchargez le rapport détaillé sur le Yin-Yang et les Cinq Éléments au format PDF haute fidélité"
+        "Téléchargez le rapport détaillé sur le Yin-Yang et les Cinq Éléments au format PDF haute fidélité",
+        "Saisie de nom de famille personnalisé — générez des noms partageant le nom de famille de votre famille"
       ],
       "cta": "Obtenir le pass de 30 jours",
       "badge": "Idéal pour les utilisateurs intensifs"
@@ -378,7 +384,8 @@
         "Analyse ancestrale Yin-Yang et Cinq Éléments (Wu Xing)",
         "Fonds d'écran personnalisés et sceaux personnels avec votre nom",
         "Animation trait par trait pour apprendre à écrire votre nom",
-        "Téléchargez le rapport détaillé sur le Yin-Yang et les Cinq Éléments au format PDF haute fidélité"
+        "Téléchargez le rapport détaillé sur le Yin-Yang et les Cinq Éléments au format PDF haute fidélité",
+        "Saisie de nom de famille personnalisé — générez des noms partageant le nom de famille de votre famille"
       ],
       "cta": "Acheter le Passe",
       "badge": "Populaire pour les noms rapides"

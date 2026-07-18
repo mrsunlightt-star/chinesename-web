@@ -8,28 +8,58 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations('home');
   const tCommon = await getTranslations('common');
 
+  const siteUrl = 'https://getyourchinesename.com';
+
   // Requesting Google Font directly in the page for the calligraphy style
   // Using Zhi Mang Xing for display text
   return (
     <>
-      {/* JSON-LD 结构化数据 (SoftwareApplication) */}
+      {/* JSON-LD 结构化数据:三种 schema 一起注入,提升富摘要 + 品牌知识面板概率 */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            "name": "ChineseName",
-            "operatingSystem": "All",
-            "applicationCategory": "EducationalApplication",
-            "offers": {
-              "@type": "Offer",
-              "price": "0.00",
-              "priceCurrency": "USD"
+          __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "SoftwareApplication",
+              "name": "ChineseName",
+              "operatingSystem": "All",
+              "applicationCategory": "EducationalApplication",
+              "url": `${siteUrl}/${locale}`,
+              "offers": {
+                "@type": "Offer",
+                "price": "0.00",
+                "priceCurrency": "USD"
+              },
+              "description": t('hero.subtitle'),
+              "featureList": "Authentic Chinese name generation, Calligraphy templates, Yin-Yang & Five Elements report, Interactive Stroke Guide, Customizable Seals & Wallpapers."
             },
-            "description": t('hero.subtitle'),
-            "featureList": "Authentic Chinese name generation, Calligraphy templates, Yin-Yang & Five Elements report, Interactive Stroke Guide, Customizable Seals & Wallpapers."
-          }).replace(/</g, '\\u003c')
+            {
+              // WebSite schema: 有助于 Google 在搜索结果展示 sitelinks search box
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "name": "ChineseName",
+              "url": siteUrl,
+              "description": t('hero.subtitle'),
+              "inLanguage": locale,
+              "publisher": {
+                "@type": "Organization",
+                "name": "ChineseName"
+              }
+            },
+            {
+              // Organization schema: 有助于 Google 品牌知识面板
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "name": "ChineseName",
+              "url": siteUrl,
+              "logo": `${siteUrl}/images/og-card.jpg`,
+              "description": t('hero.subtitle'),
+              "sameAs": [
+                // 后续若有官方社交账号,在此补充
+              ]
+            }
+          ]).replace(/</g, '\\u003c')
         }}
       />
       

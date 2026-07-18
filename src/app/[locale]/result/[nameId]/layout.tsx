@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getD1Database } from '@/lib/cloudflare';
+import { routing } from '@/i18n/routing';
 
 /**
  * Result 页面的 server-side metadata。
@@ -10,30 +11,50 @@ import { getD1Database } from '@/lib/cloudflare';
  *
  * layout 不会阻塞 children 渲染 — Next.js 会并行执行,
  * children (client component) 自己也会 fetch /api/names/[id] 获取数据。
+ *
+ * SEO 注意:
+ * - canonical 必须基于当前 locale,否则 Google 会把所有语言版本都视作
+ *   英文版的副本,削弱其他语言的排名。
+ * - hreflang alternates 必须列出全部 11 语言 + x-default,让 Google
+ *   为每个用户的语言偏好展示最合适的版本。
+ * - Article JSON-LD 让搜索结果展示富摘要(标题/作者/发布时间)。
  */
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string; nameId: string }>;
 }): Promise<Metadata> {
-  const { nameId } = await params;
+  const { locale, nameId } = await params;
 
   let title = 'Your Chinese Name';
   let description = 'Discover the cultural meaning and beauty of a Chinese name.';
   let fullName: string | null = null;
   let pinyin: string | null = null;
+  let englishName: string | null = null;
+  let createdAt: number | null = null;
 
   try {
     const db = await getD1Database();
     if (db) {
       const row = (await db
-        .prepare(`SELECT chinese_name, pinyin FROM names WHERE name_id = ?`)
+        .prepare(
+          `SELECT chinese_name, pinyin, english_name, created_at FROM names WHERE name_id = ?`
+        )
         .bind(nameId)
-        .first()) as { chinese_name: string; pinyin: string } | null;
+        .first()) as
+        | {
+            chinese_name: string;
+            pinyin: string;
+            english_name: string;
+            created_at: number;
+          }
+        | null;
 
       if (row) {
         fullName = row.chinese_name;
         pinyin = row.pinyin;
+        englishName = row.english_name;
+        createdAt = row.created_at;
         title = `${row.chinese_name} (${row.pinyin}) — Your Chinese Name`;
         description = `Discover the meaning, pronunciation, and cultural significance of the Chinese name ${row.chinese_name} (${row.pinyin}).`;
       }
@@ -43,6 +64,15 @@ export async function generateMetadata({
   }
 
   const siteUrl = 'https://getyourchinesename.com';
+  const route = `/result/${nameId}`;
+
+  // 完整 hreflang alternates: 11 语言 + x-default(指向英文版)
+  const languages: Record<string, string> = {
+    'x-default': `${siteUrl}/en${route}`,
+  };
+  for (const l of routing.locales) {
+    languages[l] = `${siteUrl}/${l}${route}`;
+  }
 
   return {
     title,
@@ -51,34 +81,136 @@ export async function generateMetadata({
       title,
       description,
       type: 'article',
-      url: `${siteUrl}/en/result/${nameId}`,
+      url: `${siteUrl}/${locale}${route}`,
       ...(fullName && pinyin
         ? {
-            // 无动态 OG 图(需 Edge runtime satori,Cloudflare 兼容性待验证)
-            // 用站点默认 OG 图兜底
-            images: [{ url: '/images/og-card.jpg', width: 1200, height: 630, alt: `${fullName} (${pinyin})` }],
+            // 动态 OG 图: 基于名字实时生成,展示书法风格中文名 + 拼音
+            // /api/og 内部在 D1 不可用或生成失败时会 302 重定向到静态 og-card.jpg
+            images: [
+              {
+                url: `${siteUrl}/api/og?nameId=${nameId}`,
+                width: 1200,
+                height: 630,
+                alt: `${fullName} (${pinyin})`,
+              },
+            ],
           }
-        : {}),
+        : {
+            // D1 不可用时用静态兜底图
+            images: [{ url: '/images/og-card.jpg', width: 1200, height: 630, alt: 'ChineseName' }],
+          }),
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      ...(fullName && pinyin
+        ? {
+            images: [`${siteUrl}/api/og?nameId=${nameId}`],
+          }
+        : {
+            images: ['/images/og-card.jpg'],
+          }),
     },
     alternates: {
-      canonical: `${siteUrl}/en/result/${nameId}`,
+      // 关键修复: canonical 基于当前 locale,而不是写死 /en
+      canonical: `${siteUrl}/${locale}${route}`,
+      languages,
     },
     // 名字数据不变,可长缓存,但仍允许重新验证以更新 metadata
     other: {
-      'og:updated_time': String(Math.floor(Date.now() / 1000)),
+      'og:updated_time': String(createdAt ?? Math.floor(Date.now() / 1000)),
     },
   };
 }
 
-export default function ResultLayout({
+/**
+ * 注入 Article JSON-LD,提升搜索结果富摘要展示概率。
+ *
+ * 字段从 D1 拉取,失败时不输出 schema(不阻塞渲染)。
+ */
+async function buildArticleJsonLd(locale: string, nameId: string): Promise<string | null> {
+  try {
+    const db = await getD1Database();
+    if (!db) return null;
+
+    const row = (await db
+      .prepare(
+        `SELECT chinese_name, pinyin, english_name, created_at FROM names WHERE name_id = ?`
+      )
+      .bind(nameId)
+      .first()) as
+      | {
+          chinese_name: string;
+          pinyin: string;
+          english_name: string;
+          created_at: number;
+        }
+      | null;
+
+    if (!row) return null;
+
+    const siteUrl = 'https://getyourchinesename.com';
+    const url = `${siteUrl}/${locale}/result/${nameId}`;
+    const publishDate = new Date(row.created_at * 1000).toISOString();
+
+    const article = {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: `${row.chinese_name} (${row.pinyin}) — Your Chinese Name`,
+      description: `Discover the meaning, pronunciation, and cultural significance of the Chinese name ${row.chinese_name} (${row.pinyin}).`,
+      url,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': url,
+      },
+      author: {
+        '@type': 'Organization',
+        name: 'ChineseName',
+        url: siteUrl,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'ChineseName',
+        url: siteUrl,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${siteUrl}/images/og-card.jpg`,
+        },
+      },
+      datePublished: publishDate,
+      dateModified: publishDate,
+      keywords: `${row.chinese_name}, ${row.pinyin}, Chinese name, ${row.english_name}, Chinese name meaning`,
+      articleSection: 'Chinese Names',
+      inLanguage: locale,
+    };
+
+    // 转义 </script> 等危险字符,防止 XSS
+    return JSON.stringify(article).replace(/</g, '\\u003c');
+  } catch {
+    return null;
+  }
+}
+
+export default async function ResultLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ locale: string; nameId: string }>;
 }) {
-  return children;
+  const { locale, nameId } = await params;
+  const articleJsonLd = await buildArticleJsonLd(locale, nameId);
+
+  return (
+    <>
+      {articleJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: articleJsonLd }}
+        />
+      )}
+      {children}
+    </>
+  );
 }

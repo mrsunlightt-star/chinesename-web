@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { generateNames, NameInput } from '../../../lib/name-generator';
 import { getD1Database } from '@/lib/cloudflare';
+import { notifyIndexNow } from '@/lib/indexnow';
 
 // 非会员每日可免费生成的次数上限
 const FREE_DAILY_LIMIT = 1;
@@ -251,6 +252,12 @@ export async function POST(request: Request) {
     } catch (err) {
       console.error('Failed to persist names to D1:', err);
     }
+
+    // 异步通知 IndexNow(不 await,不阻塞响应;失败静默处理)
+    // 让 Bing/Yandex 在几分钟内发现新生成的名字页
+    void notifyIndexNow(results.map(r => r.id)).catch(() => {
+      // 静默失败,不影响主流程
+    });
 
     return NextResponse.json({ success: true, data: results });
   } catch (error) {

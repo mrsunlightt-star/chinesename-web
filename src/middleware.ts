@@ -58,6 +58,14 @@ async function getVerifiedClerkUserId(request: NextRequest): Promise<string | nu
 export default async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // SEO 关键路径豁免: sitemap.xml / robots.txt 必须直接返回 200,
+  // 不能被 next-intl 重定向到 /[locale]/sitemap.xml 而导致 404。
+  // 这两个文件由 Next.js 的 MetadataRoute 文件路由(src/app/sitemap.ts / robots.ts)
+  // 在根级别生成,本身就无 locale 前缀。
+  if (pathname === '/sitemap.xml' || pathname === '/robots.txt') {
+    return NextResponse.next();
+  }
+
   // 需要认证的 PayPal API 路由拦截
   if (pathname.startsWith('/api/paypal')) {
     const userId = await getVerifiedClerkUserId(request);

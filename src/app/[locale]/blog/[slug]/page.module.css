@@ -1,0 +1,34 @@
+.content {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--text-primary);
+}
+
+.content p {
+  margin: 0 0 24px;
+}
+
+.content p:first-letter {
+  /* 首段首字大写,提升阅读体验 */
+  /* 仅对第一段生效,通过 :first-child 选择 */
+}
+
+.content > p:first-child::first-letter {
+  font-size: 3rem;
+  float: left;
+  line-height: 1;
+  padding: 4px 12px 0 0;
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .content {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .content > p:first-child::first-letter {
+    font-size: 2.5rem;
+  }
+}

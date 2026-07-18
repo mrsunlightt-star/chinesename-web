@@ -6,7 +6,8 @@
       "home": "Home",
       "generate": "Get Your Name",
       "pricing": "Pricing",
-      "about": "About Chinese Names"
+      "about": "About Chinese Names",
+      "blog": "Blog"
     },
     "footer": {
       "copyright": "© 2026 ChineseName. All rights reserved.",
@@ -1971,6 +1972,28 @@
       "description": "A major Neo-Confucian philosopher, cosmologist, and poet who developed mathematical systems based on the I Ching to explain cosmic changes.",
       "achievement": "Authored the cosmological text 'Huangji Jingshi' and wrote beautiful, philosophical poems celebrating spring, flowers, and natural harmony.",
       "dynasty": "Song Dynasty"
+    }
+  },
+  "blog": {
+    "title": "Blog — Chinese Name Guides",
+    "subtitle": "Practical guides for choosing, pronouncing, and writing your Chinese name.",
+    "metaTag": "Blog · 实用指南",
+    "backToList": "Back to Blog",
+    "readMore": "Read article",
+    "cta": {
+      "title": "Ready to Find Your Chinese Name?",
+      "description": "Apply what you've learned — generate an authentic Chinese name tailored to your personality and background.",
+      "button": "Get Your Chinese Name"
+    },
+    "posts": {
+      "how-to-choose-a-chinese-name": {
+        "title": "How to Choose a Chinese Name: A Practical Guide for Foreigners",
+        "excerpt": "Three approaches, five common mistakes, and everything you need to know to pick a Chinese name that actually fits you — not just a phonetic copy of your English one.",
+        "date": "July 2026",
+        "readTime": "9 min read",
+        "category": "Practical Guide",
+        "content": "If you are reading this, you have probably decided it is time to get a Chinese name. Maybe you are studying the language, doing business in China, marrying into a Chinese family, or simply curious. This guide will walk you through the practical decisions ahead — and help you avoid the mistakes that turn a meaningful name into an awkward one.\n\nThe first thing to understand is that a Chinese name is not a transliteration. Many foreigners assume their Chinese name is simply their English name pronounced with Chinese sounds. John becomes Yuehan (约翰), Mary becomes Mali (玛丽). These transliterations work in news broadcasts, but they are not real names — they are labels. A Chinese person hearing \"Yuehan\" knows immediately this is a foreigner's name rendered in Chinese sounds, not a name any parent would give their child.\n\nSo how do you get a real Chinese name? There are three main approaches.\n\nThe first is the phonetic bridge. You keep the sound of your English name but choose Chinese characters that carry pleasant meanings while approximating that sound. \"Anna\" might become 安娜 (Ānà) — 安 means \"peace,\" 娜 means \"graceful.\" The sound is preserved, but the characters are real Chinese name characters. This is the most popular approach for foreigners because it honors both identities.\n\nThe second is the meaning translation. Instead of preserving sound, you preserve meaning. If your name is Joy, you might choose 乐 (Lè). If your name is River, you might become 江 (Jiāng). This produces more authentic names, but requires letting go of your original sound — and some names do not translate cleanly.\n\nThe third, and the one we recommend, is cultural consultation. Rather than forcing your English name into Chinese, you work with someone who understands both languages and lets your personality and background guide the choice. A good consultant will ask about your birth date, interests, and the impression you want to make. This is the approach our generator follows.\n\nWhichever approach you choose, there are five common mistakes you must avoid.\n\nThe first is awkward homophones. Chinese has a small number of syllables, and many words sound identical. A character that looks beautiful in a dictionary might sound exactly like a word for something embarrassing or vulgar. The character 诗 (shī, poetry) is elegant on paper but can sound like 尸 (shī, corpse) or 屎 (shǐ, excrement) when combined carelessly. This is why machine translation is dangerous for naming.\n\nThe second is gender mismatch. In Chinese, the gender line is sharper than in English. 刚 (gāng, strong), 伟 (wěi, great), and 龙 (lóng, dragon) are unmistakably masculine. 婷 (tíng, graceful), 娟 (juān, beautiful), and 兰 (lán, orchid) are unmistakably feminine. Some characters, like 明 (míng, bright) or 安 (ān, peace), are neutral. Choosing from the wrong side will confuse everyone you meet.\n\nThe third is taboo or unlucky characters. Some characters carry heavy historical or political weight. Others are associated with death or misfortune. A foreigner would have no way of knowing that certain characters were used exclusively for emperors, or that a particular combination sounds like a funeral phrase. These are not in dictionaries — they live in cultural memory.\n\nThe fourth is overly common names. The most popular given names — 伟 (Wěi), 芳 (Fāng), 敏 (Mǐn) — are shared by millions. A foreigner choosing one is like a Chinese person choosing \"John Smith.\" It works, but carries a faint whiff of being random.\n\nThe fifth is ignoring tones. Chinese is a tonal language, and the same syllable can mean four completely different things. A name that looks perfect on paper can become a tongue-twister when spoken. Always hear your name spoken by a native speaker before committing.\n\nOnce you have your name, learn to pronounce it correctly. Most foreigners pronounce their own Chinese name with English intonation, making it almost unrecognizable. Spend an afternoon learning the four tones of Mandarin. You will be amazed at how differently people respond when they hear their language spoken with care.\n\nFinally, learn to write your name. Not just type it — write it, by hand, in the correct stroke order. Learning to write your name properly takes an hour or two, and it transforms your name from a label into something you have truly earned.\n\nA Chinese name is a gift — but a gift that comes with responsibility. Choose it with care, pronounce it with respect, write it with attention, and it will open doors you did not know existed. The names generated on this site are designed to give you a culturally sound starting point. Take one of them, or use them as inspiration. Either way, welcome to the tradition. Your name is waiting."
+      }
     }
   }
 }

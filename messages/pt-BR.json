@@ -6,7 +6,8 @@
       "home": "Início",
       "generate": "Obter Seu Nome",
       "pricing": "Preços",
-      "about": "Sobre Nomes Chineses"
+      "about": "Sobre Nomes Chineses",
+      "blog": "Blog"
     },
     "footer": {
       "copyright": "© 2026 ChineseName. Todos os direitos reservados.",
@@ -1971,6 +1972,28 @@
       "description": "Um importante filósofo, cosmólogo e poeta neoconfucionista que desenvolveu sistemas matemáticos baseados no I Ching para explicar as mudanças cósmicas.",
       "achievement": "Foi autor do texto cosmológico 'Huangji Jingshi' e escreveu belos poemas filosóficos celebrando a primavera, as flores e a harmonia natural.",
       "dynasty": "Dinastia Song"
+    }
+  },
+  "blog": {
+    "title": "Blog — Guias de Nomes Chineses",
+    "subtitle": "Guias práticos para escolher, pronunciar e escrever seu nome chinês.",
+    "metaTag": "Blog · 实用指南",
+    "backToList": "Voltar ao Blog",
+    "readMore": "Ler artigo",
+    "cta": {
+      "title": "Pronto para encontrar seu nome chinês?",
+      "description": "Aplique o que você aprendeu — gere um nome chinês autêntico adaptado à sua personalidade e histórico.",
+      "button": "Obtenha seu nome chinês"
+    },
+    "posts": {
+      "how-to-choose-a-chinese-name": {
+        "title": "Como escolher um nome chinês: Um guia prático para estrangeiros",
+        "excerpt": "Três abordagens, cinco erros comuns e tudo o que você precisa saber para escolher um nome chinês que realmente se encaixe com você — não apenas uma cópia fonética do seu nome em inglês.",
+        "date": "Julho 2026",
+        "readTime": "9 min de leitura",
+        "category": "Guia Prático",
+        "content": "Se você está lendo isto, provavelmente decidiu que é hora de ter um nome chinês. Talvez esteja estudando o idioma, fazendo negócios na China, casando-se com uma família chinesa, ou simplesmente curioso. Este guia o acompanhará pelas decisões práticas — e o ajudará a evitar os erros que transformam um nome significativo em constrangedor.\n\nA primeira coisa a entender é que um nome chinês não é uma transliteração. Muitos estrangeiros assumem que seu nome chinês é simplesmente seu nome em inglês pronunciado com sons chineses. João se torna Yuehan (约翰), Maria se torna Mali (玛丽). Essas transliterações funcionam em noticiários, mas não são nomes reais — são etiquetas. Um chinês ouvindo \"Yuehan\" sabe imediatamente que é o nome de um estrangeiro, não um nome que qualquer pai daria a seu filho.\n\nEntão como você consegue um nome chinês real? Existem três abordagens principais.\n\nA primeira é a ponte fonética. Você mantém o som do seu nome em inglês, mas escolhe caracteres chineses com significados agradáveis que se aproximem desse som. \"Anna\" pode ser 安娜 (Ānà) — 安 significa \"paz,\" 娜 significa \"graciosa.\" O som é preservado, mas os caracteres são reais. É a abordagem mais popular para estrangeiros porque honra ambas as identidades.\n\nA segunda é a tradução do significado. Em vez de preservar o som, você preserva o significado. Se seu nome é Joy, pode escolher 乐 (Lè). Se seu nome é River, pode se tornar 江 (Jiāng). Produz nomes mais autênticos, mas requer deixar ir seu som original — e alguns nomes não traduzem limpiamente.\n\nA terceira, e a que recomendamos, é a consulta cultural. Em vez de forçar seu nome em inglês para o chinês, você trabalha com alguém que entende ambos os idiomas e deixa sua personalidade e histórico guiar a escolha. Um bom consultor perguntará sobre sua data de nascimento, interesses e a impressão que quer causar. Essa é a abordagem que nosso gerador segue.\n\nSeja qual for a abordagem, há cinco erros comuns que você deve evitar.\n\nO primeiro é a homofonia constrangedora. O chinês tem poucas sílabas, e muitas palavras soam idênticas. Um caractere bonito no dicionário pode soar como algo constrangedor ou vulgar. O caractere 诗 (shī, poesia) é elegante no papel mas pode soar como 尸 (shī, cadáver) ou 屎 (shǐ, fezes) combinado descuidadamente. Por isso tradução automática é perigosa para nomear.\n\nO segundo é a incompatibilidade de gênero. Em chinês, a linha de gênero é mais nítida que em inglês. 刚 (gāng, forte), 伟 (wěi, grande) e 龙 (lóng, dragão) são masculinos. 婷 (tíng, graciosa), 娟 (juān, bela) e 兰 (lán, orquídea) são femininos. Alguns, como 明 (míng, brilhante) ou 安 (ān, paz), são neutros. Escolher do lado errado confundirá todos.\n\nO terceiro é caracteres tabu ou azarados. Alguns carregam peso histórico ou político. Outros se associam à morte ou infortúnio. Um estrangeiro não saberia que certos caracteres eram só para imperadores, ou que uma combinação soa como frase fúnebre. Não estão em dicionários — vivem na memória cultural.\n\nO quarto é nomes muito comuns. Os mais populares — 伟 (Wěi), 芳 (Fāng), 敏 (Mǐn) — são compartilhados por milhões. Um estrangeiro escolhendo um é como um chinês escolhendo \"John Smith.\" Funciona, mas cheira a aleatório.\n\nO quinto é ignorar os tons. O chinês é tonal, e a mesma sílaba pode significar quatro coisas diferentes. Um nome perfeito no papel pode ser um trava-língua ao falar. Sempre ouça seu nome por um falante nativo antes de se comprometer.\n\nDepois de ter seu nome, aprenda a pronunciá-lo corretamente. A maioria dos estrangeiros o pronuncia com entonação inglesa, tornando-o quase irreconhecível. Passe uma tarde aprendendo os quatro tons do mandarim. Você ficará surpreso com como as pessoas respondem diferente ao ouvir seu idioma falado com cuidado.\n\nFinalmente, aprenda a escrever seu nome. Não apenas digite — escreva, à mão, na ordem correta de traços. Aprender a escrever seu nome leva uma ou duas horas, e o transforma de etiqueta em algo que você realmente ganhou.\n\nUm nome chinês é um presente — mas com responsabilidade. Escolha-o com cuidado, pronuncie-o com respeito, escreva-o com atenção, e ele abrirá portas que você não sabia que existiam. Os nomes gerados neste site são projetados para dar a você um ponto de partida culturalmente sólido. Pegue um, ou use-os como inspiração. Bem-vindo à tradição. Seu nome o espera."
+      }
     }
   }
 }

@@ -107,7 +107,7 @@
       "customSurnameLabel": "Nama keluarga tersuai (Pilihan)",
       "customSurnamePlaceholder": "cth. 王",
       "customSurnameInvalid": "Sila masukkan nama keluarga Cina yang biasa",
-      "customSurnameHint": "Masukkan satu aksara Cina sebagai nama keluarga"
+      "customSurnameHint": "Pilihan — masukkan nama keluarga jika mahu yang khusus, atau langkau untuk gunakan secara rawak"
     },
     "freeLimit": "Pengguna percuma boleh menjana sekali sehari",
     "upgradeHint": "Naik taraf ke Premium untuk penjanaan tanpa had"

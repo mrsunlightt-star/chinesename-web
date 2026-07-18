@@ -107,7 +107,7 @@
       "customSurnameLabel": "사용자 지정 성씨 (선택)",
       "customSurnamePlaceholder": "예: 王",
       "customSurnameInvalid": "중국의 일반적인 성씨를 입력해 주세요",
-      "customSurnameHint": "성씨로 사용할 중국어 한 글자를 입력하세요"
+      "customSurnameHint": "선택 사항 — 특정 성씨를 원하면 입력하고, 건너뛰면 임의의 성씨가 사용됩니다"
     },
     "freeLimit": "무료 사용자는 하루에 한 번 생성할 수 있습니다",
     "upgradeHint": "무제한 생성을 위해 프리미엄으로 업그레이드하세요"

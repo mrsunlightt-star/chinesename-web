@@ -362,6 +362,9 @@ export default function GeneratePage() {
                     <span className={styles.premiumFieldLabel}>
                       {t('form.customSurnameLabel')}
                     </span>
+                    <span style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.4, marginTop: '-4px' }}>
+                      {t('form.customSurnameHint')}
+                    </span>
                     <input
                       type="text"
                       maxLength={1}

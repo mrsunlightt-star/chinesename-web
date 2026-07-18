@@ -103,7 +103,11 @@
         "balanced": "Equilibrio Perfecto (Yin y Yang iguales)",
         "yang": "Dominante Yang (Activo y Brillante)",
         "yin": "Dominante Yin (Tranquilo y Sabio)"
-      }
+      },
+      "customSurnameLabel": "Apellido personalizado (Opcional)",
+      "customSurnamePlaceholder": "ej. 王",
+      "customSurnameInvalid": "Por favor, introduce un apellido chino común",
+      "customSurnameHint": "Introduce un solo carácter chino como apellido"
     },
     "freeLimit": "Los usuarios gratuitos pueden generar una vez al día",
     "upgradeHint": "Actualiza a Premium para generaciones ilimitadas"
@@ -314,7 +318,8 @@
     "givenNameLabel": "Nombre (名)",
     "originOfSurname": "Origen del apellido \"{character}\" ({pinyin})",
     "premiumStoryTitle": "👑 Anécdota histórica premium",
-    "culturalNoteTemplate": "Este nombre refleja los valores de {categories}. Los elementos representados son {elements}."
+    "culturalNoteTemplate": "Este nombre refleja los valores de {categories}. Los elementos representados son {elements}.",
+    "surnameGenericOrigin": "Este es un apellido chino válido. La historia de origen detallada aún no está disponible."
   },
   "pricing": {
     "title": "Elija su plan",
@@ -342,7 +347,8 @@
         "Fondos de pantalla personalizados y sellos con tu nombre",
         "Animación trazo a trazo para aprender a escribir tu nombre",
         "Acceso a más de 100 historias de apellidos",
-        "Descarga el informe detallado de Yin-Yang y Cinco Elementos como PDF de alta fidelidad"
+        "Descarga el informe detallado de Yin-Yang y Cinco Elementos como PDF de alta fidelidad",
+        "Entrada de apellido personalizado — genera nombres que comparten el apellido de tu familia"
       ],
       "cta": "Obtener pase de 30 días",
       "badge": "Ideal para usuarios avanzados"
@@ -378,7 +384,8 @@
         "Análisis ancestral de Yin-Yang y Cinco Elementos (Wu Xing)",
         "Fondos de pantalla personalizados y sellos con tu nombre",
         "Animación trazo a trazo para aprender a escribir tu nombre",
-        "Descarga el informe detallado de Yin-Yang y Cinco Elementos como PDF de alta fidelidad"
+        "Descarga el informe detallado de Yin-Yang y Cinco Elementos como PDF de alta fidelidad",
+        "Entrada de apellido personalizado — genera nombres que comparten el apellido de tu familia"
       ],
       "cta": "Comprar Pase",
       "badge": "Popular para nombres rápidos"

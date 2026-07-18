@@ -103,7 +103,11 @@
         "balanced": "Perfekte Balance (Yin & Yang gleich)",
         "yang": "Yang-dominant (Aktiv & Hell)",
         "yin": "Yin-dominant (Ruhig & Weise)"
-      }
+      },
+      "customSurnameLabel": "Benutzerdefinierter Nachname (Optional)",
+      "customSurnamePlaceholder": "z.B. 王",
+      "customSurnameInvalid": "Bitte geben Sie einen häufigen chinesischen Nachnamen ein",
+      "customSurnameHint": "Geben Sie ein einzelnes chinesisches Zeichen als Nachnamen ein"
     },
     "freeLimit": "Kostenlose Nutzer können einmal pro Tag generieren",
     "upgradeHint": "Upgrade auf Premium für unbegrenzte Generierungen"
@@ -314,7 +318,8 @@
     "givenNameLabel": "Vorname (名)",
     "originOfSurname": "Herkunft des Nachnamens \"{character}\" ({pinyin})",
     "premiumStoryTitle": "👑 Premium Historische Anekdote",
-    "culturalNoteTemplate": "Dieser Name spiegelt die Werte von {categories} wider. Die dargestellten Elemente sind {elements}."
+    "culturalNoteTemplate": "Dieser Name spiegelt die Werte von {categories} wider. Die dargestellten Elemente sind {elements}.",
+    "surnameGenericOrigin": "Dies ist ein gültiger chinesischer Nachname. Die detaillierte Ursprungsgeschichte ist noch nicht verfügbar."
   },
   "pricing": {
     "title": "Wählen Sie Ihren Tarif",
@@ -342,7 +347,8 @@
         "Individuelle Hintergrundbilder & persönliche Namenssiegel",
         "Strich-für-Strich-Schreibanimation für jedes Zeichen",
         "Zugang zu über 100 Nachnamengeschichten",
-        "Laden Sie den ausführlichen Yin-Yang- und Fünf-Elemente-Bericht als hochauflösendes PDF herunter"
+        "Laden Sie den ausführlichen Yin-Yang- und Fünf-Elemente-Bericht als hochauflösendes PDF herunter",
+        "Benutzerdefinierte Nachnameneingabe — generieren Sie Namen, die den Nachnamen Ihrer Familie teilen"
       ],
       "cta": "30-Tage-Pass holen",
       "badge": "Bestens für Power-User"
@@ -378,7 +384,8 @@
         "Uralte Yin-Yang- & Fünf-Elemente-(Wu Xing)-Namensanalyse",
         "Individuelle Hintergrundbilder & persönliche Namenssiegel",
         "Strich-für-Strich-Schreibanimation für jedes Zeichen",
-        "Laden Sie den ausführlichen Yin-Yang- und Fünf-Elemente-Bericht als hochauflösendes PDF herunter"
+        "Laden Sie den ausführlichen Yin-Yang- und Fünf-Elemente-Bericht als hochauflösendes PDF herunter",
+        "Benutzerdefinierte Nachnameneingabe — generieren Sie Namen, die den Nachnamen Ihrer Familie teilen"
       ],
       "cta": "Tagespass kaufen",
       "badge": "Beliebt für schnelle Namen"

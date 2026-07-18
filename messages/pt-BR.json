@@ -103,7 +103,11 @@
         "balanced": "Equilíbrio Perfeito (Yin e Yang iguais)",
         "yang": "Yang Dominante (Ativo e Brilhante)",
         "yin": "Yin Dominante (Calmo e Sábio)"
-      }
+      },
+      "customSurnameLabel": "Sobrenome personalizado (Opcional)",
+      "customSurnamePlaceholder": "ex. 王",
+      "customSurnameInvalid": "Por favor, insira um sobrenome chinês comum",
+      "customSurnameHint": "Insira um único caractere chinês como sobrenome"
     },
     "freeLimit": "Usuários gratuitos podem gerar uma vez por dia",
     "upgradeHint": "Assine o Premium para gerações ilimitadas"
@@ -314,7 +318,8 @@
     "givenNameLabel": "Nome (名)",
     "originOfSurname": "Origem do sobrenome \"{character}\" ({pinyin})",
     "premiumStoryTitle": "👑 Anedota histórica premium",
-    "culturalNoteTemplate": "Este nome reflete os valores de {categories}. Os elementos representados são {elements}."
+    "culturalNoteTemplate": "Este nome reflete os valores de {categories}. Os elementos representados são {elements}.",
+    "surnameGenericOrigin": "Este é um sobrenome chinês válido. A história de origem detalhada ainda não está disponível."
   },
   "pricing": {
     "title": "Escolha seu plano",
@@ -342,7 +347,8 @@
         "Papéis de parede personalizados e selos pessoais com seu nome",
         "Animação traço a traço para aprender a escrever seu nome",
         "Acesso a mais de 100 histórias de sobrenomes",
-        "Baixe o relatório detalhado de Yin-Yang e Cinco Elementos como PDF de alta fidelidade"
+        "Baixe o relatório detalhado de Yin-Yang e Cinco Elementos como PDF de alta fidelidade",
+        "Entrada de sobrenome personalizado — gere nomes compartilhando o sobrenome da sua família"
       ],
       "cta": "Comprar passe de 30 dias",
       "badge": "Ideal para usuários frequentes"
@@ -378,7 +384,8 @@
         "Análise ancestral de Yin-Yang e Cinco Elementos (Wu Xing)",
         "Papéis de parede personalizados e selos pessoais com seu nome",
         "Animação traço a traço para aprender a escrever seu nome",
-        "Baixe o relatório detalhado de Yin-Yang e Cinco Elementos como PDF de alta fidelidade"
+        "Baixe o relatório detalhado de Yin-Yang e Cinco Elementos como PDF de alta fidelidade",
+        "Entrada de sobrenome personalizado — gere nomes compartilhando o sobrenome da sua família"
       ],
       "cta": "Comprar Passe",
       "badge": "Popular para nomes rápidos"

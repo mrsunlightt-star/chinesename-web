@@ -17,7 +17,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 静态路由用当前构建时间,让爬虫认为内容是新鲜的
   const staticLastModified = new Date();
   // Blog 文章 slug 列表(与 [slug]/page.tsx 的 VALID_SLUGS 保持一致)
-  const blogSlugs = ['how-to-choose-a-chinese-name'];
+  const blogSlugs = [
+    'choose-authentic-chinese-name',
+    'chinese-name-format-explained',
+    'gender-in-chinese-names',
+    'homophone-pitfalls',
+    'chinese-nicknames-culture',
+  ];
 
   // —— 静态路由条目 ——
   const sitemapEntries: MetadataRoute.Sitemap = [];

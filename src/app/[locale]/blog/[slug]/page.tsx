@@ -12,10 +12,40 @@ import styles from './page.module.css';
  * - date / readTime / category: 元数据
  * - content: 正文(markdown 风格分段,前端用换行分段)
  *
+ * 支持的正文格式标记:
+ * - `## ` 开头: 渲染为 <h3>(子标题)
+ * - `> ` 开头: 渲染为 <blockquote>(引用)
+ * - `**text**`: 渲染为 <strong>(行内加粗)
+ * - 其它: 普通段落 <p>
+ *
  * 当前已实现的文章 slug:
- * - how-to-choose-a-chinese-name: 外国人如何选中文名(实用指南)
+ * - choose-authentic-chinese-name
+ * - chinese-name-format-explained
+ * - gender-in-chinese-names
+ * - homophone-pitfalls
+ * - chinese-nicknames-culture
  */
-const VALID_SLUGS = ['how-to-choose-a-chinese-name'];
+const VALID_SLUGS = [
+  'choose-authentic-chinese-name',
+  'chinese-name-format-explained',
+  'gender-in-chinese-names',
+  'homophone-pitfalls',
+  'chinese-nicknames-culture',
+];
+
+/**
+ * 解析行内 `**bold**` 标记,返回带 <strong> 的 React 节点数组。
+ * 其它文本原样返回。
+ */
+function renderInlineFormatting(text: string): React.ReactNode[] {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return <strong key={i}>{part.slice(2, -2)}</strong>;
+    }
+    return part;
+  });
+}
 
 export default async function BlogPostPage({
   params,
@@ -121,9 +151,23 @@ export default async function BlogPostPage({
 
       {/* 正文 */}
       <div className={styles.content}>
-        {paragraphs.map((para, i) => (
-          <p key={i}>{para}</p>
-        ))}
+        {paragraphs.map((para, i) => {
+          if (para.startsWith('## ')) {
+            return (
+              <h3 key={i} className={styles.subtitle}>
+                {para.slice(3)}
+              </h3>
+            );
+          }
+          if (para.startsWith('> ')) {
+            return (
+              <blockquote key={i} className={styles.blockquote}>
+                {renderInlineFormatting(para.slice(2))}
+              </blockquote>
+            );
+          }
+          return <p key={i}>{renderInlineFormatting(para)}</p>;
+        })}
       </div>
 
       {/* 底部 CTA */}

@@ -26,19 +26,23 @@ export default async function BlogIndexPage({
   const { locale } = await params;
   const t = await getTranslations('blog');
 
-  // 文章列表(目前一篇,从 messages 读取元数据)
-  // 后续可扩展为多篇,每篇对应 messages.blog.posts.{slug}
-  // 注意: messages key 用带连字符的 slug (how-to-choose-a-chinese-name),
-  // 必须用 t.raw() 读取,因为 next-intl 的 t() 不支持 key 中含连字符的路径表达式
-  const slug = 'how-to-choose-a-chinese-name';
-  const postData = t.raw(`posts.${slug}`) as {
-    title: string;
-    excerpt: string;
-    date: string;
-    readTime: string;
-    category: string;
-  };
-  const posts = [{ slug, ...postData }];
+  // 从 messages.blog.posts 读取所有文章(支持多篇,自动按 JSON 顺序渲染)
+  // 注意: messages key 用带连字符的 slug,next-intl 的 t() 不支持 key 中含
+  // 连字符的路径表达式,必须用 t.raw() 整体读取 posts 对象
+  const postsData = t.raw('posts') as Record<
+    string,
+    {
+      title: string;
+      excerpt: string;
+      date: string;
+      readTime: string;
+      category: string;
+    }
+  >;
+  const posts = Object.entries(postsData).map(([slug, data]) => ({
+    slug,
+    ...data,
+  }));
 
   return (
     <div

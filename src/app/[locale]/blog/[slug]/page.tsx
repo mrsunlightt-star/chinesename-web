@@ -75,6 +75,8 @@ export default async function BlogPostPage({
       readTime: string;
       category: string;
       content: string;
+      image?: string;
+      imageAlt?: string;
     };
   } catch {
     notFound();
@@ -148,6 +150,23 @@ export default async function BlogPostPage({
           {post.excerpt}
         </p>
       </header>
+
+      {/* Hero 配图(可选,数据未提供时不渲染) */}
+      {post.image && (
+        <figure className={styles.heroFigure}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={post.image}
+            alt={post.imageAlt || post.title}
+            className={styles.heroImage}
+          />
+          {post.imageAlt && (
+            <figcaption className={styles.heroCaption}>
+              {post.imageAlt}
+            </figcaption>
+          )}
+        </figure>
+      )}
 
       {/* 正文 */}
       <div className={styles.content}>

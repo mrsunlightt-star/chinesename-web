@@ -4,6 +4,28 @@
   color: var(--text-primary);
 }
 
+/* Hero 配图 */
+.heroFigure {
+  margin: 0 0 48px;
+  padding: 0;
+}
+
+.heroImage {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  display: block;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.heroCaption {
+  margin-top: 12px;
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
 .content p {
   margin: 0 0 24px;
 }

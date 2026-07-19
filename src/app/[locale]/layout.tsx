@@ -144,6 +144,16 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
+      <head>
+        {/* 预连接 PayPal 域名,加速 pricing 页面 PayPal SDK 加载
+            - paypal.com: SDK core 脚本 + API 调用
+            - paypalobjects.com: PayPal 静态资源(图标/iframe 资源)
+            建立 TLS 连接后可复用,节省 pricing 页面 200-500ms */}
+        <link rel="preconnect" href="https://www.paypal.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://www.paypal.com" />
+        <link rel="preconnect" href="https://www.paypalobjects.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://www.paypalobjects.com" />
+      </head>
       <body>
         <ClerkProvider
           signInUrl={clerkSignInUrl}

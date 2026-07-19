@@ -64,6 +64,9 @@ interface CardFieldsOneTimePaymentSession {
 // 模块级共享：确保 SDK 脚本只加载一次，SDK 实例只创建一次
 let scriptLoadPromise: Promise<void> | null = null;
 let instancePromise: Promise<PayPalSDKInstance> | null = null;
+// 缓存 findEligibleMethods 结果:pricing 页面有 2 个 PayPalV6Button 实例,
+// 避免重复调用 PayPal 后端查可用支付方式(节省 100-300ms)
+let eligibleMethodsPromise: Promise<{ isEligible: (method: string) => boolean }> | null = null;
 
 /**
  * 根据配置的 client id 判断当前是 sandbox 还是 live 环境
@@ -96,6 +99,9 @@ function loadPayPalScript(): Promise<void> {
       : 'https://www.paypal.com';
     script.src = `${host}/web-sdk/v6/core`;
     script.async = true;
+    // fetchpriority 提示浏览器以高优先级加载 PayPal SDK(默认 async 脚本优先级低)
+    // 加速 pricing 页面 PayPal 按钮出现时间
+    (script as HTMLScriptElement & { fetchpriority?: string }).fetchpriority = 'high';
     script.onload = () => resolve();
     script.onerror = () => {
       scriptLoadPromise = null; // 失败时重置，允许重试
@@ -105,6 +111,22 @@ function loadPayPalScript(): Promise<void> {
   });
 
   return scriptLoadPromise;
+}
+
+/**
+ * 获取可用支付方式(模块级缓存)。
+ * pricing 页面会渲染 2 个 PayPalV6Button 实例(Day Pass + Monthly Premium),
+ * findEligibleMethods 是对 PayPal 后端的网络调用,缓存后只发一次请求。
+ */
+function getEligibleMethods(sdk: PayPalSDKInstance): Promise<{ isEligible: (method: string) => boolean }> {
+  if (!eligibleMethodsPromise) {
+    eligibleMethodsPromise = sdk.findEligibleMethods().catch((err) => {
+      // 失败时重置缓存,允许下次重试
+      eligibleMethodsPromise = null;
+      throw err;
+    });
+  }
+  return eligibleMethodsPromise;
 }
 
 /**
@@ -196,7 +218,8 @@ export default function PayPalV6Button({
     async function initPayPal() {
       try {
         const sdk = await getPayPalInstance();
-        const methods = await sdk.findEligibleMethods();
+        // 模块级缓存 findEligibleMethods 结果,避免 2 个按钮实例重复调用
+        const methods = await getEligibleMethods(sdk);
 
         // 检查 PayPal 钱包是否可用
         const paypalEligible = methods.isEligible('paypal');

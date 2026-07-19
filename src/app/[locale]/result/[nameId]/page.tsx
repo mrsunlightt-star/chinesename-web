@@ -818,14 +818,9 @@ export default function ResultPage() {
         {/* Share / Action Panel — 内嵌在主卡片底部 */}
         <div style={{ marginTop: '32px', paddingTop: '32px', textAlign: 'center' }}>
           {!isPremium ? (
-            // 免费用户状态:仅显示"再生成一个"按钮
-            // (会员功能引导已由下方的 PremiumFeatures 口袋预览承担,
-            //  这里不再重复显示引导付费横幅,避免视觉冗余)
-            <div>
-              <Link href={`/${locale}/generate?new=true`}>
-                <Button size="lg" style={{ marginBottom: '24px' }}>{t('generateAnother')}</Button>
-              </Link>
-            </div>
+            // 免费用户状态:shareSection 内不再显示按钮
+            // (Generate Another 按钮已移到下方 PremiumFeatures 模块之后,统一布局)
+            null
           ) : (
             // 已付费会员状态：分享操作
             <div>
@@ -835,7 +830,7 @@ export default function ResultPage() {
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', marginBottom: '24px' }}>
                 {t('share.description')}
               </p>
-              
+
               <div className="share-actions-row" style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap', marginBottom: '24px' }}>
                 {/* Copy Link Button */}
                 <Button onClick={handleCopyLink} variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -872,14 +867,6 @@ export default function ResultPage() {
                   Facebook
                 </Button>
               </div>
-              
-              <div style={{ borderTop: '1px dashed var(--border-color)', paddingTop: '16px' }}>
-                <Link href={`/${locale}/generate?new=true`}>
-                  <span style={{ color: 'var(--primary-color)', fontWeight: 500, cursor: 'pointer' }}>
-                    ← {t('generateAnother')}
-                  </span>
-                </Link>
-              </div>
             </div>
           )}
         </div>
@@ -904,6 +891,14 @@ export default function ResultPage() {
             <div className={styles.pocketCta}>{t('premiumCtaButton')}</div>
           </div>
         )}
+      </div>
+
+      {/* Generate Another 按钮 — 统一放在 PremiumFeatures 模块下方
+          会员和非会员都用红色大按钮,视觉一致,且位于页面最底部作为结束 CTA */}
+      <div style={{ textAlign: 'center', marginTop: '40px', paddingBottom: '32px' }}>
+        <Link href={`/${locale}/generate?new=true`}>
+          <Button size="lg">{t('generateAnother')}</Button>
+        </Link>
       </div>
     </div>
   );

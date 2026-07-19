@@ -4,7 +4,7 @@ import { getD1Database } from '@/lib/cloudflare';
 
 // H1 修复: PayPal 接口速率限制(防止耗尽商家 API 配额)
 // 复用 generation_limits 表,用 paypal:{action}:{userId} 作为 ip key
-// 10 分钟窗口内 create 最多 5 次,capture 最多 10 次
+// 10 分钟窗口内 create 最多 20 次,capture 最多 20 次
 async function checkPayPalRateLimit(
   userId: string,
   action: 'create' | 'capture'
@@ -14,7 +14,7 @@ async function checkPayPalRateLimit(
 
   const windowKey = Math.floor(Date.now() / (10 * 60 * 1000)).toString();
   const ip = `paypal:${action}:${userId}`;
-  const LIMIT = action === 'create' ? 5 : 10;
+  const LIMIT = 20;
 
   try {
     const row = (await db

@@ -4,7 +4,7 @@ import { getPayPalConfig, getPayPalAccessToken } from '@/lib/paypal';
 
 // H1 修复: PayPal 接口速率限制(防止耗尽商家 API 配额)
 // 复用 generation_limits 表,用 paypal:{action}:{userId} 作为 ip key
-// 10 分钟窗口内 create 最多 5 次,capture 最多 10 次(允许重试)
+// 10 分钟窗口内 create 最多 20 次,capture 最多 20 次
 async function checkPayPalRateLimit(
   userId: string,
   action: 'create' | 'capture'
@@ -14,7 +14,7 @@ async function checkPayPalRateLimit(
 
   const windowKey = Math.floor(Date.now() / (10 * 60 * 1000)).toString();
   const ip = `paypal:${action}:${userId}`;
-  const LIMIT = action === 'create' ? 5 : 10;
+  const LIMIT = 20;
 
   try {
     const row = (await db
@@ -96,7 +96,7 @@ export async function POST(request: Request) {
     }
 
     // H1 修复: 速率限制(防止循环调用耗尽 PayPal API 配额)
-    // capture 限制较宽松(10次/10分钟),允许 metadata 失败后的重试
+    // capture 限制宽松(20次/10分钟),允许 metadata 失败后的重试
     const allowed = await checkPayPalRateLimit(userId, 'capture');
     if (!allowed) {
       return NextResponse.json(

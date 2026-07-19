@@ -818,64 +818,13 @@ export default function ResultPage() {
         {/* Share / Action Panel — 内嵌在主卡片底部 */}
         <div style={{ marginTop: '32px', paddingTop: '32px', textAlign: 'center' }}>
           {!isPremium ? (
-            // 免费用户状态：软性探索引导
+            // 免费用户状态:仅显示"再生成一个"按钮
+            // (会员功能引导已由下方的 PremiumFeatures 口袋预览承担,
+            //  这里不再重复显示引导付费横幅,避免视觉冗余)
             <div>
               <Link href={`/${locale}/generate?new=true`}>
                 <Button size="lg" style={{ marginBottom: '24px' }}>{t('generateAnother')}</Button>
               </Link>
-              
-              <div style={{
-                background: 'rgba(211,47,47,0.02)',
-                borderLeft: '4px solid var(--primary-color)',
-                borderTop: '1px solid rgba(211,47,47,0.06)',
-                borderRight: '1px solid rgba(211,47,47,0.06)',
-                borderBottom: '1px solid rgba(211,47,47,0.06)',
-                borderRadius: 'var(--radius-sm)',
-                padding: '24px 28px',
-                width: '100%',
-                boxSizing: 'border-box',
-                textAlign: 'left',
-                margin: '0 auto',
-              }}>
-                <h4
-                  className="editorial-title"
-                  style={{
-                    margin: '0 0 10px 0',
-                    fontSize: '1.4rem',
-                    color: 'var(--primary-color)',
-                    fontWeight: 700,
-                    textAlign: 'left',
-                    fontFamily: 'var(--font-kaiti)',
-                  }}
-                >
-                  {t('premiumBannerTitle')}
-                </h4>
-                <span className="editorial-meta-tag" style={{ display: 'inline-block', marginBottom: '14px', border: 'none', padding: 0, letterSpacing: '0.1em' }}>
-                  Premium · 会员专享
-                </span>
-                <p style={{
-                  margin: '0 0 18px 0',
-                  color: 'var(--text-primary)',
-                  fontSize: '1.02rem',
-                  lineHeight: 1.75,
-                  fontWeight: 400,
-                  whiteSpace: 'pre-line',
-                  textAlign: 'left',
-                }}>
-                  {t('unlockSharing')}
-                </p>
-                <div className="editorial-h-divider" style={{ marginBottom: '18px' }} />
-                <div style={{ textAlign: 'left' }}>
-                  <Link href={`/${locale}/pricing`}>
-                    <Button size="sm" style={{
-                      fontWeight: 600,
-                      padding: '10px 24px',
-                    }}>
-                      {t('premiumCtaButton')}
-                    </Button>
-                  </Link>
-                </div>
-              </div>
             </div>
           ) : (
             // 已付费会员状态：分享操作

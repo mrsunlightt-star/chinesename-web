@@ -34,14 +34,13 @@
 }
 
 /* =========================================
-   Tab navigation — underline style
+   Tab navigation — bordered pill style (透明背景 + 边框 + 轻阴影)
    ========================================= */
 .tabBar {
   display: flex;
   gap: var(--space-2);
   overflow-x: auto;
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 0;
+  padding-bottom: var(--space-2);
   -webkit-overflow-scrolling: touch;
 }
 
@@ -49,7 +48,8 @@
   padding: var(--space-3) var(--space-4);
   background: transparent;
   color: var(--text-secondary);
-  border: none;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
   font-weight: 600;
   /* 0.875rem → 0.95rem:tab 按钮也是核心导航,需清晰可读 */
   font-size: 0.95rem;
@@ -57,27 +57,26 @@
   cursor: pointer;
   white-space: nowrap;
   position: relative;
-  transition: color var(--transition-fast);
+  transition: color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
 .tab:hover {
   color: var(--text-primary);
+  border-color: var(--text-secondary);
 }
 
 .tabActive {
   composes: tab;
   color: var(--primary-color);
+  border-color: var(--primary-color);
+  box-shadow: 0 2px 6px rgba(211, 47, 47, 0.08);
 }
 
-/* Red underline indicator sitting on the tab bar baseline */
+/* 激活态不再需要底部红色下划线,边框+阴影已足够区分
+   保留此规则作为空操作,避免旧浏览器缓存问题 */
 .tabActive::after {
-  content: '';
-  position: absolute;
-  left: var(--space-4);
-  right: var(--space-4);
-  bottom: -1px;
-  height: 2px;
-  background: var(--primary-color);
+  content: none;
 }
 
 /* =========================================
@@ -227,7 +226,7 @@
 }
 
 .strokeCell {
-  background: var(--surface-color);
+  background: transparent;
   border: 1px solid var(--border-color);
   padding: var(--space-5);
   /* 使用 minmax 思路:小屏占满,大屏不超过 180px */
@@ -238,6 +237,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .strokeCellFooter {
@@ -265,19 +265,18 @@
 }
 
 /* =========================================
-   Wu Xing Report tab — KEEP HARDCODED LIGHT (print/PDF-safe)
-   月白远山配色:似月光下的宣纸,极浅冷白带蓝灰调,
-   与红色印章形成冷暖对比,与水墨黑字呼应,贴合中国风。
+   Wu Xing Report tab — 屏幕透明 + 边框 + 轻阴影(与 blog 卡片一致)
+   print/PDF-safe: @media print 保留白底,保证打印可读性
    ========================================= */
 .reportCard {
   width: 100%;
   max-width: 100%;
   padding: 28px;
-  background: linear-gradient(135deg, #F5F7FA 0%, #E8EDF2 100%);
-  border: 2px solid rgba(211, 47, 47, 0.15);
+  background: transparent;
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   color: #1A1A1A;
-  box-shadow: 0 8px 24px rgba(30, 50, 80, 0.06);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .reportHead {
@@ -336,16 +335,20 @@
   font-weight: 600;
 }
 
-/* I-Ching callout — red left bar on faint moonlit wash */
+/* I-Ching callout — 太极八卦图单独占一行居中,文字解释在下方(与 pentagramWrap 一致的列式布局)
+   透明背景 + 左红竖线 + 轻边框 */
 .ichingCallout {
   display: flex;
-  gap: 20px;
+  flex-direction: column;
   align-items: center;
-  flex-wrap: wrap;
+  gap: 16px;
   margin-bottom: 24px;
   padding: 20px;
-  background: rgba(30, 60, 90, 0.04);
+  background: transparent;
   border-left: 4px solid #D32F2F;
+  border-top: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
   border-radius: 6px;
 }
 
@@ -353,10 +356,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: #F8FAFC;
-  padding: 12px;
+  background: transparent;
+  padding: 16px 0 8px 0;
   border-radius: 6px;
-  border: 1px solid rgba(30, 60, 90, 0.12);
+  border: none;
 }
 
 .ichingDiagramLabel {
@@ -368,8 +371,8 @@
 }
 
 .ichingBody {
-  flex: 1;
-  min-width: 240px;
+  width: 100%;
+  text-align: center;
 }
 
 .ichingHeading {
@@ -398,8 +401,8 @@
 .elementChip {
   flex: 1;
   min-width: 120px;
-  background: #F8FAFC;
-  border: 1px solid #C5D0DA;
+  background: transparent;
+  border: 1px solid var(--border-color);
   border-radius: 6px;
   /* 12px → 14px:配合更大字号 */
   padding: 14px;
@@ -431,16 +434,16 @@
   text-transform: uppercase;
 }
 
-/* Pentagram diagram wrapper */
+/* Pentagram diagram wrapper — 透明背景 + 中性边框 */
 .pentagramWrap {
   display: flex;
   flex-direction: column;
   align-items: center;
   margin: 20px 0;
-  background: rgba(30, 50, 80, 0.03);
+  background: transparent;
   padding: 16px;
   border-radius: 8px;
-  border: 1px solid rgba(30, 50, 80, 0.10);
+  border: 1px solid var(--border-color);
 }
 
 .pentagramCaption {
@@ -470,8 +473,8 @@
 .weeklyCell {
   /* 8px 4px → 10px 6px:cell 内部更宽松 */
   padding: 10px 6px;
-  background: #F8FAFC;
-  border: 1px solid #C5D0DA;
+  background: transparent;
+  border: 1px solid var(--border-color);
   border-radius: 4px;
 }
 
@@ -517,7 +520,8 @@
 
 .glossaryItem {
   padding: 10px 14px;
-  background: rgba(30, 50, 80, 0.03);
+  background: transparent;
+  border: 1px solid var(--border-color);
   border-radius: 6px;
 }
 
@@ -551,17 +555,18 @@
 }
 
 /* =========================================
-   Zodiac tab — KEEP HARDCODED LIGHT (consistent with report)
+   Zodiac tab — 屏幕透明 + 边框 + 轻阴影(与 blog 卡片一致)
+   print/PDF-safe: @media print 保留白底
    ========================================= */
 .zodiacCard {
   width: 100%;
   max-width: 100%;
   padding: 28px;
-  background: #FAF9F6;
-  border: 2px solid rgba(211, 47, 47, 0.12);
+  background: transparent;
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   color: #333;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .zodiacTitle {
@@ -672,8 +677,11 @@
 
 .zodiacCompatNote {
   width: 100%;
-  background: rgba(211, 47, 47, 0.03);
+  background: transparent;
   border-left: 4px solid #D32F2F;
+  border-top: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
   padding: 12px 16px;
   border-radius: 4px;
   font-size: 0.95rem;
@@ -683,9 +691,12 @@
 
 .sealNoticeCallout {
   width: 100%;
-  background: linear-gradient(90deg, rgba(211, 47, 47, 0.045) 0%, rgba(211, 47, 47, 0.005) 100%);
+  background: transparent;
   /* 3px → 4px:与 .zodiacCompatNote / .ichingCallout 左边竖线粗细统一 */
   border-left: 4px solid #D32F2F;
+  border-top: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
   /* 14px 18px → 16px 20px:与其他 callout padding 一致,呼吸感更好 */
   padding: 16px 20px;
   /* 0 6px 6px 0 → 6px:圆角统一为 6px,与 ichingCallout 一致 */
@@ -725,5 +736,19 @@
      文本块因 flex:1 占满第二行仍保持左对齐 */
   .ichingCallout {
     justify-content: center;
+  }
+}
+
+/* =========================================
+   Print/PDF safety — 打印时恢复白底,保证可读性
+   (屏幕显示用透明背景,打印/PDF 导出时需要实色背景)
+   ========================================= */
+@media print {
+  .reportCard,
+  .zodiacCard,
+  .strokeCell {
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+    border: 1px solid #CCC !important;
   }
 }

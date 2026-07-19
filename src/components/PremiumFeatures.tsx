@@ -106,41 +106,6 @@ const ZODIAC_KEYS = [
   "horse", "goat", "monkey", "rooster", "dog", "pig"
 ];
 
-// ============================================================
-//  太极图 SVG 图标
-//  用 inline SVG 替代 ☯️ emoji,避免在 Android/Chrome 上被
-//  渲染成带紫色背景的彩色 emoji,保证黑白配色
-// ============================================================
-function TaijiIcon({ size = 14 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 100 100"
-      aria-hidden="true"
-      style={{ display: 'inline-block', verticalAlign: 'middle', flexShrink: 0 }}
-    >
-      <circle cx="50" cy="50" r="46" fill="#FFFFFF" stroke="#1A1A1A" strokeWidth="3" />
-      <path d="M50,4 A46,46 0 0,1 50,96 A23,23 0 0,1 50,50 A23,23 0 0,0 50,4 Z" fill="#1A1A1A" />
-      <circle cx="50" cy="27" r="6" fill="#FFFFFF" />
-      <circle cx="50" cy="73" r="6" fill="#1A1A1A" />
-    </svg>
-  );
-}
-
-// 将字符串开头的 ☯️ emoji 替换为 inline SVG 太极图
-function renderWithTaiji(text: string, size = 14): React.ReactNode {
-  if (text.startsWith('☯️')) {
-    return (
-      <>
-        <TaijiIcon size={size} />
-        <span style={{ marginLeft: 6 }}>{text.replace(/^☯️\s*/, '')}</span>
-      </>
-    );
-  }
-  return text;
-}
-
 // Build the 2x2 seal character grid.
 // 2-char names become "之 姓 / 印 名"; 3-char names become "名3 姓 / 印 名2".
 function buildSealChars(fullName: string): string[] {
@@ -657,7 +622,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
             className={activeTab === tab.key ? styles.tabActive : styles.tab}
             onClick={() => setActiveTab(tab.key)}
           >
-            {tab.key === 'report' ? renderWithTaiji(tab.label, 14) : tab.label}
+            {tab.label}
           </button>
         ))}
       </div>
@@ -1051,7 +1016,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                 {/* Header */}
                 <div className={styles.reportHead}>
                   <h5 className={styles.reportHeadTitle}>
-                    {renderWithTaiji(t('premium.reportTitle'), 20)}
+                    {t('premium.reportTitle')}
                   </h5>
                   <span className={styles.reportHeadName}>{t('premium.reportNameLabel')}: {data.fullName}</span>
                 </div>
@@ -1082,7 +1047,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                 <div className={styles.ichingCallout}>
                   {/* Bagua & Taiji & Trigrams Vector diagram */}
                   <div className={styles.ichingDiagram}>
-                    <svg viewBox="0 0 120 120" width="80" height="80">
+                    <svg viewBox="0 0 120 120" width="140" height="140">
                       {/* Outer Bagua Octagon container */}
                       <polygon points="60,5 99,21 115,60 99,99 60,115 21,99 5,60 21,21" fill="none" stroke="#D32F2F" strokeWidth="1" opacity="0.4" />
 
@@ -1152,7 +1117,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                         <div className={styles.elementChipChar}>{char.character}</div>
                         <span
                           className={styles.elementChipBadge}
-                          style={{ background: `var(--element-${char.element})` }}
+                          style={{ background: `var(--wuxing-${char.element})` }}
                         >
                           {t(`elements.${char.element}`) || char.element}
                         </span>
@@ -1204,27 +1169,27 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
 
                       {/* Five Element Nodes — 加大半径与描边,中文加粗放大 */}
                       {/* Wood */}
-                      <circle cx="100" cy="30" r="15" fill={elements.includes('wood') ? 'var(--element-wood)' : '#FFF'} stroke={elements.includes('wood') ? '#FFF' : '#5A6878'} strokeWidth="2" />
+                      <circle cx="100" cy="30" r="15" fill={elements.includes('wood') ? 'var(--wuxing-wood)' : '#FFF'} stroke={elements.includes('wood') ? '#FFF' : '#5A6878'} strokeWidth="2" />
                       <text x="100" y="35" fontSize="14" fontWeight="bold" textAnchor="middle" fill={elements.includes('wood') ? '#FFF' : '#1A1A1A'}>木</text>
                       <text x="100" y="10" fontSize="13" fontWeight="600" textAnchor="middle" fill="#3A4550">{t('elements.wood')}</text>
 
                       {/* Fire */}
-                      <circle cx="176" cy="75" r="15" fill={elements.includes('fire') ? 'var(--element-fire)' : '#FFF'} stroke={elements.includes('fire') ? '#FFF' : '#5A6878'} strokeWidth="2" />
+                      <circle cx="176" cy="75" r="15" fill={elements.includes('fire') ? 'var(--wuxing-fire)' : '#FFF'} stroke={elements.includes('fire') ? '#FFF' : '#5A6878'} strokeWidth="2" />
                       <text x="176" y="80" fontSize="14" fontWeight="bold" textAnchor="middle" fill={elements.includes('fire') ? '#FFF' : '#1A1A1A'}>火</text>
                       <text x="200" y="79" fontSize="13" fontWeight="600" textAnchor="middle" fill="#3A4550">{t('elements.fire')}</text>
 
                       {/* Earth */}
-                      <circle cx="147" cy="155" r="15" fill={elements.includes('earth') ? 'var(--element-earth)' : '#FFF'} stroke={elements.includes('earth') ? '#FFF' : '#5A6878'} strokeWidth="2" />
+                      <circle cx="147" cy="155" r="15" fill={elements.includes('earth') ? 'var(--wuxing-earth)' : '#FFF'} stroke={elements.includes('earth') ? '#FFF' : '#5A6878'} strokeWidth="2" />
                       <text x="147" y="160" fontSize="14" fontWeight="bold" textAnchor="middle" fill={elements.includes('earth') ? '#FFF' : '#1A1A1A'}>土</text>
                       <text x="167" y="178" fontSize="13" fontWeight="600" textAnchor="middle" fill="#3A4550">{t('elements.earth')}</text>
 
                       {/* Metal */}
-                      <circle cx="53" cy="155" r="15" fill={elements.includes('metal') ? 'var(--element-metal)' : '#FFF'} stroke={elements.includes('metal') ? '#FFF' : '#5A6878'} strokeWidth="2" />
+                      <circle cx="53" cy="155" r="15" fill={elements.includes('metal') ? 'var(--wuxing-metal)' : '#FFF'} stroke={elements.includes('metal') ? '#FFF' : '#5A6878'} strokeWidth="2" />
                       <text x="53" y="160" fontSize="14" fontWeight="bold" textAnchor="middle" fill={elements.includes('metal') ? '#FFF' : '#1A1A1A'}>金</text>
                       <text x="33" y="178" fontSize="13" fontWeight="600" textAnchor="middle" fill="#3A4550">{t('elements.metal')}</text>
 
                       {/* Water */}
-                      <circle cx="24" cy="75" r="15" fill={elements.includes('water') ? 'var(--element-water)' : '#FFF'} stroke={elements.includes('water') ? '#FFF' : '#5A6878'} strokeWidth="2" />
+                      <circle cx="24" cy="75" r="15" fill={elements.includes('water') ? 'var(--wuxing-water)' : '#FFF'} stroke={elements.includes('water') ? '#FFF' : '#5A6878'} strokeWidth="2" />
                       <text x="24" y="80" fontSize="14" fontWeight="bold" textAnchor="middle" fill={elements.includes('water') ? '#FFF' : '#1A1A1A'}>水</text>
                       <text x="0" y="79" fontSize="13" fontWeight="600" textAnchor="middle" fill="#3A4550">{t('elements.water')}</text>
                     </svg>
@@ -1238,7 +1203,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
 
                 {/* Weekly Horoscope Forecast */}
                 <div style={{ borderTop: '1px dashed #E0E0E0', paddingTop: '16px', marginBottom: '16px' }}>
-                  <h6 className={styles.reportBlockTitle}>{renderWithTaiji(t('premium.weeklyFortuneTitle'), 16)}</h6>
+                  <h6 className={styles.reportBlockTitle}>{t('premium.weeklyFortuneTitle')}</h6>
 
                   <div className={styles.weeklyGrid}>
                     {[

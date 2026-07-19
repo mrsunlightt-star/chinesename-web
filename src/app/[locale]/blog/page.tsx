@@ -99,13 +99,14 @@ export default async function BlogIndexPage({
         ))}
       </div>
 
-      {/* CTA: 引导用户去生成名字 */}
+      {/* CTA: 引导用户去生成名字(与文章卡片风格一致: 透明背景 + 边框 + 轻阴影) */}
       <div
         style={{
-          marginTop: '80px',
-          padding: '48px',
-          borderRadius: 'var(--radius-lg)',
-          background: 'var(--surface-elevated)',
+          marginTop: '56px',
+          padding: '32px',
+          borderRadius: 'var(--radius-md)',
+          background: 'transparent',
+          boxShadow: '0 1px 2px rgba(0, 0, 0, 0.04)',
           textAlign: 'center',
           border: '1px solid var(--border-color)',
         }}

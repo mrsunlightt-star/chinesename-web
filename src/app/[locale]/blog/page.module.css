@@ -1,25 +1,27 @@
 .postList {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 14px;
 }
 
+/* 卡片去掉浅黄背景,改用边框 + 轻阴影,与页面背景融为一体 */
 .postCard {
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  background: var(--surface-elevated);
+  border-radius: var(--radius-md);
+  background: transparent;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .postCard:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   border-color: var(--primary-color);
 }
 
 .postLink {
   display: block;
-  padding: 32px;
+  padding: 18px 22px;
   text-decoration: none;
   color: inherit;
 }
@@ -27,10 +29,10 @@
 .postMeta {
   display: flex;
   align-items: center;
-  gap: 16px;
-  font-size: 0.875rem;
+  gap: 12px;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
-  margin-bottom: 12px;
+  margin-bottom: 6px;
 }
 
 .postCategory {
@@ -38,7 +40,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
 }
 
 .postDate,
@@ -47,36 +49,41 @@
 }
 
 .postTitle {
-  font-size: 1.75rem;
-  margin: 0 0 12px;
+  font-size: 1.25rem;
+  margin: 0 0 6px;
   color: var(--text-primary);
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .postExcerpt {
   color: var(--text-secondary);
-  font-size: 1rem;
-  line-height: 1.6;
-  margin: 0 0 16px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  margin: 0 0 10px;
+  /* 限制 2 行,避免长摘要把卡片撑过高,保持信息密度 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .readMore {
   color: var(--primary-color);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
 
 @media (max-width: 640px) {
   .postLink {
-    padding: 24px 20px;
+    padding: 16px 18px;
   }
 
   .postTitle {
-    font-size: 1.375rem;
+    font-size: 1.125rem;
   }
 
   .postMeta {
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
   }
 }

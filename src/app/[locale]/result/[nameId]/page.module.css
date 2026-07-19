@@ -268,16 +268,17 @@
   text-align: center;
 }
 
-/* Free user banner */
+/* Free user banner — 透明背景 + 边框 + 轻阴影(与 blog 卡片一致),保留左红竖线作为会员主题强调 */
 .premiumBanner {
-  background: rgba(211, 47, 47, 0.02);
+  background: transparent;
   border-left: 4px solid var(--primary-color);
-  border-top: 1px solid rgba(211, 47, 47, 0.06);
-  border-right: 1px solid rgba(211, 47, 47, 0.06);
-  border-bottom: 1px solid rgba(211, 47, 47, 0.06);
+  border-top: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   padding: var(--space-6) var(--space-6);
   text-align: left;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .premiumBannerTitle {

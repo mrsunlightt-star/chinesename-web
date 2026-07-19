@@ -61,3 +61,15 @@ clerk_*.log
 /.qoder/
 /.trae/
 /.vscode/
+
+# blog 原始素材(PDF/未压缩图),不应进仓库
+/blog/
+
+# SDD 流程文档(本地工作记录)
+/.superpowers/
+
+# 一次性 i18n / 图片处理脚本(已执行完毕,保留在本地以备参考)
+/scripts/insert-blog-images.py
+/scripts/strip-premium-emojis.py
+/scripts/clear-blog-image-alt.py
+/scripts/fix-blog2-quote.py

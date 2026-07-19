@@ -18,12 +18,21 @@
   --text-secondary: #757575;
   --border-color: #E0E0E0;
   
-  /* Five Elements Colors */
+  /* Five Elements Colors — 通用色变量(供 pricing/Input 等场景使用) */
   --element-wood: #4CAF50;
   --element-fire: #F44336;
   --element-earth: #FF9800;
   --element-metal: #9E9E9E;
   --element-water: #2196F3;
+
+  /* Wu Xing 配色 — 五行传统对应色(供 result 页五行图/标签使用)
+     木=褐色(树木枝干),火=红色(烈焰),土=黄色(黄土),
+     金=金色(金属),水=蓝色(水流) */
+  --wuxing-wood: #8B6F47;
+  --wuxing-fire: #D32F2F;
+  --wuxing-earth: #F5C518;
+  --wuxing-metal: #C5A028;
+  --wuxing-water: #1E88E5;
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -96,6 +105,13 @@
     --element-earth: #FFA726;
     --element-metal: #BDBDBD;
     --element-water: #42A5F5;
+
+    /* Wu Xing 配色(暗色背景下的提亮版本) */
+    --wuxing-wood: #A88860;
+    --wuxing-fire: #EF5350;
+    --wuxing-earth: #FFD54F;
+    --wuxing-metal: #D4AF37;
+    --wuxing-water: #42A5F5;
   }
 }
 

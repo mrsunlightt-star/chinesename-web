@@ -308,13 +308,14 @@
  *   3. pointer-events: none on wrap 阻止非会员与会员功能交互;
  *      pointer-events: auto 重新启用遮罩按钮本身可点击
  *
- * 高度 640px 是经验值:能露出 tab 栏 + report 标题 + 阴阳比例条 + 太极八卦图,
- * 五行图、生肖、笔顺、壁纸、印章以及卦象文字解读完全被遮住,
- * 让用户看到太极八卦图产生好奇心,想解锁看后面的内容
+ * 高度 850px 是经验值:能露出 tab 栏 + report 标题 + 阴阳比例条 + 太极八卦图
+ * + 卦象文字解读 + 五行 chips(每个字的五行属性),让用户对会员功能有更完整的预览,
+ * 五行相生相克五角星图、周运势、国学词汇表、其他 tab 内容仍被遮住,
+ * 保持"想看更多请解锁"的悬念
  */
 .premiumPocketWrap {
   position: relative;
-  max-height: 640px;
+  max-height: 850px;
   overflow: hidden;
   pointer-events: none; /* 阻止非会员与会员功能交互 */
   user-select: none;

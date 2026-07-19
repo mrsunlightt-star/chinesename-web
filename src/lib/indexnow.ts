@@ -19,6 +19,10 @@ const INDEXNOW_ENDPOINTS = [
   'https://www.bing.com/indexnow',
 ];
 
+// 与 src/i18n/routing.ts 保持一致,避免遗漏语言
+const LOCALES = ['en', 'es', 'pt-BR', 'de', 'fr', 'ru', 'ko', 'ja', 'lo', 'th', 'ms'];
+const BASE_URL = 'https://getyourchinesename.com';
+
 interface IndexNowPayload {
   host: string;
   key: string;
@@ -31,34 +35,41 @@ interface IndexNowPayload {
  * 一次提交所有语言版本,让 Bing 同时索引 11 个语言版本。
  */
 function buildNameUrls(nameId: string): string[] {
-  const baseUrl = 'https://getyourchinesename.com';
-  // 与 routing.ts 保持一致,避免遗漏语言
-  const locales = ['en', 'es', 'pt-BR', 'de', 'fr', 'ru', 'ko', 'ja', 'lo', 'th', 'ms'];
-  return locales.map((l) => `${baseUrl}/${l}/result/${nameId}`);
+  return LOCALES.map((l) => `${BASE_URL}/${l}/result/${nameId}`);
 }
 
 /**
- * 主动提交 URL 到 IndexNow。
+ * 构造 blog 文章 slug 对应的全部语言 URL 列表。
+ * 用于 blog 内容更新后主动通知搜索引擎重新抓取。
+ */
+export function buildBlogUrls(slugs: string[]): string[] {
+  return slugs.flatMap((slug) => LOCALES.map((l) => `${BASE_URL}/${l}/blog/${slug}`));
+}
+
+/**
+ * 通用 IndexNow URL 提交函数。
+ * 直接传入完整 URL 列表,提交到所有端点。
  *
- * @param nameIds 新生成的 name_id 列表
+ * @param urls 完整 URL 列表(必须包含 https://getyourchinesename.com 前缀)
+ * @param skipEnvCheck 是否跳过生产环境检查(一次性脚本场景用)
  * @returns 无返回值,失败静默处理(不影响主流程)
  */
-export async function notifyIndexNow(nameIds: string[]): Promise<void> {
-  if (nameIds.length === 0) return;
+export async function notifyIndexNowUrls(
+  urls: string[],
+  skipEnvCheck = false
+): Promise<void> {
+  if (urls.length === 0) return;
 
-  // 本地开发不提交,避免污染 IndexNow 统计
-  if (process.env.NODE_ENV !== 'production') {
+  // 本地开发不提交,避免污染 IndexNow 统计(除非显式跳过)
+  if (!skipEnvCheck && process.env.NODE_ENV !== 'production') {
     return;
   }
-
-  // 收集所有 URL(每个 nameId × 11 语言)
-  const urlList = nameIds.flatMap(buildNameUrls);
 
   const payload: IndexNowPayload = {
     host: 'getyourchinesename.com',
     key: INDEXNOW_KEY,
     keyLocation: INDEXNOW_KEY_LOCATION,
-    urlList,
+    urlList: urls,
   };
 
   // 并行提交到所有端点,任何一个失败不影响其他
@@ -79,6 +90,18 @@ export async function notifyIndexNow(nameIds: string[]): Promise<void> {
       }
     })
   );
+}
+
+/**
+ * 主动提交新生成名字的 URL 到 IndexNow。
+ *
+ * @param nameIds 新生成的 name_id 列表
+ * @returns 无返回值,失败静默处理(不影响主流程)
+ */
+export async function notifyIndexNow(nameIds: string[]): Promise<void> {
+  if (nameIds.length === 0) return;
+  const urlList = nameIds.flatMap(buildNameUrls);
+  await notifyIndexNowUrls(urlList);
 }
 
 /**

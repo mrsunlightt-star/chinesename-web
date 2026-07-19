@@ -1,6 +1,8 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
+import { routing } from '@/i18n/routing';
 import styles from './page.module.css';
 
 /**
@@ -32,6 +34,167 @@ const VALID_SLUGS = [
   'homophone-pitfalls',
   'chinese-nicknames-culture',
 ];
+
+const SITE_URL = 'https://getyourchinesename.com';
+
+/**
+ * Blog 文章详情页 SEO metadata。
+ *
+ * 关键 SEO 修复:之前 blog 详情页没有 generateMetadata,会继承首页的
+ * title 和 canonical,导致 Google 把 5 篇 blog 当作首页副本,可能不索引或降权。
+ *
+ * 现在为每篇文章生成:
+ * - title: 文章标题(每篇不同)
+ * - description: 文章 excerpt
+ * - canonical: /{locale}/blog/{slug}(基于当前 locale)
+ * - hreflang alternates: 11 语言 + x-default,让 Google 知道 blog 也有多语言版本
+ * - openGraph (article type): 社交分享时显示文章标题/摘要/配图
+ * - twitter card
+ */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+
+  if (!VALID_SLUGS.includes(slug)) {
+    return {};
+  }
+
+  type BlogPostMeta = {
+    title: string;
+    excerpt: string;
+    date: string;
+    readTime: string;
+    category: string;
+    image?: string;
+    imageAlt?: string;
+  };
+
+  let post: BlogPostMeta | null = null;
+
+  try {
+    const t = await getTranslations({ locale, namespace: 'blog' });
+    const rawData = t.raw(`posts.${slug}`);
+    if (rawData && typeof rawData === 'object') {
+      post = rawData as BlogPostMeta;
+    }
+  } catch {
+    // 文章数据不可用,返回空 metadata(不阻塞渲染)
+  }
+
+  if (!post) return {};
+
+  const route = `/blog/${slug}`;
+
+  // 完整 hreflang alternates: 11 语言 + x-default(指向英文版)
+  const languages: Record<string, string> = {
+    'x-default': `${SITE_URL}/en${route}`,
+  };
+  for (const l of routing.locales) {
+    languages[l] = `${SITE_URL}/${l}${route}`;
+  }
+
+  // OG 图: 有配图用文章配图,无配图用站点默认 OG 图
+  const ogImage = post.image || '/images/og-card.jpg';
+  const ogImageAlt = post.imageAlt || post.title;
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: 'article',
+      url: `${SITE_URL}/${locale}${route}`,
+      publishedTime: post.date,
+      authors: ['ChineseName'],
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: ogImageAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description: post.excerpt,
+      images: [ogImage],
+    },
+    alternates: {
+      // canonical 基于当前 locale,避免 Google 把所有语言版本当作英文版副本
+      canonical: `${SITE_URL}/${locale}${route}`,
+      languages,
+    },
+  };
+}
+
+/**
+ * 构建 BlogPosting JSON-LD,提升搜索结果富摘要展示概率。
+ * 字段从 messages 读取,失败时返回 null(不阻塞渲染)。
+ */
+async function buildBlogPostingJsonLd(
+  locale: string,
+  slug: string
+): Promise<string | null> {
+  try {
+    const t = await getTranslations({ locale, namespace: 'blog' });
+    const rawData = t.raw(`posts.${slug}`);
+    if (!rawData || typeof rawData !== 'object') return null;
+
+    const post = rawData as {
+      title: string;
+      excerpt: string;
+      date: string;
+      category: string;
+      image?: string;
+    };
+
+    const url = `${SITE_URL}/${locale}/blog/${slug}`;
+
+    const blogPosting = {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.excerpt,
+      url,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': url,
+      },
+      author: {
+        '@type': 'Organization',
+        name: 'ChineseName',
+        url: SITE_URL,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'ChineseName',
+        url: SITE_URL,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${SITE_URL}/images/og-card.jpg`,
+        },
+      },
+      datePublished: post.date,
+      dateModified: post.date,
+      articleSection: post.category,
+      inLanguage: locale,
+      ...(post.image
+        ? { image: post.image.startsWith('http') ? post.image : `${SITE_URL}${post.image}` }
+        : {}),
+    };
+
+    // 转义 </script> 等危险字符,防止 XSS
+    return JSON.stringify(blogPosting).replace(/</g, '\\u003c');
+  } catch {
+    return null;
+  }
+}
 
 /**
  * 解析行内 `**bold**` 标记,返回带 <strong> 的 React 节点数组。
@@ -85,7 +248,17 @@ export default async function BlogPostPage({
   // 正文按双换行分段
   const paragraphs = String(post.content).split(/\n\n+/);
 
+  // 构建 BlogPosting JSON-LD(失败时返回 null,不阻塞渲染)
+  const blogPostingJsonLd = await buildBlogPostingJsonLd(locale, slug);
+
   return (
+    <>
+      {blogPostingJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: blogPostingJsonLd }}
+        />
+      )}
     <article
       className="editorial-layout"
       style={{ maxWidth: '760px', margin: '0 auto', padding: '64px 20px' }}
@@ -171,6 +344,28 @@ export default async function BlogPostPage({
       {/* 正文 */}
       <div className={styles.content}>
         {paragraphs.map((para, i) => {
+          // 图片标记: ![alt text](image_url)
+          if (para.startsWith('![')) {
+            const match = para.match(/^!\[(.*?)\]\((.*?)\)$/);
+            if (match) {
+              const [, alt, src] = match;
+              return (
+                <figure key={i} className={styles.contentFigure}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={src}
+                    alt={alt}
+                    className={styles.contentImage}
+                  />
+                  {alt && (
+                    <figcaption className={styles.contentCaption}>
+                      {alt}
+                    </figcaption>
+                  )}
+                </figure>
+              );
+            }
+          }
           if (para.startsWith('## ')) {
             return (
               <h3 key={i} className={styles.subtitle}>
@@ -189,13 +384,14 @@ export default async function BlogPostPage({
         })}
       </div>
 
-      {/* 底部 CTA */}
+      {/* 底部 CTA(与列表页风格一致: 透明背景 + 边框 + 轻阴影) */}
       <div
         style={{
-          marginTop: '64px',
-          padding: '32px',
-          borderRadius: 'var(--radius-lg)',
-          background: 'var(--surface-elevated)',
+          marginTop: '48px',
+          padding: '28px',
+          borderRadius: 'var(--radius-md)',
+          background: 'transparent',
+          boxShadow: '0 1px 2px rgba(0, 0, 0, 0.04)',
           textAlign: 'center',
           border: '1px solid var(--border-color)',
         }}
@@ -227,5 +423,6 @@ export default async function BlogPostPage({
         </Link>
       </div>
     </article>
+    </>
   );
 }

@@ -27,15 +27,20 @@ function getClientIp(request: Request): string {
 }
 
 /**
- * 服务端限流：基于 (IP, 当日日期) 记录生成次数。
- * 会员用户（前端传入 isPremium 标记）不受限。
+ * 服务端限流:已登录非会员按 userId 限制,匿名用户按 IP 限制。
+ * 会员不受限。
  *
- * 通过 Cloudflare D1 持久化计数（Workers 运行时无持久内存）。
- * D1 绑定经 getCloudflareContext() 获取，兼容本地 dev 与生产 Worker。
+ * 限流 key 策略:
+ * - 已登录用户: `user:{userId}` —— 同一账号在任何 IP 都共享配额
+ * - 匿名用户: `ip:{ip}` —— 同一 IP 共享配额(防止未登录刷量)
+ *
+ * 通过 Cloudflare D1 持久化计数(Workers 运行时无持久内存)。
+ * D1 绑定经 getCloudflareContext() 获取,兼容本地 dev 与生产 Worker。
  */
 async function checkAndIncrementRateLimit(
   request: Request,
-  isPremium: boolean
+  isPremium: boolean,
+  userId: string | null
 ): Promise<{ allowed: boolean; count: number; limit: number }> {
   // 会员不限流
   if (isPremium) {
@@ -43,20 +48,22 @@ async function checkAndIncrementRateLimit(
   }
 
   const db = await getD1Database();
-  // 数据库绑定缺失时 fail-closed：拒绝请求以防止无限访问
+  // 数据库绑定缺失时 fail-closed:拒绝请求以防止无限访问
   if (!db) {
     console.error('Rate limit denied: D1 binding (DB) is missing');
     return { allowed: false, count: 0, limit: FREE_DAILY_LIMIT };
   }
 
+  // 限流 key: 已登录优先按账户,匿名回退到 IP
   const ip = getClientIp(request);
+  const rateLimitKey = userId ? `user:${userId}` : `ip:${ip}`;
   const dateKey = new Date().toISOString().slice(0, 10); // YYYY-MM-DD (UTC)
 
   try {
-    // 先查询当前已生成次数，避免超限后盲目自增及回滚导致并发时的计数漂移
+    // 先查询当前已生成次数,避免超限后盲目自增及回滚导致并发时的计数漂移
     const row = (await db
       .prepare(`SELECT count FROM generation_limits WHERE ip = ? AND date_key = ?`)
-      .bind(ip, dateKey)
+      .bind(rateLimitKey, dateKey)
       .first()) as { count: number } | null;
     const currentCount = row?.count ?? 0;
 
@@ -64,7 +71,7 @@ async function checkAndIncrementRateLimit(
       return { allowed: false, count: currentCount, limit: FREE_DAILY_LIMIT };
     }
 
-    // 原子地自增当日计数（不存在则从 1 开始）
+    // 原子地自增当日计数(不存在则从 1 开始)
     const result = await db
       .prepare(
         `INSERT INTO generation_limits (ip, date_key, count)
@@ -72,7 +79,7 @@ async function checkAndIncrementRateLimit(
          ON CONFLICT(ip, date_key) DO UPDATE SET count = count + 1
          RETURNING count`
       )
-      .bind(ip, dateKey)
+      .bind(rateLimitKey, dateKey)
       .first();
 
     const count = (result?.count as number) ?? 1;
@@ -82,12 +89,12 @@ async function checkAndIncrementRateLimit(
     return { allowed, count, limit: FREE_DAILY_LIMIT };
   } catch (err) {
     console.error('Rate limit check failed:', err);
-    // 限流检查出错时 fail-closed：拒绝请求以防止无限访问
+    // 限流检查出错时 fail-closed:拒绝请求以防止无限访问
     return { allowed: false, count: 0, limit: FREE_DAILY_LIMIT };
   }
 }
 
-async function verifyUserIsPremium(request: Request): Promise<boolean> {
+async function verifyUserIsPremium(request: Request): Promise<{ isPremium: boolean; userId: string | null }> {
   const cookieHeader = request.headers.get('cookie') || '';
   const cookies = Object.fromEntries(
     cookieHeader.split(';').map(c => {
@@ -96,7 +103,7 @@ async function verifyUserIsPremium(request: Request): Promise<boolean> {
     })
   );
   const token = cookies['__session'] || null;
-  if (!token) return false;
+  if (!token) return { isPremium: false, userId: null };
 
   try {
     const { verifyToken } = await import('@clerk/backend');
@@ -113,9 +120,9 @@ async function verifyUserIsPremium(request: Request): Promise<boolean> {
     });
 
     const userId = payload.sub;
-    if (!userId) return false;
+    if (!userId) return { isPremium: false, userId: null };
 
-    // 使用 Clerk Backend REST API 获取用户信息（绕过 createClerkClient 在 Edge Runtime 的兼容性问题）
+    // 使用 Clerk Backend REST API 获取用户信息(绕过 createClerkClient 在 Edge Runtime 的兼容性问题)
     const userRes = await fetch(`https://api.clerk.com/v1/users/${userId}`, {
       headers: {
         Authorization: `Bearer ${secretKey}`,
@@ -125,7 +132,7 @@ async function verifyUserIsPremium(request: Request): Promise<boolean> {
 
     if (!userRes.ok) {
       console.error('Clerk user fetch failed:', await userRes.text());
-      return false;
+      return { isPremium: false, userId };
     }
 
     const user = await userRes.json() as {
@@ -139,10 +146,50 @@ async function verifyUserIsPremium(request: Request): Promise<boolean> {
     const nowSec = Math.floor(Date.now() / 1000);
     const premiumActive = user.public_metadata?.isPremium === true && (!premiumUntil || nowSec < premiumUntil);
 
-    return premiumActive;
+    return { isPremium: premiumActive, userId };
   } catch (err) {
     console.error('Failed to verify premium status in generate API:', err);
-    return false;
+    return { isPremium: false, userId: null };
+  }
+}
+
+/**
+ * 轻量级从 Clerk session token 提取 userId。
+ *
+ * 与 verifyUserIsPremium 不同,本函数只验签 + 提取 sub,
+ * 不调用 Clerk REST API 查询用户信息,开销更小。
+ * 用于非会员请求场景下的按账户限流。
+ *
+ * @returns 已登录用户的 userId,匿名用户或验签失败返回 null
+ */
+async function extractUserIdFromSession(request: Request): Promise<string | null> {
+  const cookieHeader = request.headers.get('cookie') || '';
+  const cookies = Object.fromEntries(
+    cookieHeader.split(';').map(c => {
+      const [k, ...v] = c.trim().split('=');
+      return [k, v.join('=')];
+    })
+  );
+  const token = cookies['__session'];
+  if (!token) return null;
+
+  try {
+    const { verifyToken } = await import('@clerk/backend');
+    const secretKey =
+      process.env.CLERK_SECRET_KEY ||
+      (globalThis as any).CLERK_SECRET_KEY;
+
+    const payload = await verifyToken(token, {
+      secretKey,
+      authorizedParties: [
+        'http://localhost:3000',
+        'https://getyourchinesename.com',
+      ].filter(Boolean),
+    });
+
+    return payload.sub || null;
+  } catch {
+    return null;
   }
 }
 
@@ -185,12 +232,19 @@ export async function POST(request: Request) {
         originHostname === '127.0.0.1');
 
     let isPremium = false;
+    // userId 在鉴权过程中顺便提取,用于后续限流(已登录非会员按账户限流)
+    let authUserId: string | null = null;
     if (body.isPremium) {
       if (isLocalDevRequest) {
         isPremium = true;
       } else {
-        isPremium = await verifyUserIsPremium(request);
+        const verified = await verifyUserIsPremium(request);
+        isPremium = verified.isPremium;
+        authUserId = verified.userId;
       }
+    } else {
+      // 非会员请求也提取 userId,用于按账户限流(只解析 token,不调用 Clerk API)
+      authUserId = await extractUserIdFromSession(request);
     }
 
     body.isPremium = isPremium;
@@ -222,8 +276,8 @@ export async function POST(request: Request) {
       delete body.customSurname;
     }
 
-    // 服务端限流：非会员每日 FREE_DAILY_LIMIT 次
-    const rateLimit = await checkAndIncrementRateLimit(request, isPremium);
+    // 服务端限流:已登录非会员按账户限制,匿名用户按 IP 限制
+    const rateLimit = await checkAndIncrementRateLimit(request, isPremium, authUserId);
     if (!rateLimit.allowed) {
       return NextResponse.json(
         {
@@ -244,29 +298,8 @@ export async function POST(request: Request) {
     try {
       const db = await getD1Database();
       if (db) {
-        // 从 Clerk token 提取 userId (匿名用户为 null)
-        let userId: string | null = null;
-        try {
-          const cookieHeader = request.headers.get('cookie') || '';
-          const cookies = Object.fromEntries(
-            cookieHeader.split(';').map(c => {
-              const [k, ...v] = c.trim().split('=');
-              return [k, v.join('=')];
-            })
-          );
-          const token = cookies['__session'];
-          if (token) {
-            const { verifyToken } = await import('@clerk/backend');
-            const secretKey = process.env.CLERK_SECRET_KEY || (globalThis as any).CLERK_SECRET_KEY;
-            const payload = await verifyToken(token, {
-              secretKey,
-              authorizedParties: ['http://localhost:3000', 'https://getyourchinesename.com'].filter(Boolean),
-            });
-            userId = payload.sub || null;
-          }
-        } catch {
-          // 匿名用户或 token 无效,userId 保持 null
-        }
+        // 复用前面限流阶段已提取的 userId,避免重复解析 token
+        const userId = authUserId;
 
         // 批量写入(INSERT OR IGNORE 防重复,即便 count>1 多次调用也安全)
         // P4 修复: 用 db.batch() 替代 Promise.all,将多条 INSERT 打包成一次网络调用

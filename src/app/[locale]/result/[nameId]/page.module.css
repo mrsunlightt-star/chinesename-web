@@ -296,61 +296,137 @@
   white-space: pre-line;
 }
 
-/* —— PremiumFeatures 模糊预览遮罩(非会员引导付费) ——
- * 与 generate 页面 .premiumLock 风格一致:双层叠加
- *   1. .premiumFeaturesDimmed: 内容区 opacity 0.4 + 禁用交互
- *   2. .premiumLockOverlay: 顶层 backdrop-filter blur(3px) + 🔒 + 红色虚线边框
- * 遮罩整体可点击,跳转 /pricing 解锁
+/* —— PremiumFeatures "口袋"预览(非会员引导付费) ——
+ * 只露出 PremiumFeatures 顶部约 1/3(到太极八卦图为止),
+ * 往下用渐变遮罩盖住,营造"装在口袋里"的视觉悬念,
+ * 配合 🔒 解锁 CTA 引导非会员跳转 pricing。
+ *
+ * 实现要点:
+ *   1. .premiumPocketWrap: 固定高度 + overflow:hidden,把超出部分裁掉
+ *   2. .premiumPocketOverlay: absolute 定位贴在底部,
+ *      顶部 linear-gradient 从透明过渡到白底,形成自然"装入"效果
+ *   3. pointer-events: none on wrap 阻止非会员与会员功能交互;
+ *      pointer-events: auto 重新启用遮罩按钮本身可点击
+ *
+ * 高度 480px 是经验值:大约能露出 tab 栏 + 阴阳比例 + 太极八卦图,
+ * 五行图、生肖、笔画等其他 tab 内容完全被遮住
  */
-.premiumFeaturesWrap {
+.premiumPocketWrap {
   position: relative;
-  margin-top: var(--space-8);
-}
-
-.premiumFeaturesDimmed {
-  opacity: 0.4;
-  pointer-events: none; /* 阻止非会员与会员功能交互(按钮/笔顺动画/生肖计算等) */
+  max-height: 480px;
+  overflow: hidden;
+  pointer-events: none; /* 阻止非会员与会员功能交互 */
   user-select: none;
+  /* 给底部渐变遮罩一个干净的背景,避免内容透出 */
+  background: var(--bg-color, #FFFFFF);
 }
 
-.premiumLockOverlay {
+.premiumPocketOverlay {
   position: absolute;
-  inset: 0;
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* 高度 60% 让渐变覆盖大部分下半区域,只露出顶部 1/3 内容 */
+  height: 60%;
+  /* 从顶部完全透明 → 中部半透明白 → 底部纯白,形成自然"装入"渐变 */
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.7) 25%,
+    rgba(255, 255, 255, 0.95) 50%,
+    var(--bg-color, #FFFFFF) 100%
+  );
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  z-index: 10;
-  border-radius: var(--radius-sm);
-  border: 1.5px dashed rgba(211, 47, 47, 0.2);
-  cursor: pointer;
-  padding: var(--space-5);
+  justify-content: flex-end;
+  padding: var(--space-6) var(--space-4);
   text-align: center;
-  transition: background-color 0.2s;
+  cursor: pointer;
+  pointer-events: auto; /* 遮罩本身可点击跳转 pricing */
+  border-bottom-left-radius: var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
+  transition: background 0.2s;
 }
 
-.premiumLockOverlay:hover {
-  background: rgba(211, 47, 47, 0.04);
+.premiumPocketOverlay:hover {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 245, 245, 0.7) 25%,
+    rgba(255, 245, 245, 0.95) 50%,
+    rgba(255, 245, 245, 1) 100%
+  );
 }
 
-.lockIcon {
-  font-size: 28px;
+.pocketIcon {
+  font-size: 32px;
   margin-bottom: var(--space-2);
+  /* 轻微上下浮动动画,吸引点击 */
+  animation: pocketFloat 2s ease-in-out infinite;
 }
 
-.lockTitle {
+@keyframes pocketFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.pocketTitle {
   font-weight: 600;
   color: var(--primary-color);
   font-size: var(--text-lg);
   margin-bottom: var(--space-1);
 }
 
-.lockSubtitle {
+.pocketSubtitle {
   font-size: var(--text-sm);
   color: var(--text-secondary);
+  margin-bottom: var(--space-3);
+  max-width: 320px;
+}
+
+.pocketCta {
+  display: inline-block;
+  padding: var(--space-2) var(--space-5);
+  background: var(--primary-color);
+  color: #FFFFFF;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(211, 47, 47, 0.2);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.premiumPocketOverlay:hover .pocketCta {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);
+}
+
+/* 暗色模式适配:渐变底色改为暗色 */
+@media (prefers-color-scheme: dark) {
+  .premiumPocketWrap {
+    background: var(--bg-color, #1A1A1A);
+  }
+
+  .premiumPocketOverlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(26, 26, 26, 0) 0%,
+      rgba(26, 26, 26, 0.7) 25%,
+      rgba(26, 26, 26, 0.95) 50%,
+      var(--bg-color, #1A1A1A) 100%
+    );
+  }
+
+  .premiumPocketOverlay:hover {
+    background: linear-gradient(
+      to bottom,
+      rgba(26, 26, 26, 0) 0%,
+      rgba(40, 30, 30, 0.7) 25%,
+      rgba(40, 30, 30, 0.95) 50%,
+      rgba(40, 30, 30, 1) 100%
+    );
+  }
 }
 
 /* Premium share actions */

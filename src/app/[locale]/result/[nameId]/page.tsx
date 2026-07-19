@@ -936,25 +936,25 @@ export default function ResultPage() {
         </div>
       </div>
 
-      {/* 会员功能模块 — 会员看完整内容,非会员看模糊预览(点击解锁跳转 pricing)
-          与 generate 页面的 Premium Options 模糊遮罩风格一致,引导非会员发现付费价值 */}
-      <div className={styles.premiumFeaturesWrap}>
+      {/* 会员功能模块 — 会员看完整内容,非会员看"口袋"预览
+          只露出顶部 1/3(到太极八卦图为止),往下用渐变遮罩 + 🔒 解锁按钮覆盖,
+          形成"装在口袋里"的视觉悬念,引导非会员付费解锁全部 */}
+      <div className={!isPremium ? styles.premiumPocketWrap : undefined}>
+        <PremiumFeatures data={data} t={t} isOwner={true} />
         {!isPremium && (
           <div
-            className={styles.premiumLockOverlay}
+            className={styles.premiumPocketOverlay}
             onClick={() => router.push(`/${locale}/pricing`)}
             role="button"
             tabIndex={0}
             aria-label={t('premiumCtaButton')}
           >
-            <div className={styles.lockIcon}>🔒</div>
-            <div className={styles.lockTitle}>{t('premiumBannerTitle')}</div>
-            <div className={styles.lockSubtitle}>{t('premiumCtaSubtext')}</div>
+            <div className={styles.pocketIcon}>🔒</div>
+            <div className={styles.pocketTitle}>{t('premiumBannerTitle')}</div>
+            <div className={styles.pocketSubtitle}>{t('premiumCtaSubtext')}</div>
+            <div className={styles.pocketCta}>{t('premiumCtaButton')}</div>
           </div>
         )}
-        <div className={!isPremium ? styles.premiumFeaturesDimmed : undefined}>
-          <PremiumFeatures data={data} t={t} isOwner={true} />
-        </div>
       </div>
     </div>
   );

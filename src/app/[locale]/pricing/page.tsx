@@ -4,7 +4,7 @@ import { useTranslations, useLocale } from 'next-intl';
 import { Button } from '@/components/ui/Button';
 import { useUser, useClerk } from '@clerk/nextjs';
 import PayPalV6Button from '@/components/PayPalV6Button';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 
 // 本地化“已激活”状态文本
@@ -40,6 +40,23 @@ export default function PricingPage() {
   const [paymentSuccess, setPaymentSuccess] = useState<boolean>(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
+  const paymentErrorRef = useRef<HTMLDivElement>(null);
+  const paymentSuccessRef = useRef<HTMLDivElement>(null);
+
+  // 付款错误/成功提示出现时自动滚动到可视区域
+  // 避免用户在 PayPal 按钮位置看不到页面顶部的提示
+  useEffect(() => {
+    if (paymentError && paymentErrorRef.current) {
+      paymentErrorRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [paymentError]);
+
+  useEffect(() => {
+    if (paymentSuccess && paymentSuccessRef.current) {
+      paymentSuccessRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [paymentSuccess]);
+
   const isPremium = user?.publicMetadata?.isPremium === true;
 
 
@@ -59,13 +76,13 @@ export default function PricingPage() {
         </div>
 
         {paymentSuccess && (
-          <div style={{ 
-            background: 'rgba(76,175,80,0.1)', 
-            border: '1px solid var(--element-wood)', 
-            color: 'var(--element-wood)', 
-            padding: '16px', 
-            borderRadius: 'var(--radius-sm)', 
-            marginBottom: '32px', 
+          <div ref={paymentSuccessRef} style={{
+            background: 'rgba(76,175,80,0.1)',
+            border: '1px solid var(--element-wood)',
+            color: 'var(--element-wood)',
+            padding: '16px',
+            borderRadius: 'var(--radius-sm)',
+            marginBottom: '32px',
             textAlign: 'center',
             fontWeight: 600
           }}>
@@ -74,13 +91,13 @@ export default function PricingPage() {
         )}
 
         {paymentError && (
-          <div style={{ 
-            background: 'rgba(244,67,54,0.1)', 
-            border: '1px solid var(--element-fire)', 
-            color: 'var(--element-fire)', 
-            padding: '16px', 
-            borderRadius: 'var(--radius-sm)', 
-            marginBottom: '32px', 
+          <div ref={paymentErrorRef} style={{
+            background: 'rgba(244,67,54,0.1)',
+            border: '1px solid var(--element-fire)',
+            color: 'var(--element-fire)',
+            padding: '16px',
+            borderRadius: 'var(--radius-sm)',
+            marginBottom: '32px',
             textAlign: 'center',
             fontWeight: 600
           }}>

@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useUser } from '@clerk/nextjs';
@@ -82,6 +82,14 @@ export default function GeneratePage() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState('');
+  const errorRef = useRef<HTMLSpanElement>(null);
+
+  // 错误提示出现时自动滚动到可视区域,避免用户在按钮下方看不到提示
+  useEffect(() => {
+    if (error && errorRef.current) {
+      errorRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [error]);
   const [birthDate, setBirthDate] = useState('');
   const [birthYear, setBirthYear] = useState('');
   const [birthMonth, setBirthMonth] = useState('');
@@ -276,7 +284,7 @@ export default function GeneratePage() {
               />
               <div className={styles.nameInputBrush} />
             </div>
-            {error && <span role="alert" style={{ color: 'var(--primary-color)', fontSize: '0.85rem', marginTop: '8px', display: 'block' }}>{error}</span>}
+            {error && <span ref={errorRef} role="alert" style={{ color: 'var(--primary-color)', fontSize: '0.85rem', marginTop: '8px', display: 'block' }}>{error}</span>}
           </div>
 
           {/* Gender */}

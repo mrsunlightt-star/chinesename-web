@@ -296,6 +296,63 @@
   white-space: pre-line;
 }
 
+/* —— PremiumFeatures 模糊预览遮罩(非会员引导付费) ——
+ * 与 generate 页面 .premiumLock 风格一致:双层叠加
+ *   1. .premiumFeaturesDimmed: 内容区 opacity 0.4 + 禁用交互
+ *   2. .premiumLockOverlay: 顶层 backdrop-filter blur(3px) + 🔒 + 红色虚线边框
+ * 遮罩整体可点击,跳转 /pricing 解锁
+ */
+.premiumFeaturesWrap {
+  position: relative;
+  margin-top: var(--space-8);
+}
+
+.premiumFeaturesDimmed {
+  opacity: 0.4;
+  pointer-events: none; /* 阻止非会员与会员功能交互(按钮/笔顺动画/生肖计算等) */
+  user-select: none;
+}
+
+.premiumLockOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  border-radius: var(--radius-sm);
+  border: 1.5px dashed rgba(211, 47, 47, 0.2);
+  cursor: pointer;
+  padding: var(--space-5);
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+.premiumLockOverlay:hover {
+  background: rgba(211, 47, 47, 0.04);
+}
+
+.lockIcon {
+  font-size: 28px;
+  margin-bottom: var(--space-2);
+}
+
+.lockTitle {
+  font-weight: 600;
+  color: var(--primary-color);
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-1);
+}
+
+.lockSubtitle {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
 /* Premium share actions */
 .shareTitle {
   font-size: var(--text-xl);

@@ -4,7 +4,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { GeneratedName } from '@/lib/name-generator';
 import { CalligraphyDisplay } from '@/components/CalligraphyDisplay';
 import { NameAnalysis } from '@/components/NameAnalysis';
@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/Button';
 import { PremiumFeatures } from '@/components/PremiumFeatures';
 import { useUser } from '@clerk/nextjs';
 import { SURNAMES } from '@/data/surnames';
+import styles from './page.module.css';
 
 function SurnameOriginCard({ surname }: { surname: any }) {
   const locale = useLocale();
@@ -89,6 +90,7 @@ function SurnameOriginCard({ surname }: { surname: any }) {
 
 export default function ResultPage() {
   const params = useParams();
+  const router = useRouter();
   const nameId = params.nameId as string;
   const t = useTranslations('result');
   const tGen = useTranslations('generator.form.meaningCategories');
@@ -934,9 +936,26 @@ export default function ResultPage() {
         </div>
       </div>
 
-      {isPremium && (
-        <PremiumFeatures data={data} t={t} isOwner={true} />
-      )}
+      {/* 会员功能模块 — 会员看完整内容,非会员看模糊预览(点击解锁跳转 pricing)
+          与 generate 页面的 Premium Options 模糊遮罩风格一致,引导非会员发现付费价值 */}
+      <div className={styles.premiumFeaturesWrap}>
+        {!isPremium && (
+          <div
+            className={styles.premiumLockOverlay}
+            onClick={() => router.push(`/${locale}/pricing`)}
+            role="button"
+            tabIndex={0}
+            aria-label={t('premiumCtaButton')}
+          >
+            <div className={styles.lockIcon}>🔒</div>
+            <div className={styles.lockTitle}>{t('premiumBannerTitle')}</div>
+            <div className={styles.lockSubtitle}>{t('premiumCtaSubtext')}</div>
+          </div>
+        )}
+        <div className={!isPremium ? styles.premiumFeaturesDimmed : undefined}>
+          <PremiumFeatures data={data} t={t} isOwner={true} />
+        </div>
+      </div>
     </div>
   );
 }

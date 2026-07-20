@@ -28,13 +28,28 @@ export default function LanguageSwitcher() {
   function onSelectChange(event: ChangeEvent<HTMLSelectElement>) {
     const nextLocale = event.target.value;
     
-    // Strip current locale from pathname and replace with new
-    const pathWithoutLocale = pathname.replace(`/${locale}`, '');
+    // 剥离当前语言前缀。如果是默认语言 en 则 pathname 直接是无前缀的
+    let pathWithoutLocale = pathname;
+    if (locale !== 'en') {
+      pathWithoutLocale = pathname.replace(`/${locale}`, '') || '/';
+    }
+    
+    // 保证首字符是 /
+    if (!pathWithoutLocale.startsWith('/')) {
+      pathWithoutLocale = '/' + pathWithoutLocale;
+    }
+    
     const query = searchParams.toString();
-    const newPath = `/${nextLocale}${pathWithoutLocale || '/'}${query ? '?' + query : ''}`;
+    const queryString = query ? '?' + query : '';
+    
+    // 如果选择英文(nextLocale === 'en'),直接拼接无前缀的路径
+    const newPath = nextLocale === 'en'
+      ? `${pathWithoutLocale}${queryString}`
+      : `/${nextLocale}${pathWithoutLocale === '/' ? '' : pathWithoutLocale}${queryString}`;
     
     router.replace(newPath);
   }
+
 
   return (
     <div className={styles.container}>

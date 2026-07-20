@@ -33,7 +33,7 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.container}`}>
-        <Link href={`/${locale}`} className={styles.logo} style={{ display: 'flex', alignItems: 'center' }}>
+        <Link href={locale === 'en' ? '/' : `/${locale}`} className={styles.logo} style={{ display: 'flex', alignItems: 'center' }}>
           <div style={{
             width: '18px',
             height: '32px',
@@ -62,11 +62,11 @@ export default function Header() {
         </Link>
         
         <nav className={styles.nav}>
-          <Link href={`/${locale}`} className={styles.navLink}>{t('nav.home')}</Link>
-          <Link href={`/${locale}/generate`} className={styles.navLink}>{t('nav.generate')}</Link>
-          <Link href={`/${locale}/about`} className={styles.navLink}>{t('nav.about')}</Link>
-          <Link href={`/${locale}/blog`} className={styles.navLink}>{t('nav.blog')}</Link>
-          <Link href={`/${locale}/pricing`} className={styles.navLink}>{t('nav.pricing')}</Link>
+          <Link href={locale === 'en' ? '/' : `/${locale}`} className={styles.navLink}>{t('nav.home')}</Link>
+          <Link href={locale === 'en' ? '/generate' : `/${locale}/generate`} className={styles.navLink}>{t('nav.generate')}</Link>
+          <Link href={locale === 'en' ? '/about' : `/${locale}/about`} className={styles.navLink}>{t('nav.about')}</Link>
+          <Link href={locale === 'en' ? '/blog' : `/${locale}/blog`} className={styles.navLink}>{t('nav.blog')}</Link>
+          <Link href={locale === 'en' ? '/pricing' : `/${locale}/pricing`} className={styles.navLink}>{t('nav.pricing')}</Link>
         </nav>
         
         <div className={styles.actions} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -104,11 +104,11 @@ export default function Header() {
       </div>
       {menuOpen && (
         <nav className={styles.mobileNav}>
-          <Link href={`/${locale}`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.home')}</Link>
-          <Link href={`/${locale}/generate`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.generate')}</Link>
-          <Link href={`/${locale}/about`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.about')}</Link>
-          <Link href={`/${locale}/blog`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.blog')}</Link>
-          <Link href={`/${locale}/pricing`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.pricing')}</Link>
+          <Link href={locale === 'en' ? '/' : `/${locale}`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.home')}</Link>
+          <Link href={locale === 'en' ? '/generate' : `/${locale}/generate`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.generate')}</Link>
+          <Link href={locale === 'en' ? '/about' : `/${locale}/about`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.about')}</Link>
+          <Link href={locale === 'en' ? '/blog' : `/${locale}/blog`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.blog')}</Link>
+          <Link href={locale === 'en' ? '/pricing' : `/${locale}/pricing`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.pricing')}</Link>
         </nav>
       )}
     </header>

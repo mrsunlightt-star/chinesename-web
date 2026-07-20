@@ -880,7 +880,7 @@ export default function ResultPage() {
         {!isPremium && (
           <div
             className={styles.premiumPocketOverlay}
-            onClick={() => router.push(`/${locale}/pricing`)}
+            onClick={() => router.push(locale === 'en' ? '/pricing' : `/${locale}/pricing`)}
             role="button"
             tabIndex={0}
             aria-label={t('premiumCtaButton')}
@@ -896,7 +896,7 @@ export default function ResultPage() {
       {/* Generate Another 按钮 — 统一放在 PremiumFeatures 模块下方
           会员和非会员都用红色大按钮,视觉一致,且位于页面最底部作为结束 CTA */}
       <div style={{ textAlign: 'center', marginTop: '40px', paddingBottom: '32px' }}>
-        <Link href={`/${locale}/generate?new=true`}>
+        <Link href={locale === 'en' ? '/generate?new=true' : `/${locale}/generate?new=true`}>
           <Button size="lg">{t('generateAnother')}</Button>
         </Link>
       </div>

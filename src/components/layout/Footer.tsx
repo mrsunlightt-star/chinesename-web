@@ -14,7 +14,7 @@ export default function Footer() {
       <div className={`container ${styles.container}`}>
         {/* Brand Block */}
         <div className={styles.brand}>
-          <Link href={`/${locale}`} className={styles.logo}>
+          <Link href={locale === 'en' ? '/' : `/${locale}`} className={styles.logo}>
             <div className={styles.logoIconBox}>
               <svg viewBox="0 0 40 80" width="12" height="24" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
                 {/* 中 */}
@@ -41,16 +41,16 @@ export default function Footer() {
           {/* Column 1: Navigation */}
           <div className={styles.column}>
             <h4 className={styles.columnTitle}>{t('footer.navigation')}</h4>
-            <Link href={`/${locale}`} className={styles.link}>{t('nav.home')}</Link>
-            <Link href={`/${locale}/generate`} className={styles.link}>{t('nav.generate')}</Link>
-            <Link href={`/${locale}/pricing`} className={styles.link}>{t('nav.pricing')}</Link>
+            <Link href={locale === 'en' ? '/' : `/${locale}`} className={styles.link}>{t('nav.home')}</Link>
+            <Link href={locale === 'en' ? '/generate' : `/${locale}/generate`} className={styles.link}>{t('nav.generate')}</Link>
+            <Link href={locale === 'en' ? '/pricing' : `/${locale}/pricing`} className={styles.link}>{t('nav.pricing')}</Link>
           </div>
 
           {/* Column 2: Legal & Safety */}
           <div className={styles.column}>
             <h4 className={styles.columnTitle}>{t('footer.legal')}</h4>
-            <Link href={`/${locale}/privacy`} className={styles.link}>{t('footer.privacy')}</Link>
-            <Link href={`/${locale}/terms`} className={styles.link}>{t('footer.terms')}</Link>
+            <Link href={locale === 'en' ? '/privacy' : `/${locale}/privacy`} className={styles.link}>{t('footer.privacy')}</Link>
+            <Link href={locale === 'en' ? '/terms' : `/${locale}/terms`} className={styles.link}>{t('footer.terms')}</Link>
           </div>
 
           {/* Column 3: Contact */}

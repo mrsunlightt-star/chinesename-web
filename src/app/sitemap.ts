@@ -25,21 +25,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     'chinese-nicknames-culture',
   ];
 
+  // 辅助函数：根据语言前缀规则生成完整 URL
+  const getLocaleUrl = (locale: string, route: string) => {
+    return locale === 'en' ? `${baseUrl}${route}` : `${baseUrl}/${locale}${route}`;
+  };
+
   // —— 静态路由条目 ——
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
   for (const route of routes) {
     // Every locale variant of a route shares the same set of hreflang alternates.
     const languages: Record<string, string> = {
-      'x-default': `${baseUrl}/en${route}`,
+      'x-default': getLocaleUrl('en', route),
     };
     for (const locale of locales) {
-      languages[locale] = `${baseUrl}/${locale}${route}`;
+      languages[locale] = getLocaleUrl(locale, route);
     }
 
     for (const locale of locales) {
       sitemapEntries.push({
-        url: `${baseUrl}/${locale}${route}`,
+        url: getLocaleUrl(locale, route),
         lastModified: staticLastModified,
         changeFrequency: route === '' ? 'daily' : 'weekly',
         priority: route === '' ? 1.0 : route === '/generate' ? 0.9 : 0.8,
@@ -53,15 +58,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const slug of blogSlugs) {
     const route = `/blog/${slug}`;
     const languages: Record<string, string> = {
-      'x-default': `${baseUrl}/en${route}`,
+      'x-default': getLocaleUrl('en', route),
     };
     for (const locale of locales) {
-      languages[locale] = `${baseUrl}/${locale}${route}`;
+      languages[locale] = getLocaleUrl(locale, route);
     }
 
     for (const locale of locales) {
       sitemapEntries.push({
-        url: `${baseUrl}/${locale}${route}`,
+        url: getLocaleUrl(locale, route),
         lastModified: staticLastModified,
         changeFrequency: 'monthly',
         priority: 0.7,
@@ -93,10 +98,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         const route = `/result/${row.name_id}`;
         // 每条名字的 hreflang alternates:11 语言 + x-default
         const languages: Record<string, string> = {
-          'x-default': `${baseUrl}/en${route}`,
+          'x-default': getLocaleUrl('en', route),
         };
         for (const locale of locales) {
-          languages[locale] = `${baseUrl}/${locale}${route}`;
+          languages[locale] = getLocaleUrl(locale, route);
         }
 
         // D1 中 created_at 是 unix 秒,转成毫秒
@@ -104,7 +109,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
         for (const locale of locales) {
           sitemapEntries.push({
-            url: `${baseUrl}/${locale}${route}`,
+            url: getLocaleUrl(locale, route),
             lastModified,
             changeFrequency: 'monthly',
             priority: 0.7,
@@ -119,3 +124,4 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return sitemapEntries;
 }
+

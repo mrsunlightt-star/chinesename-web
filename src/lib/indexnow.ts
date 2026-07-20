@@ -35,7 +35,7 @@ interface IndexNowPayload {
  * 一次提交所有语言版本,让 Bing 同时索引 11 个语言版本。
  */
 function buildNameUrls(nameId: string): string[] {
-  return LOCALES.map((l) => `${BASE_URL}/${l}/result/${nameId}`);
+  return LOCALES.map((l) => l === 'en' ? `${BASE_URL}/result/${nameId}` : `${BASE_URL}/${l}/result/${nameId}`);
 }
 
 /**
@@ -43,8 +43,11 @@ function buildNameUrls(nameId: string): string[] {
  * 用于 blog 内容更新后主动通知搜索引擎重新抓取。
  */
 export function buildBlogUrls(slugs: string[]): string[] {
-  return slugs.flatMap((slug) => LOCALES.map((l) => `${BASE_URL}/${l}/blog/${slug}`));
+  return slugs.flatMap((slug) =>
+    LOCALES.map((l) => l === 'en' ? `${BASE_URL}/blog/${slug}` : `${BASE_URL}/${l}/blog/${slug}`)
+  );
 }
+
 
 /**
  * 通用 IndexNow URL 提交函数。

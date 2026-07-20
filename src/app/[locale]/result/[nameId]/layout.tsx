@@ -68,10 +68,10 @@ export async function generateMetadata({
 
   // 完整 hreflang alternates: 11 语言 + x-default(指向英文版)
   const languages: Record<string, string> = {
-    'x-default': `${siteUrl}/en${route}`,
+    'x-default': `${siteUrl}${route}`,
   };
   for (const l of routing.locales) {
-    languages[l] = `${siteUrl}/${l}${route}`;
+    languages[l] = l === 'en' ? `${siteUrl}${route}` : `${siteUrl}/${l}${route}`;
   }
 
   return {
@@ -81,7 +81,7 @@ export async function generateMetadata({
       title,
       description,
       type: 'article',
-      url: `${siteUrl}/${locale}${route}`,
+      url: locale === 'en' ? `${siteUrl}${route}` : `${siteUrl}/${locale}${route}`,
       ...(fullName && pinyin
         ? {
             // 动态 OG 图: 基于名字实时生成,展示书法风格中文名 + 拼音
@@ -113,8 +113,8 @@ export async function generateMetadata({
           }),
     },
     alternates: {
-      // 关键修复: canonical 基于当前 locale,而不是写死 /en
-      canonical: `${siteUrl}/${locale}${route}`,
+      // 关键修复: canonical 基于当前 locale,如果是 en 则无前缀
+      canonical: locale === 'en' ? `${siteUrl}${route}` : `${siteUrl}/${locale}${route}`,
       languages,
     },
     // 名字数据不变,可长缓存,但仍允许重新验证以更新 metadata
@@ -151,7 +151,7 @@ async function buildArticleJsonLd(locale: string, nameId: string): Promise<strin
     if (!row) return null;
 
     const siteUrl = 'https://getyourchinesename.com';
-    const url = `${siteUrl}/${locale}/result/${nameId}`;
+    const url = locale === 'en' ? `${siteUrl}/result/${nameId}` : `${siteUrl}/${locale}/result/${nameId}`;
     const publishDate = new Date(row.created_at * 1000).toISOString();
 
     const article = {

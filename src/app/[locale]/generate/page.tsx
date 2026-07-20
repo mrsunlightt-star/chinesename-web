@@ -71,7 +71,8 @@ export default function GeneratePage() {
       if (latestNameId) {
         const hasData = sessionStorage.getItem(`name_${latestNameId}`);
         if (hasData) {
-          router.replace(`/${locale}/result/${latestNameId}`);
+          const targetPath = locale === 'en' ? `/result/${latestNameId}` : `/${locale}/result/${latestNameId}`;
+          router.replace(targetPath);
         }
       }
     }
@@ -231,7 +232,8 @@ export default function GeneratePage() {
           localStorage.setItem('last_gen_date', todayStr);
         }
 
-        router.push(`/${locale}/result/${generatedNameId}`);
+        const targetPath = locale === 'en' ? `/result/${generatedNameId}` : `/${locale}/result/${generatedNameId}`;
+        router.push(targetPath);
       } else {
         throw new Error(data.error || 'Failed to generate');
       }

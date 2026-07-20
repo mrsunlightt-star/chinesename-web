@@ -84,9 +84,9 @@ export async function generateMetadata({
     title: currentMeta.title,
     description: currentMeta.description,
     alternates: {
-      canonical: `${baseUrl}/${locale}`,
+      canonical: locale === 'en' ? baseUrl : `${baseUrl}/${locale}`,
       languages: {
-        en: `${baseUrl}/en`,
+        en: baseUrl,
         de: `${baseUrl}/de`,
         fr: `${baseUrl}/fr`,
         es: `${baseUrl}/es`,
@@ -102,7 +102,7 @@ export async function generateMetadata({
     openGraph: {
       title: currentMeta.title,
       description: currentMeta.description,
-      url: `${baseUrl}/${locale}`,
+      url: locale === 'en' ? baseUrl : `${baseUrl}/${locale}`,
       siteName: 'ChineseName',
       images: [
         {
@@ -139,8 +139,10 @@ export default async function LocaleLayout({
   // Clerk 登录/注册 URL 必须带 locale 前缀,否则会跳到 /sign-in(无 locale)导致 404
   // 这里在 ClerkProvider 上动态覆盖环境变量,确保所有 openSignIn/openSignUp 调用
   // 都跳转到正确的本地化路由(如 /en/sign-in)
-  const clerkSignInUrl = `/${locale}/sign-in`;
-  const clerkSignUpUrl = `/${locale}/sign-up`;
+  // 关键修复：当 locale 为 en 时,无前缀,对应 /sign-in
+  const clerkSignInUrl = locale === 'en' ? '/sign-in' : `/${locale}/sign-in`;
+  const clerkSignUpUrl = locale === 'en' ? '/sign-up' : `/${locale}/sign-up`;
+
 
   return (
     <html lang={locale} suppressHydrationWarning>

@@ -107,17 +107,7 @@
       "customSurnameLabel": "Sobrenome personalizado (Opcional)",
       "customSurnamePlaceholder": "ex. 王",
       "customSurnameInvalid": "Por favor, insira um sobrenome chinês comum",
-      "customSurnameHint": "Opcional — insira um sobrenome se desejar um específico, ou pule",
-      "nameStyleLabel": "Estilo do nome",
-      "nameStyleOptions": {
-        "classic": "Clássico",
-        "grand": "Imponente",
-        "elegant": "Elegante",
-        "modern": "Moderno",
-        "airy": "Aéreo",
-        "gentle": "Suave",
-        "nature": "Natureza"
-      }
+      "customSurnameHint": "Opcional — insira um sobrenome se desejar um específico, ou pule"
     },
     "freeLimit": "Usuários gratuitos podem gerar uma vez por dia",
     "upgradeHint": "Assine o Premium para gerações ilimitadas"

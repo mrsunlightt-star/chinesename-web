@@ -107,17 +107,7 @@
       "customSurnameLabel": "カスタム姓（任意）",
       "customSurnamePlaceholder": "例: 王",
       "customSurnameInvalid": "中国の一般的な姓を入力してください",
-      "customSurnameHint": "任意 — 特定の姓を入力するか、スキップできます",
-      "nameStyleLabel": "名前のスタイル",
-      "nameStyleOptions": {
-        "classic": "クラシック",
-        "grand": "雄大",
-        "elegant": "雅やか",
-        "modern": "モダン",
-        "airy": "軽やか",
-        "gentle": "優しい",
-        "nature": "自然"
-      }
+      "customSurnameHint": "任意 — 特定の姓を入力するか、スキップできます"
     },
     "freeLimit": "無料ユーザーは1日に1回生成できます",
     "upgradeHint": "プレミアムにアップグレードして無制限に生成"

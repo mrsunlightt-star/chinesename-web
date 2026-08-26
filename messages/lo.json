@@ -107,17 +107,7 @@
       "customSurnameLabel": "ນາມສະກຸນແບບກຳນົດເອງ (ບໍ່ບັງຄັບ)",
       "customSurnamePlaceholder": "ຕ.ສ. 王",
       "customSurnameInvalid": "ກະລຸນາໃສ່ນາມສະກຸນຈີນທີ່ທົ່ວໄປ",
-      "customSurnameHint": "ອັບຊົນ — ປ້ອນນາມສະກຸນແລ້ວໃສ່ສະເພາະໃດໜຶ່ງ, ຫຼື ຂ້າມໄດ້",
-      "nameStyleLabel": "ຮູບແບບຊື່",
-      "nameStyleOptions": {
-        "classic": "ຄລາສສິກ",
-        "grand": "ຍິ່ງໃຫຍ່",
-        "elegant": "ສະຫງ່າງາມ",
-        "modern": "ທັນສະໄໝ",
-        "airy": "ເບົາ",
-        "gentle": "ອ່ອນໂຍນ",
-        "nature": "ທຳມະຊາດ"
-      }
+      "customSurnameHint": "ອັບຊົນ — ປ້ອນນາມສະກຸນແລ້ວໃສ່ສະເພາະໃດໜຶ່ງ, ຫຼື ຂ້າມໄດ້"
     },
     "freeLimit": "ຜູ້ໃຊ້ທົ່ວໄປສາມາດສ້າງໄດ້ 1 ຄັ້ງຕໍ່ມື້",
     "upgradeHint": "ອັບເກຣດເປັນ ພຣີມຽມ ເພື່ອສ້າງໄດ້ແບບບໍ່ຈຳກັດ"

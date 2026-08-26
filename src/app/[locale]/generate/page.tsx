@@ -9,12 +9,27 @@ import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { CHINESE_SURNAMES } from '@/data/chinese-surnames';
 import { getPinyinWithTone } from '@/lib/pinyin';
+import { getErrorMessage } from '@/lib/errors';
 import styles from './page.module.css';
 
 const CATEGORIES = [
   'wisdom', 'courage', 'beauty', 'nature', 'fortune', 
   'strength', 'harmony', 'elegance', 'virtue', 'art'
+] as const;
+
+type GenderKey = 'male' | 'female' | 'neutral';
+type WuxingKey = 'none' | 'metal' | 'wood' | 'water' | 'fire' | 'earth';
+type YinyangKey = 'none' | 'balanced' | 'yang' | 'yin';
+
+const GENDER_OPTIONS: Array<{ key: GenderKey }> = [
+  { key: 'male' },
+  { key: 'female' },
+  { key: 'neutral' },
 ];
+
+const WUXING_OPTIONS: WuxingKey[] = ['none', 'metal', 'wood', 'water', 'fire', 'earth'];
+
+const YINYANG_OPTIONS: YinyangKey[] = ['none', 'balanced', 'yang', 'yin'];
 
 const CATEGORY_COLORS: Record<string, string> = {
   wisdom: '#3b82f6', // Blue
@@ -237,8 +252,8 @@ export default function GeneratePage() {
       } else {
         throw new Error(data.error || 'Failed to generate');
       }
-    } catch (err: any) {
-      setError(err.message || tCommon('error'));
+    } catch (err) {
+      setError(getErrorMessage(err, tCommon('error')));
     } finally {
       setIsGenerating(false);
     }
@@ -293,19 +308,15 @@ export default function GeneratePage() {
           <div className={styles.formGroup}>
             <span className={styles.label}>{t('form.gender')} · 性别</span>
             <div className={styles.radioGroup} style={{ flexWrap: 'wrap' }}>
-              {[
-                { key: 'male' },
-                { key: 'female' },
-                { key: 'neutral' },
-              ].map(g => (
+              {GENDER_OPTIONS.map(g => (
                 <Badge 
                   key={g.key}
                   variant="outline"
                   selected={gender === g.key}
                   activeColor={GENDER_COLORS[g.key]}
-                  onClick={() => setGender(g.key as any)}
+                  onClick={() => setGender(g.key)}
                 >
-                  {t(`form.genderOptions.${g.key}` as any)}
+                  {t(`form.genderOptions.${g.key}`)}
                 </Badge>
               ))}
             </div>
@@ -325,7 +336,7 @@ export default function GeneratePage() {
                   activeColor={CATEGORY_COLORS[cat]}
                   onClick={() => toggleCategory(cat)}
                 >
-                  {t(`form.meaningCategories.${cat}` as any)}
+                  {t(`form.meaningCategories.${cat}`)}
                 </Badge>
               ))}
             </div>
@@ -464,18 +475,18 @@ export default function GeneratePage() {
                       {t('form.wuxingPrefLabel')}
                     </span>
                     <div className={styles.radioGroup} style={{ flexWrap: 'wrap', gap: '12px' }}>
-                      {['none', 'metal', 'wood', 'water', 'fire', 'earth'].map(elem => (
+                      {WUXING_OPTIONS.map(elem => (
                         <Badge 
                           key={elem}
                           variant="default"
                           selected={wuxingPreference === elem}
                           activeColor={WUXING_COLORS[elem]}
-                          onClick={isPremiumUser ? () => setWuxingPreference(elem as any) : undefined}
+                          onClick={isPremiumUser ? () => setWuxingPreference(elem) : undefined}
                         >
                           <span style={{ fontSize: '0.88rem' }}>
                             {elem === 'none' 
                               ? t('form.wuxingPrefOptions.none') 
-                              : tResult(`elements.${elem}` as any) || elem}
+                              : tResult(`elements.${elem}`) || elem}
                           </span>
                         </Badge>
                       ))}
@@ -488,18 +499,18 @@ export default function GeneratePage() {
                       {t('form.yinyangPrefLabel')}
                     </span>
                     <div className={styles.radioGroup} style={{ flexWrap: 'wrap', gap: '12px' }}>
-                      {['none', 'balanced', 'yang', 'yin'].map(pref => (
+                      {YINYANG_OPTIONS.map(pref => (
                         <Badge 
                           key={pref}
                           variant="default"
                           selected={yinyangPreference === pref}
                           activeColor={YINYANG_COLORS[pref]}
-                          onClick={isPremiumUser ? () => setYinyangPreference(pref as any) : undefined}
+                          onClick={isPremiumUser ? () => setYinyangPreference(pref) : undefined}
                         >
                           <span style={{ fontSize: '0.88rem' }}>
                             {pref === 'none'
                               ? t('form.yinyangPrefOptions.none')
-                              : t(`form.yinyangPrefOptions.${pref}` as any) || pref}
+                              : t(`form.yinyangPrefOptions.${pref}`) || pref}
                           </span>
                         </Badge>
                       ))}

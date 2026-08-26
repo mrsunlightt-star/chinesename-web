@@ -16,7 +16,7 @@ export function HanziWriterComponent({ character }: HanziWriterComponentProps) {
   // cleanup 时把它从 wrapper 中移除,即使 Effect 1 的 HanziWriter 后来异步挂载 SVG,
   // 也是挂载到这个已脱离 DOM 的 inner div 上,不会污染 Effect 2 的 SVG
   const innerDivRef = useRef<HTMLDivElement | null>(null);
-  const writerRef = useRef<any>(null);
+  const writerRef = useRef<InstanceType<typeof import('hanzi-writer')['default']> | null>(null);
   const [status, setStatus] = useState<LoadStatus>('loading');
   const [isPaused, setIsPaused] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -46,7 +46,8 @@ export function HanziWriterComponent({ character }: HanziWriterComponentProps) {
 
     async function initWriter() {
       try {
-        const mod: any = await import('hanzi-writer');
+        const mod = await import('hanzi-writer');
+        // 官方类型将 HanziWriter 类作为 default 导出;?? mod 兼容无 default 的打包形态
         const HanziWriter = mod.default ?? mod;
 
         // 严格检查 cancelled:StrictMode 下第一个 effect 已被 cleanup

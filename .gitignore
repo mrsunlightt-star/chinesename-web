@@ -73,3 +73,19 @@ clerk_*.log
 /scripts/strip-premium-emojis.py
 /scripts/clear-blog-image-alt.py
 /scripts/fix-blog2-quote.py
+
+# clerk configuration (can include secrets)
+/.clerk/
+
+# 图片抓取工具脚本（本地使用，不提交）
+/scripts/fetch_artifact_images.py
+/scripts/artifact_attribution.json
+
+# 独立分享产物(生肖静态页)与其打包副本——不属于取名词站仓库,仅本地保留
+/zhongguo-shengxiao/
+/.trae-html-share-packages/
+
+# 手机真机调试脚本(本地开发用)
+/scripts/cdp-debug.mjs
+/scripts/cdp-phone-flow.mjs
+/scripts/cdp-phone-test.mjs

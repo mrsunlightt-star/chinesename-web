@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from 'react';
+import { getErrorMessage } from '@/lib/errors';
 
 // 扩展 Window 类型以支持 PayPal SDK v6
 declare global {
@@ -20,18 +21,24 @@ declare global {
 interface PayPalSDKInstance {
   findEligibleMethods: () => Promise<{
     isEligible: (method: string) => boolean;
-    getDetails?: (method: string) => any;
+    getDetails?: (method: string) => PayPalMethodDetails;
   }>;
   createPayPalOneTimePaymentSession: (options: PaymentSessionOptions) => PaymentSession;
   // v6 SDK: 卡字段会话方法名是 createCardFieldsOneTimePaymentSession（无参数）
   createCardFieldsOneTimePaymentSession: () => CardFieldsOneTimePaymentSession;
 }
 
+/** PayPal 支付方式详情（findEligibleMethods 返回的最小结构） */
+interface PayPalMethodDetails {
+  name?: string;
+  type?: string;
+}
+
 // PayPal 钱包支付会话
 interface PaymentSessionOptions {
   onApprove: (data: { orderId: string }) => Promise<void> | void;
-  onCancel?: (data: any) => void;
-  onError?: (error: any) => void;
+  onCancel?: (data: { orderId?: string }) => void;
+  onError?: (error: unknown) => void;
 }
 
 interface PaymentSession {
@@ -58,7 +65,13 @@ interface CardFieldsOneTimePaymentSession {
         countryCode?: string;
       };
     }
-  ) => Promise<{ data: any; state: 'succeeded' | 'canceled' | 'failed' }>;
+  ) => Promise<{ data: PayPalCardSubmitData; state: 'succeeded' | 'canceled' | 'failed' }>;
+}
+
+/** 卡字段 submit 返回的数据（仅声明代码实际访问的字段） */
+interface PayPalCardSubmitData {
+  orderId?: string;
+  message?: string;
 }
 
 // 模块级共享：确保 SDK 脚本只加载一次，SDK 实例只创建一次
@@ -253,8 +266,8 @@ export default function PayPalV6Button({
                 if (result.success) {
                   callbacksRef.current.onSuccess();
                 }
-              } catch (err: any) {
-                callbacksRef.current.onError(err.message || 'Capture failed');
+              } catch (err) {
+                callbacksRef.current.onError(getErrorMessage(err) || 'Capture failed');
               }
             },
             onCancel() { /* 用户取消 */ },
@@ -293,9 +306,9 @@ export default function PayPalV6Button({
                   { presentationMode: 'auto' },
                   orderPromise,
                 );
-              } catch (error: any) {
+              } catch (error) {
                 console.error('PayPal payment start error:', error);
-                callbacksRef.current.onError(error.message || 'Failed to start payment');
+                callbacksRef.current.onError(getErrorMessage(error) || 'Failed to start payment');
               }
             });
           }
@@ -307,9 +320,9 @@ export default function PayPalV6Button({
         }
 
         setIsLoading(false);
-      } catch (err: any) {
+      } catch (err) {
         console.error('PayPal SDK initialization error:', err);
-        setInitError(err.message || 'Failed to initialize PayPal');
+        setInitError(getErrorMessage(err) || 'Failed to initialize PayPal');
         setIsLoading(false);
       }
     }
@@ -425,9 +438,9 @@ export default function PayPalV6Button({
             if (result.success) {
               callbacksRef.current.onSuccess();
             }
-          } catch (err: any) {
+          } catch (err) {
             setCardSubmitting(false);
-            setCardError(err.message || 'Card capture failed');
+            setCardError(getErrorMessage(err) || 'Card capture failed');
           }
           break;
 
@@ -447,9 +460,9 @@ export default function PayPalV6Button({
           setCardSubmitting(false);
           setCardError('Unexpected payment state. Please try again.');
       }
-    } catch (error: any) {
+    } catch (error) {
       setCardSubmitting(false);
-      setCardError(error.message || 'Card payment failed');
+      setCardError(getErrorMessage(error) || 'Card payment failed');
     }
   };
 

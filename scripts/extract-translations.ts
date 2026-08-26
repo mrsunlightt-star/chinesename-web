@@ -23,7 +23,7 @@ const LOCALES = ['en', 'es', 'pt-BR', 'de', 'fr', 'ru', 'ko', 'ja', 'lo', 'th', 
 
 function extractTranslations() {
   for (const locale of LOCALES) {
-    const translations: Record<string, any> = {
+    const translations: Record<string, Record<string, unknown>> = {
       surnames: {},
       givenNames: {},
       figures: {},
@@ -73,7 +73,13 @@ function generateCoreData() {
 
   // --- surnames-core.ts ---
   const surnamesCore = SURNAMES.map(s => {
-    const core: any = {
+    const core: {
+      character: string;
+      pinyin: string;
+      meaning: string;
+      origin: string;
+      historicalFigures?: HistoricalFigure[];
+    } = {
       character: s.character,
       pinyin: s.pinyin,
       meaning: s.meaning,

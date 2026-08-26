@@ -126,7 +126,7 @@ export function NameAnalysis({ data, t }: NameAnalysisProps) {
                     {char.pinyin}
                   </span>
                   <span className="editorial-meta-tag" style={{ color: `var(--element-${char.element})`, borderColor: `var(--element-${char.element})` }}>
-                    {t(`elements.${char.element}` as any) || char.element}
+                    {t(`elements.${char.element}` as `elements.${typeof char.element}`) || char.element}
                   </span>
                   <button 
                     onClick={() => speak(char.character, char.pinyin)}

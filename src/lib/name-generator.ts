@@ -11,7 +11,7 @@ export interface NameInput {
   count?: number;
   // 会员专属高级筛选参数
   birthDate?: string;
-  wuxingPreference?: 'wood' | 'fire' | 'earth' | 'metal' | 'water';
+  wuxingPreference?: 'wood' | 'fire' | 'earth' | 'metal' | 'water' | 'none';
   yinyangPreference?: 'yin' | 'yang' | 'balanced' | 'none';
   isPremium?: boolean;
   // 会员自定义姓氏(单字汉字,需通过 CHINESE_SURNAMES 验证)
@@ -56,7 +56,7 @@ export function generateNames(input: NameInput): GeneratedName[] {
     }
 
     // 会员高级筛选：五行期望属性
-    if (input.wuxingPreference && input.wuxingPreference !== 'none' as any) {
+    if (input.wuxingPreference && input.wuxingPreference !== 'none') {
       if (char.element !== input.wuxingPreference) return false;
     }
     
@@ -67,7 +67,7 @@ export function generateNames(input: NameInput): GeneratedName[] {
   if (possibleChars.length === 0) {
     possibleChars = GIVEN_NAME_CHARS.filter(char => {
       if (char.gender !== 'neutral' && char.gender !== input.gender) return false;
-      if (input.wuxingPreference && input.wuxingPreference !== 'none' as any) {
+      if (input.wuxingPreference && input.wuxingPreference !== 'none') {
         if (char.element !== input.wuxingPreference) return false;
       }
       return true;
@@ -265,7 +265,7 @@ export function getFormattedMeaning(surname: Surname, givenName: GivenNameChar[]
   }
 
   // 2. 匹配名字字的诗意意境
-  let givenPhrases: string[] = [];
+  const givenPhrases: string[] = [];
   givenName.forEach((char) => {
     const matches = getPoeticPhrase(char.meaning || '');
     givenPhrases.push(...matches);

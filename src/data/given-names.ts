@@ -1189,17 +1189,6 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "gender": "neutral"
   },
   {
-    "character": "雅",
-    "pinyin": "yǎ",
-    "meaning": "Elegant, refined, proper",
-    "element": "wood",
-    "categories": [
-      "elegance",
-      "beauty"
-    ],
-    "gender": "female"
-  },
-  {
     "character": "韵",
     "pinyin": "yùn",
     "meaning": "Rhyme, charm, grace",
@@ -2019,5 +2008,2363 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue"
     ],
     "gender": "male"
+  },
+  {
+    "character": "薇",
+    "pinyin": "wēi",
+    "meaning": "Fern, delicate and graceful",
+    "element": "wood",
+    "categories": [
+      "beauty",
+      "nature"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "蕾",
+    "pinyin": "lěi",
+    "meaning": "Flower bud, promising",
+    "element": "wood",
+    "categories": [
+      "beauty",
+      "nature"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "茉",
+    "pinyin": "mò",
+    "meaning": "Jasmine, pure fragrance",
+    "element": "wood",
+    "categories": [
+      "beauty",
+      "nature"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "莉",
+    "pinyin": "lì",
+    "meaning": "Jasmine, graceful",
+    "element": "wood",
+    "categories": [
+      "beauty",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "蓉",
+    "pinyin": "róng",
+    "meaning": "Lotus, hibiscus",
+    "element": "wood",
+    "categories": [
+      "beauty",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "芮",
+    "pinyin": "ruì",
+    "meaning": "Tender shoot, small and lovely",
+    "element": "wood",
+    "categories": [
+      "beauty",
+      "nature"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "芯",
+    "pinyin": "xīn",
+    "meaning": "Core, essence",
+    "element": "wood",
+    "categories": [
+      "beauty",
+      "wisdom"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "荨",
+    "pinyin": "qián",
+    "meaning": "Nettle, resilient",
+    "element": "wood",
+    "categories": [
+      "nature",
+      "strength"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "芸",
+    "pinyin": "yún",
+    "meaning": "Rue herb, diligent",
+    "element": "wood",
+    "categories": [
+      "nature",
+      "virtue"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "婧",
+    "pinyin": "jìng",
+    "meaning": "Slender and graceful",
+    "element": "wood",
+    "categories": [
+      "elegance",
+      "beauty"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "婵",
+    "pinyin": "chán",
+    "meaning": "Elegant, the moon",
+    "element": "wood",
+    "categories": [
+      "elegance",
+      "beauty"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "姝",
+    "pinyin": "shū",
+    "meaning": "Beautiful, fair lady",
+    "element": "wood",
+    "categories": [
+      "beauty"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "婉",
+    "pinyin": "wǎn",
+    "meaning": "Gentle, tactful",
+    "element": "wood",
+    "categories": [
+      "harmony",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "娴",
+    "pinyin": "xián",
+    "meaning": "Refined, elegant and poised",
+    "element": "wood",
+    "categories": [
+      "elegance",
+      "virtue"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "娆",
+    "pinyin": "ráo",
+    "meaning": "Charming, captivating",
+    "element": "fire",
+    "categories": [
+      "beauty",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "婳",
+    "pinyin": "huà",
+    "meaning": "Elegant, composed",
+    "element": "fire",
+    "categories": [
+      "elegance",
+      "beauty"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "妘",
+    "pinyin": "yún",
+    "meaning": "Kind, gentle woman",
+    "element": "fire",
+    "categories": [
+      "harmony",
+      "beauty"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "姈",
+    "pinyin": "líng",
+    "meaning": "Clever, bright woman",
+    "element": "fire",
+    "categories": [
+      "wisdom",
+      "beauty"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "玟",
+    "pinyin": "mín",
+    "meaning": "Jade-like, beautiful",
+    "element": "earth",
+    "categories": [
+      "beauty",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "珺",
+    "pinyin": "jùn",
+    "meaning": "Beautiful jade",
+    "element": "earth",
+    "categories": [
+      "beauty",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "珈",
+    "pinyin": "jiā",
+    "meaning": "Jade hairpin, noble",
+    "element": "earth",
+    "categories": [
+      "beauty",
+      "fortune"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "珮",
+    "pinyin": "pèi",
+    "meaning": "Jade ornament",
+    "element": "earth",
+    "categories": [
+      "elegance",
+      "beauty"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "琬",
+    "pinyin": "wǎn",
+    "meaning": "Beautiful jade",
+    "element": "earth",
+    "categories": [
+      "beauty",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "璟",
+    "pinyin": "jǐng",
+    "meaning": "Jade luster, brilliant",
+    "element": "earth",
+    "categories": [
+      "elegance",
+      "fortune"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "碧",
+    "pinyin": "bì",
+    "meaning": "Green jade, clear blue",
+    "element": "earth",
+    "categories": [
+      "beauty",
+      "nature"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "玫",
+    "pinyin": "méi",
+    "meaning": "Rose, beauty",
+    "element": "earth",
+    "categories": [
+      "beauty",
+      "nature"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "瑰",
+    "pinyin": "guī",
+    "meaning": "Rare, precious",
+    "element": "earth",
+    "categories": [
+      "beauty",
+      "fortune"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "沁",
+    "pinyin": "qìn",
+    "meaning": "Refreshing, penetrating",
+    "element": "water",
+    "categories": [
+      "nature",
+      "wisdom"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "涓",
+    "pinyin": "juān",
+    "meaning": "Gentle stream",
+    "element": "water",
+    "categories": [
+      "nature",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "滢",
+    "pinyin": "yíng",
+    "meaning": "Clear, sparkling water",
+    "element": "water",
+    "categories": [
+      "nature",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "漪",
+    "pinyin": "yī",
+    "meaning": "Ripple, gentle wave",
+    "element": "water",
+    "categories": [
+      "nature",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "湘",
+    "pinyin": "xiāng",
+    "meaning": "Xiang river, fragrant",
+    "element": "water",
+    "categories": [
+      "nature",
+      "beauty"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "汐",
+    "pinyin": "xī",
+    "meaning": "Evening tide",
+    "element": "water",
+    "categories": [
+      "nature"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "汀",
+    "pinyin": "tīng",
+    "meaning": "Sandbank, water's edge",
+    "element": "water",
+    "categories": [
+      "nature",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "澄",
+    "pinyin": "chéng",
+    "meaning": "Clear, pure",
+    "element": "water",
+    "categories": [
+      "nature",
+      "virtue"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "沐",
+    "pinyin": "mù",
+    "meaning": "Bathe, receive grace",
+    "element": "water",
+    "categories": [
+      "nature",
+      "fortune"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "澈",
+    "pinyin": "chè",
+    "meaning": "Clear, limpid",
+    "element": "water",
+    "categories": [
+      "nature",
+      "wisdom"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "玙",
+    "pinyin": "yú",
+    "meaning": "Beautiful gem",
+    "element": "metal",
+    "categories": [
+      "beauty",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "钤",
+    "pinyin": "qián",
+    "meaning": "Seal, stamp of honor",
+    "element": "metal",
+    "categories": [
+      "art",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "铃",
+    "pinyin": "líng",
+    "meaning": "Little bell, tinkling",
+    "element": "metal",
+    "categories": [
+      "art",
+      "beauty"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "铄",
+    "pinyin": "shuò",
+    "meaning": "Melt, bright and shining",
+    "element": "metal",
+    "categories": [
+      "fortune",
+      "beauty"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "锦",
+    "pinyin": "jǐn",
+    "meaning": "Brocade, splendid",
+    "element": "metal",
+    "categories": [
+      "beauty",
+      "fortune"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "钗",
+    "pinyin": "chāi",
+    "meaning": "Hairpin, feminine grace",
+    "element": "metal",
+    "categories": [
+      "beauty",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "钿",
+    "pinyin": "diàn",
+    "meaning": "Gold filigree ornament",
+    "element": "metal",
+    "categories": [
+      "beauty",
+      "art"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "嫚",
+    "pinyin": "màn",
+    "meaning": "Graceful, delicate",
+    "element": "metal",
+    "categories": [
+      "beauty",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "嫒",
+    "pinyin": "ài",
+    "meaning": "Lovely, beloved daughter",
+    "element": "metal",
+    "categories": [
+      "beauty",
+      "harmony"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "娉",
+    "pinyin": "pīng",
+    "meaning": "Graceful, charming",
+    "element": "metal",
+    "categories": [
+      "beauty",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "妲",
+    "pinyin": "dá",
+    "meaning": "Beautiful name",
+    "element": "metal",
+    "categories": [
+      "beauty"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "鸢",
+    "pinyin": "yuān",
+    "meaning": "Kite, soaring",
+    "element": "fire",
+    "categories": [
+      "art",
+      "nature"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "霁",
+    "pinyin": "jì",
+    "meaning": "Clear after rain",
+    "element": "fire",
+    "categories": [
+      "nature",
+      "fortune"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "旖",
+    "pinyin": "yǐ",
+    "meaning": "Charming, elegant",
+    "element": "fire",
+    "categories": [
+      "beauty",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "映",
+    "pinyin": "yìng",
+    "meaning": "Reflect, shine",
+    "element": "fire",
+    "categories": [
+      "beauty",
+      "wisdom"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "昕",
+    "pinyin": "xīn",
+    "meaning": "Dawn, bright",
+    "element": "fire",
+    "categories": [
+      "fortune",
+      "nature"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "暖",
+    "pinyin": "nuǎn",
+    "meaning": "Warm, gentle",
+    "element": "fire",
+    "categories": [
+      "harmony",
+      "fortune"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "昭",
+    "pinyin": "zhāo",
+    "meaning": "Bright, luminous",
+    "element": "fire",
+    "categories": [
+      "fortune",
+      "wisdom"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "曦",
+    "pinyin": "xī",
+    "meaning": "Morning sunlight",
+    "element": "fire",
+    "categories": [
+      "fortune",
+      "nature"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "雯",
+    "pinyin": "wén",
+    "meaning": "Colorful clouds",
+    "element": "water",
+    "categories": [
+      "beauty",
+      "nature"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "霞",
+    "pinyin": "xiá",
+    "meaning": "Rosy clouds",
+    "element": "water",
+    "categories": [
+      "beauty",
+      "nature"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "霏",
+    "pinyin": "fēi",
+    "meaning": "Falling snow or mist",
+    "element": "water",
+    "categories": [
+      "beauty",
+      "nature"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "霈",
+    "pinyin": "pèi",
+    "meaning": "Abundant rain, grace",
+    "element": "water",
+    "categories": [
+      "fortune",
+      "nature"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "霭",
+    "pinyin": "ǎi",
+    "meaning": "Misty clouds, gentle",
+    "element": "water",
+    "categories": [
+      "nature",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "采",
+    "pinyin": "cǎi",
+    "meaning": "Gather, bright colors",
+    "element": "fire",
+    "categories": [
+      "art",
+      "beauty"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "灿",
+    "pinyin": "càn",
+    "meaning": "Bright, brilliant",
+    "element": "fire",
+    "categories": [
+      "fortune",
+      "beauty"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "霓",
+    "pinyin": "ní",
+    "meaning": "Rainbow, colorful",
+    "element": "fire",
+    "categories": [
+      "beauty",
+      "nature"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "妙",
+    "pinyin": "miào",
+    "meaning": "Wonderful, exquisite",
+    "element": "water",
+    "categories": [
+      "art",
+      "wisdom"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "纹",
+    "pinyin": "wén",
+    "meaning": "Pattern, texture",
+    "element": "water",
+    "categories": [
+      "art",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "绣",
+    "pinyin": "xiù",
+    "meaning": "Embroider, elegant",
+    "element": "metal",
+    "categories": [
+      "art",
+      "beauty"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "纤",
+    "pinyin": "xiān",
+    "meaning": "Fine, delicate",
+    "element": "metal",
+    "categories": [
+      "beauty",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "纭",
+    "pinyin": "yún",
+    "meaning": "Myriad, abundant",
+    "element": "metal",
+    "categories": [
+      "beauty",
+      "fortune"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "绾",
+    "pinyin": "wǎn",
+    "meaning": "Tie, coil (hair)",
+    "element": "metal",
+    "categories": [
+      "beauty",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "绯",
+    "pinyin": "fēi",
+    "meaning": "Crimson, rosy",
+    "element": "fire",
+    "categories": [
+      "beauty",
+      "art"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "绫",
+    "pinyin": "líng",
+    "meaning": "Fine silk",
+    "element": "metal",
+    "categories": [
+      "beauty",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "绢",
+    "pinyin": "juàn",
+    "meaning": "Fine silk, delicate",
+    "element": "metal",
+    "categories": [
+      "beauty",
+      "art"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "娥",
+    "pinyin": "é",
+    "meaning": "Beautiful woman, the moon goddess",
+    "element": "earth",
+    "categories": [
+      "beauty",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "娇",
+    "pinyin": "jiāo",
+    "meaning": "Tender, lovely",
+    "element": "fire",
+    "categories": [
+      "beauty"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "娓",
+    "pinyin": "wěi",
+    "meaning": "Compliant, gentle",
+    "element": "wood",
+    "categories": [
+      "harmony",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "虹",
+    "pinyin": "hóng",
+    "meaning": "Rainbow, colorful bridge",
+    "element": "water",
+    "categories": [
+      "beauty",
+      "nature"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "楠",
+    "pinyin": "nán",
+    "meaning": "Nanmu tree, sturdy and noble",
+    "element": "wood",
+    "categories": [
+      "nature",
+      "strength"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "柠",
+    "pinyin": "níng",
+    "meaning": "Lemon, fresh and bright",
+    "element": "wood",
+    "categories": [
+      "nature",
+      "fortune"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "樱",
+    "pinyin": "yīng",
+    "meaning": "Cherry blossom",
+    "element": "wood",
+    "categories": [
+      "beauty",
+      "nature"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "紫",
+    "pinyin": "zǐ",
+    "meaning": "Purple, noble color",
+    "element": "fire",
+    "categories": [
+      "beauty",
+      "art",
+      "fortune"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "笙",
+    "pinyin": "shēng",
+    "meaning": "Sheng (reed pipe), music",
+    "element": "wood",
+    "categories": [
+      "art",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "岳",
+    "pinyin": "yuè",
+    "meaning": "High mountain, noble",
+    "element": "earth",
+    "categories": [
+      "strength",
+      "nature"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "屹",
+    "pinyin": "yì",
+    "meaning": "Towering, steadfast",
+    "element": "earth",
+    "categories": [
+      "strength"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "峻",
+    "pinyin": "jùn",
+    "meaning": "Lofty, severe",
+    "element": "earth",
+    "categories": [
+      "strength",
+      "courage"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "崇",
+    "pinyin": "chóng",
+    "meaning": "Lofty, revere",
+    "element": "earth",
+    "categories": [
+      "virtue",
+      "strength"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "嵩",
+    "pinyin": "sōng",
+    "meaning": "Lofty mountain",
+    "element": "earth",
+    "categories": [
+      "strength",
+      "nature"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "培",
+    "pinyin": "péi",
+    "meaning": "Cultivate, nurture",
+    "element": "earth",
+    "categories": [
+      "virtue",
+      "wisdom"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "基",
+    "pinyin": "jī",
+    "meaning": "Foundation, base",
+    "element": "earth",
+    "categories": [
+      "strength",
+      "virtue"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "坤",
+    "pinyin": "kūn",
+    "meaning": "Earth, vast",
+    "element": "earth",
+    "categories": [
+      "strength",
+      "harmony"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "城",
+    "pinyin": "chéng",
+    "meaning": "City, wall, steadfast",
+    "element": "earth",
+    "categories": [
+      "strength"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "坦",
+    "pinyin": "tǎn",
+    "meaning": "Level, candid",
+    "element": "earth",
+    "categories": [
+      "virtue",
+      "harmony"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "锋",
+    "pinyin": "fēng",
+    "meaning": "Blade, cutting edge",
+    "element": "metal",
+    "categories": [
+      "courage",
+      "strength"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "铸",
+    "pinyin": "zhù",
+    "meaning": "Cast, forge",
+    "element": "metal",
+    "categories": [
+      "strength",
+      "art"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "鉴",
+    "pinyin": "jiàn",
+    "meaning": "Mirror, judge, model",
+    "element": "metal",
+    "categories": [
+      "wisdom",
+      "virtue"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "钦",
+    "pinyin": "qīn",
+    "meaning": "Respect, admire",
+    "element": "metal",
+    "categories": [
+      "virtue",
+      "fortune"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "铮",
+    "pinyin": "zhēng",
+    "meaning": "Clang of metal, upright",
+    "element": "metal",
+    "categories": [
+      "courage",
+      "strength"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "锡",
+    "pinyin": "xī",
+    "meaning": "Tin, bestow",
+    "element": "metal",
+    "categories": [
+      "fortune",
+      "virtue"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "钧",
+    "pinyin": "jūn",
+    "meaning": "Unit of weight, great",
+    "element": "metal",
+    "categories": [
+      "strength",
+      "fortune"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "钊",
+    "pinyin": "zhāo",
+    "meaning": "Encourage, inspire",
+    "element": "metal",
+    "categories": [
+      "courage",
+      "wisdom"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "镇",
+    "pinyin": "zhèn",
+    "meaning": "Guard, calm, steady",
+    "element": "metal",
+    "categories": [
+      "strength",
+      "courage"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "炎",
+    "pinyin": "yán",
+    "meaning": "Flame, blazing",
+    "element": "fire",
+    "categories": [
+      "courage",
+      "strength"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "炀",
+    "pinyin": "yáng",
+    "meaning": "Blaze, warm",
+    "element": "fire",
+    "categories": [
+      "courage",
+      "fortune"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "烈",
+    "pinyin": "liè",
+    "meaning": "Ardent, fierce",
+    "element": "fire",
+    "categories": [
+      "courage",
+      "strength"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "涛",
+    "pinyin": "tāo",
+    "meaning": "Great waves",
+    "element": "water",
+    "categories": [
+      "strength",
+      "courage"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "渊",
+    "pinyin": "yuān",
+    "meaning": "Deep pool, profound",
+    "element": "water",
+    "categories": [
+      "wisdom",
+      "strength"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "沧",
+    "pinyin": "cāng",
+    "meaning": "Deep blue, vast",
+    "element": "water",
+    "categories": [
+      "strength",
+      "nature"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "泓",
+    "pinyin": "hóng",
+    "meaning": "Deep water, clear",
+    "element": "water",
+    "categories": [
+      "wisdom",
+      "strength"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "洺",
+    "pinyin": "míng",
+    "meaning": "River, clear water",
+    "element": "water",
+    "categories": [
+      "nature",
+      "wisdom"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "济",
+    "pinyin": "jì",
+    "meaning": "Cross river, aid",
+    "element": "water",
+    "categories": [
+      "virtue",
+      "fortune"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "栋",
+    "pinyin": "dòng",
+    "meaning": "Ridgepole, pillar",
+    "element": "wood",
+    "categories": [
+      "strength",
+      "virtue"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "楷",
+    "pinyin": "kǎi",
+    "meaning": "Model, pattern",
+    "element": "wood",
+    "categories": [
+      "virtue",
+      "art"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "桦",
+    "pinyin": "huà",
+    "meaning": "Birch, tall and straight",
+    "element": "wood",
+    "categories": [
+      "nature",
+      "strength"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "枫",
+    "pinyin": "fēng",
+    "meaning": "Maple, vibrant",
+    "element": "wood",
+    "categories": [
+      "nature",
+      "art"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "杉",
+    "pinyin": "shān",
+    "meaning": "Fir, tall and upright",
+    "element": "wood",
+    "categories": [
+      "nature",
+      "strength"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "柏",
+    "pinyin": "bǎi",
+    "meaning": "Cypress, evergreen",
+    "element": "wood",
+    "categories": [
+      "strength",
+      "virtue"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "桓",
+    "pinyin": "huán",
+    "meaning": "Pillar, martial",
+    "element": "wood",
+    "categories": [
+      "strength",
+      "courage"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "彬",
+    "pinyin": "bīn",
+    "meaning": "Refined, elegant",
+    "element": "wood",
+    "categories": [
+      "elegance",
+      "art"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "腾",
+    "pinyin": "téng",
+    "meaning": "Soar, gallop",
+    "element": "fire",
+    "categories": [
+      "courage",
+      "strength"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "宏",
+    "pinyin": "hóng",
+    "meaning": "Vast, grand",
+    "element": "water",
+    "categories": [
+      "strength",
+      "fortune"
+    ],
+    "gender": "male"
+  },
+  {
+    "character": "恬",
+    "pinyin": "tián",
+    "meaning": "Tranquil, content",
+    "element": "water",
+    "categories": [
+      "harmony",
+      "elegance"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "真",
+    "pinyin": "zhēn",
+    "meaning": "True, genuine",
+    "element": "metal",
+    "categories": [
+      "virtue",
+      "wisdom"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "念",
+    "pinyin": "niàn",
+    "meaning": "Remember, thought",
+    "element": "fire",
+    "categories": [
+      "wisdom",
+      "virtue"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "望",
+    "pinyin": "wàng",
+    "meaning": "Hope, gaze",
+    "element": "water",
+    "categories": [
+      "fortune",
+      "wisdom"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "帆",
+    "pinyin": "fān",
+    "meaning": "Sail, voyage",
+    "element": "water",
+    "categories": [
+      "courage",
+      "fortune"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "舟",
+    "pinyin": "zhōu",
+    "meaning": "Boat, journey",
+    "element": "water",
+    "categories": [
+      "nature",
+      "fortune"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "洲",
+    "pinyin": "zhōu",
+    "meaning": "Continent, islet",
+    "element": "water",
+    "categories": [
+      "strength",
+      "nature"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "溪",
+    "pinyin": "xī",
+    "meaning": "Brook, stream",
+    "element": "water",
+    "categories": [
+      "nature",
+      "harmony"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "源",
+    "pinyin": "yuán",
+    "meaning": "Source, origin",
+    "element": "water",
+    "categories": [
+      "wisdom",
+      "fortune"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "洋",
+    "pinyin": "yáng",
+    "meaning": "Ocean, vast",
+    "element": "water",
+    "categories": [
+      "strength",
+      "nature"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "宙",
+    "pinyin": "zhòu",
+    "meaning": "Cosmos, eternity",
+    "element": "earth",
+    "categories": [
+      "strength",
+      "wisdom"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "雷",
+    "pinyin": "léi",
+    "meaning": "Thunder, powerful",
+    "element": "fire",
+    "categories": [
+      "courage",
+      "strength"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "震",
+    "pinyin": "zhèn",
+    "meaning": "Shake, awe",
+    "element": "fire",
+    "categories": [
+      "courage",
+      "strength"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "霆",
+    "pinyin": "tíng",
+    "meaning": "Thunderbolt, mighty",
+    "element": "fire",
+    "categories": [
+      "courage",
+      "strength"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "霖",
+    "pinyin": "lín",
+    "meaning": "Continuous rain, grace",
+    "element": "water",
+    "categories": [
+      "fortune",
+      "nature"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "晟",
+    "pinyin": "shèng",
+    "meaning": "Bright, prospering",
+    "element": "fire",
+    "categories": [
+      "fortune",
+      "strength"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "昶",
+    "pinyin": "chǎng",
+    "meaning": "Bright, smooth",
+    "element": "fire",
+    "categories": [
+      "fortune",
+      "harmony"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "茂",
+    "pinyin": "mào",
+    "meaning": "Lush, flourishing",
+    "element": "wood",
+    "categories": [
+      "fortune",
+      "nature"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "荣",
+    "pinyin": "róng",
+    "meaning": "Glory, flourish",
+    "element": "wood",
+    "categories": [
+      "fortune",
+      "virtue"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "词",
+    "pinyin": "cí",
+    "meaning": "Words, poetry",
+    "element": "metal",
+    "categories": [
+      "art",
+      "elegance"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "乐",
+    "pinyin": "lè",
+    "meaning": "Music, joy",
+    "element": "fire",
+    "categories": [
+      "art",
+      "harmony"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "砚",
+    "pinyin": "yàn",
+    "meaning": "Inkstone, study",
+    "element": "earth",
+    "categories": [
+      "art",
+      "wisdom"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "石",
+    "pinyin": "shí",
+    "meaning": "Stone, firm",
+    "element": "earth",
+    "categories": [
+      "strength",
+      "nature"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "金",
+    "pinyin": "jīn",
+    "meaning": "Gold, valuable",
+    "element": "metal",
+    "categories": [
+      "fortune",
+      "strength"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "宝",
+    "pinyin": "bǎo",
+    "meaning": "Treasure, precious",
+    "element": "metal",
+    "categories": [
+      "fortune",
+      "beauty"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "珠",
+    "pinyin": "zhū",
+    "meaning": "Pearl, precious",
+    "element": "metal",
+    "categories": [
+      "beauty",
+      "fortune"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "琦",
+    "pinyin": "qí",
+    "meaning": "Precious jade, remarkable",
+    "element": "metal",
+    "categories": [
+      "beauty",
+      "elegance"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "琛",
+    "pinyin": "chēn",
+    "meaning": "Treasure, gem",
+    "element": "metal",
+    "categories": [
+      "fortune",
+      "beauty"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "璞",
+    "pinyin": "pú",
+    "meaning": "Uncut jade, pure",
+    "element": "earth",
+    "categories": [
+      "virtue",
+      "beauty"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "生",
+    "pinyin": "shēng",
+    "meaning": "Life, vitality",
+    "element": "wood",
+    "categories": [
+      "fortune",
+      "strength"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "希",
+    "pinyin": "xī",
+    "meaning": "Hope, rare",
+    "element": "water",
+    "categories": [
+      "fortune",
+      "wisdom"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "千",
+    "pinyin": "qiān",
+    "meaning": "Thousand, many",
+    "element": "metal",
+    "categories": [
+      "fortune",
+      "strength"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "凡",
+    "pinyin": "fán",
+    "meaning": "Ordinary, mortal",
+    "element": "water",
+    "categories": [
+      "elegance",
+      "virtue"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "之",
+    "pinyin": "zhī",
+    "meaning": "Of, elegant particle",
+    "element": "water",
+    "categories": [
+      "elegance",
+      "art"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "岫",
+    "pinyin": "xiù",
+    "meaning": "Mountain cave, serene",
+    "element": "earth",
+    "categories": [
+      "nature",
+      "elegance"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "岑",
+    "pinyin": "cén",
+    "meaning": "Lofty peak, quiet",
+    "element": "earth",
+    "categories": [
+      "nature",
+      "strength"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "屿",
+    "pinyin": "yǔ",
+    "meaning": "Islet, small island",
+    "element": "earth",
+    "categories": [
+      "nature",
+      "elegance"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "垄",
+    "pinyin": "lǒng",
+    "meaning": "Ridge, field bank",
+    "element": "earth",
+    "categories": [
+      "nature",
+      "fortune"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "域",
+    "pinyin": "yù",
+    "meaning": "Territory, realm",
+    "element": "earth",
+    "categories": [
+      "strength",
+      "wisdom"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "野",
+    "pinyin": "yě",
+    "meaning": "Field, open country",
+    "element": "earth",
+    "categories": [
+      "nature",
+      "strength"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "敢",
+    "pinyin": "gǎn",
+    "meaning": "Daring, bold",
+    "element": "fire",
+    "categories": [
+      "courage"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "闯",
+    "pinyin": "chuǎng",
+    "meaning": "Charge, break through",
+    "element": "fire",
+    "categories": [
+      "courage",
+      "strength"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "征",
+    "pinyin": "zhēng",
+    "meaning": "Journey, conquer",
+    "element": "fire",
+    "categories": [
+      "courage",
+      "strength"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "骁",
+    "pinyin": "xiāo",
+    "meaning": "Brave, valiant",
+    "element": "fire",
+    "categories": [
+      "courage",
+      "strength"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "骋",
+    "pinyin": "chěng",
+    "meaning": "Gallop, give rein",
+    "element": "fire",
+    "categories": [
+      "courage",
+      "strength"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "焕",
+    "pinyin": "huàn",
+    "meaning": "Shine, radiate",
+    "element": "fire",
+    "categories": [
+      "fortune",
+      "courage"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "律",
+    "pinyin": "lǜ",
+    "meaning": "Melody, rule",
+    "element": "fire",
+    "categories": [
+      "art",
+      "harmony"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "弦",
+    "pinyin": "xián",
+    "meaning": "String, music",
+    "element": "wood",
+    "categories": [
+      "art",
+      "elegance"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "箫",
+    "pinyin": "xiāo",
+    "meaning": "Flute, serene",
+    "element": "wood",
+    "categories": [
+      "art",
+      "elegance"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "弈",
+    "pinyin": "yì",
+    "meaning": "Play chess, strategy",
+    "element": "wood",
+    "categories": [
+      "art",
+      "wisdom"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "彩",
+    "pinyin": "cǎi",
+    "meaning": "Color, splendor",
+    "element": "fire",
+    "categories": [
+      "art",
+      "beauty"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "赋",
+    "pinyin": "fù",
+    "meaning": "Poetic prose, bestow",
+    "element": "metal",
+    "categories": [
+      "art",
+      "wisdom"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "谐",
+    "pinyin": "xié",
+    "meaning": "Harmony, accord",
+    "element": "wood",
+    "categories": [
+      "harmony",
+      "art"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "洽",
+    "pinyin": "qià",
+    "meaning": "Harmonious, agree",
+    "element": "water",
+    "categories": [
+      "harmony",
+      "virtue"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "禧",
+    "pinyin": "xǐ",
+    "meaning": "Joy, blessing",
+    "element": "fire",
+    "categories": [
+      "harmony",
+      "fortune"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "喜",
+    "pinyin": "xǐ",
+    "meaning": "Joy, delight",
+    "element": "fire",
+    "categories": [
+      "fortune",
+      "harmony"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "吉",
+    "pinyin": "jí",
+    "meaning": "Auspicious, lucky",
+    "element": "fire",
+    "categories": [
+      "fortune"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "利",
+    "pinyin": "lì",
+    "meaning": "Benefit, sharp",
+    "element": "metal",
+    "categories": [
+      "fortune",
+      "wisdom"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "青",
+    "pinyin": "qīng",
+    "meaning": "Green, young",
+    "element": "wood",
+    "categories": [
+      "nature",
+      "fortune"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "蓝",
+    "pinyin": "lán",
+    "meaning": "Blue, clear sky",
+    "element": "wood",
+    "categories": [
+      "nature",
+      "beauty"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "翠",
+    "pinyin": "cuì",
+    "meaning": "Jade green, vivid",
+    "element": "wood",
+    "categories": [
+      "nature",
+      "beauty"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "柳",
+    "pinyin": "liǔ",
+    "meaning": "Willow, graceful",
+    "element": "wood",
+    "categories": [
+      "nature",
+      "elegance"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "森",
+    "pinyin": "sēn",
+    "meaning": "Forest, dense",
+    "element": "wood",
+    "categories": [
+      "nature",
+      "strength"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "江",
+    "pinyin": "jiāng",
+    "meaning": "River, great",
+    "element": "water",
+    "categories": [
+      "nature",
+      "strength"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "湖",
+    "pinyin": "hú",
+    "meaning": "Lake, calm",
+    "element": "water",
+    "categories": [
+      "nature",
+      "harmony"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "承",
+    "pinyin": "chéng",
+    "meaning": "Uphold, inherit",
+    "element": "earth",
+    "categories": [
+      "virtue",
+      "fortune"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "继",
+    "pinyin": "jì",
+    "meaning": "Continue, inherit",
+    "element": "wood",
+    "categories": [
+      "virtue",
+      "wisdom"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "守",
+    "pinyin": "shǒu",
+    "meaning": "Guard, keep",
+    "element": "metal",
+    "categories": [
+      "virtue",
+      "strength"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "敬",
+    "pinyin": "jìng",
+    "meaning": "Respect, revere",
+    "element": "wood",
+    "categories": [
+      "virtue",
+      "harmony"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "均",
+    "pinyin": "jūn",
+    "meaning": "Balanced, even",
+    "element": "earth",
+    "categories": [
+      "harmony",
+      "virtue"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "坡",
+    "pinyin": "pō",
+    "meaning": "Slope, gentle rise",
+    "element": "earth",
+    "categories": [
+      "nature",
+      "strength"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "坪",
+    "pinyin": "píng",
+    "meaning": "Level ground, peaceful",
+    "element": "earth",
+    "categories": [
+      "harmony",
+      "nature"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "婀",
+    "pinyin": "ē",
+    "meaning": "Graceful, willowy",
+    "element": "water",
+    "categories": [
+      "beauty",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "姞",
+    "pinyin": "jí",
+    "meaning": "Blessed, auspicious woman",
+    "element": "earth",
+    "categories": [
+      "fortune",
+      "beauty"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "婻",
+    "pinyin": "nán",
+    "meaning": "Beautiful woman",
+    "element": "earth",
+    "categories": [
+      "beauty",
+      "fortune"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "忻",
+    "pinyin": "xīn",
+    "meaning": "Joyful, delighted",
+    "element": "fire",
+    "categories": [
+      "harmony",
+      "fortune"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "昱",
+    "pinyin": "yù",
+    "meaning": "Sunlight, bright",
+    "element": "fire",
+    "categories": [
+      "fortune",
+      "wisdom"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "槿",
+    "pinyin": "jǐn",
+    "meaning": "Hibiscus, resilient",
+    "element": "wood",
+    "categories": [
+      "beauty",
+      "nature"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "泱",
+    "pinyin": "yāng",
+    "meaning": "Vast, grand",
+    "element": "water",
+    "categories": [
+      "strength",
+      "nature"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "璨",
+    "pinyin": "càn",
+    "meaning": "Bright jade, brilliant",
+    "element": "metal",
+    "categories": [
+      "fortune",
+      "beauty"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "凤",
+    "pinyin": "fèng",
+    "meaning": "Phoenix, noble",
+    "element": "fire",
+    "categories": [
+      "fortune",
+      "beauty"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "炜",
+    "pinyin": "wěi",
+    "meaning": "Bright, brilliant",
+    "element": "fire",
+    "categories": [
+      "fortune",
+      "courage"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "烨",
+    "pinyin": "yè",
+    "meaning": "Blazing, bright",
+    "element": "fire",
+    "categories": [
+      "fortune",
+      "courage"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "瑛",
+    "pinyin": "yīng",
+    "meaning": "Jade luster",
+    "element": "metal",
+    "categories": [
+      "beauty",
+      "elegance"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "鹤",
+    "pinyin": "hè",
+    "meaning": "Crane, longevity",
+    "element": "wood",
+    "categories": [
+      "nature",
+      "fortune"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "雁",
+    "pinyin": "yàn",
+    "meaning": "Wild goose, lofty",
+    "element": "wood",
+    "categories": [
+      "nature",
+      "courage"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "诺",
+    "pinyin": "nuò",
+    "meaning": "Promise, honor",
+    "element": "fire",
+    "categories": [
+      "virtue",
+      "fortune"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "奂",
+    "pinyin": "huàn",
+    "meaning": "Brilliant, numerous",
+    "element": "fire",
+    "categories": [
+      "fortune",
+      "art"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "苹",
+    "pinyin": "píng",
+    "meaning": "Duckweed, floating",
+    "element": "wood",
+    "categories": [
+      "nature",
+      "harmony"
+    ],
+    "gender": "female"
+  },
+  {
+    "character": "洵",
+    "pinyin": "xún",
+    "meaning": "Truly, sincere",
+    "element": "water",
+    "categories": [
+      "virtue",
+      "wisdom"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "竑",
+    "pinyin": "hóng",
+    "meaning": "Vast, grand",
+    "element": "wood",
+    "categories": [
+      "strength",
+      "fortune"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "翀",
+    "pinyin": "chōng",
+    "meaning": "Soar upward",
+    "element": "fire",
+    "categories": [
+      "courage",
+      "strength"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "秉",
+    "pinyin": "bǐng",
+    "meaning": "Uphold, grasp",
+    "element": "wood",
+    "categories": [
+      "virtue",
+      "wisdom"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "韬",
+    "pinyin": "tāo",
+    "meaning": "Strategy, conceal",
+    "element": "fire",
+    "categories": [
+      "wisdom",
+      "courage"
+    ],
+    "gender": "neutral"
+  },
+  {
+    "character": "菡",
+    "pinyin": "hàn",
+    "meaning": "Lotus bud, elegant",
+    "element": "wood",
+    "categories": [
+      "beauty",
+      "nature"
+    ],
+    "gender": "female"
   }
 ];

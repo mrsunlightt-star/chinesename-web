@@ -107,7 +107,17 @@
       "customSurnameLabel": "カスタム姓（任意）",
       "customSurnamePlaceholder": "例: 王",
       "customSurnameInvalid": "中国の一般的な姓を入力してください",
-      "customSurnameHint": "任意 — 特定の姓を入力するか、スキップできます"
+      "customSurnameHint": "任意 — 特定の姓を入力するか、スキップできます",
+      "nameStyleLabel": "名前のスタイル",
+      "nameStyleOptions": {
+        "classic": "クラシック",
+        "grand": "雄大",
+        "elegant": "雅やか",
+        "modern": "モダン",
+        "airy": "軽やか",
+        "gentle": "優しい",
+        "nature": "自然"
+      }
     },
     "freeLimit": "無料ユーザーは1日に1回生成できます",
     "upgradeHint": "プレミアムにアップグレードして無制限に生成"
@@ -329,6 +339,18 @@
       "opening": "八卦は定まり、五行は整う。その名{name}を見よ——その約束、その秘めた光。三才備わり、気韻初めて成る——",
       "hook": "五行の相生相克、七日間の運勢を知らんとすならば、プレミアムの続章を開かれよ。",
       "cta": "続章 · プレミアム"
+    },
+    "strokeCount": "画数",
+    "traditional": "繁体",
+    "nameStyleLabel": "スタイル",
+    "nameStyles": {
+      "classic": "クラシック",
+      "grand": "雄大",
+      "elegant": "雅やか",
+      "modern": "モダン",
+      "airy": "軽やか",
+      "gentle": "優しい",
+      "nature": "自然"
     }
   },
   "pricing": {

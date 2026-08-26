@@ -107,7 +107,17 @@
       "customSurnameLabel": "Custom Surname (Optional)",
       "customSurnamePlaceholder": "e.g. 王",
       "customSurnameInvalid": "Please enter a common Chinese surname",
-      "customSurnameHint": "Optional — enter a surname if you want a specific one, or skip"
+      "customSurnameHint": "Optional — enter a surname if you want a specific one, or skip",
+      "nameStyleLabel": "Name Style",
+      "nameStyleOptions": {
+        "classic": "Classic",
+        "grand": "Grand",
+        "elegant": "Elegant",
+        "modern": "Modern",
+        "airy": "Airy",
+        "gentle": "Gentle",
+        "nature": "Nature"
+      }
     },
     "freeLimit": "Free users can generate once per day",
     "upgradeHint": "Upgrade to Premium for unlimited generations"
@@ -329,6 +339,18 @@
       "opening": "The trigrams are cast, the elements set. Behold {name} — its promise, its hidden light. The three realms aligned, its spirit taking form—",
       "hook": "To learn the Wu Xing interplay and your seven-day fortune, open the premium chapter.",
       "cta": "Next Chapter · Premium"
+    },
+    "strokeCount": "Strokes",
+    "traditional": "Traditional",
+    "nameStyleLabel": "Style",
+    "nameStyles": {
+      "classic": "Classic",
+      "grand": "Grand",
+      "elegant": "Elegant",
+      "modern": "Modern",
+      "airy": "Airy",
+      "gentle": "Gentle",
+      "nature": "Nature"
     }
   },
   "pricing": {

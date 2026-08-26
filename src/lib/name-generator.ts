@@ -13,6 +13,8 @@ export interface NameInput {
   birthDate?: string;
   wuxingPreference?: 'wood' | 'fire' | 'earth' | 'metal' | 'water' | 'none';
   yinyangPreference?: 'yin' | 'yang' | 'balanced' | 'none';
+  /** 名字风格筛选(多选,任一匹配即可),对应 GivenNameChar.nameStyles */
+  nameStyles?: string[];
   isPremium?: boolean;
   // 会员自定义姓氏(单字汉字,需通过 CHINESE_SURNAMES 验证)
   customSurname?: string;
@@ -59,6 +61,12 @@ export function generateNames(input: NameInput): GeneratedName[] {
     if (input.wuxingPreference && input.wuxingPreference !== 'none') {
       if (char.element !== input.wuxingPreference) return false;
     }
+
+    // 会员高级筛选：名字风格(多选,任一匹配)
+    if (input.nameStyles && input.nameStyles.length > 0) {
+      const hasStyle = input.nameStyles.some(st => char.nameStyles.includes(st));
+      if (!hasStyle) return false;
+    }
     
     return true;
   });
@@ -69,6 +77,10 @@ export function generateNames(input: NameInput): GeneratedName[] {
       if (char.gender !== 'neutral' && char.gender !== input.gender) return false;
       if (input.wuxingPreference && input.wuxingPreference !== 'none') {
         if (char.element !== input.wuxingPreference) return false;
+      }
+      if (input.nameStyles && input.nameStyles.length > 0) {
+        const hasStyle = input.nameStyles.some(st => char.nameStyles.includes(st));
+        if (!hasStyle) return false;
       }
       return true;
     });

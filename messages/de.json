@@ -107,7 +107,17 @@
       "customSurnameLabel": "Benutzerdefinierter Nachname (Optional)",
       "customSurnamePlaceholder": "z.B. 王",
       "customSurnameInvalid": "Bitte geben Sie einen häufigen chinesischen Nachnamen ein",
-      "customSurnameHint": "Optional — gib einen Nachnamen ein, wenn du einen bestimmten möchtest, oder überspringe"
+      "customSurnameHint": "Optional — gib einen Nachnamen ein, wenn du einen bestimmten möchtest, oder überspringe",
+      "nameStyleLabel": "Namensstil",
+      "nameStyleOptions": {
+        "classic": "Klassisch",
+        "grand": "Majestätisch",
+        "elegant": "Elegant",
+        "modern": "Modern",
+        "airy": "Luftig",
+        "gentle": "Sanft",
+        "nature": "Natur"
+      }
     },
     "freeLimit": "Kostenlose Nutzer können einmal pro Tag generieren",
     "upgradeHint": "Upgrade auf Premium für unbegrenzte Generierungen"
@@ -329,6 +339,18 @@
       "opening": "Die Trigramme sind geworfen, die Elemente gesetzt. Betrachte {name} — sein Versprechen, sein verborgenes Licht. Die drei Sphären vereint, sein Geist nimmt Gestalt an—",
       "hook": "Um das Wu-Xing-Wechselspiel und dein Sieben-Tage-Glück zu erfahren, öffne das Premium-Kapitel.",
       "cta": "Nächstes Kapitel · Premium"
+    },
+    "strokeCount": "Striche",
+    "traditional": "Traditionell",
+    "nameStyleLabel": "Stil",
+    "nameStyles": {
+      "classic": "Klassisch",
+      "grand": "Majestätisch",
+      "elegant": "Elegant",
+      "modern": "Modern",
+      "airy": "Luftig",
+      "gentle": "Sanft",
+      "nature": "Natur"
     }
   },
   "pricing": {

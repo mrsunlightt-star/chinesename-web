@@ -20,6 +20,7 @@ const CATEGORIES = [
 type GenderKey = 'male' | 'female' | 'neutral';
 type WuxingKey = 'none' | 'metal' | 'wood' | 'water' | 'fire' | 'earth';
 type YinyangKey = 'none' | 'balanced' | 'yang' | 'yin';
+type NameStyleKey = 'classic' | 'grand' | 'elegant' | 'modern' | 'airy' | 'gentle' | 'nature';
 
 const GENDER_OPTIONS: Array<{ key: GenderKey }> = [
   { key: 'male' },
@@ -30,6 +31,9 @@ const GENDER_OPTIONS: Array<{ key: GenderKey }> = [
 const WUXING_OPTIONS: WuxingKey[] = ['none', 'metal', 'wood', 'water', 'fire', 'earth'];
 
 const YINYANG_OPTIONS: YinyangKey[] = ['none', 'balanced', 'yang', 'yin'];
+
+/** 名字风格筛选(多选,来自 GIVEN_NAME_CHARS.nameStyles) */
+const NAME_STYLE_OPTIONS: NameStyleKey[] = ['classic', 'grand', 'elegant', 'modern', 'airy', 'gentle', 'nature'];
 
 const CATEGORY_COLORS: Record<string, string> = {
   wisdom: '#3b82f6', // Blue
@@ -123,6 +127,7 @@ export default function GeneratePage() {
 
   const [wuxingPreference, setWuxingPreference] = useState<'none' | 'wood' | 'fire' | 'earth' | 'metal' | 'water'>('none');
   const [yinyangPreference, setYinyangPreference] = useState<'none' | 'yin' | 'yang' | 'balanced'>('none');
+  const [selectedStyles, setSelectedStyles] = useState<NameStyleKey[]>([]);
   // 自定义姓氏状态
   const [customSurname, setCustomSurname] = useState('');
   const [surnameStatus, setSurnameStatus] = useState<'empty' | 'valid' | 'invalid'>('empty');
@@ -217,6 +222,7 @@ export default function GeneratePage() {
           birthDate: isPremiumUser ? birthDate : undefined,
           wuxingPreference: isPremiumUser && wuxingPreference !== 'none' ? wuxingPreference : undefined,
           yinyangPreference: isPremiumUser && yinyangPreference !== 'none' ? yinyangPreference : undefined,
+          nameStyles: isPremiumUser && selectedStyles.length > 0 ? selectedStyles : undefined,
           customSurname: isPremiumUser && surnameStatus === 'valid' ? customSurname.trim() : undefined,
           isPremium: isPremiumUser,
         })
@@ -511,6 +517,32 @@ export default function GeneratePage() {
                             {pref === 'none'
                               ? t('form.yinyangPrefOptions.none')
                               : t(`form.yinyangPrefOptions.${pref}`) || pref}
+                          </span>
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* 4. Name Style — 会员按风格筛选(多选) */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    <span className={styles.premiumFieldLabel}>
+                      {t('form.nameStyleLabel')}
+                    </span>
+                    <div className={styles.radioGroup} style={{ flexWrap: 'wrap', gap: '12px' }}>
+                      {NAME_STYLE_OPTIONS.map(st => (
+                        <Badge 
+                          key={st}
+                          variant="default"
+                          selected={selectedStyles.includes(st)}
+                          activeColor={CATEGORY_COLORS[st] || '#8b5cf6'}
+                          onClick={isPremiumUser ? () => {
+                            setSelectedStyles(prev => 
+                              prev.includes(st) ? prev.filter(s => s !== st) : [...prev, st]
+                            );
+                          } : undefined}
+                        >
+                          <span style={{ fontSize: '0.88rem' }}>
+                            {t(`form.nameStyleOptions.${st}`)}
                           </span>
                         </Badge>
                       ))}

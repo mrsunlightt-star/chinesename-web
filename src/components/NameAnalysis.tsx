@@ -120,7 +120,7 @@ export function NameAnalysis({ data, t }: NameAnalysisProps) {
                 {char.character}
               </div>
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px', flexWrap: 'wrap' }}>
                   <span style={{ fontWeight: 600, fontSize: '1.1rem', letterSpacing: '0.05em' }}>{t('givenNameLabel')}</span>
                   <span className="editorial-meta">
                     {char.pinyin}
@@ -128,6 +128,24 @@ export function NameAnalysis({ data, t }: NameAnalysisProps) {
                   <span className="editorial-meta-tag" style={{ color: `var(--element-${char.element})`, borderColor: `var(--element-${char.element})` }}>
                     {t(`elements.${char.element}` as `elements.${typeof char.element}`) || char.element}
                   </span>
+                  {/* 笔画数: 来自 GIVEN_NAME_CHARS(含新维度),旧数据无则隐藏 */}
+                  {typeof currentChar.strokeCount === 'number' && (
+                    <span className="editorial-meta-tag" title={t('strokeCount')}>
+                      {currentChar.strokeCount} {t('strokeCount')}
+                    </span>
+                  )}
+                  {/* 繁体字: 与简体不同才展示 */}
+                  {currentChar.traditional && currentChar.traditional !== char.character && (
+                    <span className="editorial-meta-tag" title={t('traditional')}>
+                      {t('traditional')} {currentChar.traditional}
+                    </span>
+                  )}
+                  {/* 风格标签 */}
+                  {Array.isArray(currentChar.nameStyles) && currentChar.nameStyles.length > 0 && (
+                    <span className="editorial-meta-tag" title={t('nameStyleLabel')}>
+                      {currentChar.nameStyles.map((s: string) => t(`nameStyles.${s}`) || s).join(' · ')}
+                    </span>
+                  )}
                   <button 
                     onClick={() => speak(char.character, char.pinyin)}
                     className="btn-pronounce"

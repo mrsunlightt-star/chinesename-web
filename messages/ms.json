@@ -107,7 +107,17 @@
       "customSurnameLabel": "Nama keluarga tersuai (Pilihan)",
       "customSurnamePlaceholder": "cth. 王",
       "customSurnameInvalid": "Sila masukkan nama keluarga Cina yang biasa",
-      "customSurnameHint": "Pilihan — masukkan nama keluarga jika mahu yang khusus, atau langkau"
+      "customSurnameHint": "Pilihan — masukkan nama keluarga jika mahu yang khusus, atau langkau",
+      "nameStyleLabel": "Gaya nama",
+      "nameStyleOptions": {
+        "classic": "Klasik",
+        "grand": "Megah",
+        "elegant": "Anggun",
+        "modern": "Moden",
+        "airy": "Ringan",
+        "gentle": "Lembut",
+        "nature": "Alam"
+      }
     },
     "freeLimit": "Pengguna percuma boleh menjana sekali sehari",
     "upgradeHint": "Naik taraf ke Premium untuk penjanaan tanpa had"
@@ -329,6 +339,18 @@
       "opening": "Trigram telah disusun, unsur telah ditetapkan. Lihatlah {name} — janjinya, cahayanya yang tersembunyi. Tiga alam sejajar, semangatnya mula terbentuk—",
       "hook": "Untuk mengetahui interaksi Wu Xing dan nasib tujuh hari anda, buka bab premium.",
       "cta": "Bab Seterusnya · Premium"
+    },
+    "strokeCount": "Goresan",
+    "traditional": "Tradisional",
+    "nameStyleLabel": "Gaya",
+    "nameStyles": {
+      "classic": "Klasik",
+      "grand": "Megah",
+      "elegant": "Anggun",
+      "modern": "Moden",
+      "airy": "Ringan",
+      "gentle": "Lembut",
+      "nature": "Alam"
     }
   },
   "pricing": {

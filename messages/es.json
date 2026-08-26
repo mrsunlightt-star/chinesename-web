@@ -107,7 +107,17 @@
       "customSurnameLabel": "Apellido personalizado (Opcional)",
       "customSurnamePlaceholder": "ej. 王",
       "customSurnameInvalid": "Por favor, introduce un apellido chino común",
-      "customSurnameHint": "Opcional — ingresa un apellido si deseas uno específico, o omítelo"
+      "customSurnameHint": "Opcional — ingresa un apellido si deseas uno específico, o omítelo",
+      "nameStyleLabel": "Estilo de nombre",
+      "nameStyleOptions": {
+        "classic": "Clásico",
+        "grand": "Majestuoso",
+        "elegant": "Elegante",
+        "modern": "Moderno",
+        "airy": "Etéreo",
+        "gentle": "Dulce",
+        "nature": "Naturaleza"
+      }
     },
     "freeLimit": "Los usuarios gratuitos pueden generar una vez al día",
     "upgradeHint": "Actualiza a Premium para generaciones ilimitadas"
@@ -329,6 +339,18 @@
       "opening": "Los trigramas están trazados, los elementos dispuestos. Contempla {name} — su promesa, su luz oculta. Los tres reinos alineados, su espíritu toma forma—",
       "hook": "Para conocer la interacción Wu Xing y tu fortuna de siete días, abre el capítulo premium.",
       "cta": "Siguiente capítulo · Premium"
+    },
+    "strokeCount": "Trazos",
+    "traditional": "Tradicional",
+    "nameStyleLabel": "Estilo",
+    "nameStyles": {
+      "classic": "Clásico",
+      "grand": "Majestuoso",
+      "elegant": "Elegante",
+      "modern": "Moderno",
+      "airy": "Etéreo",
+      "gentle": "Dulce",
+      "nature": "Naturaleza"
     }
   },
   "pricing": {

@@ -107,7 +107,17 @@
       "customSurnameLabel": "사용자 지정 성씨 (선택)",
       "customSurnamePlaceholder": "예: 王",
       "customSurnameInvalid": "중국의 일반적인 성씨를 입력해 주세요",
-      "customSurnameHint": "선택 사항 — 특정 성씨를 원하면 입력하고, 원하지 않으면 건너뛰세요"
+      "customSurnameHint": "선택 사항 — 특정 성씨를 원하면 입력하고, 원하지 않으면 건너뛰세요",
+      "nameStyleLabel": "이름 스타일",
+      "nameStyleOptions": {
+        "classic": "클래식",
+        "grand": "웅장한",
+        "elegant": "우아한",
+        "modern": "모던",
+        "airy": "경쾌한",
+        "gentle": "온화한",
+        "nature": "자연"
+      }
     },
     "freeLimit": "무료 사용자는 하루에 한 번 생성할 수 있습니다",
     "upgradeHint": "무제한 생성을 위해 프리미엄으로 업그레이드하세요"
@@ -329,6 +339,18 @@
       "opening": "팔괘가 펼쳐지고 오행이 갖추어졌네. 그 이름 {name}을 보라——그 약속, 그 숨은 빛. 삼재가 갖추어지고 기운이 처음 이루어지나니—",
       "hook": "오행의 상생상극과 7일간의 운세를 알려거든 프리미엄 장을 여소서.",
       "cta": "다음 장 · 프리미엄"
+    },
+    "strokeCount": "획수",
+    "traditional": "번체",
+    "nameStyleLabel": "스타일",
+    "nameStyles": {
+      "classic": "클래식",
+      "grand": "웅장한",
+      "elegant": "우아한",
+      "modern": "모던",
+      "airy": "경쾌한",
+      "gentle": "온화한",
+      "nature": "자연"
     }
   },
   "pricing": {

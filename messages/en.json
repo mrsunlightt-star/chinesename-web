@@ -148,9 +148,9 @@
     "dynasty": "Dynasty",
     "achievement": "Notable Achievement",
     "premium": {
-      "sealDesc1": "Please note: This is a high-resolution digital design file, not a physical product. The custom seal design can be exported as a transparent vector SVG file, allowing you to use it for digital signatures, watermarks, or sending it to a local manufacturer to carve a physical stamp yourself. The core function of a seal is to serve as an artistic mark of ownership.",
+      "sealDesc1": "This is a high-resolution digital design file, not a physical product. The custom seal design can be exported as a transparent vector SVG file, allowing you to use it for digital signatures, watermarks, or sending it to a local manufacturer to carve a physical stamp yourself. The core function of a seal is to serve as an artistic mark of ownership.",
       "sealDesc2": "In ancient China, the most prestigious and valuable seal was the Emperor's Jade Seal (Yùxǐ), the supreme symbol of imperial power, also known as the 'Emperor's Seal'. It originated in the Qin Dynasty. After unifying China, Qin Shi Huang ordered craftsmen to carve the first imperial seal from the famous 'Jade Bi of He', inscribed with eight seal-script characters written by Prime Minister Li Si: 'Receiving the Mandate from Heaven, May (the Emperor) Lead a Long and Prosperous Life.' Thereafter, emperors of all dynasties considered possessing the Jade Seal as the symbol of legitimate divine right and imperial succession. Scrambling for the 'Heirloom Seal of the Realm' became a pivotal event during dynastic transitions.",
-      "sealDesc3": "Jade seals were typically carved from precious stones like Hetian jade, though some were made of gold, agate, or other gemstones. Their shape usually featured a dragon or tiger-dragon (Chi) knob, a square seal face, and characters in ancient seal script. From the Qin to the Qing dynasties, emperors used various official seals, but only specific ones representing 'the supreme authority of the Son of Heaven' could be called 'Xi', while the rest were mostly called 'Bao'. With the fall of the Qing Dynasty and the end of the imperial system, the historical mission of the Jade Seal as a symbol of imperial power also concluded. The surviving precious jade seals have become important historical artifacts, now housed in the Palace Museum and other major museums. This is one of the seals of the last emperor of China's final ruling dynasty, now preserved in the Palace Museum in China.",
+      "sealDesc3": "Jade seals were typically carved from precious stones like Hetian jade, though some were made of gold, agate, or other gemstones. Their shape usually featured a dragon or tiger-dragon (Chi) knob, a square seal face, and characters in ancient seal script. From the Qin to the Qing dynasties, emperors used various official seals, but only specific ones representing 'the supreme authority of the Son of Heaven' could be called 'Xi', while the rest were mostly called 'Bao'. With the fall of the Qing Dynasty and the end of the imperial system, the historical mission of the Jade Seal as a symbol of imperial power also concluded. The surviving precious jade seals have become important historical artifacts, now housed in the Palace Museum and other major museums. This is one of the seals of the last emperor of China's final ruling dynasty, now preserved in the Palace Museum in China. When you have the chance to travel to China, don't miss visiting this.",
       "sealStamped": "Stamped Impression",
       "sealUpright": "Emperor's Seal",
       "sealBottom": "Emperor's Seal (Bottom View)",
@@ -158,6 +158,8 @@
       "sealTitle": "Custom Seal Stamp",
       "wallpaperTitle": "-Res Calligraphy Wallpaper",
       "downloadWallpaper": "Download High-Res Mobile Wallpaper (PNG)",
+      "downloading": "Generating wallpaper...",
+      "downloadSuccess": "Wallpaper downloaded!",
       "strokeTitle": "Interactive Writing & Stroke Order",
       "strokeDesc": "Click Play or Loop below each character to learn how to write your name stroke-by-stroke.",
       "strokeCharPrefix": "Character",
@@ -311,7 +313,9 @@
       "tabReport": "Wu Xing Report",
       "tabZodiac": "Zodiac Match",
       "wallpaperDate": "Friday, June 5",
-      "downloadReportPdf": "Download Complete Report (PDF)"
+      "downloadReportPdf": "Download Complete Report (PDF)",
+      "sealDesc1Title": "Please Note",
+      "sealDesc4": "This was the venue where emperors and ministers of China's last dynasty handled state affairs. The emperors reviewed memorials here, while the imperial seals were kept in the Hall of Union. Official edicts were stamped with the imperial seals by specially-assigned officials before being dispatched across the country."
     },
     "surnameImportance": "In Chinese culture, the surname carries a profound historical lineage and ancestral heritage. Unlike in many Western naming traditions where the given name comes first, a Chinese name places the family name (surname) first. This represents a deep respect for one's lineage and origins, showing that an individual is always a branch of their family tree. Below is the historical origin and cultural significance of your specific surname:",
     "familyNameLabel": "Family Name (姓)",
@@ -319,7 +323,13 @@
     "originOfSurname": "Origin of the Surname \"{character}\" ({pinyin})",
     "premiumStoryTitle": "👑 Premium Historical Story",
     "culturalNoteTemplate": "This name reflects values of {categories}. The elements represented are {elements}.",
-    "surnameGenericOrigin": "This is a valid Chinese surname. Detailed origin story is not yet available."
+    "surnameGenericOrigin": "This is a valid Chinese surname. Detailed origin story is not yet available.",
+    "chapterEnd": {
+      "label": "CHAPTER I · END OF THE FREE CHAPTER",
+      "opening": "The trigrams are cast, the elements set. Behold {name} — its promise, its hidden light. The three realms aligned, its spirit taking form—",
+      "hook": "To learn the Wu Xing interplay and your seven-day fortune, open the premium chapter.",
+      "cta": "Next Chapter · Premium"
+    }
   },
   "pricing": {
     "title": "Choose Your Plan",

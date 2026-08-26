@@ -148,9 +148,9 @@
     "dynasty": "Dinastia",
     "achievement": "Conquista Notável",
     "premium": {
-      "sealDesc1": "Nota: Este é um arquivo de design digital de alta resolução, não um produto físico. O design do selo pode ser exportado como um arquivo SVG vetorial transparente, perfeito para assinaturas digitais, marcas d'água ou para enviar a um fabricante local para esculpir um carimbo real.",
+      "sealDesc1": "Este é um arquivo de design digital de alta resolução, não um produto físico. O design do selo pode ser exportado como um arquivo SVG vetorial transparente, perfeito para assinaturas digitais, marcas d'água ou para enviar a um fabricante local para esculpir um carimbo real.",
       "sealDesc2": "Na China antiga, o selo mais prestigioso e valioso era o Selo de Jade do Imperador (Yùxǐ), o símbolo supremo do poder imperial. Originou-se na Dinastia Qin. Depois de unificar a China, Qin Shi Huang ordenou que artesãos esculpissem o primeiro selo imperial do famoso 'Jade de He'. Foi inscrito com oito caracteres em estilo de selo escritos pelo Primeiro Ministro Li Si: 'Tendo recebido o Mandato do Céu, que (o Imperador) leve uma vida longa e próspera.' Posteriormente, imperadores de todas as dinastias consideraram a posse do Selo de Jade como o símbolo do direito divino legítimo. A disputa pelo 'Selo Herdeiro do Reino' tornou-se um evento crucial durante as transiciones dinásticas.",
-      "sealDesc3": "Os selos de jade foram tipicamente esculpidos em pedras preciosas como o jade de Hetian, embora alguns fossem feitos de ouro, ágata ou outras pedras preciosas. Sua forma geralmente apresentava um puxador em forma de dragão ou tigre-dragão. Da Dinastia Qin até a Qing, os imperadores usaram vários selos oficiais, pero apenas alguns específicos representando 'a autoridade suprema do Filho do Céu' podiam ser chamados de 'Xi' (玺), enquanto o resto era em sua maioria chamado de 'Bao' (宝). Com a queda da Dinastia Qing e o fim do sistema imperial, a missão histórica do Selo de Jade como símbolo de poder imperial também foi concluída. Os preciosos selos de jade sobreviventes tornaram-se artefatos históricos importantes, agora abrigados no Museu do Palácio e outros grandes museus. Este é um dos selos do último imperador da última dinastia governante da China, hoje preservado no Museu do Palácio na China.",
+      "sealDesc3": "Os selos de jade foram tipicamente esculpidos em pedras preciosas como o jade de Hetian, embora alguns fossem feitos de ouro, ágata ou outras pedras preciosas. Sua forma geralmente apresentava um puxador em forma de dragão ou tigre-dragão. Da Dinastia Qin até a Qing, os imperadores usaram vários selos oficiais, pero apenas alguns específicos representando 'a autoridade suprema do Filho do Céu' podiam ser chamados de 'Xi' (玺), enquanto o resto era em sua maioria chamado de 'Bao' (宝). Com a queda da Dinastia Qing e o fim do sistema imperial, a missão histórica do Selo de Jade como símbolo de poder imperial também foi concluída. Os preciosos selos de jade sobreviventes tornaram-se artefatos históricos importantes, agora abrigados no Museu do Palácio e outros grandes museus. Este é um dos selos do último imperador da última dinastia governante da China, hoje preservado no Museu do Palácio na China. Se você tiver a chance de viajar para a China, não deixe de visitar este lugar.",
       "sealStamped": "Impressão do Carimbo",
       "sealUpright": "Selo do Imperador",
       "sealBottom": "Selo do Imperador (Base)",
@@ -158,6 +158,8 @@
       "sealTitle": "selo personalizado",
       "wallpaperTitle": "de parede caligráfico de alta resolução",
       "downloadWallpaper": "Baixar papel de parede (PNG)",
+      "downloading": "Gerando papel de parede...",
+      "downloadSuccess": "Papel de parede baixado!",
       "strokeTitle": "Guia interativo e ordem dos traços",
       "strokeDesc": "Clique em Reproduzir ou Repetir abaixo de cada caractere para aprender a ordem dos traços passo a passo.",
       "strokeCharPrefix": "Caractere",
@@ -311,7 +313,9 @@
       "tabReport": "Relatório Wu Xing",
       "tabZodiac": "Compatibilidade do Zodíaco",
       "wallpaperDate": "Sexta-feira, 5 de junho",
-      "downloadReportPdf": "Baixar Relatório Completo (PDF)"
+      "downloadReportPdf": "Baixar Relatório Completo (PDF)",
+      "sealDesc1Title": "Nota",
+      "sealDesc4": "Este foi o local onde imperadores e ministros da última dinastia da China tratavam dos assuntos de Estado. Os imperadores revisavam aqui os memoriais, enquanto os selos imperiais eram guardados no Salão da União. Os éditos oficiais eram carimbados com os selos imperiais por funcionários especialmente designados antes de serem enviados por todo o país."
     },
     "surnameImportance": "Na cultura chinesa, o sobrenome carrega uma profunda linhagem histórica e herança ancestral. Ao contrário de muitas tradições ocidentais onde o primeiro nome vem primeiro, um nome chinês coloca o nome da família (sobrenome) primeiro. Isso representa um profundo respeito pela linhagem e pelas origens, mostrando que um indivíduo é sempre um ramo de sua árvore genealógica. Abaixo está a origem histórica e o significado cultural do seu sobrenome específico:",
     "familyNameLabel": "Sobrenome (姓)",
@@ -319,7 +323,13 @@
     "originOfSurname": "Origem do sobrenome \"{character}\" ({pinyin})",
     "premiumStoryTitle": "👑 Anedota histórica premium",
     "culturalNoteTemplate": "Este nome reflete os valores de {categories}. Os elementos representados são {elements}.",
-    "surnameGenericOrigin": "Este é um sobrenome chinês válido. A história de origem detalhada ainda não está disponível."
+    "surnameGenericOrigin": "Este é um sobrenome chinês válido. A história de origem detalhada ainda não está disponível.",
+    "chapterEnd": {
+      "label": "CAPÍTULO I · FIM DO CAPÍTULO GRATUITO",
+      "opening": "Os trigramas estão lançados, os elementos dispostos. Contempla {name} — sua promessa, sua luz oculta. Os três reinos alinhados, seu espírito toma forma—",
+      "hook": "Para conhecer a interação Wu Xing e sua fortuna de sete dias, abra o capítulo premium.",
+      "cta": "Próximo capítulo · Premium"
+    }
   },
   "pricing": {
     "title": "Escolha seu plano",

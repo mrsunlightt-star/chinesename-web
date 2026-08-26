@@ -11,11 +11,19 @@
 
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 
+/** D1 prepared statement 的最小结构类型(链式调用返回自身) */
+interface D1PreparedStatement {
+  bind(...values: unknown[]): D1PreparedStatement;
+  run(): Promise<unknown>;
+  first<T = unknown>(): Promise<T | null>;
+  all(): Promise<{ results: unknown[] }>;
+}
+
 /** D1 数据库的最小结构类型（避免引入 @cloudflare/workers-types） */
 interface D1Like {
-  prepare(query: string): { bind(...values: unknown[]): any; run(): Promise<any>; first<T = unknown>(): Promise<T | null>; all(): Promise<{ results: unknown[] }>; };
-  // P4 修复: 添加 batch 方法类型,支持将多条 prepared statement 打包成一次网络调用
-  batch(statements: Array<{ bind(...values: unknown[]): any; run(): Promise<any> }>): Promise<any[]>;
+  prepare(query: string): D1PreparedStatement;
+  // batch 支持将多条 prepared statement 打包成一次网络调用
+  batch(statements: D1PreparedStatement[]): Promise<unknown[]>;
 }
 
 /**

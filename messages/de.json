@@ -148,9 +148,9 @@
     "dynasty": "Dynastie",
     "achievement": "Bemerkenswerte Leistung",
     "premium": {
-      "sealDesc1": "Bitte beachten Sie: Dies ist eine hochauflösende digitale Designdatei, kein physisches Produkt. Das Siegeldesign kann als transparente SVG-Vektordatei exportiert werden – ideal für digitale Signaturen, Wasserzeichen oder zur Herstellung eines echten Siegels beim Händler vor Ort.",
+      "sealDesc1": "Dies ist eine hochauflösende digitale Designdatei, kein physisches Produkt. Das Siegeldesign kann als transparente SVG-Vektordatei exportiert werden – ideal für digitale Signaturen, Wasserzeichen oder zur Herstellung eines echten Siegels beim Händler vor Ort.",
       "sealDesc2": "Im alten China war das prestigeträchtigste und wertvollste Siegel das Jadesiegel des Kaisers (Yùxǐ), das höchste Symbol der kaiserlichen Macht. Es entstand in der Qin-Dynastie. Nach der Einigung Chinas befahl Qin Shi Huang Handwerkern, das erste kaiserliche Siegel aus dem berühmten 'He Shi Bi' zu schnitzen. Darauf waren acht von Premierminister Li Si geschriebene Siegelschriftzeichen graviert: 'Vom Himmel mandatiert, möge (der Kaiser) ein langes und wohlhabendes Leben führen.' Danach betrachteten die Kaiser aller Dynastien den Besitz des Jadesiegels als Symbol für das legitime göttliche Recht. Der Kampf um das 'Erbstück-Siegel des Reiches' wurde bei Dynastiewechseln zu einem zentralen Ereignis.",
-      "sealDesc3": "Jadesiegel wurden typischerweise aus Edelsteinen wie Hetian-Jade geschnitzt, obwohl einige auch aus Gold, Achat oder anderen Edelsteinen hergestellt wurden. Ihre Form wies normalerweise einen Drachen- oder Tigerdrachen-Knauf auf. Von der Qin- bis zur Qing-Dynastie verwendeten die Kaiser verschiedene offizielle Siegel, aber nur bestimmte, die die 'höchste Autorität des Sohnes des Himmels' repräsentierten, durften 'Xi' (玺) genannt werden, während der Rest meistens 'Bao' (宝) genannt wurde. Mit dem Fall der Qing-Dynastie und dem Ende des kaiserlichen Systems endete auch die historische Mission des Jadesiegels als Symbol kaiserlicher Macht. Die erhaltenen kostbaren Jadesiegel sind zu wichtigen historischen Artefakten geworden, die heute im Palastmuseum und anderen großen Museen untergebracht sind. Dies ist eines der Siegel des letzten Kaisers der letzten regierenden Dynastie Chinas, das heute im Palastmuseum in China aufbewahrt wird.",
+      "sealDesc3": "Jadesiegel wurden typischerweise aus Edelsteinen wie Hetian-Jade geschnitzt, obwohl einige auch aus Gold, Achat oder anderen Edelsteinen hergestellt wurden. Ihre Form wies normalerweise einen Drachen- oder Tigerdrachen-Knauf auf. Von der Qin- bis zur Qing-Dynastie verwendeten die Kaiser verschiedene offizielle Siegel, aber nur bestimmte, die die 'höchste Autorität des Sohnes des Himmels' repräsentierten, durften 'Xi' (玺) genannt werden, während der Rest meistens 'Bao' (宝) genannt wurde. Mit dem Fall der Qing-Dynastie und dem Ende des kaiserlichen Systems endete auch die historische Mission des Jadesiegels als Symbol kaiserlicher Macht. Die erhaltenen kostbaren Jadesiegel sind zu wichtigen historischen Artefakten geworden, die heute im Palastmuseum und anderen großen Museen untergebracht sind. Dies ist eines der Siegel des letzten Kaisers der letzten regierenden Dynastie Chinas, das heute im Palastmuseum in China aufbewahrt wird. Wenn Sie die Gelegenheit haben, nach China zu reisen, sollten Sie sich diesen Besuch nicht entgehen lassen.",
       "sealStamped": "Gestempelter Abdruck",
       "sealUpright": "Kaisersiegel",
       "sealBottom": "Kaisersiegel (Unterseite)",
@@ -158,6 +158,8 @@
       "sealTitle": "personalisierter Namensstempel",
       "wallpaperTitle": "-Hintergrundbild in hoher Auflösung",
       "downloadWallpaper": "Hintergrundbild herunterladen (PNG)",
+      "downloading": "Hintergrundbild wird erstellt...",
+      "downloadSuccess": "Hintergrundbild heruntergeladen!",
       "strokeTitle": "Interaktive Schreibanleitung & Strichreihenfolge",
       "strokeDesc": "Klicken Sie auf Abspielen oder Endlosschleife unter jedem Zeichen, um die Strichreihenfolge Ihres Namens Schritt für Schritt zu lernen.",
       "strokeCharPrefix": "Zeichen",
@@ -311,7 +313,9 @@
       "tabReport": "Wu Xing Bericht",
       "tabZodiac": "Sternzeichen-Match",
       "wallpaperDate": "Freitag, 5. Juni",
-      "downloadReportPdf": "Vollständigen Bericht herunterladen (PDF)"
+      "downloadReportPdf": "Vollständigen Bericht herunterladen (PDF)",
+      "sealDesc1Title": "Bitte beachten",
+      "sealDesc4": "Dies war der Ort, an dem Kaiser und Minister der letzten Dynastie Chinas Staatsgeschäfte erledigten. Die Kaiser prüften hier die Memoriale, während die kaiserlichen Siegel in der Halle der Vereinigung aufbewahrt wurden. Offizielle Erlasse wurden von eigens beauftragten Beamten mit den kaiserlichen Siegeln gestempelt, bevor sie ins ganze Land verschickt wurden."
     },
     "surnameImportance": "In der chinesischen Kultur trägt der Nachname eine tiefe historische Abstammung und das Erbe der Vorfahren. Im Gegensatz zu vielen westlichen Namenstraditionen, bei denen der Vorname an erster Stelle steht, steht bei einem chinesischen Namen der Familienname (Nachname) an erster Stelle. Dies repräsentiert einen tiefen Respekt vor der Abstammung und Herkunft und zeigt, dass ein Individuum immer ein Zweig seines Stammbaums ist. Nachfolgend finden Sie den historischen Ursprung und die kulturelle Bedeutung Ihres spezifischen Nachnamens:",
     "familyNameLabel": "Nachname (姓)",
@@ -319,7 +323,13 @@
     "originOfSurname": "Herkunft des Nachnamens \"{character}\" ({pinyin})",
     "premiumStoryTitle": "👑 Premium Historische Anekdote",
     "culturalNoteTemplate": "Dieser Name spiegelt die Werte von {categories} wider. Die dargestellten Elemente sind {elements}.",
-    "surnameGenericOrigin": "Dies ist ein gültiger chinesischer Nachname. Die detaillierte Ursprungsgeschichte ist noch nicht verfügbar."
+    "surnameGenericOrigin": "Dies ist ein gültiger chinesischer Nachname. Die detaillierte Ursprungsgeschichte ist noch nicht verfügbar.",
+    "chapterEnd": {
+      "label": "KAPITEL I · ENDE DES KOSTENLOSEN KAPITELS",
+      "opening": "Die Trigramme sind geworfen, die Elemente gesetzt. Betrachte {name} — sein Versprechen, sein verborgenes Licht. Die drei Sphären vereint, sein Geist nimmt Gestalt an—",
+      "hook": "Um das Wu-Xing-Wechselspiel und dein Sieben-Tage-Glück zu erfahren, öffne das Premium-Kapitel.",
+      "cta": "Nächstes Kapitel · Premium"
+    }
   },
   "pricing": {
     "title": "Wählen Sie Ihren Tarif",

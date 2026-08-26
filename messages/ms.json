@@ -148,9 +148,9 @@
     "dynasty": "Dinasti",
     "achievement": "Pencapaian Terkenal",
     "premium": {
-      "sealDesc1": "Sila ambil perhatian: Ini adalah fail reka bentuk digital beresolusi tinggi, bukan produk fizikal. Reka bentuk cop mohor boleh dieksport sebagai fail SVG vektor lut sinar, sesuai untuk tandatangan digital, tera air atau dihantar ke pengukir tempatan untuk menghasilkan cop fizikal.",
+      "sealDesc1": "Ini adalah fail reka bentuk digital beresolusi tinggi, bukan produk fizikal. Reka bentuk cop mohor boleh dieksport sebagai fail SVG vektor lut sinar, sesuai untuk tandatangan digital, tera air atau dihantar ke pengukir tempatan untuk menghasilkan cop fizikal.",
       "sealDesc2": "Di China purba, cop yang paling berprestij dan bernilai ialah Cop Jade Maharaja (Yùxǐ), simbol tertinggi kuasa empayar, juga dikenali sebagai 'Cop Maharaja'. Ia berasal dari Dinasti Qin. Selepas menyatukan China, Qin Shi Huang mengarahkan tukang untuk mengukir cop empayar pertama daripada 'Jade Bi of He' yang terkenal, tertulis dengan lapan watak skrip cop yang ditulis oleh Perdana Menteri Li Si: 'Menerima Mandat dari Syurga, Semoga (Maharaja) Menjalani Kehidupan yang Panjang dan Makmur.' Selepas itu, maharaja dari semua dinasti menganggap memiliki Cop Jade sebagai simbol hak ketuhanan yang sah dan penggantian empayar. Perebutan untuk 'Cop Warisan Alam' menjadi peristiwa penting semasa peralihan dinasti.",
-      "sealDesc3": "Cop jade biasanya diukir daripada batu berharga seperti jade Hetian, walaupun sesetengahnya diperbuat daripada emas, akik, atau batu permata lain. Bentuknya biasanya menampilkan tombol naga atau naga harimau (Chi), muka cop persegi, dan watak dalam skrip cop purba. Dari dinasti Qin hingga Qing, maharaja menggunakan pelbagai cop rasmi, tetapi hanya yang tertentu yang mewakili 'kuasa tertinggi Anak Syurga' boleh dipanggil 'Xi', manakala selebihnya kebanyakannya dipanggil 'Bao'. Dengan kejatuhan Dinasti Qing dan berakhirnya sistem empayar, misi sejarah Cop Jade sebagai simbol kuasa empayar juga berakhir. Cop jade berharga yang terselamat telah menjadi artifak sejarah yang penting, kini ditempatkan di Muzium Istana dan muzium utama lain. Ini adalah salah satu cop maharaja terakhir dinasti pemerintah terakhir China, kini dipelihara di Muzium Istana di China.",
+      "sealDesc3": "Cop jade biasanya diukir daripada batu berharga seperti jade Hetian, walaupun sesetengahnya diperbuat daripada emas, akik, atau batu permata lain. Bentuknya biasanya menampilkan tombol naga atau naga harimau (Chi), muka cop persegi, dan watak dalam skrip cop purba. Dari dinasti Qin hingga Qing, maharaja menggunakan pelbagai cop rasmi, tetapi hanya yang tertentu yang mewakili 'kuasa tertinggi Anak Syurga' boleh dipanggil 'Xi', manakala selebihnya kebanyakannya dipanggil 'Bao'. Dengan kejatuhan Dinasti Qing dan berakhirnya sistem empayar, misi sejarah Cop Jade sebagai simbol kuasa empayar juga berakhir. Cop jade berharga yang terselamat telah menjadi artifak sejarah yang penting, kini ditempatkan di Muzium Istana dan muzium utama lain. Ini adalah salah satu cop maharaja terakhir dinasti pemerintah terakhir China, kini dipelihara di Muzium Istana di China. Jika anda berpeluang melancong ke China, jangan lepaskan peluang untuk melawat tempat ini.",
       "sealStamped": "Kesan Cap (Stamped)",
       "sealUpright": "Cop Mohor Maharaja",
       "sealBottom": "Cop Mohor Maharaja (Bawah)",
@@ -158,6 +158,8 @@
       "sealTitle": "Nama Tersuai Anda",
       "wallpaperTitle": "Dinding Seni Khat Resolusi Tinggi",
       "downloadWallpaper": "Muat Turun Kertas Dinding (PNG)",
+      "downloading": "Menjana kertas dinding...",
+      "downloadSuccess": "Kertas dinding dimuat turun!",
       "strokeTitle": "Panduan Urutan Strok & Tulisan Interaktif",
       "strokeDesc": "Klik Main atau Ulang di bawah setiap aksara untuk mempelajari cara menulis nama anda strok demi strok.",
       "strokeCharPrefix": "Aksara",
@@ -311,7 +313,9 @@
       "tabReport": "Laporan Wu Xing",
       "tabZodiac": "Padanan Zodiak",
       "wallpaperDate": "Jumaat, 5 Jun",
-      "downloadReportPdf": "Muat Turun Laporan Penuh (PDF)"
+      "downloadReportPdf": "Muat Turun Laporan Penuh (PDF)",
+      "sealDesc1Title": "Sila ambil perhatian",
+      "sealDesc4": "Ini adalah tempat di mana maharaja dan menteri-menteri dinasti terakhir China menguruskan hal ehwal negara. Maharaja menyemak memorial di sini, manakala mohor diraja disimpan di Dewan Perpaduan. Titah rasmi dicop dengan mohor diraja oleh pegawai yang ditugaskan khas sebelum dihantar ke seluruh negara."
     },
     "surnameImportance": "Dalam budaya Cina, nama keluarga membawa keturunan sejarah yang mendalam dan warisan nenek moyang. Tidak seperti dalam kebanyakan tradisi penamaan Barat di mana nama diberi didahulukan, nama Cina meletakkan nama keluarga (nama keluarga) dahulu. Ini mewakili rasa hormat yang mendalam terhadap keturunan dan asal-usul seseorang, menunjukkan bahawa individu sentiasa menjadi cabang daripada salasilah keluarga mereka. Di bawah ialah asal usul sejarah dan kepentingan budaya nama keluarga khusus anda:",
     "familyNameLabel": "Nama keluarga (姓)",
@@ -319,7 +323,13 @@
     "originOfSurname": "Asal usul nama keluarga \"{character}\" ({pinyin})",
     "premiumStoryTitle": "👑 Kisah sejarah premium",
     "culturalNoteTemplate": "Nama ini mencerminkan nilai {categories}. Elemen yang diwakili adalah {elements}.",
-    "surnameGenericOrigin": "Ini adalah nama keluarga Cina yang sah. Kisah asal-usul terperinci belum tersedia."
+    "surnameGenericOrigin": "Ini adalah nama keluarga Cina yang sah. Kisah asal-usul terperinci belum tersedia.",
+    "chapterEnd": {
+      "label": "BAB I · TAMAT BAB PERCUMA",
+      "opening": "Trigram telah disusun, unsur telah ditetapkan. Lihatlah {name} — janjinya, cahayanya yang tersembunyi. Tiga alam sejajar, semangatnya mula terbentuk—",
+      "hook": "Untuk mengetahui interaksi Wu Xing dan nasib tujuh hari anda, buka bab premium.",
+      "cta": "Bab Seterusnya · Premium"
+    }
   },
   "pricing": {
     "title": "Pilih Pelan Anda",

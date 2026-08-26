@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/set-state-in-effect */
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
+import Link from 'next/link';
 import { GeneratedName } from '../lib/name-generator';
 import { Button } from './ui/Button';
 import { HanziWriterComponent } from './HanziWriterComponent';
@@ -8,7 +9,8 @@ import styles from './PremiumFeatures.module.css';
 
 interface PremiumFeaturesProps {
   data: GeneratedName;
-  t: (key: string, values?: any) => string;
+  /** next-intl 插值变量:键为模板占位符名,值为字符串或数字 */
+  t: (key: string, values?: Record<string, string | number>) => string;
   isOwner?: boolean;
 }
 
@@ -345,6 +347,7 @@ function ProceduralBg({ bgKey }: { bgKey: string }) {
 export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesProps) {
   const locale = useLocale();
   const [activeTab, setActiveTab] = useState<TabType>('report');
+  const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const [selectedWallpaper, setSelectedWallpaper] = useState<number>(0);
   const [birthYear, setBirthYear] = useState<string>('2000');
   const [birthMonth, setBirthMonth] = useState<string>('1');
@@ -612,6 +615,29 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
     { key: 'zodiac', label: t('premium.tabZodiac') },
   ];
 
+  const handlePointerDown = (e: React.PointerEvent) => {
+    // 内部横向滚动容器(如一周运势)内的滑动不触发 tab 切换
+    if ((e.target as HTMLElement).closest('[data-swipe-exclude]')) {
+      pointerStart.current = null;
+      return;
+    }
+    pointerStart.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const handlePointerUp = (e: React.PointerEvent) => {
+    if (!pointerStart.current) return;
+    const { x, y } = pointerStart.current;
+    pointerStart.current = null;
+    const deltaX = e.clientX - x;
+    const deltaY = e.clientY - y;
+    // 位移过小或纵向主导(页面滚动)时不切换
+    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+    const keys = TABS.map(tab => tab.key);
+    const idx = keys.indexOf(activeTab);
+    if (deltaX < 0 && idx < keys.length - 1) setActiveTab(keys[idx + 1]);
+    else if (deltaX > 0 && idx > 0) setActiveTab(keys[idx - 1]);
+  };
+
   return (
     <section className={`editorial-layout ${styles.shell}`} style={{ padding: '32px 0' }}>
       {/* Tab navigation — underline style */}
@@ -628,7 +654,11 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
       </div>
 
       {/* Tab Content */}
-      <div className={styles.tabContent}>
+      <div
+        className={styles.tabContent}
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+      >
 
         {/* =========================================
             TAB 1: PERSONAL SEAL
@@ -699,15 +729,23 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
             </div>
 
             <div className={styles.sealNoticeCallout}>
-              <p className={styles.bodyText} style={{ margin: 0, display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
-                <span style={{ color: '#D32F2F', fontWeight: 'bold', fontSize: '1.1rem', lineHeight: 1.6, flexShrink: 0 }}>ℹ</span>
-                <span>{t('premium.sealDesc1')}</span>
-              </p>
+              <h5 className={styles.sealNoticeTitle}>{t('premium.sealDesc1Title')}</h5>
+              <p className={styles.bodyText} style={{ fontStyle: 'italic' }}>{t('premium.sealDesc1')}</p>
             </div>
 
             <div className={styles.sealDescGroup}>
-              <p className={styles.bodyText}>{t('premium.sealDesc2')}</p>
-              <p className={styles.bodyText}>{t('premium.sealDesc3')}</p>
+              <p className={styles.bodyText} style={{ fontStyle: 'italic' }}>{t('premium.sealDesc2')}</p>
+              <img
+                src="/images/hall_of_supreme_harmony.webp"
+                alt="Hall of Supreme Harmony, Forbidden City"
+                className={styles.sealDescImg}
+                loading="lazy"
+                decoding="async"
+                width={1254}
+                height={1254}
+              />
+              <p className={styles.bodyText} style={{ fontStyle: 'italic' }}>{t('premium.sealDesc4')}</p>
+              <p className={styles.bodyText} style={{ fontStyle: 'italic' }}>{t('premium.sealDesc3')}</p>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'center', marginTop: '10px' }}>
@@ -716,11 +754,11 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                   {t('premium.downloadSeal')}
                 </Button>
               ) : (
-                <a href={`/${locale}/generate`} style={{ textDecoration: 'none' }}>
+                <Link href={locale === 'en' ? '/generate' : `/${locale}/generate`} style={{ textDecoration: 'none' }}>
                   <Button variant="primary" size="sm" style={{ borderRadius: '0' }}>
                     ✨ Get Your Custom Seal Stamp · 制作专属印章
                   </Button>
-                </a>
+                </Link>
               )}
             </div>
           </div>
@@ -907,11 +945,11 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                 )}
               </>
             ) : (
-              <a href="/generate" style={{ textDecoration: 'none' }}>
+              <Link href={locale === 'en' ? '/generate' : `/${locale}/generate`} style={{ textDecoration: 'none' }}>
                 <Button variant="primary" size="sm" style={{ borderRadius: '0' }}>
                   ✨ Design Your Calligraphy Wallpaper · 制作专属壁纸
                 </Button>
-              </a>
+              </Link>
             )}
           </div>
         )}
@@ -1205,7 +1243,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                 <div style={{ borderTop: '1px dashed #E0E0E0', paddingTop: '16px', marginBottom: '16px' }}>
                   <h6 className={styles.reportBlockTitle}>{t('premium.weeklyFortuneTitle')}</h6>
 
-                  <div className={styles.weeklyGrid}>
+                  <div className={styles.weeklyGrid} data-swipe-exclude>
                     {[
                       t('premium.mon'),
                       t('premium.tue'),

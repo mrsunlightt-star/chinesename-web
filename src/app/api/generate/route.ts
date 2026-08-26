@@ -2,29 +2,12 @@ import { NextResponse } from 'next/server';
 import { generateNames, NameInput } from '../../../lib/name-generator';
 import { getD1Database } from '@/lib/cloudflare';
 import { notifyIndexNow } from '@/lib/indexnow';
+import { verifySessionUserId, verifyUserIsPremium } from '@/lib/clerk';
+import { checkGenerationRateLimit, getClientIp } from '@/lib/rate-limit';
 import { CHINESE_SURNAMES } from '@/data/chinese-surnames';
 
 // 非会员每日可免费生成的次数上限
 const FREE_DAILY_LIMIT = 1;
-
-/**
- * 从请求头中提取客户端 IP 标识。
- * Cloudflare 注入 CF-Connecting-IP；本地开发回退到 X-Forwarded-For / remoteAddr。
- */
-function getClientIp(request: Request): string {
-  const headers = request.headers;
-  // 生产环境（Cloudflare Workers）注入 CF-Connecting-IP，不可被客户端伪造
-  // 仅本地开发回退到 X-Forwarded-For / remoteAddr（生产环境该头被覆盖）
-  if (process.env.NODE_ENV === 'production') {
-    return headers.get('CF-Connecting-IP') || 'unknown';
-  }
-  return (
-    headers.get('CF-Connecting-IP') ||
-    headers.get('X-Forwarded-For')?.split(',')[0].trim() ||
-    headers.get('X-Real-IP') ||
-    'unknown'
-  );
-}
 
 /**
  * 服务端限流:已登录非会员按 userId 限制,匿名用户按 IP 限制。
@@ -33,9 +16,6 @@ function getClientIp(request: Request): string {
  * 限流 key 策略:
  * - 已登录用户: `user:{userId}` —— 同一账号在任何 IP 都共享配额
  * - 匿名用户: `ip:{ip}` —— 同一 IP 共享配额(防止未登录刷量)
- *
- * 通过 Cloudflare D1 持久化计数(Workers 运行时无持久内存)。
- * D1 绑定经 getCloudflareContext() 获取,兼容本地 dev 与生产 Worker。
  */
 async function checkAndIncrementRateLimit(
   request: Request,
@@ -47,150 +27,11 @@ async function checkAndIncrementRateLimit(
     return { allowed: true, count: 0, limit: FREE_DAILY_LIMIT };
   }
 
-  const db = await getD1Database();
-  // 数据库绑定缺失时 fail-closed:拒绝请求以防止无限访问
-  if (!db) {
-    console.error('Rate limit denied: D1 binding (DB) is missing');
-    return { allowed: false, count: 0, limit: FREE_DAILY_LIMIT };
-  }
-
-  // 限流 key: 已登录优先按账户,匿名回退到 IP
   const ip = getClientIp(request);
   const rateLimitKey = userId ? `user:${userId}` : `ip:${ip}`;
   const dateKey = new Date().toISOString().slice(0, 10); // YYYY-MM-DD (UTC)
 
-  try {
-    // 先查询当前已生成次数,避免超限后盲目自增及回滚导致并发时的计数漂移
-    const row = (await db
-      .prepare(`SELECT count FROM generation_limits WHERE ip = ? AND date_key = ?`)
-      .bind(rateLimitKey, dateKey)
-      .first()) as { count: number } | null;
-    const currentCount = row?.count ?? 0;
-
-    if (currentCount >= FREE_DAILY_LIMIT) {
-      return { allowed: false, count: currentCount, limit: FREE_DAILY_LIMIT };
-    }
-
-    // 原子地自增当日计数(不存在则从 1 开始)
-    const result = await db
-      .prepare(
-        `INSERT INTO generation_limits (ip, date_key, count)
-         VALUES (?, ?, 1)
-         ON CONFLICT(ip, date_key) DO UPDATE SET count = count + 1
-         RETURNING count`
-      )
-      .bind(rateLimitKey, dateKey)
-      .first();
-
-    const count = (result?.count as number) ?? 1;
-    const allowed = count <= FREE_DAILY_LIMIT;
-
-    // C10/M4 修复: 返回真实已用次数(原来是 count-1,会显示"0/1 used"误导用户)
-    return { allowed, count, limit: FREE_DAILY_LIMIT };
-  } catch (err) {
-    console.error('Rate limit check failed:', err);
-    // 限流检查出错时 fail-closed:拒绝请求以防止无限访问
-    return { allowed: false, count: 0, limit: FREE_DAILY_LIMIT };
-  }
-}
-
-async function verifyUserIsPremium(request: Request): Promise<{ isPremium: boolean; userId: string | null }> {
-  const cookieHeader = request.headers.get('cookie') || '';
-  const cookies = Object.fromEntries(
-    cookieHeader.split(';').map(c => {
-      const [k, ...v] = c.trim().split('=');
-      return [k, v.join('=')];
-    })
-  );
-  const token = cookies['__session'] || null;
-  if (!token) return { isPremium: false, userId: null };
-
-  try {
-    const { verifyToken } = await import('@clerk/backend');
-    const secretKey =
-      process.env.CLERK_SECRET_KEY ||
-      (globalThis as any).CLERK_SECRET_KEY;
-
-    const payload = await verifyToken(token, {
-      secretKey,
-      authorizedParties: [
-        'http://localhost:3000',
-        'https://getyourchinesename.com',
-      ].filter(Boolean),
-    });
-
-    const userId = payload.sub;
-    if (!userId) return { isPremium: false, userId: null };
-
-    // 使用 Clerk Backend REST API 获取用户信息(绕过 createClerkClient 在 Edge Runtime 的兼容性问题)
-    const userRes = await fetch(`https://api.clerk.com/v1/users/${userId}`, {
-      headers: {
-        Authorization: `Bearer ${secretKey}`,
-        'Content-Type': 'application/json',
-      },
-    });
-
-    if (!userRes.ok) {
-      console.error('Clerk user fetch failed:', await userRes.text());
-      return { isPremium: false, userId };
-    }
-
-    const user = await userRes.json() as {
-      public_metadata?: {
-        isPremium?: boolean;
-        premiumUntil?: number;
-      };
-    };
-
-    const premiumUntil = user.public_metadata?.premiumUntil;
-    const nowSec = Math.floor(Date.now() / 1000);
-    const premiumActive = user.public_metadata?.isPremium === true && (!premiumUntil || nowSec < premiumUntil);
-
-    return { isPremium: premiumActive, userId };
-  } catch (err) {
-    console.error('Failed to verify premium status in generate API:', err);
-    return { isPremium: false, userId: null };
-  }
-}
-
-/**
- * 轻量级从 Clerk session token 提取 userId。
- *
- * 与 verifyUserIsPremium 不同,本函数只验签 + 提取 sub,
- * 不调用 Clerk REST API 查询用户信息,开销更小。
- * 用于非会员请求场景下的按账户限流。
- *
- * @returns 已登录用户的 userId,匿名用户或验签失败返回 null
- */
-async function extractUserIdFromSession(request: Request): Promise<string | null> {
-  const cookieHeader = request.headers.get('cookie') || '';
-  const cookies = Object.fromEntries(
-    cookieHeader.split(';').map(c => {
-      const [k, ...v] = c.trim().split('=');
-      return [k, v.join('=')];
-    })
-  );
-  const token = cookies['__session'];
-  if (!token) return null;
-
-  try {
-    const { verifyToken } = await import('@clerk/backend');
-    const secretKey =
-      process.env.CLERK_SECRET_KEY ||
-      (globalThis as any).CLERK_SECRET_KEY;
-
-    const payload = await verifyToken(token, {
-      secretKey,
-      authorizedParties: [
-        'http://localhost:3000',
-        'https://getyourchinesename.com',
-      ].filter(Boolean),
-    });
-
-    return payload.sub || null;
-  } catch {
-    return null;
-  }
+  return checkGenerationRateLimit(rateLimitKey, dateKey, FREE_DAILY_LIMIT);
 }
 
 export async function POST(request: Request) {
@@ -214,7 +55,7 @@ export async function POST(request: Request) {
     // 生产环境：强制通过 Clerk 真实验证，防止伪造会员身份绕过限流
     const host = request.headers.get('host') || '';
     const origin = request.headers.get('origin') || '';
-    // M2 修复: 严格 hostname 匹配,避免 origin.includes('localhost') 被构造请求绕过
+    // 严格 hostname 匹配,避免 origin.includes('localhost') 被构造请求绕过
     // (如 Origin: https://attacker.com/?redirect=localhost 会满足 includes 子串匹配)
     let originHostname = '';
     try {
@@ -244,7 +85,7 @@ export async function POST(request: Request) {
       }
     } else {
       // 非会员请求也提取 userId,用于按账户限流(只解析 token,不调用 Clerk API)
-      authUserId = await extractUserIdFromSession(request);
+      authUserId = await verifySessionUserId(request);
     }
 
     body.isPremium = isPremium;
@@ -264,7 +105,7 @@ export async function POST(request: Request) {
         );
       }
       const trimmedSurname = body.customSurname.trim();
-      // C7 修复: 用 Array.from 处理代理对,确保 supplementary plane 姓氏也能正确校验长度
+      // 用 Array.from 处理代理对,确保 supplementary plane 姓氏也能正确校验长度
       if (Array.from(trimmedSurname).length !== 1 || !CHINESE_SURNAMES.has(trimmedSurname)) {
         return NextResponse.json(
           { success: false, error: 'Please enter a common Chinese surname.' },
@@ -302,7 +143,7 @@ export async function POST(request: Request) {
         const userId = authUserId;
 
         // 批量写入(INSERT OR IGNORE 防重复,即便 count>1 多次调用也安全)
-        // P4 修复: 用 db.batch() 替代 Promise.all,将多条 INSERT 打包成一次网络调用
+        // 用 db.batch() 将多条 INSERT 打包成一次网络调用
         const stmt = db.prepare(
           `INSERT OR IGNORE INTO names (name_id, user_id, english_name, chinese_name, pinyin, data_json)
            VALUES (?, ?, ?, ?, ?, ?)`

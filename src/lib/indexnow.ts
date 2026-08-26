@@ -10,7 +10,15 @@
  * 密钥内容: 必须与文件名一致,且为 8-128 位十六进制
  */
 
-const INDEXNOW_KEY = 'a3f2b9c8d7e61047a1b2c3d4e5f67890';
+import { getEnv } from '@/lib/env';
+
+/**
+ * IndexNow 密钥:协议要求密钥必须通过 public/indexnow-key.txt 公开可访问
+ * (用于向搜索引擎证明站点所有权),因此本值并非机密;
+ * 支持通过 INDEXNOW_KEY 环境变量覆盖,便于密钥轮换而无需改代码。
+ * 兜底值为当前线上 public/indexnow-key.txt 的内容,保持行为不变。
+ */
+const INDEXNOW_KEY = getEnv('INDEXNOW_KEY') || 'a3f2b9c8d7e61047a1b2c3d4e5f67890';
 const INDEXNOW_KEY_LOCATION = 'https://getyourchinesename.com/indexnow-key.txt';
 
 // IndexNow 官方提交端点(支持多 URL 批量提交)

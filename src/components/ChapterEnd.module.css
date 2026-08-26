@@ -1,0 +1,122 @@
+/* ChapterEnd — 章回收尾式（非会员引导付费）
+   免费内容以说书人式「欲知后事」收尾,一行红字续篇链接,几乎零 UI 感。
+   与全站一致：透明背景 + 边框 + 轻阴影。右下「续」字书法水印点题。 */
+
+.shell {
+  margin-top: var(--space-10);
+  position: relative;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: transparent;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.watermark {
+  position: absolute;
+  right: -12px;
+  bottom: -32px;
+  font-family: var(--font-calligraphy);
+  font-size: 180px;
+  line-height: 1;
+  color: var(--text-primary);
+  opacity: 0.05;
+  pointer-events: none;
+  user-select: none;
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 48px 32px;
+  text-align: center;
+}
+
+.label {
+  margin: 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.opening {
+  margin: 0;
+  font-family: var(--font-kaiti);
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--text-primary);
+  max-width: 34em;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text-secondary);
+}
+
+.line {
+  width: 40px;
+  height: 1px;
+  background: var(--border-color);
+}
+
+.diamond {
+  font-size: 0.6rem;
+  color: var(--text-secondary);
+}
+
+.hook {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+  max-width: 30em;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--primary-color);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: color var(--transition-fast);
+}
+
+.cta:hover {
+  color: var(--primary-hover);
+}
+
+.ctaArrow {
+  display: inline-block;
+  transition: transform var(--transition-fast);
+}
+
+.cta:hover .ctaArrow {
+  transform: translateX(5px);
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 40px 24px;
+  }
+
+  .watermark {
+    font-size: 140px;
+  }
+}

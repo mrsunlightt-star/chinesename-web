@@ -148,9 +148,9 @@
     "dynasty": "Dinastía",
     "achievement": "Logro Notable",
     "premium": {
-      "sealDesc1": "Nota: Este es un archivo de diseño digital de alta resolución, no un producto físico. El diseño del sello se puede exportar como un archivo SVG vectorial transparente, ideal para firmas digitales, marcas de agua o para enviarlo a un fabricante local para tallar un sello real.",
+      "sealDesc1": "Este es un archivo de diseño digital de alta resolución, no un producto físico. El diseño del sello se puede exportar como un archivo SVG vectorial transparente, ideal para firmas digitales, marcas de agua o para enviarlo a un fabricante local para tallar un sello real.",
       "sealDesc2": "En la antigua China, el sello más prestigioso y valioso era el Sello de Jade del Emperador (Yùxǐ), el símbolo supremo del poder imperial. Se originó en la Dinastía Qin. Después de unificar China, Qin Shi Huang ordenó a los artesanos tallar el primer sello imperial a partir del famoso 'Jade de He'. Estaba inscrito con ocho caracteres de escritura de sello escritos por el Primer Ministro Li Si: 'Habiendo recibido el Mandato del Cielo, que (el Emperador) lleve una vida larga y próspera'. A partir de entonces, los emperadores de todas las dinastías consideraron poseer el Sello de Jade como el símbolo del legítimo derecho divino. La lucha por el 'Sello Heredero del Reino' se convirtió en un evento crucial durante las transiciones dinásticas.",
-      "sealDesc3": "Los sellos de jade se tallaban típicamente a partir de piedras preciosas como el jade de Hetian, aunque algunos estaban hechos de oro, ágata u otras piedras preciosas. Su forma solía presentar una perilla en forma de dragón o tigre-dragón. Desde la dinastía Qin hasta la Qing, los emperadores usaron varios sellos oficiales, pero solo aquellos específicos que representaban 'la autoridad suprema del Hijo del Cielo' podían llamarse 'Xi' (玺), mientras que el resto se llamaba principalmente 'Bao' (宝). Con la caída de la dinastía Qing y el fin del sistema imperial, la misión histórica del Sello de Jade como símbolo de poder imperial también concluyó. Los preciosos sellos de jade que sobreviven se han convertido en importantes artefactos históricos, ahora albergados en el Museo del Palacio y otros museos importantes. Este es uno de los sellos del último emperador de la última dinastía gobernante de China, actualmente conservado en el Museo del Palacio en China.",
+      "sealDesc3": "Los sellos de jade se tallaban típicamente a partir de piedras preciosas como el jade de Hetian, aunque algunos estaban hechos de oro, ágata u otras piedras preciosas. Su forma solía presentar una perilla en forma de dragón o tigre-dragón. Desde la dinastía Qin hasta la Qing, los emperadores usaron varios sellos oficiales, pero solo aquellos específicos que representaban 'la autoridad suprema del Hijo del Cielo' podían llamarse 'Xi' (玺), mientras que el resto se llamaba principalmente 'Bao' (宝). Con la caída de la dinastía Qing y el fin del sistema imperial, la misión histórica del Sello de Jade como símbolo de poder imperial también concluyó. Los preciosos sellos de jade que sobreviven se han convertido en importantes artefactos históricos, ahora albergados en el Museo del Palacio y otros museos importantes. Este es uno de los sellos del último emperador de la última dinastía gobernante de China, actualmente conservado en el Museo del Palacio en China. Si tienes la oportunidad de viajar a China, no te pierdas la visita a este lugar.",
       "sealStamped": "Impresión del sello",
       "sealUpright": "Sello del Emperador",
       "sealBottom": "Sello del Emperador (Base)",
@@ -158,6 +158,8 @@
       "sealTitle": "sello personalizado",
       "wallpaperTitle": "de pantalla caligráfico de alta resolución",
       "downloadWallpaper": "Descargar fondo de pantalla (PNG)",
+      "downloading": "Generando fondo de pantalla...",
+      "downloadSuccess": "¡Fondo de pantalla descargado!",
       "strokeTitle": "Guía interactiva y orden de trazos",
       "strokeDesc": "Haga clic en Reproducir o Bucle debajo de cada carácter para aprender el orden de los trazos paso a paso.",
       "strokeCharPrefix": "Carácter",
@@ -311,7 +313,9 @@
       "tabReport": "Reporte de Wu Xing",
       "tabZodiac": "Compatibilidad de Zodiaco",
       "wallpaperDate": "Viernes, 5 de junio",
-      "downloadReportPdf": "Descargar Reporte Completo (PDF)"
+      "downloadReportPdf": "Descargar Reporte Completo (PDF)",
+      "sealDesc1Title": "Nota",
+      "sealDesc4": "Este fue el lugar donde los emperadores y ministros de la última dinastía de China gestionaban los asuntos de Estado. Los emperadores revisaban aquí los memoriales, mientras que los sellos imperiales se guardaban en el Salón de la Unión. Los edictos oficiales eran sellados con los sellos imperiales por funcionarios especialmente designados antes de ser enviados por todo el país."
     },
     "surnameImportance": "En la cultura china, el apellido lleva consigo un profundo linaje histórico y herencia ancestral. A diferencia de las tradiciones occidentales de nomenclatura donde el nombre de pila se coloca primero, un nombre chino coloca el apellido primero. Esto representa un profundo respeto por el linaje y los orígenes, mostrando que un individuo es siempre una rama de su árbol genealógico. A continuación se presenta el origen histórico y el significado cultural de su apellido específico:",
     "familyNameLabel": "Apellido (姓)",
@@ -319,7 +323,13 @@
     "originOfSurname": "Origen del apellido \"{character}\" ({pinyin})",
     "premiumStoryTitle": "👑 Anécdota histórica premium",
     "culturalNoteTemplate": "Este nombre refleja los valores de {categories}. Los elementos representados son {elements}.",
-    "surnameGenericOrigin": "Este es un apellido chino válido. La historia de origen detallada aún no está disponible."
+    "surnameGenericOrigin": "Este es un apellido chino válido. La historia de origen detallada aún no está disponible.",
+    "chapterEnd": {
+      "label": "CAPÍTULO I · FIN DEL CAPÍTULO GRATUITO",
+      "opening": "Los trigramas están trazados, los elementos dispuestos. Contempla {name} — su promesa, su luz oculta. Los tres reinos alineados, su espíritu toma forma—",
+      "hook": "Para conocer la interacción Wu Xing y tu fortuna de siete días, abre el capítulo premium.",
+      "cta": "Siguiente capítulo · Premium"
+    }
   },
   "pricing": {
     "title": "Elija su plan",

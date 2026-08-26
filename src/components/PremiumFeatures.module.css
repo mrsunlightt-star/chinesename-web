@@ -42,6 +42,14 @@
   overflow-x: auto;
   padding-bottom: var(--space-2);
   -webkit-overflow-scrolling: touch;
+  /* 隐藏横向滚动条:移动端滚动条不可拖动且易误导用户,
+     滑动切换由内容区手势处理 */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tabBar::-webkit-scrollbar {
+  display: none;
 }
 
 .tab {
@@ -151,12 +159,30 @@
      避免段落被居中后宽度抖动 */
   align-items: stretch;
   max-width: 100%;
+  /* 与 sealNoticeCallout 容器样式一致:金色渐变背景 + 金色 2px 左边线 + padding */
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
+  border-left: 2px solid var(--secondary-color);
+  padding: var(--space-5) var(--space-6);
+  position: relative;
+  box-sizing: border-box;
 }
 
-/* sealDescGroup 内的多段正文:限制可读宽度并居中容器,
-   段落本身左对齐,与 More to Discover / HistoricalFigure 一致 */
+/* sealDescGroup 内的多段正文:与上文 HistoricalFigure callout 一致
+   (Inter 0.95rem / 行高 1.8 / 墨黑),左对齐避免英文长段落两端对齐的间距不均 */
 .sealDescGroup .bodyText {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.8;
   text-align: left;
+}
+
+/* 玉玺历史配图:全宽显示,透明背景 + 边框 + 轻阴影,与全站风格一致 */
+.sealDescImg {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 /* =========================================
@@ -463,11 +489,22 @@
 /* Weekly fortune — dashed ruled rows instead of white cards */
 .weeklyGrid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  /* 每列最小 88px:手机窄屏下总宽超出容器,横向滑动查看周六日 */
+  grid-template-columns: repeat(7, minmax(88px, 1fr));
   /* 6px → 8px:配合更大字号,避免拥挤 */
   gap: 8px;
   text-align: center;
   margin-bottom: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+  /* 隐藏横向滚动条,与 tabBar 一致 */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.weeklyGrid::-webkit-scrollbar {
+  display: none;
 }
 
 .weeklyCell {
@@ -691,24 +728,34 @@
 
 .sealNoticeCallout {
   width: 100%;
-  background: transparent;
-  /* 3px → 4px:与 .zodiacCompatNote / .ichingCallout 左边竖线粗细统一 */
-  border-left: 4px solid #D32F2F;
-  border-top: 1px solid var(--border-color);
-  border-right: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
-  /* 14px 18px → 16px 20px:与其他 callout padding 一致,呼吸感更好 */
-  padding: 16px 20px;
-  /* 0 6px 6px 0 → 6px:圆角统一为 6px,与 ichingCallout 一致 */
-  border-radius: 6px;
+  /* 与 editorial-callout(HistoricalFigure 历史故事)样式统一:
+     金色渐变背景 + 金色 2px 左边线,去掉四边框与圆角 */
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
+  border-left: 2px solid var(--secondary-color);
+  padding: var(--space-5) var(--space-6);
+  position: relative;
   margin-top: var(--space-3);
   margin-bottom: var(--space-4);
   box-sizing: border-box;
 }
 
-/* Callout 内的正文不强制两端对齐,单段文字左对齐更自然,
-   与 ichingQuote / zodiacCompatNote 一致 */
+/* Callout 标题:与 editorial-callout-title(HistoricalFigure)样式一致 */
+.sealNoticeTitle {
+  font-family: var(--font-kaiti);
+  font-size: var(--text-lg);
+  color: var(--secondary-color);
+  margin-bottom: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Callout 内的正文:与 sealDescGroup 一致(Inter 0.95rem / 1.8 / 左对齐),
+   与上文 HistoricalFigure callout 风格统一 */
 .sealNoticeCallout .bodyText {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.8;
   text-align: left;
 }
 
@@ -722,9 +769,8 @@
   }
 
   .weeklyGrid {
-    /* 移动端用 7 列保持一周语义,避免 4+3 错位;
-       cell 内容已用响应式字号适配 */
-    grid-template-columns: repeat(7, 1fr);
+    /* 基础样式已用 minmax(88px,1fr) + 横向滚动适配移动端,
+       此处不再覆盖列宽 */
     gap: 3px;
   }
 

@@ -1,3 +1,5 @@
+import { getEnv } from '@/lib/env';
+
 export interface PayPalConfig {
   clientId: string;
   clientSecret: string;
@@ -5,24 +7,14 @@ export interface PayPalConfig {
 }
 
 /**
- * 读取并安全清洗 PayPal 配置环境变量，支持 globalThis 兜底。
+ * 读取并安全清洗 PayPal 配置环境变量（服务端专用,严禁被客户端代码导入）。
  */
 export function getPayPalConfig(): PayPalConfig {
-  const rawClientId =
-    process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID ||
-    (globalThis as any).NEXT_PUBLIC_PAYPAL_CLIENT_ID ||
-    '';
-  const rawClientSecret =
-    process.env.PAYPAL_CLIENT_SECRET ||
-    (globalThis as any).PAYPAL_CLIENT_SECRET ||
-    '';
+  const rawClientId = getEnv('NEXT_PUBLIC_PAYPAL_CLIENT_ID');
+  const rawClientSecret = getEnv('PAYPAL_CLIENT_SECRET');
   const clientId = rawClientId.replace(/[^a-zA-Z0-9.\-_+=]/g, '');
   const clientSecret = rawClientSecret.replace(/[^a-zA-Z0-9.\-_+=]/g, '');
-  const apiUrl = (
-    process.env.PAYPAL_API_URL ||
-    (globalThis as any).PAYPAL_API_URL ||
-    'https://api-m.paypal.com'
-  ).trim();
+  const apiUrl = getEnv('PAYPAL_API_URL').trim() || 'https://api-m.paypal.com';
 
   return { clientId, clientSecret, apiUrl };
 }

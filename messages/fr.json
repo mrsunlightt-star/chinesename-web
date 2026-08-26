@@ -148,9 +148,9 @@
     "dynasty": "Dynastie",
     "achievement": "Réalisation Notable",
     "premium": {
-      "sealDesc1": "Remarque : Il s'agit d'un fichier de conception numérique haute résolution, et non d'un produit physique. Le design du sceau peut être exporté au format SVG vectoriel transparent, idéal pour les signatures numériques, les filigranes ou pour la fabrication de votre propre sceau physique.",
+      "sealDesc1": "Il s'agit d'un fichier de conception numérique haute résolution, et non d'un produit physique. Le design du sceau peut être exporté au format SVG vectoriel transparent, idéal pour les signatures numériques, les filigranes ou pour la fabrication de votre propre sceau physique.",
       "sealDesc2": "Dans la Chine ancienne, le sceau le plus prestigieux et précieux était le Sceau de Jade de l'Empereur (Yùxǐ), symbole suprême du pouvoir impérial. Il est originaire de la dynastie Qin. Après avoir unifié la Chine, Qin Shi Huang a ordonné aux artisans de sculpter le premier sceau impérial dans le célèbre 'Jade de He'. Il était inscrit de huit caractères de style sigillaire écrits par le Premier Ministre Li Si : 'Ayant reçu le Mandat du Ciel, puisse (l'Empereur) mener une vie longue et prospère'. Par la suite, les empereurs de toutes les dynasties ont considéré la possession du Sceau de Jade comme le symbole du droit divin légitime. La lutte pour le 'Sceau Héritier du Royaume' est devenue un événement crucial lors des transitions dynastiques.",
-      "sealDesc3": "Les sceaux de jade étaient généralement sculptés dans des pierres précieuses comme le jade de Hetian, bien que certains fussent en or, en agate ou d'autres pierres. Leur forme comportait généralement un bouton en forme de dragon ou de tigre-dragon. De la dynastie Qin à la dynastie Qing, les empereurs utilisaient divers sceaux officiels, mais seuls certains représentant 'l'autorité suprême du Fils du Ciel' pouvaient être appelés 'Xi' (玺), tandis que les autres étaient pour la plupart appelés 'Bao' (宝). Avec la chute de la dynastie Qing et la fin du système impérial, la mission historique du Sceau de Jade en tant que symbole du pouvoir impérial a également pris fin. Les précieux sceaux de jade survivants sont devenus d'importants artefacts historiques, maintenant conservés au Musée du Palais et dans d'autres grands musées. C'est l'un des sceaux du dernier empereur de la dernière dynastie régnante de Chine, aujourd'hui conservé au Musée du Palais en Chine.",
+      "sealDesc3": "Les sceaux de jade étaient généralement sculptés dans des pierres précieuses comme le jade de Hetian, bien que certains fussent en or, en agate ou d'autres pierres. Leur forme comportait généralement un bouton en forme de dragon ou de tigre-dragon. De la dynastie Qin à la dynastie Qing, les empereurs utilisaient divers sceaux officiels, mais seuls certains représentant 'l'autorité suprême du Fils du Ciel' pouvaient être appelés 'Xi' (玺), tandis que les autres étaient pour la plupart appelés 'Bao' (宝). Avec la chute de la dynastie Qing et la fin du système impérial, la mission historique du Sceau de Jade en tant que symbole du pouvoir impérial a également pris fin. Les précieux sceaux de jade survivants sont devenus d'importants artefacts historiques, maintenant conservés au Musée du Palais et dans d'autres grands musées. C'est l'un des sceaux du dernier empereur de la dernière dynastie régnante de Chine, aujourd'hui conservé au Musée du Palais en Chine. Si vous avez l'occasion de voyager en Chine, ne manquez pas de visiter ce lieu.",
       "sealStamped": "Empreinte de sceau",
       "sealUpright": "Sceau de l'Empereur",
       "sealBottom": "Sceau de l'Empereur (Base)",
@@ -158,6 +158,8 @@
       "sealTitle": "sceau personnalisé",
       "wallpaperTitle": "d'écran calligraphique haute résolution",
       "downloadWallpaper": "Télécharger le fond d'écran (PNG)",
+      "downloading": "Génération du fond d'écran...",
+      "downloadSuccess": "Fond d'écran téléchargé !",
       "strokeTitle": "Guide interactif et ordre des traits",
       "strokeDesc": "Cliquez sur Lire ou Boucle sous chaque caractère pour apprendre l'ordre des traits étape par étape.",
       "strokeCharPrefix": "Caractère",
@@ -311,7 +313,9 @@
       "tabReport": "Rapport Wu Xing",
       "tabZodiac": "Compatibilité du Zodiaque",
       "wallpaperDate": "Vendredi 5 juin",
-      "downloadReportPdf": "Télécharger le rapport complet (PDF)"
+      "downloadReportPdf": "Télécharger le rapport complet (PDF)",
+      "sealDesc1Title": "Remarque",
+      "sealDesc4": "C'était le lieu où les empereurs et les ministres de la dernière dynastie de Chine traitaient les affaires de l'État. Les empereurs y examinaient les mémoires, tandis que les sceaux impériaux étaient conservés dans la Salle de l'Union. Les édits officiels étaient estampillés des sceaux impériaux par des fonctionnaires spécialement désignés avant d'être expédiés dans tout le pays."
     },
     "surnameImportance": "Dans la culture chinoise, le nom de famille est porteur d'une lignée historique profonde et d'un héritage ancestral. Contrairement à de nombreuses traditions de dénomination occidentales où le prénom vient en premier, un nom chinois place le nom de famille en premier. Cela représente un profond respect pour sa lignée et ses origines, montrant qu'un individu est toujours une branche de son arbre généalogique. Vous trouverez ci-dessous l'origine historique et la signification culturelle de votre nom de famille spécifique :",
     "familyNameLabel": "Nom de famille (姓)",
@@ -319,7 +323,13 @@
     "originOfSurname": "Origine du nom de famille \"{character}\" ({pinyin})",
     "premiumStoryTitle": "👑 Anecdote historique Premium",
     "culturalNoteTemplate": "Ce nom reflète les valeurs de {categories}. Les éléments représentés sont {elements}.",
-    "surnameGenericOrigin": "Ceci est un nom de famille chinois valide. L'histoire d'origine détaillée n'est pas encore disponible."
+    "surnameGenericOrigin": "Ceci est un nom de famille chinois valide. L'histoire d'origine détaillée n'est pas encore disponible.",
+    "chapterEnd": {
+      "label": "CHAPITRE I · FIN DU CHAPITRE GRATUIT",
+      "opening": "Les trigrammes sont tracés, les éléments disposés. Contemple {name} — sa promesse, sa lumière cachée. Les trois règnes alignés, son esprit prend forme—",
+      "hook": "Pour découvrir l'interaction Wu Xing et ta fortune de sept jours, ouvre le chapitre premium.",
+      "cta": "Chapitre suivant · Premium"
+    }
   },
   "pricing": {
     "title": "Choisissez votre forfait",

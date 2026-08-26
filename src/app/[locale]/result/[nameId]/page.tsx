@@ -4,18 +4,25 @@
 import { useEffect, useState, useRef } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import Link from 'next/link';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { GeneratedName } from '@/lib/name-generator';
 import { CalligraphyDisplay } from '@/components/CalligraphyDisplay';
 import { NameAnalysis } from '@/components/NameAnalysis';
 import { HistoricalFigure } from '@/components/HistoricalFigure';
 import { Button } from '@/components/ui/Button';
 import { PremiumFeatures } from '@/components/PremiumFeatures';
+import { ChapterEnd } from '@/components/ChapterEnd';
 import { useUser } from '@clerk/nextjs';
 import { SURNAMES } from '@/data/surnames';
-import styles from './page.module.css';
+import type { Surname } from '@/data/surnames';
 
-function SurnameOriginCard({ surname }: { surname: any }) {
+/** Surname 的运行时扩展:i18n 翻译注入的多语言 origin(静态数据中无此字段) */
+type SurnameWithOrigins = Surname & { origins?: Record<string, string> };
+
+/** generator.form.meaningCategories 的 key(与 CATEGORIES 常量一致) */
+type MeaningCategoryKey = 'wisdom' | 'courage' | 'beauty' | 'nature' | 'fortune' | 'strength' | 'harmony' | 'elegance' | 'virtue' | 'art';
+
+function SurnameOriginCard({ surname }: { surname: SurnameWithOrigins }) {
   const locale = useLocale();
   const t = useTranslations('result');
   // C6 修复: 用 codePointAt 处理 supplementary plane 字符(如罕见姓氏 𠮷)
@@ -28,7 +35,7 @@ function SurnameOriginCard({ surname }: { surname: any }) {
     setHasImage(true);
   }, [targetSrc]);
 
-  const currentSurname = SURNAMES.find(s => s.character === surname.character) || surname;
+  const currentSurname = (SURNAMES.find(s => s.character === surname.character) as SurnameWithOrigins | undefined) || surname;
 
   return (
     <div style={{ 
@@ -75,11 +82,11 @@ function SurnameOriginCard({ surname }: { surname: any }) {
           {t('originOfSurname', { character: surname.character, pinyin: surname.pinyin })}
         </h4>
         {(currentSurname.origins?.[locale] || currentSurname.origin || surname.origin) ? (
-          <p style={{ margin: 0, fontSize: '1.05rem', lineHeight: 1.6, color: 'var(--text-primary)', textAlign: 'justify' }}>
+          <p style={{ margin: 0, fontSize: '1.05rem', lineHeight: 1.6, color: 'var(--text-primary)', textAlign: 'left' }}>
             {currentSurname.origins?.[locale] || currentSurname.origin || surname.origin}
           </p>
         ) : (
-          <p style={{ margin: 0, fontSize: '1.05rem', lineHeight: 1.6, color: 'var(--text-secondary)', fontStyle: 'italic', textAlign: 'justify' }}>
+          <p style={{ margin: 0, fontSize: '1.05rem', lineHeight: 1.6, color: 'var(--text-secondary)', fontStyle: 'italic', textAlign: 'left' }}>
             {t('surnameGenericOrigin')}
           </p>
         )}
@@ -90,7 +97,6 @@ function SurnameOriginCard({ surname }: { surname: any }) {
 
 export default function ResultPage() {
   const params = useParams();
-  const router = useRouter();
   const nameId = params.nameId as string;
   const t = useTranslations('result');
   const tGen = useTranslations('generator.form.meaningCategories');
@@ -758,7 +764,7 @@ export default function ResultPage() {
             lineHeight: 1.7,
             color: 'var(--text-primary)',
             margin: 0,
-            textAlign: 'justify'
+            textAlign: 'left'
           }}>
             {data.meaning}
           </p>
@@ -777,7 +783,7 @@ export default function ResultPage() {
           <h3 style={{ fontSize: '1.25rem', marginBottom: '12px', color: 'var(--primary-color)' }}>
             {t('culturalBackground')}
           </h3>
-          <p style={{ fontSize: '1.05rem', lineHeight: 1.6, marginBottom: '24px', color: 'var(--text-primary)', textAlign: 'justify' }}>
+          <p style={{ fontSize: '1.05rem', lineHeight: 1.6, marginBottom: '24px', color: 'var(--text-primary)', textAlign: 'left' }}>
             {t('surnameImportance')}
           </p>
           
@@ -785,8 +791,8 @@ export default function ResultPage() {
 
           {(() => {
             const categoriesList = Array.from(new Set(data.givenName.flatMap(c => c.categories)));
-            const localizedCategories = categoriesList.map(cat => tGen(cat as any) || cat).join(', ');
-            const localizedElements = data.givenName.map(c => t(`elements.${c.element}` as any) || c.element).join(' & ');
+            const localizedCategories = categoriesList.map(cat => tGen(cat as MeaningCategoryKey) || cat).join(', ');
+            const localizedElements = data.givenName.map(c => t(`elements.${c.element}` as `elements.${typeof c.element}`) || c.element).join(' & ');
             
             const culturalNote = t('culturalNoteTemplate', {
               categories: localizedCategories,
@@ -872,26 +878,13 @@ export default function ResultPage() {
         </div>
       </div>
 
-      {/* 会员功能模块 — 会员看完整内容,非会员看"口袋"预览
-          只露出顶部 1/3(到太极八卦图为止),往下用渐变遮罩 + 🔒 解锁按钮覆盖,
-          形成"装在口袋里"的视觉悬念,引导非会员付费解锁全部 */}
-      <div className={!isPremium ? styles.premiumPocketWrap : undefined}>
+      {/* 会员功能模块 — 会员看完整内容,非会员看「章回收尾」
+          免费内容以说书人式收尾 + 一行红字续篇链接,真实会员数据不渲染 */}
+      {isPremium ? (
         <PremiumFeatures data={data} t={t} isOwner={true} />
-        {!isPremium && (
-          <div
-            className={styles.premiumPocketOverlay}
-            onClick={() => router.push(locale === 'en' ? '/pricing' : `/${locale}/pricing`)}
-            role="button"
-            tabIndex={0}
-            aria-label={t('premiumCtaButton')}
-          >
-            <div className={styles.pocketIcon}>🔒</div>
-            <div className={styles.pocketTitle}>{t('premiumBannerTitle')}</div>
-            <div className={styles.pocketSubtitle}>{t('premiumCtaSubtext')}</div>
-            <div className={styles.pocketCta}>{t('premiumCtaButton')}</div>
-          </div>
-        )}
-      </div>
+      ) : (
+        <ChapterEnd data={data} />
+      )}
 
       {/* Generate Another 按钮 — 统一放在 PremiumFeatures 模块下方
           会员和非会员都用红色大按钮,视觉一致,且位于页面最底部作为结束 CTA */}

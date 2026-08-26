@@ -8,6 +8,12 @@ export interface GivenNameChar {
   element: 'wood' | 'fire' | 'earth' | 'metal' | 'water';
   categories: string[];
   gender: 'male' | 'female' | 'neutral';
+  /** 标准笔画数（姓名学用） */
+  strokeCount: number;
+  /** 繁体字（印章/书法/壁纸用） */
+  traditional: string;
+  /** 名字风格标签（可多个） */
+  nameStyles: string[];
 }
 
 export const GIVEN_NAME_CHARS: GivenNameChar[] = [
@@ -19,7 +25,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 14,
+    "traditional": "睿",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "智",
@@ -29,7 +41,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 12,
+    "traditional": "智",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "慧",
@@ -40,7 +58,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 15,
+    "traditional": "慧",
+    "nameStyles": [
+      "elegant"
+    ]
   },
   {
     "character": "哲",
@@ -50,7 +73,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "wisdom"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 10,
+    "traditional": "哲",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "聪",
@@ -60,7 +89,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 15,
+    "traditional": "聰",
+    "nameStyles": [
+      "modern",
+      "grand"
+    ]
   },
   {
     "character": "思",
@@ -71,7 +106,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "elegance"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "思",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "敏",
@@ -81,7 +122,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 11,
+    "traditional": "敏",
+    "nameStyles": [
+      "modern",
+      "airy"
+    ]
   },
   {
     "character": "博",
@@ -92,7 +139,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "art"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 12,
+    "traditional": "博",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "颖",
@@ -103,7 +156,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 13,
+    "traditional": "穎",
+    "nameStyles": [
+      "airy",
+      "elegant"
+    ]
   },
   {
     "character": "明",
@@ -114,7 +173,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "nature"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "明",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "学",
@@ -125,7 +190,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "art"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "學",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "知",
@@ -135,7 +205,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "知",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "悟",
@@ -146,7 +222,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 10,
+    "traditional": "悟",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "达",
@@ -157,7 +239,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "fortune"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 6,
+    "traditional": "達",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "文",
@@ -169,7 +257,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "elegance"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 4,
+    "traditional": "文",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "识",
@@ -179,7 +273,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "wisdom"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 7,
+    "traditional": "識",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "灵",
@@ -190,7 +289,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 7,
+    "traditional": "靈",
+    "nameStyles": [
+      "airy"
+    ]
   },
   {
     "character": "启",
@@ -200,7 +304,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "wisdom"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 7,
+    "traditional": "啟",
+    "nameStyles": [
+      "modern",
+      "grand"
+    ]
   },
   {
     "character": "彦",
@@ -211,7 +321,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "elegance"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 9,
+    "traditional": "彥",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "辰",
@@ -222,7 +337,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "nature"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 7,
+    "traditional": "辰",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "勇",
@@ -233,7 +354,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 9,
+    "traditional": "勇",
+    "nameStyles": [
+      "grand"
+    ]
   },
   {
     "character": "毅",
@@ -244,7 +370,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 15,
+    "traditional": "毅",
+    "nameStyles": [
+      "grand"
+    ]
   },
   {
     "character": "刚",
@@ -255,7 +386,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 6,
+    "traditional": "剛",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "威",
@@ -266,7 +403,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 9,
+    "traditional": "威",
+    "nameStyles": [
+      "grand"
+    ]
   },
   {
     "character": "豪",
@@ -277,7 +419,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 14,
+    "traditional": "豪",
+    "nameStyles": [
+      "grand"
+    ]
   },
   {
     "character": "凯",
@@ -288,7 +435,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "fortune"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "凱",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "骏",
@@ -299,7 +452,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 10,
+    "traditional": "駿",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "锐",
@@ -310,7 +469,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "wisdom"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 12,
+    "traditional": "銳",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "杰",
@@ -321,7 +486,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "wisdom"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "傑",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "雄",
@@ -332,7 +503,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 12,
+    "traditional": "雄",
+    "nameStyles": [
+      "grand"
+    ]
   },
   {
     "character": "志",
@@ -343,7 +519,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 7,
+    "traditional": "志",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "虎",
@@ -354,7 +536,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "nature"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "虎",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "龙",
@@ -366,7 +554,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "fortune"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 5,
+    "traditional": "龍",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "美",
@@ -376,7 +570,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 9,
+    "traditional": "美",
+    "nameStyles": [
+      "modern",
+      "gentle"
+    ]
   },
   {
     "character": "丽",
@@ -387,7 +587,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 7,
+    "traditional": "麗",
+    "nameStyles": [
+      "gentle"
+    ]
   },
   {
     "character": "婷",
@@ -398,7 +603,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 12,
+    "traditional": "婷",
+    "nameStyles": [
+      "gentle"
+    ]
   },
   {
     "character": "娜",
@@ -409,7 +619,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 9,
+    "traditional": "娜",
+    "nameStyles": [
+      "gentle",
+      "modern"
+    ]
   },
   {
     "character": "倩",
@@ -419,7 +635,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 10,
+    "traditional": "倩",
+    "nameStyles": [
+      "gentle"
+    ]
   },
   {
     "character": "媛",
@@ -430,7 +651,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 12,
+    "traditional": "媛",
+    "nameStyles": [
+      "gentle",
+      "classic"
+    ]
   },
   {
     "character": "瑶",
@@ -441,7 +668,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 14,
+    "traditional": "瑤",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "妍",
@@ -451,7 +684,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 7,
+    "traditional": "妍",
+    "nameStyles": [
+      "gentle"
+    ]
   },
   {
     "character": "姿",
@@ -462,7 +700,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 9,
+    "traditional": "姿",
+    "nameStyles": [
+      "gentle"
+    ]
   },
   {
     "character": "秀",
@@ -473,7 +716,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 7,
+    "traditional": "秀",
+    "nameStyles": [
+      "elegant"
+    ]
   },
   {
     "character": "彤",
@@ -484,7 +732,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 7,
+    "traditional": "彤",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "嫣",
@@ -494,7 +747,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 14,
+    "traditional": "嫣",
+    "nameStyles": [
+      "gentle"
+    ]
   },
   {
     "character": "璇",
@@ -505,7 +763,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 15,
+    "traditional": "璇",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "海",
@@ -516,7 +780,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 10,
+    "traditional": "海",
+    "nameStyles": [
+      "grand",
+      "nature"
+    ]
   },
   {
     "character": "山",
@@ -527,7 +797,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 3,
+    "traditional": "山",
+    "nameStyles": [
+      "nature",
+      "grand"
+    ]
   },
   {
     "character": "林",
@@ -537,7 +813,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "nature"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "林",
+    "nameStyles": [
+      "nature",
+      "classic"
+    ]
   },
   {
     "character": "云",
@@ -548,7 +830,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "elegance"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 4,
+    "traditional": "雲",
+    "nameStyles": [
+      "nature",
+      "elegant"
+    ]
   },
   {
     "character": "风",
@@ -559,7 +847,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "elegance"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 4,
+    "traditional": "風",
+    "nameStyles": [
+      "nature",
+      "grand"
+    ]
   },
   {
     "character": "雪",
@@ -570,7 +864,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 11,
+    "traditional": "雪",
+    "nameStyles": [
+      "nature",
+      "elegant"
+    ]
   },
   {
     "character": "霜",
@@ -581,7 +881,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 17,
+    "traditional": "霜",
+    "nameStyles": [
+      "nature"
+    ]
   },
   {
     "character": "月",
@@ -592,7 +897,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 4,
+    "traditional": "月",
+    "nameStyles": [
+      "elegant",
+      "nature"
+    ]
   },
   {
     "character": "星",
@@ -602,7 +913,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "nature"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "星",
+    "nameStyles": [
+      "nature",
+      "airy"
+    ]
   },
   {
     "character": "阳",
@@ -613,7 +930,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 6,
+    "traditional": "陽",
+    "nameStyles": [
+      "nature",
+      "grand"
+    ]
   },
   {
     "character": "泽",
@@ -624,7 +947,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "fortune"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "澤",
+    "nameStyles": [
+      "nature",
+      "grand"
+    ]
   },
   {
     "character": "川",
@@ -634,7 +963,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "nature"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 3,
+    "traditional": "川",
+    "nameStyles": [
+      "nature",
+      "grand"
+    ]
   },
   {
     "character": "岩",
@@ -645,7 +980,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "巖",
+    "nameStyles": [
+      "nature",
+      "grand"
+    ]
   },
   {
     "character": "松",
@@ -656,7 +997,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "鬆",
+    "nameStyles": [
+      "nature",
+      "classic"
+    ]
   },
   {
     "character": "竹",
@@ -667,7 +1014,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "virtue"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 6,
+    "traditional": "竹",
+    "nameStyles": [
+      "classic",
+      "nature"
+    ]
   },
   {
     "character": "兰",
@@ -679,7 +1032,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 5,
+    "traditional": "蘭",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "荷",
@@ -691,7 +1050,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "virtue"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 10,
+    "traditional": "荷",
+    "nameStyles": [
+      "nature",
+      "elegant"
+    ]
   },
   {
     "character": "梅",
@@ -703,7 +1068,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "strength"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 11,
+    "traditional": "梅",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "菊",
@@ -714,7 +1085,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 11,
+    "traditional": "菊",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "桐",
@@ -725,7 +1101,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 10,
+    "traditional": "桐",
+    "nameStyles": [
+      "classic",
+      "nature"
+    ]
   },
   {
     "character": "萱",
@@ -736,7 +1118,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 12,
+    "traditional": "萱",
+    "nameStyles": [
+      "gentle",
+      "nature"
+    ]
   },
   {
     "character": "露",
@@ -747,7 +1135,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 21,
+    "traditional": "露",
+    "nameStyles": [
+      "nature",
+      "gentle"
+    ]
   },
   {
     "character": "春",
@@ -757,7 +1151,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "nature"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "春",
+    "nameStyles": [
+      "nature",
+      "airy"
+    ]
   },
   {
     "character": "晨",
@@ -767,7 +1167,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "nature"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 11,
+    "traditional": "晨",
+    "nameStyles": [
+      "nature",
+      "airy"
+    ]
   },
   {
     "character": "旭",
@@ -778,7 +1184,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 6,
+    "traditional": "旭",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "福",
@@ -788,7 +1200,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 13,
+    "traditional": "福",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "瑞",
@@ -798,7 +1216,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 13,
+    "traditional": "瑞",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "祥",
@@ -809,7 +1233,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "harmony"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 10,
+    "traditional": "祥",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "庆",
@@ -819,7 +1249,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "fortune"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 6,
+    "traditional": "慶",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "安",
@@ -830,7 +1266,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "harmony"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 6,
+    "traditional": "安",
+    "nameStyles": [
+      "modern",
+      "gentle"
+    ]
   },
   {
     "character": "康",
@@ -841,7 +1283,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 11,
+    "traditional": "康",
+    "nameStyles": [
+      "modern",
+      "grand"
+    ]
   },
   {
     "character": "宁",
@@ -852,7 +1300,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "harmony"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 5,
+    "traditional": "寧",
+    "nameStyles": [
+      "elegant",
+      "gentle"
+    ]
   },
   {
     "character": "禄",
@@ -862,7 +1316,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "fortune"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 12,
+    "traditional": "祿",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "寿",
@@ -872,7 +1331,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "fortune"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 7,
+    "traditional": "壽",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "嘉",
@@ -883,7 +1347,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "virtue"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 14,
+    "traditional": "嘉",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "盛",
@@ -894,7 +1364,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 11,
+    "traditional": "盛",
+    "nameStyles": [
+      "grand"
+    ]
   },
   {
     "character": "昌",
@@ -904,7 +1379,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "fortune"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "昌",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "裕",
@@ -914,7 +1395,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "fortune"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 12,
+    "traditional": "裕",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "恩",
@@ -925,7 +1412,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "virtue"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 10,
+    "traditional": "恩",
+    "nameStyles": [
+      "gentle",
+      "classic"
+    ]
   },
   {
     "character": "熙",
@@ -936,7 +1429,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "beauty"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 14,
+    "traditional": "熙",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "强",
@@ -946,7 +1445,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 12,
+    "traditional": "強",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "坚",
@@ -957,7 +1462,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 7,
+    "traditional": "堅",
+    "nameStyles": [
+      "grand"
+    ]
   },
   {
     "character": "磊",
@@ -968,7 +1478,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 15,
+    "traditional": "磊",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "峰",
@@ -979,7 +1495,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "nature"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 10,
+    "traditional": "峰",
+    "nameStyles": [
+      "nature",
+      "grand"
+    ]
   },
   {
     "character": "伟",
@@ -989,7 +1511,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 6,
+    "traditional": "偉",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "鹏",
@@ -1001,7 +1529,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "courage"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 13,
+    "traditional": "鵬",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "铭",
@@ -1012,7 +1546,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "art"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 11,
+    "traditional": "銘",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "钢",
@@ -1022,7 +1562,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 9,
+    "traditional": "鋼",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "鑫",
@@ -1033,7 +1579,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "fortune"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 24,
+    "traditional": "鑫",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "昊",
@@ -1044,7 +1596,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "nature"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "昊",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "宇",
@@ -1055,7 +1613,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "nature"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 6,
+    "traditional": "宇",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "翔",
@@ -1066,7 +1630,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "nature"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 12,
+    "traditional": "翔",
+    "nameStyles": [
+      "grand",
+      "airy"
+    ]
   },
   {
     "character": "和",
@@ -1076,7 +1646,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "harmony"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "和",
+    "nameStyles": [
+      "gentle",
+      "classic"
+    ]
   },
   {
     "character": "平",
@@ -1086,7 +1662,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "harmony"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 5,
+    "traditional": "平",
+    "nameStyles": [
+      "modern",
+      "gentle"
+    ]
   },
   {
     "character": "静",
@@ -1097,7 +1679,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 14,
+    "traditional": "靜",
+    "nameStyles": [
+      "elegant"
+    ]
   },
   {
     "character": "怡",
@@ -1108,7 +1695,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 8,
+    "traditional": "怡",
+    "nameStyles": [
+      "gentle"
+    ]
   },
   {
     "character": "悦",
@@ -1119,7 +1711,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 10,
+    "traditional": "悅",
+    "nameStyles": [
+      "gentle",
+      "airy"
+    ]
   },
   {
     "character": "融",
@@ -1129,7 +1727,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "harmony"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 16,
+    "traditional": "融",
+    "nameStyles": [
+      "classic",
+      "gentle"
+    ]
   },
   {
     "character": "睦",
@@ -1140,7 +1744,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "virtue"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 13,
+    "traditional": "睦",
+    "nameStyles": [
+      "classic",
+      "gentle"
+    ]
   },
   {
     "character": "顺",
@@ -1151,7 +1761,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "順",
+    "nameStyles": [
+      "modern",
+      "gentle"
+    ]
   },
   {
     "character": "雅",
@@ -1163,7 +1779,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 12,
+    "traditional": "雅",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "淑",
@@ -1175,7 +1797,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 11,
+    "traditional": "淑",
+    "nameStyles": [
+      "classic",
+      "gentle"
+    ]
   },
   {
     "character": "温",
@@ -1186,7 +1814,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "virtue"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 12,
+    "traditional": "溫",
+    "nameStyles": [
+      "gentle",
+      "classic"
+    ]
   },
   {
     "character": "韵",
@@ -1197,7 +1831,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "art"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 13,
+    "traditional": "韻",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "璐",
@@ -1208,7 +1848,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 17,
+    "traditional": "璐",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "琪",
@@ -1219,7 +1864,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 12,
+    "traditional": "琪",
+    "nameStyles": [
+      "elegant"
+    ]
   },
   {
     "character": "珊",
@@ -1230,7 +1880,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 9,
+    "traditional": "珊",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "琳",
@@ -1241,7 +1896,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 12,
+    "traditional": "琳",
+    "nameStyles": [
+      "elegant"
+    ]
   },
   {
     "character": "瑾",
@@ -1252,7 +1912,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "virtue"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 15,
+    "traditional": "瑾",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "瑜",
@@ -1263,7 +1928,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "virtue"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 13,
+    "traditional": "瑜",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "轩",
@@ -1274,7 +1945,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 7,
+    "traditional": "軒",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "逸",
@@ -1284,7 +1961,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "elegance"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 11,
+    "traditional": "逸",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "涵",
@@ -1295,7 +1978,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 11,
+    "traditional": "涵",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "玥",
@@ -1306,7 +1995,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 8,
+    "traditional": "玥",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "珩",
@@ -1316,7 +2011,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "elegance"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 10,
+    "traditional": "珩",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "瀚",
@@ -1327,7 +2028,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "nature"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 19,
+    "traditional": "瀚",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "德",
@@ -1337,7 +2044,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 15,
+    "traditional": "德",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "仁",
@@ -1347,7 +2060,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 4,
+    "traditional": "仁",
+    "nameStyles": [
+      "classic",
+      "gentle"
+    ]
   },
   {
     "character": "义",
@@ -1358,7 +2077,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "courage"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 3,
+    "traditional": "義",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "礼",
@@ -1368,7 +2093,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 5,
+    "traditional": "禮",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "信",
@@ -1378,7 +2108,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 9,
+    "traditional": "信",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "诚",
@@ -1388,7 +2124,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "誠",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "孝",
@@ -1398,7 +2140,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 7,
+    "traditional": "孝",
+    "nameStyles": [
+      "classic",
+      "gentle"
+    ]
   },
   {
     "character": "忠",
@@ -1409,7 +2157,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "courage"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "忠",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "善",
@@ -1419,7 +2173,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "virtue"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 12,
+    "traditional": "善",
+    "nameStyles": [
+      "gentle",
+      "classic"
+    ]
   },
   {
     "character": "贤",
@@ -1430,7 +2190,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "賢",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "廉",
@@ -1440,7 +2206,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 13,
+    "traditional": "廉",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "谦",
@@ -1451,7 +2222,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "harmony"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 12,
+    "traditional": "謙",
+    "nameStyles": [
+      "classic",
+      "gentle"
+    ]
   },
   {
     "character": "慈",
@@ -1461,7 +2238,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "virtue"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 13,
+    "traditional": "慈",
+    "nameStyles": [
+      "gentle"
+    ]
   },
   {
     "character": "洁",
@@ -1472,7 +2254,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 9,
+    "traditional": "潔",
+    "nameStyles": [
+      "elegant"
+    ]
   },
   {
     "character": "琴",
@@ -1483,7 +2270,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 12,
+    "traditional": "琴",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "书",
@@ -1494,7 +2286,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 4,
+    "traditional": "書",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "画",
@@ -1504,7 +2302,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "art"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "畫",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "诗",
@@ -1515,7 +2319,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 8,
+    "traditional": "詩",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "墨",
@@ -1526,7 +2336,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "wisdom"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 15,
+    "traditional": "墨",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "歌",
@@ -1536,7 +2351,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "art"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 14,
+    "traditional": "歌",
+    "nameStyles": [
+      "airy"
+    ]
   },
   {
     "character": "舞",
@@ -1547,7 +2367,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 14,
+    "traditional": "舞",
+    "nameStyles": [
+      "airy",
+      "modern"
+    ]
   },
   {
     "character": "翰",
@@ -1558,7 +2384,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "wisdom"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 16,
+    "traditional": "翰",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "章",
@@ -1568,7 +2400,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "art"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 11,
+    "traditional": "章",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "才",
@@ -1579,7 +2417,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "wisdom"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 3,
+    "traditional": "才",
+    "nameStyles": [
+      "modern",
+      "grand"
+    ]
   },
   {
     "character": "艺",
@@ -1589,7 +2433,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "art"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 4,
+    "traditional": "藝",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "典",
@@ -1600,7 +2450,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "wisdom"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "典",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "浩",
@@ -1611,7 +2466,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "nature"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 10,
+    "traditional": "浩",
+    "nameStyles": [
+      "grand",
+      "nature"
+    ]
   },
   {
     "character": "天",
@@ -1622,7 +2483,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 4,
+    "traditional": "天",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "子",
@@ -1633,7 +2500,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "elegance"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 3,
+    "traditional": "子",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "一",
@@ -1644,7 +2517,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "elegance"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 1,
+    "traditional": "一",
+    "nameStyles": [
+      "modern",
+      "airy"
+    ]
   },
   {
     "character": "梓",
@@ -1655,7 +2534,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "elegance"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 11,
+    "traditional": "梓",
+    "nameStyles": [
+      "classic",
+      "nature"
+    ]
   },
   {
     "character": "若",
@@ -1666,7 +2551,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 8,
+    "traditional": "若",
+    "nameStyles": [
+      "elegant",
+      "airy"
+    ]
   },
   {
     "character": "欣",
@@ -1677,7 +2568,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 8,
+    "traditional": "欣",
+    "nameStyles": [
+      "airy"
+    ]
   },
   {
     "character": "然",
@@ -1688,7 +2584,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "nature"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 12,
+    "traditional": "然",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "辉",
@@ -1699,7 +2601,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 12,
+    "traditional": "輝",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "华",
@@ -1710,7 +2618,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "elegance"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 6,
+    "traditional": "華",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "国",
@@ -1721,7 +2635,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "國",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "新",
@@ -1731,7 +2651,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 13,
+    "traditional": "新",
+    "nameStyles": [
+      "modern",
+      "airy"
+    ]
   },
   {
     "character": "建",
@@ -1742,7 +2668,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "fortune"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "建",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "成",
@@ -1753,7 +2685,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 6,
+    "traditional": "成",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "光",
@@ -1764,7 +2702,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "fortune"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 6,
+    "traditional": "光",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "永",
@@ -1775,7 +2719,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 5,
+    "traditional": "永",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "正",
@@ -1786,7 +2736,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 5,
+    "traditional": "正",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "清",
@@ -1798,7 +2754,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "beauty"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 11,
+    "traditional": "清",
+    "nameStyles": [
+      "elegant",
+      "nature"
+    ]
   },
   {
     "character": "玉",
@@ -1809,7 +2771,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 5,
+    "traditional": "玉",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "蕊",
@@ -1820,7 +2788,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 15,
+    "traditional": "蕊",
+    "nameStyles": [
+      "gentle",
+      "nature"
+    ]
   },
   {
     "character": "馨",
@@ -1831,7 +2805,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "virtue"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 20,
+    "traditional": "馨",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "芷",
@@ -1842,7 +2822,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 7,
+    "traditional": "芷",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "柔",
@@ -1853,7 +2839,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "harmony"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 9,
+    "traditional": "柔",
+    "nameStyles": [
+      "gentle"
+    ]
   },
   {
     "character": "岚",
@@ -1864,7 +2855,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 7,
+    "traditional": "嵐",
+    "nameStyles": [
+      "nature",
+      "elegant"
+    ]
   },
   {
     "character": "晗",
@@ -1875,7 +2872,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 11,
+    "traditional": "晗",
+    "nameStyles": [
+      "airy",
+      "nature"
+    ]
   },
   {
     "character": "皓",
@@ -1886,7 +2889,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "beauty"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 12,
+    "traditional": "皓",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "煜",
@@ -1897,7 +2906,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 13,
+    "traditional": "煜",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "奕",
@@ -1908,7 +2923,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "奕",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "悠",
@@ -1919,7 +2940,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 11,
+    "traditional": "悠",
+    "nameStyles": [
+      "elegant"
+    ]
   },
   {
     "character": "恒",
@@ -1930,7 +2956,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 9,
+    "traditional": "恆",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "航",
@@ -1941,7 +2973,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 10,
+    "traditional": "航",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "远",
@@ -1952,7 +2990,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "courage"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 7,
+    "traditional": "遠",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "晴",
@@ -1963,7 +3007,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 12,
+    "traditional": "晴",
+    "nameStyles": [
+      "nature",
+      "airy"
+    ]
   },
   {
     "character": "梦",
@@ -1974,7 +3024,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "art"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 11,
+    "traditional": "夢",
+    "nameStyles": [
+      "airy",
+      "elegant"
+    ]
   },
   {
     "character": "禾",
@@ -1985,7 +3041,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 5,
+    "traditional": "禾",
+    "nameStyles": [
+      "nature",
+      "elegant"
+    ]
   },
   {
     "character": "晖",
@@ -1996,7 +3058,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "fortune"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 10,
+    "traditional": "暉",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "弘",
@@ -2007,7 +3075,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 5,
+    "traditional": "弘",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "薇",
@@ -2018,7 +3092,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 16,
+    "traditional": "薇",
+    "nameStyles": [
+      "gentle",
+      "nature"
+    ]
   },
   {
     "character": "蕾",
@@ -2029,7 +3109,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 16,
+    "traditional": "蕾",
+    "nameStyles": [
+      "gentle",
+      "nature"
+    ]
   },
   {
     "character": "茉",
@@ -2040,7 +3126,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 8,
+    "traditional": "茉",
+    "nameStyles": [
+      "gentle"
+    ]
   },
   {
     "character": "莉",
@@ -2051,7 +3142,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 10,
+    "traditional": "莉",
+    "nameStyles": [
+      "gentle"
+    ]
   },
   {
     "character": "蓉",
@@ -2062,7 +3158,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 13,
+    "traditional": "蓉",
+    "nameStyles": [
+      "gentle",
+      "classic"
+    ]
   },
   {
     "character": "芮",
@@ -2073,7 +3175,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 7,
+    "traditional": "芮",
+    "nameStyles": [
+      "gentle",
+      "nature"
+    ]
   },
   {
     "character": "芯",
@@ -2084,7 +3192,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "wisdom"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 7,
+    "traditional": "芯",
+    "nameStyles": [
+      "modern",
+      "airy"
+    ]
   },
   {
     "character": "荨",
@@ -2095,7 +3209,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "strength"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 9,
+    "traditional": "蕁",
+    "nameStyles": [
+      "modern"
+    ]
   },
   {
     "character": "芸",
@@ -2106,7 +3225,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "virtue"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 7,
+    "traditional": "蕓",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "婧",
@@ -2117,7 +3242,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 11,
+    "traditional": "婧",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "婵",
@@ -2128,7 +3259,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 11,
+    "traditional": "嬋",
+    "nameStyles": [
+      "classic",
+      "gentle"
+    ]
   },
   {
     "character": "姝",
@@ -2138,7 +3275,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 9,
+    "traditional": "姝",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "婉",
@@ -2149,7 +3291,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 11,
+    "traditional": "婉",
+    "nameStyles": [
+      "gentle",
+      "classic"
+    ]
   },
   {
     "character": "娴",
@@ -2160,7 +3308,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "virtue"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 10,
+    "traditional": "嫻",
+    "nameStyles": [
+      "classic",
+      "gentle"
+    ]
   },
   {
     "character": "娆",
@@ -2171,7 +3325,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 9,
+    "traditional": "嬈",
+    "nameStyles": [
+      "gentle",
+      "modern"
+    ]
   },
   {
     "character": "婳",
@@ -2182,7 +3342,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 11,
+    "traditional": "嫿",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "妘",
@@ -2193,7 +3359,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 7,
+    "traditional": "妘",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "姈",
@@ -2204,7 +3375,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 8,
+    "traditional": "姈",
+    "nameStyles": [
+      "classic",
+      "airy"
+    ]
   },
   {
     "character": "玟",
@@ -2215,7 +3392,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 8,
+    "traditional": "玟",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "珺",
@@ -2226,7 +3409,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 11,
+    "traditional": "珺",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "珈",
@@ -2237,7 +3425,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "fortune"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 10,
+    "traditional": "珈",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "珮",
@@ -2248,7 +3441,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 10,
+    "traditional": "珮",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "琬",
@@ -2259,7 +3457,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 12,
+    "traditional": "琬",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "璟",
@@ -2270,7 +3473,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "fortune"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 16,
+    "traditional": "璟",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "碧",
@@ -2281,7 +3489,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 14,
+    "traditional": "碧",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "玫",
@@ -2292,7 +3506,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 8,
+    "traditional": "玫",
+    "nameStyles": [
+      "modern",
+      "gentle"
+    ]
   },
   {
     "character": "瑰",
@@ -2303,7 +3523,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "fortune"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 13,
+    "traditional": "瑰",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "沁",
@@ -2314,7 +3539,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "wisdom"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 7,
+    "traditional": "沁",
+    "nameStyles": [
+      "nature",
+      "airy"
+    ]
   },
   {
     "character": "涓",
@@ -2325,7 +3556,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 10,
+    "traditional": "涓",
+    "nameStyles": [
+      "nature",
+      "elegant"
+    ]
   },
   {
     "character": "滢",
@@ -2336,7 +3573,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 14,
+    "traditional": "瀅",
+    "nameStyles": [
+      "nature",
+      "elegant"
+    ]
   },
   {
     "character": "漪",
@@ -2347,7 +3590,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 14,
+    "traditional": "漪",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "湘",
@@ -2358,7 +3607,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 12,
+    "traditional": "湘",
+    "nameStyles": [
+      "classic",
+      "nature"
+    ]
   },
   {
     "character": "汐",
@@ -2368,7 +3623,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 6,
+    "traditional": "汐",
+    "nameStyles": [
+      "nature",
+      "airy"
+    ]
   },
   {
     "character": "汀",
@@ -2379,7 +3640,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 5,
+    "traditional": "汀",
+    "nameStyles": [
+      "nature",
+      "elegant"
+    ]
   },
   {
     "character": "澄",
@@ -2390,7 +3657,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "virtue"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 15,
+    "traditional": "澄",
+    "nameStyles": [
+      "nature",
+      "elegant"
+    ]
   },
   {
     "character": "沐",
@@ -2401,7 +3674,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "fortune"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 7,
+    "traditional": "沐",
+    "nameStyles": [
+      "nature",
+      "airy"
+    ]
   },
   {
     "character": "澈",
@@ -2412,7 +3691,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "wisdom"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 15,
+    "traditional": "澈",
+    "nameStyles": [
+      "nature",
+      "elegant"
+    ]
   },
   {
     "character": "玙",
@@ -2423,7 +3708,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 8,
+    "traditional": "璵",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "钤",
@@ -2434,7 +3724,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 9,
+    "traditional": "鈐",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "铃",
@@ -2445,7 +3740,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 10,
+    "traditional": "鈴",
+    "nameStyles": [
+      "airy",
+      "modern"
+    ]
   },
   {
     "character": "铄",
@@ -2456,7 +3757,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 10,
+    "traditional": "爍",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "锦",
@@ -2467,7 +3774,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "fortune"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 13,
+    "traditional": "錦",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "钗",
@@ -2478,7 +3791,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 8,
+    "traditional": "釵",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "钿",
@@ -2489,7 +3807,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "art"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 10,
+    "traditional": "鈿",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "嫚",
@@ -2500,7 +3823,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 13,
+    "traditional": "嫚",
+    "nameStyles": [
+      "gentle"
+    ]
   },
   {
     "character": "嫒",
@@ -2511,7 +3839,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "harmony"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 13,
+    "traditional": "嬡",
+    "nameStyles": [
+      "gentle",
+      "classic"
+    ]
   },
   {
     "character": "娉",
@@ -2522,7 +3856,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 10,
+    "traditional": "娉",
+    "nameStyles": [
+      "classic",
+      "gentle"
+    ]
   },
   {
     "character": "妲",
@@ -2532,7 +3872,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 8,
+    "traditional": "妲",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "鸢",
@@ -2543,7 +3888,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 8,
+    "traditional": "鳶",
+    "nameStyles": [
+      "nature",
+      "airy"
+    ]
   },
   {
     "character": "霁",
@@ -2554,7 +3905,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "fortune"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 14,
+    "traditional": "霽",
+    "nameStyles": [
+      "nature",
+      "elegant"
+    ]
   },
   {
     "character": "旖",
@@ -2565,7 +3922,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 11,
+    "traditional": "旖",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "映",
@@ -2576,7 +3939,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "wisdom"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 9,
+    "traditional": "映",
+    "nameStyles": [
+      "modern",
+      "airy"
+    ]
   },
   {
     "character": "昕",
@@ -2587,7 +3956,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 8,
+    "traditional": "昕",
+    "nameStyles": [
+      "airy",
+      "nature"
+    ]
   },
   {
     "character": "暖",
@@ -2598,7 +3973,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "fortune"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 13,
+    "traditional": "暖",
+    "nameStyles": [
+      "gentle",
+      "nature"
+    ]
   },
   {
     "character": "昭",
@@ -2609,7 +3990,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "wisdom"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 9,
+    "traditional": "昭",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "曦",
@@ -2620,7 +4007,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 20,
+    "traditional": "曦",
+    "nameStyles": [
+      "airy",
+      "nature"
+    ]
   },
   {
     "character": "雯",
@@ -2631,7 +4024,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 12,
+    "traditional": "雯",
+    "nameStyles": [
+      "elegant",
+      "airy"
+    ]
   },
   {
     "character": "霞",
@@ -2642,7 +4041,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 17,
+    "traditional": "霞",
+    "nameStyles": [
+      "nature",
+      "elegant"
+    ]
   },
   {
     "character": "霏",
@@ -2653,7 +4058,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 16,
+    "traditional": "霏",
+    "nameStyles": [
+      "elegant",
+      "airy"
+    ]
   },
   {
     "character": "霈",
@@ -2664,7 +4075,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 15,
+    "traditional": "霈",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "霭",
@@ -2675,7 +4092,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 19,
+    "traditional": "靄",
+    "nameStyles": [
+      "elegant",
+      "nature"
+    ]
   },
   {
     "character": "采",
@@ -2686,7 +4109,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 8,
+    "traditional": "採",
+    "nameStyles": [
+      "modern",
+      "airy"
+    ]
   },
   {
     "character": "灿",
@@ -2697,7 +4126,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 7,
+    "traditional": "燦",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "霓",
@@ -2708,7 +4143,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 16,
+    "traditional": "霓",
+    "nameStyles": [
+      "nature",
+      "airy"
+    ]
   },
   {
     "character": "妙",
@@ -2719,7 +4160,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "wisdom"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 7,
+    "traditional": "妙",
+    "nameStyles": [
+      "airy",
+      "elegant"
+    ]
   },
   {
     "character": "纹",
@@ -2730,7 +4177,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 7,
+    "traditional": "紋",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "绣",
@@ -2741,7 +4193,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 10,
+    "traditional": "繡",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "纤",
@@ -2752,7 +4209,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 6,
+    "traditional": "纖",
+    "nameStyles": [
+      "gentle"
+    ]
   },
   {
     "character": "纭",
@@ -2763,7 +4225,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "fortune"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 7,
+    "traditional": "紜",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "绾",
@@ -2774,7 +4241,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 11,
+    "traditional": "綰",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "绯",
@@ -2785,7 +4257,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "art"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 11,
+    "traditional": "緋",
+    "nameStyles": [
+      "modern",
+      "gentle"
+    ]
   },
   {
     "character": "绫",
@@ -2796,7 +4274,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 11,
+    "traditional": "綾",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "绢",
@@ -2807,7 +4290,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "art"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 10,
+    "traditional": "絹",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "娥",
@@ -2818,7 +4306,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 10,
+    "traditional": "娥",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "娇",
@@ -2828,7 +4321,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 9,
+    "traditional": "嬌",
+    "nameStyles": [
+      "gentle",
+      "modern"
+    ]
   },
   {
     "character": "娓",
@@ -2839,7 +4338,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 10,
+    "traditional": "娓",
+    "nameStyles": [
+      "gentle",
+      "classic"
+    ]
   },
   {
     "character": "虹",
@@ -2850,7 +4355,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 9,
+    "traditional": "虹",
+    "nameStyles": [
+      "nature",
+      "airy"
+    ]
   },
   {
     "character": "楠",
@@ -2861,7 +4372,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "strength"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 13,
+    "traditional": "楠",
+    "nameStyles": [
+      "nature",
+      "grand"
+    ]
   },
   {
     "character": "柠",
@@ -2872,7 +4389,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "fortune"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 9,
+    "traditional": "檸",
+    "nameStyles": [
+      "modern",
+      "airy"
+    ]
   },
   {
     "character": "樱",
@@ -2883,7 +4406,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 15,
+    "traditional": "櫻",
+    "nameStyles": [
+      "nature",
+      "gentle"
+    ]
   },
   {
     "character": "紫",
@@ -2895,7 +4424,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "fortune"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 12,
+    "traditional": "紫",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "笙",
@@ -2906,7 +4441,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 11,
+    "traditional": "笙",
+    "nameStyles": [
+      "classic",
+      "airy"
+    ]
   },
   {
     "character": "岳",
@@ -2917,7 +4458,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "nature"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "嶽",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "屹",
@@ -2927,7 +4474,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 6,
+    "traditional": "屹",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "峻",
@@ -2938,7 +4491,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "courage"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 10,
+    "traditional": "峻",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "崇",
@@ -2949,7 +4508,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 11,
+    "traditional": "崇",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "嵩",
@@ -2960,7 +4525,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "nature"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 13,
+    "traditional": "嵩",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "培",
@@ -2971,7 +4542,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "wisdom"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 11,
+    "traditional": "培",
+    "nameStyles": [
+      "modern",
+      "grand"
+    ]
   },
   {
     "character": "基",
@@ -2982,7 +4559,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 11,
+    "traditional": "基",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "坤",
@@ -2993,7 +4576,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "harmony"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "坤",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "城",
@@ -3003,7 +4592,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 9,
+    "traditional": "城",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "坦",
@@ -3014,7 +4609,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "harmony"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "坦",
+    "nameStyles": [
+      "modern",
+      "grand"
+    ]
   },
   {
     "character": "锋",
@@ -3025,7 +4626,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 12,
+    "traditional": "鋒",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "铸",
@@ -3036,7 +4643,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "art"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 12,
+    "traditional": "鑄",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "鉴",
@@ -3047,7 +4660,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 13,
+    "traditional": "鑒",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "钦",
@@ -3058,7 +4677,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "fortune"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 9,
+    "traditional": "欽",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "铮",
@@ -3069,7 +4694,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 11,
+    "traditional": "錚",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "锡",
@@ -3080,7 +4711,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 13,
+    "traditional": "錫",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "钧",
@@ -3091,7 +4727,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "fortune"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 9,
+    "traditional": "鈞",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "钊",
@@ -3102,7 +4744,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "wisdom"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 7,
+    "traditional": "釗",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "镇",
@@ -3113,7 +4761,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "courage"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 15,
+    "traditional": "鎮",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "炎",
@@ -3124,7 +4778,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "炎",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "炀",
@@ -3135,7 +4795,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "fortune"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 7,
+    "traditional": "煬",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "烈",
@@ -3146,7 +4812,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 10,
+    "traditional": "烈",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "涛",
@@ -3157,7 +4829,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "courage"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 10,
+    "traditional": "濤",
+    "nameStyles": [
+      "grand",
+      "nature"
+    ]
   },
   {
     "character": "渊",
@@ -3168,7 +4846,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 11,
+    "traditional": "淵",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "沧",
@@ -3179,7 +4863,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "nature"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 7,
+    "traditional": "滄",
+    "nameStyles": [
+      "nature",
+      "grand"
+    ]
   },
   {
     "character": "泓",
@@ -3190,7 +4880,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "泓",
+    "nameStyles": [
+      "nature",
+      "classic"
+    ]
   },
   {
     "character": "洺",
@@ -3201,7 +4897,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "wisdom"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 9,
+    "traditional": "洺",
+    "nameStyles": [
+      "nature",
+      "classic"
+    ]
   },
   {
     "character": "济",
@@ -3212,7 +4914,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "fortune"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 9,
+    "traditional": "濟",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "栋",
@@ -3223,7 +4931,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 9,
+    "traditional": "棟",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "楷",
@@ -3234,7 +4948,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "art"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 13,
+    "traditional": "楷",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "桦",
@@ -3245,7 +4965,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 10,
+    "traditional": "樺",
+    "nameStyles": [
+      "nature",
+      "modern"
+    ]
   },
   {
     "character": "枫",
@@ -3256,7 +4982,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "art"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 8,
+    "traditional": "楓",
+    "nameStyles": [
+      "nature",
+      "modern"
+    ]
   },
   {
     "character": "杉",
@@ -3267,7 +4999,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 7,
+    "traditional": "杉",
+    "nameStyles": [
+      "nature",
+      "classic"
+    ]
   },
   {
     "character": "柏",
@@ -3278,7 +5016,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "virtue"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 9,
+    "traditional": "柏",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "桓",
@@ -3289,7 +5033,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "courage"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 10,
+    "traditional": "桓",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "彬",
@@ -3300,7 +5050,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "art"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 11,
+    "traditional": "彬",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "腾",
@@ -3311,7 +5067,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 13,
+    "traditional": "騰",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "宏",
@@ -3322,7 +5084,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "fortune"
     ],
-    "gender": "male"
+    "gender": "male",
+    "strokeCount": 7,
+    "traditional": "宏",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "恬",
@@ -3333,7 +5101,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "elegance"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "恬",
+    "nameStyles": [
+      "gentle",
+      "elegant"
+    ]
   },
   {
     "character": "真",
@@ -3344,7 +5118,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 10,
+    "traditional": "真",
+    "nameStyles": [
+      "modern",
+      "gentle"
+    ]
   },
   {
     "character": "念",
@@ -3355,7 +5135,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "virtue"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "念",
+    "nameStyles": [
+      "gentle",
+      "classic"
+    ]
   },
   {
     "character": "望",
@@ -3366,7 +5152,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 11,
+    "traditional": "望",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "帆",
@@ -3377,7 +5169,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 6,
+    "traditional": "帆",
+    "nameStyles": [
+      "nature",
+      "airy"
+    ]
   },
   {
     "character": "舟",
@@ -3388,7 +5186,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 6,
+    "traditional": "舟",
+    "nameStyles": [
+      "classic",
+      "nature"
+    ]
   },
   {
     "character": "洲",
@@ -3399,7 +5203,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "nature"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "洲",
+    "nameStyles": [
+      "nature",
+      "grand"
+    ]
   },
   {
     "character": "溪",
@@ -3410,7 +5220,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "harmony"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 13,
+    "traditional": "溪",
+    "nameStyles": [
+      "nature",
+      "elegant"
+    ]
   },
   {
     "character": "源",
@@ -3421,7 +5237,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 13,
+    "traditional": "源",
+    "nameStyles": [
+      "nature",
+      "grand"
+    ]
   },
   {
     "character": "洋",
@@ -3432,7 +5254,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "nature"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "洋",
+    "nameStyles": [
+      "nature",
+      "grand"
+    ]
   },
   {
     "character": "宙",
@@ -3443,7 +5271,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "宙",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "雷",
@@ -3454,7 +5288,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 13,
+    "traditional": "雷",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "震",
@@ -3465,7 +5305,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 15,
+    "traditional": "震",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "霆",
@@ -3476,7 +5322,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 14,
+    "traditional": "霆",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "霖",
@@ -3487,7 +5339,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "nature"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 16,
+    "traditional": "霖",
+    "nameStyles": [
+      "nature",
+      "classic"
+    ]
   },
   {
     "character": "晟",
@@ -3498,7 +5356,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 10,
+    "traditional": "晟",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "昶",
@@ -3509,7 +5373,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "harmony"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "昶",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "茂",
@@ -3520,7 +5390,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "nature"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "茂",
+    "nameStyles": [
+      "nature",
+      "grand"
+    ]
   },
   {
     "character": "荣",
@@ -3531,7 +5407,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "virtue"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "榮",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "词",
@@ -3542,7 +5424,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "elegance"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 7,
+    "traditional": "詞",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "乐",
@@ -3553,7 +5441,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "harmony"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 5,
+    "traditional": "樂",
+    "nameStyles": [
+      "airy",
+      "modern"
+    ]
   },
   {
     "character": "砚",
@@ -3564,7 +5458,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "硯",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "石",
@@ -3575,7 +5474,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "nature"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 5,
+    "traditional": "石",
+    "nameStyles": [
+      "nature",
+      "grand"
+    ]
   },
   {
     "character": "金",
@@ -3586,7 +5491,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "金",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "宝",
@@ -3597,7 +5508,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "beauty"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "寶",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "珠",
@@ -3608,7 +5525,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 10,
+    "traditional": "珠",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "琦",
@@ -3619,7 +5542,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 12,
+    "traditional": "琦",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "琛",
@@ -3630,7 +5559,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "beauty"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 12,
+    "traditional": "琛",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "璞",
@@ -3641,7 +5576,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "beauty"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 16,
+    "traditional": "璞",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "生",
@@ -3652,7 +5593,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 5,
+    "traditional": "生",
+    "nameStyles": [
+      "modern",
+      "airy"
+    ]
   },
   {
     "character": "希",
@@ -3663,7 +5610,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 7,
+    "traditional": "希",
+    "nameStyles": [
+      "modern",
+      "airy"
+    ]
   },
   {
     "character": "千",
@@ -3674,7 +5627,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 3,
+    "traditional": "千",
+    "nameStyles": [
+      "modern",
+      "grand"
+    ]
   },
   {
     "character": "凡",
@@ -3685,7 +5644,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "virtue"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 3,
+    "traditional": "凡",
+    "nameStyles": [
+      "elegant",
+      "modern"
+    ]
   },
   {
     "character": "之",
@@ -3696,7 +5661,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "elegance",
       "art"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 3,
+    "traditional": "之",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "岫",
@@ -3707,7 +5678,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "elegance"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "岫",
+    "nameStyles": [
+      "classic",
+      "nature"
+    ]
   },
   {
     "character": "岑",
@@ -3718,7 +5695,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 7,
+    "traditional": "岑",
+    "nameStyles": [
+      "classic",
+      "nature"
+    ]
   },
   {
     "character": "屿",
@@ -3729,7 +5712,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "elegance"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 6,
+    "traditional": "嶼",
+    "nameStyles": [
+      "nature",
+      "modern"
+    ]
   },
   {
     "character": "垄",
@@ -3740,7 +5729,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "壟",
+    "nameStyles": [
+      "nature",
+      "classic"
+    ]
   },
   {
     "character": "域",
@@ -3751,7 +5746,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 11,
+    "traditional": "域",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "野",
@@ -3762,7 +5763,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 11,
+    "traditional": "野",
+    "nameStyles": [
+      "nature",
+      "grand"
+    ]
   },
   {
     "character": "敢",
@@ -3772,7 +5779,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "courage"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 11,
+    "traditional": "敢",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "闯",
@@ -3783,7 +5796,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 6,
+    "traditional": "闖",
+    "nameStyles": [
+      "modern",
+      "grand"
+    ]
   },
   {
     "character": "征",
@@ -3794,7 +5813,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "徵",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "骁",
@@ -3805,7 +5830,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "驍",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "骋",
@@ -3816,7 +5847,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 10,
+    "traditional": "騁",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "焕",
@@ -3827,7 +5864,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "courage"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 11,
+    "traditional": "煥",
+    "nameStyles": [
+      "modern",
+      "airy"
+    ]
   },
   {
     "character": "律",
@@ -3838,7 +5881,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "harmony"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "律",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "弦",
@@ -3849,7 +5898,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "elegance"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "弦",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "箫",
@@ -3860,7 +5915,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "elegance"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 14,
+    "traditional": "簫",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "弈",
@@ -3871,7 +5932,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "弈",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "彩",
@@ -3882,7 +5949,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "beauty"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 11,
+    "traditional": "彩",
+    "nameStyles": [
+      "modern",
+      "airy"
+    ]
   },
   {
     "character": "赋",
@@ -3893,7 +5966,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "art",
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 12,
+    "traditional": "賦",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "谐",
@@ -3904,7 +5982,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "art"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 11,
+    "traditional": "諧",
+    "nameStyles": [
+      "gentle",
+      "classic"
+    ]
   },
   {
     "character": "洽",
@@ -3915,7 +5999,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "virtue"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "洽",
+    "nameStyles": [
+      "gentle",
+      "classic"
+    ]
   },
   {
     "character": "禧",
@@ -3926,7 +6016,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 16,
+    "traditional": "禧",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "喜",
@@ -3937,7 +6033,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "harmony"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 12,
+    "traditional": "喜",
+    "nameStyles": [
+      "modern",
+      "airy"
+    ]
   },
   {
     "character": "吉",
@@ -3947,7 +6049,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
     "categories": [
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 6,
+    "traditional": "吉",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "利",
@@ -3958,7 +6066,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 7,
+    "traditional": "利",
+    "nameStyles": [
+      "modern",
+      "grand"
+    ]
   },
   {
     "character": "青",
@@ -3969,7 +6083,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "青",
+    "nameStyles": [
+      "nature",
+      "elegant"
+    ]
   },
   {
     "character": "蓝",
@@ -3980,7 +6100,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "beauty"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 13,
+    "traditional": "藍",
+    "nameStyles": [
+      "nature",
+      "airy"
+    ]
   },
   {
     "character": "翠",
@@ -3991,7 +6117,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "beauty"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 14,
+    "traditional": "翠",
+    "nameStyles": [
+      "nature",
+      "elegant"
+    ]
   },
   {
     "character": "柳",
@@ -4002,7 +6134,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "elegance"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "柳",
+    "nameStyles": [
+      "nature",
+      "elegant"
+    ]
   },
   {
     "character": "森",
@@ -4013,7 +6151,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 12,
+    "traditional": "森",
+    "nameStyles": [
+      "nature",
+      "grand"
+    ]
   },
   {
     "character": "江",
@@ -4024,7 +6168,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 6,
+    "traditional": "江",
+    "nameStyles": [
+      "nature",
+      "grand"
+    ]
   },
   {
     "character": "湖",
@@ -4035,7 +6185,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "harmony"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 12,
+    "traditional": "湖",
+    "nameStyles": [
+      "nature",
+      "elegant"
+    ]
   },
   {
     "character": "承",
@@ -4046,7 +6202,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "承",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "继",
@@ -4057,7 +6219,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 10,
+    "traditional": "繼",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "守",
@@ -4068,7 +6236,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 6,
+    "traditional": "守",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "敬",
@@ -4079,7 +6253,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "harmony"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 12,
+    "traditional": "敬",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "均",
@@ -4090,7 +6270,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "virtue"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 7,
+    "traditional": "均",
+    "nameStyles": [
+      "modern",
+      "gentle"
+    ]
   },
   {
     "character": "坡",
@@ -4101,7 +6287,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "坡",
+    "nameStyles": [
+      "nature",
+      "modern"
+    ]
   },
   {
     "character": "坪",
@@ -4112,7 +6304,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "nature"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "坪",
+    "nameStyles": [
+      "nature",
+      "modern"
+    ]
   },
   {
     "character": "婀",
@@ -4123,7 +6321,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 10,
+    "traditional": "婀",
+    "nameStyles": [
+      "gentle",
+      "classic"
+    ]
   },
   {
     "character": "姞",
@@ -4134,7 +6338,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 9,
+    "traditional": "姞",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "婻",
@@ -4145,7 +6354,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "fortune"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 11,
+    "traditional": "婻",
+    "nameStyles": [
+      "classic"
+    ]
   },
   {
     "character": "忻",
@@ -4156,7 +6370,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "harmony",
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 7,
+    "traditional": "忻",
+    "nameStyles": [
+      "airy",
+      "gentle"
+    ]
   },
   {
     "character": "昱",
@@ -4167,7 +6387,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "昱",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "槿",
@@ -4178,7 +6404,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 15,
+    "traditional": "槿",
+    "nameStyles": [
+      "classic",
+      "nature"
+    ]
   },
   {
     "character": "泱",
@@ -4189,7 +6421,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "nature"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "泱",
+    "nameStyles": [
+      "grand",
+      "nature"
+    ]
   },
   {
     "character": "璨",
@@ -4200,7 +6438,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "beauty"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 17,
+    "traditional": "璨",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "凤",
@@ -4211,7 +6455,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "beauty"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 4,
+    "traditional": "鳳",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "炜",
@@ -4222,7 +6472,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "courage"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "煒",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "烨",
@@ -4233,7 +6489,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "courage"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 10,
+    "traditional": "燁",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "瑛",
@@ -4244,7 +6506,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "elegance"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 12,
+    "traditional": "瑛",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "鹤",
@@ -4255,7 +6523,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 15,
+    "traditional": "鶴",
+    "nameStyles": [
+      "classic",
+      "nature"
+    ]
   },
   {
     "character": "雁",
@@ -4266,7 +6540,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "courage"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 12,
+    "traditional": "雁",
+    "nameStyles": [
+      "nature",
+      "classic"
+    ]
   },
   {
     "character": "诺",
@@ -4277,7 +6557,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 10,
+    "traditional": "諾",
+    "nameStyles": [
+      "grand",
+      "modern"
+    ]
   },
   {
     "character": "奂",
@@ -4288,7 +6574,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "fortune",
       "art"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "奐",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "苹",
@@ -4299,7 +6591,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "nature",
       "harmony"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 8,
+    "traditional": "蘋",
+    "nameStyles": [
+      "nature"
+    ]
   },
   {
     "character": "洵",
@@ -4310,7 +6607,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "洵",
+    "nameStyles": [
+      "classic",
+      "elegant"
+    ]
   },
   {
     "character": "竑",
@@ -4321,7 +6624,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "strength",
       "fortune"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 9,
+    "traditional": "竑",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "翀",
@@ -4332,7 +6641,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "courage",
       "strength"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 10,
+    "traditional": "翀",
+    "nameStyles": [
+      "grand",
+      "classic"
+    ]
   },
   {
     "character": "秉",
@@ -4343,7 +6658,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "virtue",
       "wisdom"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 8,
+    "traditional": "秉",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "韬",
@@ -4354,7 +6675,13 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "wisdom",
       "courage"
     ],
-    "gender": "neutral"
+    "gender": "neutral",
+    "strokeCount": 14,
+    "traditional": "韜",
+    "nameStyles": [
+      "classic",
+      "grand"
+    ]
   },
   {
     "character": "菡",
@@ -4365,6 +6692,12 @@ export const GIVEN_NAME_CHARS: GivenNameChar[] = [
       "beauty",
       "nature"
     ],
-    "gender": "female"
+    "gender": "female",
+    "strokeCount": 11,
+    "traditional": "菡",
+    "nameStyles": [
+      "classic",
+      "nature"
+    ]
   }
 ];

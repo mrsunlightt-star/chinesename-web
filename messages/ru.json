@@ -946,13 +946,13 @@
   },
   "givenNames": {
     "睿": {
-      "meaning": "Мудрый, проницательный, проницательный"
+      "meaning": "Мудрый и дальновидный"
     },
     "智": {
       "meaning": "Мудрость, интеллект, остроумие"
     },
     "慧": {
-      "meaning": "Умный, яркий, хитрый"
+      "meaning": "Умный и сообразительный"
     },
     "哲": {
       "meaning": "Философ, мудрый человек"
@@ -1006,16 +1006,16 @@
       "meaning": "Утро, небесное тело; время"
     },
     "勇": {
-      "meaning": "Храбрый, отважный, смелый"
+      "meaning": "Смелый и отважный"
     },
     "毅": {
-      "meaning": "Решительный, решительный, настойчивый"
+      "meaning": "Решительный и стойкий"
     },
     "刚": {
       "meaning": "Сильный, твердый, непреклонный"
     },
     "威": {
-      "meaning": "Могущество, власть, престиж"
+      "meaning": "Власть и величие"
     },
     "豪": {
       "meaning": "Героический, смелый, выдающийся"
@@ -1027,7 +1027,7 @@
       "meaning": "Прекрасный конь, выдающийся, красивый"
     },
     "锐": {
-      "meaning": "Острый, острый, энергичный"
+      "meaning": "Острый и энергичный"
     },
     "杰": {
       "meaning": "Выдающийся, героический, замечательный"
@@ -1045,7 +1045,7 @@
       "meaning": "Дракон; имперский, могущественный"
     },
     "美": {
-      "meaning": "Красиво, хорошо, хорошо"
+      "meaning": "Красивый и добрый"
     },
     "丽": {
       "meaning": "Красиво, великолепно, элегантно"
@@ -1060,28 +1060,28 @@
       "meaning": "Красивая, привлекательная, обаятельная"
     },
     "媛": {
-      "meaning": "Красивая женщина, изящная леди"
+      "meaning": "Грациозная, благородная"
     },
     "瑶": {
       "meaning": "Драгоценный нефрит, красивый драгоценный камень"
     },
     "妍": {
-      "meaning": "Красивый, великолепный"
+      "meaning": "Красивая, изящная"
     },
     "姿": {
-      "meaning": "Внешний вид, осанка, обаяние"
+      "meaning": "Осанка, грация"
     },
     "秀": {
       "meaning": "Элегантный, красивый, отличный"
     },
     "彤": {
-      "meaning": "Красный, киноварь; сияющий"
+      "meaning": "Алый, яркий"
     },
     "嫣": {
-      "meaning": "Захватывающий, великолепный, очаровательный"
+      "meaning": "Красивая, очаровательная улыбка"
     },
     "璇": {
-      "meaning": "Красивый нефрит, созвездие"
+      "meaning": "Драгоценный нефрит"
     },
     "海": {
       "meaning": "Море, океан, огромный"
@@ -1102,7 +1102,7 @@
       "meaning": "Снег, чистый белый"
     },
     "霜": {
-      "meaning": "Мороз; чистый, ясный"
+      "meaning": "Иней, чистота"
     },
     "月": {
       "meaning": "Луна, месяц"
@@ -1120,7 +1120,7 @@
       "meaning": "Река, ручей, равнина"
     },
     "岩": {
-      "meaning": "Скала, скала, утес"
+      "meaning": "Скала и утёс"
     },
     "松": {
       "meaning": "Сосна; прочный"
@@ -1144,10 +1144,10 @@
       "meaning": "дерево павловния; благоприятный"
     },
     "萱": {
-      "meaning": "Лилия дневная; беззаботный, радостный"
+      "meaning": "Лилейник, утешение"
     },
     "露": {
-      "meaning": "Роса; чистый, свежий"
+      "meaning": "Роса, чистота"
     },
     "春": {
       "meaning": "Весна; жизненная сила, молодость"
@@ -1165,7 +1165,7 @@
       "meaning": "Благоприятное, счастливое предзнаменование"
     },
     "祥": {
-      "meaning": "Благоприятный, благоприятный"
+      "meaning": "Благоприятный и счастливый"
     },
     "庆": {
       "meaning": "Праздник, счастье"
@@ -1192,10 +1192,10 @@
       "meaning": "Цветущий, обильный, грандиозный"
     },
     "昌": {
-      "meaning": "Процветающий, процветающий"
+      "meaning": "Процветающий и цветущий"
     },
     "裕": {
-      "meaning": "Обильный, богатый, обильный"
+      "meaning": "Богатый и щедрый"
     },
     "恩": {
       "meaning": "Милость, доброта, благосклонность"
@@ -1204,16 +1204,16 @@
       "meaning": "Процветающий, великолепный, сияющий"
     },
     "强": {
-      "meaning": "Сильный, мощный, мощный"
+      "meaning": "Сильный и мощный"
     },
     "坚": {
-      "meaning": "Твёрдый, твёрдый, стойкий"
+      "meaning": "Твёрдый и стойкий"
     },
     "磊": {
       "meaning": "Сложенные камни; открытый и вертикальный"
     },
     "峰": {
-      "meaning": "Пик, вершина, вершина"
+      "meaning": "Пик и вершина"
     },
     "伟": {
       "meaning": "Великий, могучий, замечательный"
@@ -1234,7 +1234,7 @@
       "meaning": "Огромное небо, огромный рай"
     },
     "宇": {
-      "meaning": "Вселенная, космос, космос"
+      "meaning": "Вселенная и космос"
     },
     "翔": {
       "meaning": "Взлетать, летать высоко"
@@ -1243,16 +1243,16 @@
       "meaning": "Гармония, мир, нежность"
     },
     "平": {
-      "meaning": "Ровный, ровный, тихий"
+      "meaning": "Ровный и тихий"
     },
     "静": {
-      "meaning": "Тихо, спокойно, спокойно"
+      "meaning": "Тишина, спокойствие"
     },
     "怡": {
-      "meaning": "Радость, счастье, удовлетворение"
+      "meaning": "Безмятежный, гармоничный"
     },
     "悦": {
-      "meaning": "Довольный, восторженный, радостный"
+      "meaning": "Радость, удовольствие"
     },
     "融": {
       "meaning": "Смешать, гармонизировать"
@@ -1264,31 +1264,31 @@
       "meaning": "Ровный, приятный, послушный"
     },
     "雅": {
-      "meaning": "Элегантный, изысканный, правильный"
+      "meaning": "Изысканный, элегантный"
     },
     "淑": {
-      "meaning": "Добродетельный, нежный, добрый"
+      "meaning": "Добродетельная, мягкая"
     },
     "温": {
       "meaning": "Теплый, нежный, мягкий"
     },
     "韵": {
-      "meaning": "Рифма, обаяние, грация"
+      "meaning": "Рифма, очарование"
     },
     "璐": {
-      "meaning": "Красивый нефрит, драгоценный камень"
+      "meaning": "Прекрасный нефрит"
     },
     "琪": {
-      "meaning": "Тонкий нефрит, изысканный"
+      "meaning": "Драгоценный нефрит"
     },
     "珊": {
-      "meaning": "Коралл; элегантный, изящный"
+      "meaning": "Коралл, нежный"
     },
     "琳": {
-      "meaning": "Прекрасный нефрит, звон нефрита"
+      "meaning": "Прекрасный нефрит"
     },
     "瑾": {
-      "meaning": "Прекрасный нефрит; красота характера"
+      "meaning": "Тонкий нефрит, добродетель"
     },
     "瑜": {
       "meaning": "Прекрасный нефрит; добродетель, превосходство"
@@ -1303,7 +1303,7 @@
       "meaning": "Содержать инклюзивные, культурные"
     },
     "玥": {
-      "meaning": "Мифическая жемчужина, которую держит луна"
+      "meaning": "Легендарная жемчужина"
     },
     "珩": {
       "meaning": "Верх нефрита церемониального кулона"
@@ -1333,7 +1333,7 @@
       "meaning": "Сыновняя почтительность, преданность родителям."
     },
     "忠": {
-      "meaning": "Верный, верный, преданный"
+      "meaning": "Верный и преданный"
     },
     "善": {
       "meaning": "Хороший, добрый, добродетельный"
@@ -1345,16 +1345,16 @@
       "meaning": "Честный, неподкупный, чистый"
     },
     "谦": {
-      "meaning": "Скромный, скромный, непритязательный"
+      "meaning": "Скромный и непритязательный"
     },
     "慈": {
-      "meaning": "Добрый, сострадательный, любящий"
+      "meaning": "Добрый, сострадательный"
     },
     "洁": {
-      "meaning": "Чистый, чистый, безупречный"
+      "meaning": "Чистый, безупречный"
     },
     "琴": {
-      "meaning": "Цитра, струнный инструмент"
+      "meaning": "Цинь, музыка"
     },
     "书": {
       "meaning": "Книга, каллиграфия, письмо"
@@ -1363,16 +1363,16 @@
       "meaning": "Живопись, рисунок, картина"
     },
     "诗": {
-      "meaning": "Поэзия, стих, поэма"
+      "meaning": "Поэзия, стихи"
     },
     "墨": {
       "meaning": "Чернила; учеба, литература"
     },
     "歌": {
-      "meaning": "Песня, пение, пение"
+      "meaning": "Песня и пение"
     },
     "舞": {
-      "meaning": "Танец, танцы"
+      "meaning": "Танец, кружиться"
     },
     "翰": {
       "meaning": "Кисть для письма; литературный талант"
@@ -1393,7 +1393,7 @@
       "meaning": "Огромный, великий, могучий"
     },
     "天": {
-      "meaning": "Небеса, небо, день"
+      "meaning": "Небо и день"
     },
     "子": {
       "meaning": "Ребенок, семя; почетное звание"
@@ -1405,10 +1405,10 @@
       "meaning": "Катальпа дерево; родина"
     },
     "若": {
-      "meaning": "Мол, как бы; нежный"
+      "meaning": "Словно, нежный"
     },
     "欣": {
-      "meaning": "Счастливая, радостная, процветающая"
+      "meaning": "Радостный, довольный"
     },
     "然": {
       "meaning": "Итак, таким образом; естественный"
@@ -1417,7 +1417,7 @@
       "meaning": "Великолепие, сияние, блеск"
     },
     "华": {
-      "meaning": "Великолепный, великолепный; Китай"
+      "meaning": "Великолепный и блестящий"
     },
     "国": {
       "meaning": "Страна, нация, штат"
@@ -1435,31 +1435,31 @@
       "meaning": "Свет, луч, слава"
     },
     "永": {
-      "meaning": "Вечный, вечный, навсегда"
+      "meaning": "Вечный и неизменный"
     },
     "正": {
       "meaning": "Прямо, правильно, просто"
     },
     "清": {
-      "meaning": "Ясный, чистый, чистый"
+      "meaning": "Чистый и ясный"
     },
     "玉": {
-      "meaning": "Джейд; драгоценный, красивый"
+      "meaning": "Нефрит, драгоценный"
     },
     "蕊": {
-      "meaning": "Цветочный пестик; нежная красота"
+      "meaning": "Пестик, нежный"
     },
     "馨": {
-      "meaning": "Ароматный, сладко пахнущий; добродетельный"
+      "meaning": "Благоухающий, добродетельный"
     },
     "芷": {
-      "meaning": "Анжелика; ароматная трава, чистая"
+      "meaning": "Дягиль, душистая трава"
     },
     "柔": {
-      "meaning": "Мягкий, нежный, нежный"
+      "meaning": "Мягкий, нежный"
     },
     "岚": {
-      "meaning": "Горный туман; неземная красота"
+      "meaning": "Горный туман, элегантный"
     },
     "晗": {
       "meaning": "Предрассветный свет; обнадеживающий"
@@ -1474,7 +1474,7 @@
       "meaning": "Великий, обильный; сияющий"
     },
     "悠": {
-      "meaning": "Далеко, долго, неторопливо"
+      "meaning": "Безмятежный, неторопливый"
     },
     "恒": {
       "meaning": "Постоянный, настойчивый, вечный"
@@ -1483,10 +1483,10 @@
       "meaning": "Плыть, ориентироваться"
     },
     "远": {
-      "meaning": "Далеко, далеко; амбициозный"
+      "meaning": "Далёкий и глубокий"
     },
     "晴": {
-      "meaning": "Солнечная, ясная погода"
+      "meaning": "Ясный, солнечный"
     },
     "梦": {
       "meaning": "Мечта, стремление"
@@ -1501,649 +1501,649 @@
       "meaning": "Великий, обширный, либеральный"
     },
     "薇": {
-      "meaning": "Fern, delicate and graceful"
+      "meaning": "Папоротник, нежный и изящный"
     },
     "蕾": {
-      "meaning": "Flower bud, promising"
+      "meaning": "Бутон, многообещающий"
     },
     "茉": {
-      "meaning": "Jasmine, pure fragrance"
+      "meaning": "Жасмин, чистый аромат"
     },
     "莉": {
-      "meaning": "Jasmine, graceful"
+      "meaning": "Жасмин, изящный"
     },
     "蓉": {
-      "meaning": "Lotus, hibiscus"
+      "meaning": "Лотос, гибискус"
     },
     "芮": {
-      "meaning": "Tender shoot, small and lovely"
+      "meaning": "Нежный росток, милый"
     },
     "芯": {
-      "meaning": "Core, essence"
+      "meaning": "Сердцевина, суть"
     },
     "荨": {
-      "meaning": "Nettle, resilient"
+      "meaning": "Крапива, стойкая"
     },
     "芸": {
-      "meaning": "Rue herb, diligent"
+      "meaning": "Рута, прилежная"
     },
     "婧": {
-      "meaning": "Slender and graceful"
+      "meaning": "Стройная, грациозная"
     },
     "婵": {
-      "meaning": "Elegant, the moon"
+      "meaning": "Элегантная, луна"
     },
     "姝": {
-      "meaning": "Beautiful, fair lady"
+      "meaning": "Красивая, изящная дама"
     },
     "婉": {
-      "meaning": "Gentle, tactful"
+      "meaning": "Мягкая, тактичная"
     },
     "娴": {
-      "meaning": "Refined, elegant and poised"
+      "meaning": "Изысканная, невозмутимая"
     },
     "娆": {
-      "meaning": "Charming, captivating"
+      "meaning": "Очаровательная, пленительная"
     },
     "婳": {
-      "meaning": "Elegant, composed"
+      "meaning": "Элегантная, спокойная"
     },
     "妘": {
-      "meaning": "Kind, gentle woman"
+      "meaning": "Добрая, мягкая женщина"
     },
     "姈": {
-      "meaning": "Clever, bright woman"
+      "meaning": "Умная, светлая женщина"
     },
     "玟": {
-      "meaning": "Jade-like, beautiful"
+      "meaning": "Подобный нефриту, красивый"
     },
     "珺": {
-      "meaning": "Beautiful jade"
+      "meaning": "Красивый нефрит"
     },
     "珈": {
-      "meaning": "Jade hairpin, noble"
+      "meaning": "Нефритовая шпилька, благородная"
     },
     "珮": {
-      "meaning": "Jade ornament"
+      "meaning": "Нефритовое украшение"
     },
     "琬": {
-      "meaning": "Beautiful jade"
+      "meaning": "Прекрасный нефрит"
     },
     "璟": {
-      "meaning": "Jade luster, brilliant"
+      "meaning": "Нефритовый блеск, сияющий"
     },
     "碧": {
-      "meaning": "Green jade, clear blue"
+      "meaning": "Зелёный нефрит, ясная синева"
     },
     "玫": {
-      "meaning": "Rose, beauty"
+      "meaning": "Роза, красота"
     },
     "瑰": {
-      "meaning": "Rare, precious"
+      "meaning": "Редкий, драгоценный"
     },
     "沁": {
-      "meaning": "Refreshing, penetrating"
+      "meaning": "Освежающий, проникающий"
     },
     "涓": {
-      "meaning": "Gentle stream"
+      "meaning": "Нежный ручей"
     },
     "滢": {
-      "meaning": "Clear, sparkling water"
+      "meaning": "Прозрачная, сверкающая вода"
     },
     "漪": {
-      "meaning": "Ripple, gentle wave"
+      "meaning": "Рябь, лёгкая волна"
     },
     "湘": {
-      "meaning": "Xiang river, fragrant"
+      "meaning": "Река Сян, благоухающая"
     },
     "汐": {
-      "meaning": "Evening tide"
+      "meaning": "Вечерний прилив"
     },
     "汀": {
-      "meaning": "Sandbank, water's edge"
+      "meaning": "Песчаная отмель, берег"
     },
     "澄": {
-      "meaning": "Clear, pure"
+      "meaning": "Прозрачный, чистый"
     },
     "沐": {
-      "meaning": "Bathe, receive grace"
+      "meaning": "Омывать, получать благодать"
     },
     "澈": {
-      "meaning": "Clear, limpid"
+      "meaning": "Прозрачный, чистый"
     },
     "玙": {
-      "meaning": "Beautiful gem"
+      "meaning": "Прекрасный самоцвет"
     },
     "钤": {
-      "meaning": "Seal, stamp of honor"
+      "meaning": "Печать, знак почета"
     },
     "铃": {
-      "meaning": "Little bell, tinkling"
+      "meaning": "Колокольчик, звонкий"
     },
     "铄": {
-      "meaning": "Melt, bright and shining"
+      "meaning": "Плавить, сияющий"
     },
     "锦": {
-      "meaning": "Brocade, splendid"
+      "meaning": "Парча, великолепный"
     },
     "钗": {
-      "meaning": "Hairpin, feminine grace"
+      "meaning": "Шпилька, женская грация"
     },
     "钿": {
-      "meaning": "Gold filigree ornament"
+      "meaning": "Украшение из золотой филиграни"
     },
     "嫚": {
-      "meaning": "Graceful, delicate"
+      "meaning": "Грациозная, нежная"
     },
     "嫒": {
-      "meaning": "Lovely, beloved daughter"
+      "meaning": "Любимая, милая дочь"
     },
     "娉": {
-      "meaning": "Graceful, charming"
+      "meaning": "Грациозная, обаятельная"
     },
     "妲": {
-      "meaning": "Beautiful name"
+      "meaning": "Красивое имя"
     },
     "鸢": {
-      "meaning": "Kite, soaring"
+      "meaning": "Воздушный змей, парящий"
     },
     "霁": {
-      "meaning": "Clear after rain"
+      "meaning": "Прояснение после дождя"
     },
     "旖": {
-      "meaning": "Charming, elegant"
+      "meaning": "Очаровательный, элегантный"
     },
     "映": {
-      "meaning": "Reflect, shine"
+      "meaning": "Отражать, сиять"
     },
     "昕": {
-      "meaning": "Dawn, bright"
+      "meaning": "Рассвет, светлый"
     },
     "暖": {
-      "meaning": "Warm, gentle"
+      "meaning": "Тёплый, мягкий"
     },
     "昭": {
-      "meaning": "Bright, luminous"
+      "meaning": "Яркий, сияющий"
     },
     "曦": {
-      "meaning": "Morning sunlight"
+      "meaning": "Утреннее солнце"
     },
     "雯": {
-      "meaning": "Colorful clouds"
+      "meaning": "Цветные облака"
     },
     "霞": {
-      "meaning": "Rosy clouds"
+      "meaning": "Розовые облака"
     },
     "霏": {
-      "meaning": "Falling snow or mist"
+      "meaning": "Падающий снег или туман"
     },
     "霈": {
-      "meaning": "Abundant rain, grace"
+      "meaning": "Обильный дождь, благодать"
     },
     "霭": {
-      "meaning": "Misty clouds, gentle"
+      "meaning": "Туманные облака, мягкий"
     },
     "采": {
-      "meaning": "Gather, bright colors"
+      "meaning": "Собирать, яркие краски"
     },
     "灿": {
-      "meaning": "Bright, brilliant"
+      "meaning": "Яркий, сверкающий"
     },
     "霓": {
-      "meaning": "Rainbow, colorful"
+      "meaning": "Радуга, красочный"
     },
     "妙": {
-      "meaning": "Wonderful, exquisite"
+      "meaning": "Чудесный, изысканный"
     },
     "纹": {
-      "meaning": "Pattern, texture"
+      "meaning": "Узор, текстура"
     },
     "绣": {
-      "meaning": "Embroider, elegant"
+      "meaning": "Вышивать, изящный"
     },
     "纤": {
-      "meaning": "Fine, delicate"
+      "meaning": "Тонкий, нежный"
     },
     "纭": {
-      "meaning": "Myriad, abundant"
+      "meaning": "Многообразный, многочисленный"
     },
     "绾": {
-      "meaning": "Tie, coil (hair)"
+      "meaning": "Связывать, закручивать (волосы)"
     },
     "绯": {
-      "meaning": "Crimson, rosy"
+      "meaning": "Пунцовый, розовый"
     },
     "绫": {
-      "meaning": "Fine silk"
+      "meaning": "Тонкий шёлк"
     },
     "绢": {
-      "meaning": "Fine silk, delicate"
+      "meaning": "Тонкий шёлк, нежный"
     },
     "娥": {
-      "meaning": "Beautiful woman, the moon goddess"
+      "meaning": "Красавица, богиня луны"
     },
     "娇": {
-      "meaning": "Tender, lovely"
+      "meaning": "Нежная, милая"
     },
     "娓": {
-      "meaning": "Compliant, gentle"
+      "meaning": "Кроткая, мягкая"
     },
     "虹": {
-      "meaning": "Rainbow, colorful bridge"
+      "meaning": "Радуга, красочный мост"
     },
     "楠": {
-      "meaning": "Nanmu tree, sturdy and noble"
+      "meaning": "Дерево нанму, крепкое и благородное"
     },
     "柠": {
-      "meaning": "Lemon, fresh and bright"
+      "meaning": "Лимон, свежий и яркий"
     },
     "樱": {
-      "meaning": "Cherry blossom"
+      "meaning": "Цветущая вишня"
     },
     "紫": {
-      "meaning": "Purple, noble color"
+      "meaning": "Пурпурный, благородный цвет"
     },
     "笙": {
-      "meaning": "Sheng (reed pipe), music"
+      "meaning": "Шэн (тростниковая флейта)"
     },
     "岳": {
-      "meaning": "High mountain, noble"
+      "meaning": "Высокая гора, благородный"
     },
     "屹": {
-      "meaning": "Towering, steadfast"
+      "meaning": "Высящийся, несокрушимый"
     },
     "峻": {
-      "meaning": "Lofty, severe"
+      "meaning": "Крутой, суровый"
     },
     "崇": {
-      "meaning": "Lofty, revere"
+      "meaning": "Возвышенный, почитать"
     },
     "嵩": {
-      "meaning": "Lofty mountain"
+      "meaning": "Высокая гора"
     },
     "培": {
-      "meaning": "Cultivate, nurture"
+      "meaning": "Взращивать, питать"
     },
     "基": {
-      "meaning": "Foundation, base"
+      "meaning": "Основа, фундамент"
     },
     "坤": {
-      "meaning": "Earth, vast"
+      "meaning": "Земля, необъятная"
     },
     "城": {
-      "meaning": "City, wall, steadfast"
+      "meaning": "Город, стена, стойкий"
     },
     "坦": {
-      "meaning": "Level, candid"
+      "meaning": "Ровный, искренний"
     },
     "锋": {
-      "meaning": "Blade, cutting edge"
+      "meaning": "Лезвие, остриё"
     },
     "铸": {
-      "meaning": "Cast, forge"
+      "meaning": "Лить, ковать"
     },
     "鉴": {
-      "meaning": "Mirror, judge, model"
+      "meaning": "Зеркало, судья, образец"
     },
     "钦": {
-      "meaning": "Respect, admire"
+      "meaning": "Уважение, восхищение"
     },
     "铮": {
-      "meaning": "Clang of metal, upright"
+      "meaning": "Звон металла, прямой"
     },
     "锡": {
-      "meaning": "Tin, bestow"
+      "meaning": "Олово, даровать"
     },
     "钧": {
-      "meaning": "Unit of weight, great"
+      "meaning": "Единица веса, великий"
     },
     "钊": {
-      "meaning": "Encourage, inspire"
+      "meaning": "Ободрять, вдохновлять"
     },
     "镇": {
-      "meaning": "Guard, calm, steady"
+      "meaning": "Охранять, спокойный, стойкий"
     },
     "炎": {
-      "meaning": "Flame, blazing"
+      "meaning": "Пламя, пылающий"
     },
     "炀": {
-      "meaning": "Blaze, warm"
+      "meaning": "Пламя, тёплый"
     },
     "烈": {
-      "meaning": "Ardent, fierce"
+      "meaning": "Пылкий, яростный"
     },
     "涛": {
-      "meaning": "Great waves"
+      "meaning": "Большие волны"
     },
     "渊": {
-      "meaning": "Deep pool, profound"
+      "meaning": "Глубокая вода, глубокий"
     },
     "沧": {
-      "meaning": "Deep blue, vast"
+      "meaning": "Тёмно-синий, необъятный"
     },
     "泓": {
-      "meaning": "Deep water, clear"
+      "meaning": "Глубокая, чистая вода"
     },
     "洺": {
-      "meaning": "River, clear water"
+      "meaning": "Река, чистая вода"
     },
     "济": {
-      "meaning": "Cross river, aid"
+      "meaning": "Переправляться, помогать"
     },
     "栋": {
-      "meaning": "Ridgepole, pillar"
+      "meaning": "Коньковый брус, опора"
     },
     "楷": {
-      "meaning": "Model, pattern"
+      "meaning": "Образец, пример"
     },
     "桦": {
-      "meaning": "Birch, tall and straight"
+      "meaning": "Берёза, высокая и прямая"
     },
     "枫": {
-      "meaning": "Maple, vibrant"
+      "meaning": "Клён, яркий"
     },
     "杉": {
-      "meaning": "Fir, tall and upright"
+      "meaning": "Пихта, высокая и прямая"
     },
     "柏": {
-      "meaning": "Cypress, evergreen"
+      "meaning": "Кипарис, вечнозелёный"
     },
     "桓": {
-      "meaning": "Pillar, martial"
+      "meaning": "Столп, воинственный"
     },
     "彬": {
-      "meaning": "Refined, elegant"
+      "meaning": "Изысканный, элегантный"
     },
     "腾": {
-      "meaning": "Soar, gallop"
+      "meaning": "Взлетать, мчаться"
     },
     "宏": {
-      "meaning": "Vast, grand"
+      "meaning": "Обширный, великий"
     },
     "恬": {
-      "meaning": "Tranquil, content"
+      "meaning": "Безмятежный, довольный"
     },
     "真": {
-      "meaning": "True, genuine"
+      "meaning": "Истинный, подлинный"
     },
     "念": {
-      "meaning": "Remember, thought"
+      "meaning": "Помнить, мысль"
     },
     "望": {
-      "meaning": "Hope, gaze"
+      "meaning": "Надежда, смотреть"
     },
     "帆": {
-      "meaning": "Sail, voyage"
+      "meaning": "Парус, путешествие"
     },
     "舟": {
-      "meaning": "Boat, journey"
+      "meaning": "Лодка, путешествие"
     },
     "洲": {
-      "meaning": "Continent, islet"
+      "meaning": "Континент, остров"
     },
     "溪": {
-      "meaning": "Brook, stream"
+      "meaning": "Ручей"
     },
     "源": {
-      "meaning": "Source, origin"
+      "meaning": "Источник, начало"
     },
     "洋": {
-      "meaning": "Ocean, vast"
+      "meaning": "Океан, обширный"
     },
     "宙": {
-      "meaning": "Cosmos, eternity"
+      "meaning": "Космос, вечность"
     },
     "雷": {
-      "meaning": "Thunder, powerful"
+      "meaning": "Гром, могучий"
     },
     "震": {
-      "meaning": "Shake, awe"
+      "meaning": "Потрясать, восхищать"
     },
     "霆": {
-      "meaning": "Thunderbolt, mighty"
+      "meaning": "Молния, могучий"
     },
     "霖": {
-      "meaning": "Continuous rain, grace"
+      "meaning": "Затяжной дождь, благодать"
     },
     "晟": {
-      "meaning": "Bright, prospering"
+      "meaning": "Светлый, процветающий"
     },
     "昶": {
-      "meaning": "Bright, smooth"
+      "meaning": "Светлый, плавный"
     },
     "茂": {
-      "meaning": "Lush, flourishing"
+      "meaning": "Пышный, цветущий"
     },
     "荣": {
-      "meaning": "Glory, flourish"
+      "meaning": "Слава, расцвет"
     },
     "词": {
-      "meaning": "Words, poetry"
+      "meaning": "Слова, поэзия"
     },
     "乐": {
-      "meaning": "Music, joy"
+      "meaning": "Музыка, радость"
     },
     "砚": {
-      "meaning": "Inkstone, study"
+      "meaning": "Чернильница, учёба"
     },
     "石": {
-      "meaning": "Stone, firm"
+      "meaning": "Камень, твёрдый"
     },
     "金": {
-      "meaning": "Gold, valuable"
+      "meaning": "Золото, ценный"
     },
     "宝": {
-      "meaning": "Treasure, precious"
+      "meaning": "Сокровище, драгоценный"
     },
     "珠": {
-      "meaning": "Pearl, precious"
+      "meaning": "Жемчужина, драгоценная"
     },
     "琦": {
-      "meaning": "Precious jade, remarkable"
+      "meaning": "Драгоценный нефрит, выдающийся"
     },
     "琛": {
-      "meaning": "Treasure, gem"
+      "meaning": "Сокровище, самоцвет"
     },
     "璞": {
-      "meaning": "Uncut jade, pure"
+      "meaning": "Необработанный нефрит, чистый"
     },
     "生": {
-      "meaning": "Life, vitality"
+      "meaning": "Жизнь, жизненная сила"
     },
     "希": {
-      "meaning": "Hope, rare"
+      "meaning": "Надежда, редкий"
     },
     "千": {
-      "meaning": "Thousand, many"
+      "meaning": "Тысяча, множество"
     },
     "凡": {
-      "meaning": "Ordinary, mortal"
+      "meaning": "Обычный, смертный"
     },
     "之": {
-      "meaning": "Of, elegant particle"
+      "meaning": "Элегантная частица"
     },
     "岫": {
-      "meaning": "Mountain cave, serene"
+      "meaning": "Горная пещера, безмятежная"
     },
     "岑": {
-      "meaning": "Lofty peak, quiet"
+      "meaning": "Высокий пик, спокойный"
     },
     "屿": {
-      "meaning": "Islet, small island"
+      "meaning": "Островок, маленький"
     },
     "垄": {
-      "meaning": "Ridge, field bank"
+      "meaning": "Гряда, межа"
     },
     "域": {
-      "meaning": "Territory, realm"
+      "meaning": "Территория, владение"
     },
     "野": {
-      "meaning": "Field, open country"
+      "meaning": "Поле, открытая местность"
     },
     "敢": {
-      "meaning": "Daring, bold"
+      "meaning": "Смелый, отважный"
     },
     "闯": {
-      "meaning": "Charge, break through"
+      "meaning": "Прорываться, штурмовать"
     },
     "征": {
-      "meaning": "Journey, conquer"
+      "meaning": "Поход, покорять"
     },
     "骁": {
-      "meaning": "Brave, valiant"
+      "meaning": "Доблестный, бесстрашный"
     },
     "骋": {
-      "meaning": "Gallop, give rein"
+      "meaning": "Мчаться, давать волю"
     },
     "焕": {
-      "meaning": "Shine, radiate"
+      "meaning": "Сиять, излучать"
     },
     "律": {
-      "meaning": "Melody, rule"
+      "meaning": "Мелодия, правило"
     },
     "弦": {
-      "meaning": "String, music"
+      "meaning": "Струна, музыка"
     },
     "箫": {
-      "meaning": "Flute, serene"
+      "meaning": "Флейта, безмятежная"
     },
     "弈": {
-      "meaning": "Play chess, strategy"
+      "meaning": "Играть в шахматы, стратегия"
     },
     "彩": {
-      "meaning": "Color, splendor"
+      "meaning": "Цвет, великолепие"
     },
     "赋": {
-      "meaning": "Poetic prose, bestow"
+      "meaning": "Поэтическая проза, даровать"
     },
     "谐": {
-      "meaning": "Harmony, accord"
+      "meaning": "Гармония, согласие"
     },
     "洽": {
-      "meaning": "Harmonious, agree"
+      "meaning": "Гармоничный, согласованный"
     },
     "禧": {
-      "meaning": "Joy, blessing"
+      "meaning": "Радость, благословение"
     },
     "喜": {
-      "meaning": "Joy, delight"
+      "meaning": "Радость, восторг"
     },
     "吉": {
-      "meaning": "Auspicious, lucky"
+      "meaning": "Благоприятный, удачливый"
     },
     "利": {
-      "meaning": "Benefit, sharp"
+      "meaning": "Выгода, острый"
     },
     "青": {
-      "meaning": "Green, young"
+      "meaning": "Зелёный, молодой"
     },
     "蓝": {
-      "meaning": "Blue, clear sky"
+      "meaning": "Синий, ясное небо"
     },
     "翠": {
-      "meaning": "Jade green, vivid"
+      "meaning": "Изумрудный, яркий"
     },
     "柳": {
-      "meaning": "Willow, graceful"
+      "meaning": "Ива, грациозная"
     },
     "森": {
-      "meaning": "Forest, dense"
+      "meaning": "Лес, густой"
     },
     "江": {
-      "meaning": "River, great"
+      "meaning": "Река, великая"
     },
     "湖": {
-      "meaning": "Lake, calm"
+      "meaning": "Озеро, спокойное"
     },
     "承": {
-      "meaning": "Uphold, inherit"
+      "meaning": "Поддерживать, наследовать"
     },
     "继": {
-      "meaning": "Continue, inherit"
+      "meaning": "Продолжать, наследовать"
     },
     "守": {
-      "meaning": "Guard, keep"
+      "meaning": "Хранить, беречь"
     },
     "敬": {
-      "meaning": "Respect, revere"
+      "meaning": "Уважение, почитать"
     },
     "均": {
-      "meaning": "Balanced, even"
+      "meaning": "Уравновешенный, ровный"
     },
     "坡": {
-      "meaning": "Slope, gentle rise"
+      "meaning": "Склон, пологий подъём"
     },
     "坪": {
-      "meaning": "Level ground, peaceful"
+      "meaning": "Равнина, мирный"
     },
     "婀": {
-      "meaning": "Graceful, willowy"
+      "meaning": "Грациозная, гибкая"
     },
     "姞": {
-      "meaning": "Blessed, auspicious woman"
+      "meaning": "Благословенная, счастливая женщина"
     },
     "婻": {
-      "meaning": "Beautiful woman"
+      "meaning": "Красивая женщина"
     },
     "忻": {
-      "meaning": "Joyful, delighted"
+      "meaning": "Радостный, восторженный"
     },
     "昱": {
-      "meaning": "Sunlight, bright"
+      "meaning": "Солнечный свет, яркий"
     },
     "槿": {
-      "meaning": "Hibiscus, resilient"
+      "meaning": "Гибискус, стойкий"
     },
     "泱": {
-      "meaning": "Vast, grand"
+      "meaning": "Обширный, величественный"
     },
     "璨": {
-      "meaning": "Bright jade, brilliant"
+      "meaning": "Сияющий нефрит, блестящий"
     },
     "凤": {
-      "meaning": "Phoenix, noble"
+      "meaning": "Феникс, благородный"
     },
     "炜": {
-      "meaning": "Bright, brilliant"
+      "meaning": "Яркий, лучезарный"
     },
     "烨": {
-      "meaning": "Blazing, bright"
+      "meaning": "Пылающий, яркий"
     },
     "瑛": {
-      "meaning": "Jade luster"
+      "meaning": "Нефритовый блеск"
     },
     "鹤": {
-      "meaning": "Crane, longevity"
+      "meaning": "Журавль, долголетие"
     },
     "雁": {
-      "meaning": "Wild goose, lofty"
+      "meaning": "Дикий гусь, возвышенный"
     },
     "诺": {
-      "meaning": "Promise, honor"
+      "meaning": "Обещание, честь"
     },
     "奂": {
-      "meaning": "Brilliant, numerous"
+      "meaning": "Блестящий, многочисленный"
     },
     "苹": {
-      "meaning": "Duckweed, floating"
+      "meaning": "Ряска, плавающая"
     },
     "洵": {
-      "meaning": "Truly, sincere"
+      "meaning": "Искренний, правдивый"
     },
     "竑": {
-      "meaning": "Vast, grand"
+      "meaning": "Обширный, великий"
     },
     "翀": {
-      "meaning": "Soar upward"
+      "meaning": "Взлетать ввысь"
     },
     "秉": {
-      "meaning": "Uphold, grasp"
+      "meaning": "Держать, придерживаться"
     },
     "韬": {
-      "meaning": "Strategy, conceal"
+      "meaning": "Стратегия, скрывать"
     },
     "菡": {
-      "meaning": "Lotus bud, elegant"
+      "meaning": "Бутон лотоса, элегантный"
     }
   },
   "figures": {

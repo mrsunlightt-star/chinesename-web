@@ -946,13 +946,13 @@
   },
   "givenNames": {
     "睿": {
-      "meaning": "賢明、賢明、洞察力がある"
+      "meaning": "聡明で先見の明がある"
     },
     "智": {
       "meaning": "知恵、知性、機知"
     },
     "慧": {
-      "meaning": "知的、明るく、賢い"
+      "meaning": "賢く聡明な"
     },
     "哲": {
       "meaning": "哲学者、賢い人"
@@ -961,13 +961,13 @@
       "meaning": "賢くて頭の回転が速い"
     },
     "思": {
-      "meaning": "考えること、熟考すること"
+      "meaning": "思慮深い"
     },
     "敏": {
-      "meaning": "素早く、機敏に、機敏に"
+      "meaning": "機敏で聡明な"
     },
     "博": {
-      "meaning": "幅広く、幅広く、学んだ"
+      "meaning": "博識で深い"
     },
     "颖": {
       "meaning": "賢い、傑出した、才能のある"
@@ -979,13 +979,13 @@
       "meaning": "学習・奨学金"
     },
     "知": {
-      "meaning": "知ること、知識"
+      "meaning": "知恵"
     },
     "悟": {
       "meaning": "理解すること、認識すること"
     },
     "达": {
-      "meaning": "到達する、達成する。考え方が柔軟な"
+      "meaning": "達観した"
     },
     "文": {
       "meaning": "文学、文化、洗練された"
@@ -1006,28 +1006,28 @@
       "meaning": "おはよう、天体。時間"
     },
     "勇": {
-      "meaning": "勇敢、勇敢、大胆"
+      "meaning": "勇敢で大胆な"
     },
     "毅": {
-      "meaning": "毅然とした、決断力のある、粘り強い"
+      "meaning": "果断な"
     },
     "刚": {
       "meaning": "強く、しっかりし、屈しない"
     },
     "威": {
-      "meaning": "力、権力、名声"
+      "meaning": "威厳と権威"
     },
     "豪": {
       "meaning": "英雄的、大胆、傑出した"
     },
     "凯": {
-      "meaning": "勝利した、勝利した"
+      "meaning": "勝利の凱歌"
     },
     "骏": {
       "meaning": "素晴らしい馬、傑出した、ハンサムな"
     },
     "锐": {
-      "meaning": "鋭く、鋭敏で、元気いっぱい"
+      "meaning": "鋭敏で聡明な"
     },
     "杰": {
       "meaning": "傑出した、英雄的な、注目に値する"
@@ -1045,52 +1045,52 @@
       "meaning": "ドラゴン;帝国的な、強力な"
     },
     "美": {
-      "meaning": "美しい、素晴らしい、良い"
+      "meaning": "美しく善良な"
     },
     "丽": {
       "meaning": "美しい、ゴージャス、エレガント"
     },
     "婷": {
-      "meaning": "優雅、スレンダー、エレガント"
+      "meaning": "淑やかで美しい"
     },
     "娜": {
-      "meaning": "優雅、繊細"
+      "meaning": "優雅で美しい"
     },
     "倩": {
-      "meaning": "かわいい、魅力的、魅力的"
+      "meaning": "楚々として美しい"
     },
     "媛": {
-      "meaning": "美しい女性、優雅な女性"
+      "meaning": "優雅で気高い"
     },
     "瑶": {
       "meaning": "貴重な翡翠、美しい宝石"
     },
     "妍": {
-      "meaning": "美しい、ゴージャスな"
+      "meaning": "美しく優雅な"
     },
     "姿": {
-      "meaning": "容姿、姿勢、魅力"
+      "meaning": "姿、たおやかさ"
     },
     "秀": {
       "meaning": "エレガント、美しい、素晴らしい"
     },
     "彤": {
-      "meaning": "赤、朱色。輝く"
+      "meaning": "緋色の、輝く"
     },
     "嫣": {
-      "meaning": "魅惑的、ゴージャス、魅力的"
+      "meaning": "美しく魅惑的な微笑み"
     },
     "璇": {
-      "meaning": "美しい翡翠、星座"
+      "meaning": "美しい宝玉"
     },
     "海": {
-      "meaning": "海、海、広大な"
+      "meaning": "広大な海"
     },
     "山": {
-      "meaning": "山、丘"
+      "meaning": "山"
     },
     "林": {
-      "meaning": "森、森"
+      "meaning": "森と林"
     },
     "云": {
       "meaning": "雲、高尚"
@@ -1102,10 +1102,10 @@
       "meaning": "雪、真っ白"
     },
     "霜": {
-      "meaning": "霜;純粋な、透明な"
+      "meaning": "霜、純粋さ"
     },
     "月": {
-      "meaning": "月、月"
+      "meaning": "月"
     },
     "星": {
       "meaning": "星、天体"
@@ -1120,7 +1120,7 @@
       "meaning": "川、小川、平野"
     },
     "岩": {
-      "meaning": "岩、崖、岩山"
+      "meaning": "岩と崖"
     },
     "松": {
       "meaning": "松;耐える"
@@ -1144,10 +1144,10 @@
       "meaning": "桐の木。縁起の良い"
     },
     "萱": {
-      "meaning": "ニッコウキスゲ。のんきな、楽しい"
+      "meaning": "萱草、慰め"
     },
     "露": {
-      "meaning": "露;純粋な、新鮮な"
+      "meaning": "露、清らかさ"
     },
     "春": {
       "meaning": "春;活力、若さ"
@@ -1159,13 +1159,13 @@
       "meaning": "昇る太陽、輝く夜明け"
     },
     "福": {
-      "meaning": "祝福、幸運、幸福"
+      "meaning": "福と幸運"
     },
     "瑞": {
       "meaning": "縁起の良い、幸運の前兆"
     },
     "祥": {
-      "meaning": "縁起の良い、縁起の良い"
+      "meaning": "縁起が良く幸せな"
     },
     "庆": {
       "meaning": "お祝い、幸福"
@@ -1174,28 +1174,28 @@
       "meaning": "平和、安全、静か"
     },
     "康": {
-      "meaning": "健康、豊か、豊か"
+      "meaning": "健康で穏やか"
     },
     "宁": {
-      "meaning": "平和、穏やか、穏やか"
+      "meaning": "穏やかで平和"
     },
     "禄": {
       "meaning": "公的な給与;繁栄"
     },
     "寿": {
-      "meaning": "長寿、長寿"
+      "meaning": "長寿で幸せ"
     },
     "嘉": {
-      "meaning": "素晴らしい、縁起の良い、素晴らしい"
+      "meaning": "すぐれて縁起の良い"
     },
     "盛": {
       "meaning": "繁栄、豊か、壮大"
     },
     "昌": {
-      "meaning": "繁栄、繁栄"
+      "meaning": "繁栄し隆盛な"
     },
     "裕": {
-      "meaning": "豊かな、裕福な、豊かな"
+      "meaning": "豊かで心の広い"
     },
     "恩": {
       "meaning": "恵み、優しさ、恩恵"
@@ -1204,19 +1204,19 @@
       "meaning": "繁栄、華麗、輝かしい"
     },
     "强": {
-      "meaning": "強い、力強い、力強い"
+      "meaning": "強靭で力強い"
     },
     "坚": {
-      "meaning": "しっかりした、しっかりした、しっかりした"
+      "meaning": "堅固で揺るぎない"
     },
     "磊": {
       "meaning": "積み重なった岩。開いていて直立している"
     },
     "峰": {
-      "meaning": "頂上、頂上、頂点"
+      "meaning": "そびえ立つ山頂"
     },
     "伟": {
-      "meaning": "偉大な、強力な、注目に値する"
+      "meaning": "偉大で立派な"
     },
     "鹏": {
       "meaning": "神話上の巨大な鳥 (ロック)。壮大な野望"
@@ -1231,10 +1231,10 @@
       "meaning": "繁栄（トリプルゴールド）。豊富"
     },
     "昊": {
-      "meaning": "広大な空、広大な天国"
+      "meaning": "広大な空"
     },
     "宇": {
-      "meaning": "宇宙、宇宙、宇宙"
+      "meaning": "広大な宇宙"
     },
     "翔": {
       "meaning": "舞い上がる、高く飛ぶ"
@@ -1243,52 +1243,52 @@
       "meaning": "調和、平和、優しい"
     },
     "平": {
-      "meaning": "平坦、水平、平和"
+      "meaning": "穏やかで平和な"
     },
     "静": {
-      "meaning": "静か、静か、平穏"
+      "meaning": "静けさ、安らぎ"
     },
     "怡": {
-      "meaning": "喜び、幸福、満足感"
+      "meaning": "楽しい、和やかな"
     },
     "悦": {
-      "meaning": "嬉しい、嬉しい、嬉しい"
+      "meaning": "喜び、楽しさ"
     },
     "融": {
-      "meaning": "ブレンドする、調和させる"
+      "meaning": "融和と調和"
     },
     "睦": {
-      "meaning": "調和のとれた、友好的、友好的"
+      "meaning": "仲良く和やかな"
     },
     "顺": {
       "meaning": "スムーズ、好意的、従順"
     },
     "雅": {
-      "meaning": "エレガント、洗練された、きちんとした"
+      "meaning": "上品で優雅な"
     },
     "淑": {
-      "meaning": "高潔、優しい、優しい"
+      "meaning": "淑やかな、優しい"
     },
     "温": {
-      "meaning": "温かい、優しい、優しい"
+      "meaning": "温厚で優しい"
     },
     "韵": {
-      "meaning": "韻、魅力、優雅さ"
+      "meaning": "韻、趣"
     },
     "璐": {
-      "meaning": "美しい翡翠、貴重な石"
+      "meaning": "美しい宝玉"
     },
     "琪": {
-      "meaning": "上質な翡翠、絶妙な"
+      "meaning": "美しい玉"
     },
     "珊": {
-      "meaning": "コーラル;エレガントな、優雅な"
+      "meaning": "珊瑚、可憐な"
     },
     "琳": {
-      "meaning": "美しい翡翠、翡翠の音色"
+      "meaning": "美しい玉"
     },
     "瑾": {
-      "meaning": "上質な翡翠。性格の美しさ"
+      "meaning": "美しい玉、美徳"
     },
     "瑜": {
       "meaning": "上質な翡翠。美徳、卓越性"
@@ -1297,13 +1297,13 @@
       "meaning": "高く、高尚な。エレガントな馬車"
     },
     "逸": {
-      "meaning": "のびのび、のんびり、抜群"
+      "meaning": "洒脱で優雅な"
     },
     "涵": {
       "meaning": "包含し、包括的で、文化的であること"
     },
     "玥": {
-      "meaning": "月が抱く幻の真珠"
+      "meaning": "伝説の真珠、貴重な"
     },
     "珩": {
       "meaning": "儀式用ペンダントの上部の翡翠"
@@ -1318,7 +1318,7 @@
       "meaning": "慈悲、優しさ、人間性"
     },
     "义": {
-      "meaning": "義、正義、忠誠"
+      "meaning": "正義と義理"
     },
     "礼": {
       "meaning": "礼儀・礼儀・作法"
@@ -1327,13 +1327,13 @@
       "meaning": "信頼、信念、誠実さ"
     },
     "诚": {
-      "meaning": "誠実、正直、誠実"
+      "meaning": "誠実で真摯"
     },
     "孝": {
       "meaning": "親孝行、親への献身"
     },
     "忠": {
-      "meaning": "忠実、忠実、献身的"
+      "meaning": "忠実で誠実"
     },
     "善": {
       "meaning": "善良、親切、高潔"
@@ -1345,34 +1345,34 @@
       "meaning": "正直、汚れのない、清らかな"
     },
     "谦": {
-      "meaning": "謙虚、謙虚、控えめ"
+      "meaning": "謙虚で控えめ"
     },
     "慈": {
-      "meaning": "親切、思いやり、愛情深い"
+      "meaning": "慈愛に満ちた"
     },
     "洁": {
-      "meaning": "清潔、純粋、汚れひとつない"
+      "meaning": "清らかな、汚れのない"
     },
     "琴": {
-      "meaning": "ツィター、弦楽器"
+      "meaning": "琴、音楽"
     },
     "书": {
       "meaning": "本、書道、執筆"
     },
     "画": {
-      "meaning": "絵を描く、絵を描く、絵を描く"
+      "meaning": "絵画と芸術"
     },
     "诗": {
-      "meaning": "詩、詩、詩"
+      "meaning": "詩、詩歌"
     },
     "墨": {
       "meaning": "インク;学習、文学"
     },
     "歌": {
-      "meaning": "歌、歌、詠唱"
+      "meaning": "歌と詠唱"
     },
     "舞": {
-      "meaning": "ダンス、ダンス"
+      "meaning": "舞、舞う"
     },
     "翰": {
       "meaning": "筆;文才"
@@ -1390,10 +1390,10 @@
       "meaning": "クラシック、カノン、セレモニー"
     },
     "浩": {
-      "meaning": "広大な、壮大な、強力な"
+      "meaning": "広大で雄大"
     },
     "天": {
-      "meaning": "天国、空、日"
+      "meaning": "空"
     },
     "子": {
       "meaning": "子供、種子。尊敬の称号"
@@ -1405,19 +1405,19 @@
       "meaning": "カタルパの木。祖国"
     },
     "若": {
-      "meaning": "まるで、まるで;優しい"
+      "meaning": "〜のような、若々しい"
     },
     "欣": {
-      "meaning": "幸せ、楽しい、繁栄"
+      "meaning": "喜ばしい、嬉しい"
     },
     "然": {
       "meaning": "それで、このように;自然"
     },
     "辉": {
-      "meaning": "素晴らしさ、輝き、輝き"
+      "meaning": "燦然と輝く"
     },
     "华": {
-      "meaning": "壮大、素晴らしい。中国"
+      "meaning": "華やかで美しい"
     },
     "国": {
       "meaning": "国、国家、州"
@@ -1435,61 +1435,61 @@
       "meaning": "光、光線、栄光"
     },
     "永": {
-      "meaning": "永遠、永遠、永遠"
+      "meaning": "永遠の"
     },
     "正": {
-      "meaning": "正しく、正しく、正しく"
+      "meaning": "正しく誠実な"
     },
     "清": {
       "meaning": "クリア、ピュア、クリーン"
     },
     "玉": {
-      "meaning": "ジェイド;貴重な、美しい"
+      "meaning": "玉、美しい"
     },
     "蕊": {
-      "meaning": "花のめしべ。繊細な美しさ"
+      "meaning": "蕊、可憐な"
     },
     "馨": {
-      "meaning": "香りがよく、甘い香りがします。高潔な"
+      "meaning": "香り高い、徳の高い"
     },
     "芷": {
-      "meaning": "アンジェリカ。香りの良いハーブ、純粋な"
+      "meaning": "白芷、香り高い草"
     },
     "柔": {
-      "meaning": "柔らかい、優しい、優しい"
+      "meaning": "柔らかな、優しい"
     },
     "岚": {
-      "meaning": "山霧。幽玄な美しさ"
+      "meaning": "山霧、趣のある"
     },
     "晗": {
       "meaning": "夜明け前の光。希望に満ちた"
     },
     "皓": {
-      "meaning": "明るい、白い、明るい"
+      "meaning": "明るく白い"
     },
     "煜": {
-      "meaning": "輝いて、輝いて、輝いて"
+      "meaning": "燦然と輝く"
     },
     "奕": {
       "meaning": "素晴らしい、豊富な。輝く"
     },
     "悠": {
-      "meaning": "遠く、長く、のんびり"
+      "meaning": "悠々とした"
     },
     "恒": {
       "meaning": "一定、永続的、永遠"
     },
     "航": {
-      "meaning": "航海する、航海する"
+      "meaning": "航海する"
     },
     "远": {
       "meaning": "遠く、遠く。野心的な"
     },
     "晴": {
-      "meaning": "晴れ、晴れた天気"
+      "meaning": "晴れた、澄んだ"
     },
     "梦": {
-      "meaning": "夢、願望"
+      "meaning": "夢、憧れ"
     },
     "禾": {
       "meaning": "穀物、イネ。収穫"
@@ -1501,649 +1501,649 @@
       "meaning": "壮大な、広大な、自由な"
     },
     "薇": {
-      "meaning": "Fern, delicate and graceful"
+      "meaning": "薇（ぜんまい）、繊細で優雅な"
     },
     "蕾": {
-      "meaning": "Flower bud, promising"
+      "meaning": "蕾、希望に満ちた"
     },
     "茉": {
-      "meaning": "Jasmine, pure fragrance"
+      "meaning": "茉莉花、清らかな香り"
     },
     "莉": {
-      "meaning": "Jasmine, graceful"
+      "meaning": "茉莉、優雅な"
     },
     "蓉": {
-      "meaning": "Lotus, hibiscus"
+      "meaning": "芙蓉、蓮"
     },
     "芮": {
-      "meaning": "Tender shoot, small and lovely"
+      "meaning": "若芽、小さく愛らしい"
     },
     "芯": {
-      "meaning": "Core, essence"
+      "meaning": "芯、本質"
     },
     "荨": {
-      "meaning": "Nettle, resilient"
+      "meaning": "蕁麻、しなやかで強い"
     },
     "芸": {
-      "meaning": "Rue herb, diligent"
+      "meaning": "芸草、勤勉な"
     },
     "婧": {
-      "meaning": "Slender and graceful"
+      "meaning": "すらりとして優雅な"
     },
     "婵": {
-      "meaning": "Elegant, the moon"
+      "meaning": "優雅な、月"
     },
     "姝": {
-      "meaning": "Beautiful, fair lady"
+      "meaning": "美しく優雅な女性"
     },
     "婉": {
-      "meaning": "Gentle, tactful"
+      "meaning": "物柔らかな、思いやりのある"
     },
     "娴": {
-      "meaning": "Refined, elegant and poised"
+      "meaning": "上品で落ち着いた"
     },
     "娆": {
-      "meaning": "Charming, captivating"
+      "meaning": "魅惑的な、美しい"
     },
     "婳": {
-      "meaning": "Elegant, composed"
+      "meaning": "優雅で落ち着いた"
     },
     "妘": {
-      "meaning": "Kind, gentle woman"
+      "meaning": "優しく思いやりのある女性"
     },
     "姈": {
-      "meaning": "Clever, bright woman"
+      "meaning": "聡明で明るい女性"
     },
     "玟": {
-      "meaning": "Jade-like, beautiful"
+      "meaning": "玉のごとき美しさ"
     },
     "珺": {
-      "meaning": "Beautiful jade"
+      "meaning": "美しい玉"
     },
     "珈": {
-      "meaning": "Jade hairpin, noble"
+      "meaning": "玉のかんざし、気高い"
     },
     "珮": {
-      "meaning": "Jade ornament"
+      "meaning": "玉の佩飾"
     },
     "琬": {
-      "meaning": "Beautiful jade"
+      "meaning": "美しい玉"
     },
     "璟": {
-      "meaning": "Jade luster, brilliant"
+      "meaning": "玉の輝き、まばゆい"
     },
     "碧": {
-      "meaning": "Green jade, clear blue"
+      "meaning": "碧玉、澄んだ青"
     },
     "玫": {
-      "meaning": "Rose, beauty"
+      "meaning": "薔薇、美しさ"
     },
     "瑰": {
-      "meaning": "Rare, precious"
+      "meaning": "瑰奇、貴重な"
     },
     "沁": {
-      "meaning": "Refreshing, penetrating"
+      "meaning": "沁みる、爽やかな"
     },
     "涓": {
-      "meaning": "Gentle stream"
+      "meaning": "細やかな流れ"
     },
     "滢": {
-      "meaning": "Clear, sparkling water"
+      "meaning": "澄んで輝く水"
     },
     "漪": {
-      "meaning": "Ripple, gentle wave"
+      "meaning": "さざ波、穏やかな波"
     },
     "湘": {
-      "meaning": "Xiang river, fragrant"
+      "meaning": "湘江、香る"
     },
     "汐": {
-      "meaning": "Evening tide"
+      "meaning": "夕潮"
     },
     "汀": {
-      "meaning": "Sandbank, water's edge"
+      "meaning": "汀、水辺"
     },
     "澄": {
-      "meaning": "Clear, pure"
+      "meaning": "澄んだ、清らかな"
     },
     "沐": {
-      "meaning": "Bathe, receive grace"
+      "meaning": "沐む、恵みを浴びる"
     },
     "澈": {
-      "meaning": "Clear, limpid"
+      "meaning": "澄み切った"
     },
     "玙": {
-      "meaning": "Beautiful gem"
+      "meaning": "美しい宝玉"
     },
     "钤": {
-      "meaning": "Seal, stamp of honor"
+      "meaning": "印章、名誉の印"
     },
     "铃": {
-      "meaning": "Little bell, tinkling"
+      "meaning": "鈴、澄んだ音"
     },
     "铄": {
-      "meaning": "Melt, bright and shining"
+      "meaning": "鎔ける、燦然と輝く"
     },
     "锦": {
-      "meaning": "Brocade, splendid"
+      "meaning": "錦、華麗な"
     },
     "钗": {
-      "meaning": "Hairpin, feminine grace"
+      "meaning": "簪、女性のたおやかさ"
     },
     "钿": {
-      "meaning": "Gold filigree ornament"
+      "meaning": "金細工の飾り"
     },
     "嫚": {
-      "meaning": "Graceful, delicate"
+      "meaning": "優雅で繊細な"
     },
     "嫒": {
-      "meaning": "Lovely, beloved daughter"
+      "meaning": "愛らしい、愛しい娘"
     },
     "娉": {
-      "meaning": "Graceful, charming"
+      "meaning": "優雅で魅力的な"
     },
     "妲": {
-      "meaning": "Beautiful name"
+      "meaning": "美しい名前"
     },
     "鸢": {
-      "meaning": "Kite, soaring"
+      "meaning": "凧、空に舞う"
     },
     "霁": {
-      "meaning": "Clear after rain"
+      "meaning": "雨上がりの晴れ"
     },
     "旖": {
-      "meaning": "Charming, elegant"
+      "meaning": "なまめかしい、優雅な"
     },
     "映": {
-      "meaning": "Reflect, shine"
+      "meaning": "映す、照らす"
     },
     "昕": {
-      "meaning": "Dawn, bright"
+      "meaning": "曙、明るい"
     },
     "暖": {
-      "meaning": "Warm, gentle"
+      "meaning": "暖かい、優しい"
     },
     "昭": {
-      "meaning": "Bright, luminous"
+      "meaning": "昭らか、明るい"
     },
     "曦": {
-      "meaning": "Morning sunlight"
+      "meaning": "朝日"
     },
     "雯": {
-      "meaning": "Colorful clouds"
+      "meaning": "彩雲"
     },
     "霞": {
-      "meaning": "Rosy clouds"
+      "meaning": "朝焼け、夕焼け"
     },
     "霏": {
-      "meaning": "Falling snow or mist"
+      "meaning": "降る雪、立ちこめる霧"
     },
     "霈": {
-      "meaning": "Abundant rain, grace"
+      "meaning": "沛然たる雨、恵み"
     },
     "霭": {
-      "meaning": "Misty clouds, gentle"
+      "meaning": "立ちこめる雲、穏やかな"
     },
     "采": {
-      "meaning": "Gather, bright colors"
+      "meaning": "採る、鮮やかな色"
     },
     "灿": {
-      "meaning": "Bright, brilliant"
+      "meaning": "燦然と輝く"
     },
     "霓": {
-      "meaning": "Rainbow, colorful"
+      "meaning": "虹、色とりどり"
     },
     "妙": {
-      "meaning": "Wonderful, exquisite"
+      "meaning": "絶妙な、見事な"
     },
     "纹": {
-      "meaning": "Pattern, texture"
+      "meaning": "紋様、きめ"
     },
     "绣": {
-      "meaning": "Embroider, elegant"
+      "meaning": "刺繍、優雅な"
     },
     "纤": {
-      "meaning": "Fine, delicate"
+      "meaning": "繊細な"
     },
     "纭": {
-      "meaning": "Myriad, abundant"
+      "meaning": "数多く、入り乱れる"
     },
     "绾": {
-      "meaning": "Tie, coil (hair)"
+      "meaning": "結う、束ねる"
     },
     "绯": {
-      "meaning": "Crimson, rosy"
+      "meaning": "緋色、ほんのり赤い"
     },
     "绫": {
-      "meaning": "Fine silk"
+      "meaning": "綾、上等な絹"
     },
     "绢": {
-      "meaning": "Fine silk, delicate"
+      "meaning": "絹、しなやかな"
     },
     "娥": {
-      "meaning": "Beautiful woman, the moon goddess"
+      "meaning": "美しい女性、月の女神"
     },
     "娇": {
-      "meaning": "Tender, lovely"
+      "meaning": "愛らしい、可愛らしい"
     },
     "娓": {
-      "meaning": "Compliant, gentle"
+      "meaning": "従順で穏やかな"
     },
     "虹": {
-      "meaning": "Rainbow, colorful bridge"
+      "meaning": "虹、彩り豊かな橋"
     },
     "楠": {
-      "meaning": "Nanmu tree, sturdy and noble"
+      "meaning": "楠、堅く気高い"
     },
     "柠": {
-      "meaning": "Lemon, fresh and bright"
+      "meaning": "檸檬、爽やかで明るい"
     },
     "樱": {
-      "meaning": "Cherry blossom"
+      "meaning": "桜"
     },
     "紫": {
-      "meaning": "Purple, noble color"
+      "meaning": "紫、気高い色"
     },
     "笙": {
-      "meaning": "Sheng (reed pipe), music"
+      "meaning": "笙、音楽"
     },
     "岳": {
-      "meaning": "High mountain, noble"
+      "meaning": "秀峰、気高い"
     },
     "屹": {
-      "meaning": "Towering, steadfast"
+      "meaning": "そびえ立つ、揺るぎない"
     },
     "峻": {
-      "meaning": "Lofty, severe"
+      "meaning": "峻厳、険しい"
     },
     "崇": {
-      "meaning": "Lofty, revere"
+      "meaning": "崇高、敬う"
     },
     "嵩": {
-      "meaning": "Lofty mountain"
+      "meaning": "嵩山、高い山"
     },
     "培": {
-      "meaning": "Cultivate, nurture"
+      "meaning": "育む、培う"
     },
     "基": {
-      "meaning": "Foundation, base"
+      "meaning": "基盤、土台"
     },
     "坤": {
-      "meaning": "Earth, vast"
+      "meaning": "大地、広大な"
     },
     "城": {
-      "meaning": "City, wall, steadfast"
+      "meaning": "城、城壁、揺るぎない"
     },
     "坦": {
-      "meaning": "Level, candid"
+      "meaning": "平坦な、率直な"
     },
     "锋": {
-      "meaning": "Blade, cutting edge"
+      "meaning": "刃、鋭鋒"
     },
     "铸": {
-      "meaning": "Cast, forge"
+      "meaning": "鋳る、鍛える"
     },
     "鉴": {
-      "meaning": "Mirror, judge, model"
+      "meaning": "鑑、鑑定、模範"
     },
     "钦": {
-      "meaning": "Respect, admire"
+      "meaning": "敬う、尊ぶ"
     },
     "铮": {
-      "meaning": "Clang of metal, upright"
+      "meaning": "金属音、凛とした"
     },
     "锡": {
-      "meaning": "Tin, bestow"
+      "meaning": "錫、授ける"
     },
     "钧": {
-      "meaning": "Unit of weight, great"
+      "meaning": "釣、重い"
     },
     "钊": {
-      "meaning": "Encourage, inspire"
+      "meaning": "励ます、鼓舞する"
     },
     "镇": {
-      "meaning": "Guard, calm, steady"
+      "meaning": "鎮める、落ち着いた"
     },
     "炎": {
-      "meaning": "Flame, blazing"
+      "meaning": "炎、燃え盛る"
     },
     "炀": {
-      "meaning": "Blaze, warm"
+      "meaning": "焙る、温かい"
     },
     "烈": {
-      "meaning": "Ardent, fierce"
+      "meaning": "烈しい、激しい"
     },
     "涛": {
-      "meaning": "Great waves"
+      "meaning": "大波"
     },
     "渊": {
-      "meaning": "Deep pool, profound"
+      "meaning": "淵、深い"
     },
     "沧": {
-      "meaning": "Deep blue, vast"
+      "meaning": "蒼い、広大な"
     },
     "泓": {
-      "meaning": "Deep water, clear"
+      "meaning": "深く澄んだ水"
     },
     "洺": {
-      "meaning": "River, clear water"
+      "meaning": "川、清らかな水"
     },
     "济": {
-      "meaning": "Cross river, aid"
+      "meaning": "済む、渡る、救う"
     },
     "栋": {
-      "meaning": "Ridgepole, pillar"
+      "meaning": "棟、大黒柱"
     },
     "楷": {
-      "meaning": "Model, pattern"
+      "meaning": "楷、模範"
     },
     "桦": {
-      "meaning": "Birch, tall and straight"
+      "meaning": "樺、真っ直ぐに伸びる"
     },
     "枫": {
-      "meaning": "Maple, vibrant"
+      "meaning": "楓、色鮮やかな"
     },
     "杉": {
-      "meaning": "Fir, tall and upright"
+      "meaning": "杉、真っ直ぐな"
     },
     "柏": {
-      "meaning": "Cypress, evergreen"
+      "meaning": "柏、常緑の"
     },
     "桓": {
-      "meaning": "Pillar, martial"
+      "meaning": "桓、武勇の"
     },
     "彬": {
-      "meaning": "Refined, elegant"
+      "meaning": "彬彬、上品な"
     },
     "腾": {
-      "meaning": "Soar, gallop"
+      "meaning": "翔る、駆ける"
     },
     "宏": {
-      "meaning": "Vast, grand"
+      "meaning": "広大な、壮大な"
     },
     "恬": {
-      "meaning": "Tranquil, content"
+      "meaning": "恬淡、穏やかな"
     },
     "真": {
-      "meaning": "True, genuine"
+      "meaning": "真、誠実な"
     },
     "念": {
-      "meaning": "Remember, thought"
+      "meaning": "念、想い"
     },
     "望": {
-      "meaning": "Hope, gaze"
+      "meaning": "望み、眺める"
     },
     "帆": {
-      "meaning": "Sail, voyage"
+      "meaning": "帆、航海"
     },
     "舟": {
-      "meaning": "Boat, journey"
+      "meaning": "舟、旅"
     },
     "洲": {
-      "meaning": "Continent, islet"
+      "meaning": "大陸、洲"
     },
     "溪": {
-      "meaning": "Brook, stream"
+      "meaning": "渓流、小川"
     },
     "源": {
-      "meaning": "Source, origin"
+      "meaning": "源、源泉"
     },
     "洋": {
-      "meaning": "Ocean, vast"
+      "meaning": "大洋、広い"
     },
     "宙": {
-      "meaning": "Cosmos, eternity"
+      "meaning": "宇宙、永遠"
     },
     "雷": {
-      "meaning": "Thunder, powerful"
+      "meaning": "雷、力強い"
     },
     "震": {
-      "meaning": "Shake, awe"
+      "meaning": "震え、畏怖"
     },
     "霆": {
-      "meaning": "Thunderbolt, mighty"
+      "meaning": "雷霆、力強い"
     },
     "霖": {
-      "meaning": "Continuous rain, grace"
+      "meaning": "長雨、恵み"
     },
     "晟": {
-      "meaning": "Bright, prospering"
+      "meaning": "明るく栄える"
     },
     "昶": {
-      "meaning": "Bright, smooth"
+      "meaning": "明るく滑らか"
     },
     "茂": {
-      "meaning": "Lush, flourishing"
+      "meaning": "茂る、繁栄"
     },
     "荣": {
-      "meaning": "Glory, flourish"
+      "meaning": "栄光、栄える"
     },
     "词": {
-      "meaning": "Words, poetry"
+      "meaning": "詞、詩"
     },
     "乐": {
-      "meaning": "Music, joy"
+      "meaning": "音楽、喜び"
     },
     "砚": {
-      "meaning": "Inkstone, study"
+      "meaning": "硯、学問"
     },
     "石": {
-      "meaning": "Stone, firm"
+      "meaning": "石、堅固な"
     },
     "金": {
-      "meaning": "Gold, valuable"
+      "meaning": "金、貴重な"
     },
     "宝": {
-      "meaning": "Treasure, precious"
+      "meaning": "宝、貴重な"
     },
     "珠": {
-      "meaning": "Pearl, precious"
+      "meaning": "真珠、貴重な"
     },
     "琦": {
-      "meaning": "Precious jade, remarkable"
+      "meaning": "美玉、非凡な"
     },
     "琛": {
-      "meaning": "Treasure, gem"
+      "meaning": "珍宝、宝玉"
     },
     "璞": {
-      "meaning": "Uncut jade, pure"
+      "meaning": "磨かれぬ玉、純真な"
     },
     "生": {
-      "meaning": "Life, vitality"
+      "meaning": "生、命"
     },
     "希": {
-      "meaning": "Hope, rare"
+      "meaning": "希、希望"
     },
     "千": {
-      "meaning": "Thousand, many"
+      "meaning": "千、数多"
     },
     "凡": {
-      "meaning": "Ordinary, mortal"
+      "meaning": "平凡な、人間らしい"
     },
     "之": {
-      "meaning": "Of, elegant particle"
+      "meaning": "優雅な助詞"
     },
     "岫": {
-      "meaning": "Mountain cave, serene"
+      "meaning": "山の洞、静かな"
     },
     "岑": {
-      "meaning": "Lofty peak, quiet"
+      "meaning": "高い峰、静かな"
     },
     "屿": {
-      "meaning": "Islet, small island"
+      "meaning": "小島"
     },
     "垄": {
-      "meaning": "Ridge, field bank"
+      "meaning": "畝、あぜ"
     },
     "域": {
-      "meaning": "Territory, realm"
+      "meaning": "領域、領土"
     },
     "野": {
-      "meaning": "Field, open country"
+      "meaning": "野、自然"
     },
     "敢": {
-      "meaning": "Daring, bold"
+      "meaning": "大胆な、勇敢な"
     },
     "闯": {
-      "meaning": "Charge, break through"
+      "meaning": "突き進む"
     },
     "征": {
-      "meaning": "Journey, conquer"
+      "meaning": "征く、征する"
     },
     "骁": {
-      "meaning": "Brave, valiant"
+      "meaning": "驍勇、勇猛な"
     },
     "骋": {
-      "meaning": "Gallop, give rein"
+      "meaning": "駆ける、思い切り"
     },
     "焕": {
-      "meaning": "Shine, radiate"
+      "meaning": "輝く、鮮やか"
     },
     "律": {
-      "meaning": "Melody, rule"
+      "meaning": "律、旋律"
     },
     "弦": {
-      "meaning": "String, music"
+      "meaning": "弦、音楽"
     },
     "箫": {
-      "meaning": "Flute, serene"
+      "meaning": "簫、静かな"
     },
     "弈": {
-      "meaning": "Play chess, strategy"
+      "meaning": "囲碁、戦略"
     },
     "彩": {
-      "meaning": "Color, splendor"
+      "meaning": "彩、鮮やか"
     },
     "赋": {
-      "meaning": "Poetic prose, bestow"
+      "meaning": "賦、与える"
     },
     "谐": {
-      "meaning": "Harmony, accord"
+      "meaning": "諧、調和"
     },
     "洽": {
-      "meaning": "Harmonious, agree"
+      "meaning": "和やか、打ち解ける"
     },
     "禧": {
-      "meaning": "Joy, blessing"
+      "meaning": "慶び、祝福"
     },
     "喜": {
-      "meaning": "Joy, delight"
+      "meaning": "喜び、歓喜"
     },
     "吉": {
-      "meaning": "Auspicious, lucky"
+      "meaning": "縁起の良い、幸運な"
     },
     "利": {
-      "meaning": "Benefit, sharp"
+      "meaning": "利、鋭い"
     },
     "青": {
-      "meaning": "Green, young"
+      "meaning": "青、若い"
     },
     "蓝": {
-      "meaning": "Blue, clear sky"
+      "meaning": "藍、澄んだ空"
     },
     "翠": {
-      "meaning": "Jade green, vivid"
+      "meaning": "翡翠色の、生き生きとした"
     },
     "柳": {
-      "meaning": "Willow, graceful"
+      "meaning": "柳、しなやか"
     },
     "森": {
-      "meaning": "Forest, dense"
+      "meaning": "森、深い"
     },
     "江": {
-      "meaning": "River, great"
+      "meaning": "江、大河"
     },
     "湖": {
-      "meaning": "Lake, calm"
+      "meaning": "湖、穏やかな"
     },
     "承": {
-      "meaning": "Uphold, inherit"
+      "meaning": "承ける、継ぐ"
     },
     "继": {
-      "meaning": "Continue, inherit"
+      "meaning": "継ぐ、続く"
     },
     "守": {
-      "meaning": "Guard, keep"
+      "meaning": "守る、護る"
     },
     "敬": {
-      "meaning": "Respect, revere"
+      "meaning": "敬う、慎む"
     },
     "均": {
-      "meaning": "Balanced, even"
+      "meaning": "均整の取れた、平等な"
     },
     "坡": {
-      "meaning": "Slope, gentle rise"
+      "meaning": "坂、緩やかな上り"
     },
     "坪": {
-      "meaning": "Level ground, peaceful"
+      "meaning": "平地、穏やかな"
     },
     "婀": {
-      "meaning": "Graceful, willowy"
+      "meaning": "しなやかで優雅な"
     },
     "姞": {
-      "meaning": "Blessed, auspicious woman"
+      "meaning": "祝福され、縁起の良い女性"
     },
     "婻": {
-      "meaning": "Beautiful woman"
+      "meaning": "美しい女性"
     },
     "忻": {
-      "meaning": "Joyful, delighted"
+      "meaning": "喜ばしい"
     },
     "昱": {
-      "meaning": "Sunlight, bright"
+      "meaning": "日の光、明るい"
     },
     "槿": {
-      "meaning": "Hibiscus, resilient"
+      "meaning": "槿、しなやか"
     },
     "泱": {
-      "meaning": "Vast, grand"
+      "meaning": "広大で雄大"
     },
     "璨": {
-      "meaning": "Bright jade, brilliant"
+      "meaning": "燦然と輝く玉"
     },
     "凤": {
-      "meaning": "Phoenix, noble"
+      "meaning": "鳳凰、気高い"
     },
     "炜": {
-      "meaning": "Bright, brilliant"
+      "meaning": "煌めく"
     },
     "烨": {
-      "meaning": "Blazing, bright"
+      "meaning": "燁、燃えるように明るい"
     },
     "瑛": {
-      "meaning": "Jade luster"
+      "meaning": "玉の輝き"
     },
     "鹤": {
-      "meaning": "Crane, longevity"
+      "meaning": "鶴、長寿"
     },
     "雁": {
-      "meaning": "Wild goose, lofty"
+      "meaning": "雁、志高く"
     },
     "诺": {
-      "meaning": "Promise, honor"
+      "meaning": "諾、約束"
     },
     "奂": {
-      "meaning": "Brilliant, numerous"
+      "meaning": "輝かしい、数多の"
     },
     "苹": {
-      "meaning": "Duckweed, floating"
+      "meaning": "浮草、漂う"
     },
     "洵": {
-      "meaning": "Truly, sincere"
+      "meaning": "洵、誠実な"
     },
     "竑": {
-      "meaning": "Vast, grand"
+      "meaning": "広大な"
     },
     "翀": {
-      "meaning": "Soar upward"
+      "meaning": "天高く舞い上がる"
     },
     "秉": {
-      "meaning": "Uphold, grasp"
+      "meaning": "秉る、執る"
     },
     "韬": {
-      "meaning": "Strategy, conceal"
+      "meaning": "韜晦、隠す"
     },
     "菡": {
-      "meaning": "Lotus bud, elegant"
+      "meaning": "蓮の蕾、優雅な"
     }
   },
   "figures": {

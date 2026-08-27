@@ -946,13 +946,13 @@
   },
   "givenNames": {
     "睿": {
-      "meaning": "ສະຫລາດ, ສະຫລາດ, ສະຫລາດ"
+      "meaning": "ສະຫຼາດແລະມີວິໄສທັດ"
     },
     "智": {
-      "meaning": "ປັນຍາ, ປັນຍາ, ປັນຍາ"
+      "meaning": "ປັນຍາແລະຄວາມຮູ້"
     },
     "慧": {
-      "meaning": "ສະຫຼາດ, ສົດໃສ, ສະຫລາດ"
+      "meaning": "ສະຫຼາດແລະສະຫຼອດແຈ້ງ"
     },
     "哲": {
       "meaning": "ນັກປັດຊະຍາ, ຄົນສະຫລາດ"
@@ -961,31 +961,31 @@
       "meaning": "ສະຫລາດ, ສະຫລາດໄວ"
     },
     "思": {
-      "meaning": "ຄິດ, ໄຕ່ຕອງ"
+      "meaning": "ຄິດແລະພິຈາລະນາ"
     },
     "敏": {
-      "meaning": "ວ່ອງໄວ, ວ່ອງໄວ, ວ່ອງໄວ"
+      "meaning": "ວ່ອງໄວແລະຄ່ອງແຄ່ວ"
     },
     "博": {
-      "meaning": "ກວ້າງຂວາງ, ກວ້າງຂວາງ, ໄດ້ຮຽນຮູ້"
+      "meaning": "ກວ້າງຂວາງແລະຮູ້ກວ້າງ"
     },
     "颖": {
       "meaning": "ສະຫລາດ, ໂດດເດັ່ນ, ມີພອນສະຫວັນ"
     },
     "明": {
-      "meaning": "ແຈ້ງ, ແຈ້ງ, ແຈ້ງ"
+      "meaning": "ສະຫວ່າງແລະແຈ່ມແຈ້ງ"
     },
     "学": {
       "meaning": "ການຮຽນຮູ້, ທຶນການສຶກສາ"
     },
     "知": {
-      "meaning": "ຮູ້, ຄວາມຮູ້"
+      "meaning": "ຄວາມຮູ້"
     },
     "悟": {
       "meaning": "ເພື່ອເຂົ້າໃຈ, ຮັບຮູ້"
     },
     "达": {
-      "meaning": "ບັນລຸ, ບັນລຸ; ເປີດໃຈ"
+      "meaning": "ບັນລຸເປົ້າໝາຍດ້ວຍໃຈເປີດກວ້າງ"
     },
     "文": {
       "meaning": "ວັນນະຄະດີ, ວັດທະນະທຳ, ປັບປຸງ"
@@ -1006,34 +1006,34 @@
       "meaning": "ຕອນເຊົ້າ, ຮ່າງກາຍຊັ້ນສູງ; ເວລາ"
     },
     "勇": {
-      "meaning": "ກ້າຫານ, ກ້າຫານ, ກ້າຫານ"
+      "meaning": "ກ້າຫານ"
     },
     "毅": {
-      "meaning": "ເດັດດ່ຽວ, ຕັ້ງໃຈ, ອົດທົນ"
+      "meaning": "ຕັດສິນໃຈແລະອົດທົນ"
     },
     "刚": {
       "meaning": "ແຂງແຮງ, ໜັກແໜ້ນ, ບໍ່ຍອມແພ້"
     },
     "威": {
-      "meaning": "ອາດ, ອຳນາດ, ກຽດສັກສີ"
+      "meaning": "ອຳນາດແລະກຽດຕິຍົດ"
     },
     "豪": {
       "meaning": "ວິລະຊົນ, ກ້າຫານ, ໂດດເດັ່ນ"
     },
     "凯": {
-      "meaning": "ໄຊຊະນະ, ໄຊຊະນະ"
+      "meaning": "ໄຊຊະນະແລະກຽດຕິຍົດ"
     },
     "骏": {
       "meaning": "ມ້າງາມ, ໂດດເດັ່ນ, ງາມ"
     },
     "锐": {
-      "meaning": "ແຫຼມ, ກະຕືລືລົ້ນ, ມີຈິດໃຈ"
+      "meaning": "ແຫຼມຄົມແລະວ່ອງໄວ"
     },
     "杰": {
-      "meaning": "ໂດດເດັ່ນ, ກ້າຫານ, ໂດດເດັ່ນ"
+      "meaning": "ໂດດເດັ່ນແລະກ້າຫານ"
     },
     "雄": {
-      "meaning": "ວິລະຊົນ, ຍິ່ງໃຫຍ່, ຍິ່ງໃຫຍ່"
+      "meaning": "ວິລະຊົນທີ່ຍິ່ງໃຫຍ່"
     },
     "志": {
       "meaning": "ທະເຍີທະຍານ, ຄວາມປາຖະຫນາ, ຈະ"
@@ -1045,52 +1045,52 @@
       "meaning": "ມັງກອນ; imperial, ມີອໍານາດ"
     },
     "美": {
-      "meaning": "ງາມ, ດີ, ດີ"
+      "meaning": "ງາມແລະດີ"
     },
     "丽": {
-      "meaning": "ສວຍງາມ, ສະຫງ່າງາມ, ສະຫງ່າງາມ"
+      "meaning": "ງາມແລະສະຫງ່າ"
     },
     "婷": {
-      "meaning": "ສະຫງ່າງາມ, ຮຽວ, ສະຫງ່າງາມ"
+      "meaning": "ສະຫງ່າງາມ"
     },
     "娜": {
-      "meaning": "ອ່ອນໂຍນ, ອ່ອນໂຍນ"
+      "meaning": "ອ່ອນໂຍນງາມ"
     },
     "倩": {
-      "meaning": "ງາມ, ດຶງດູດ, winsome"
+      "meaning": "ງາມມີເສນ່"
     },
     "媛": {
-      "meaning": "ແມ່​ຍິງ​ທີ່​ສວຍ​ງາມ​, ງາມ​"
+      "meaning": "ສະຫງ່າ, ສູງສົ່ງ"
     },
     "瑶": {
       "meaning": "ແກ້ວປະເສີດ, ແກ້ວປະເສີດທີ່ສວຍງາມ"
     },
     "妍": {
-      "meaning": "ງາມ, ງາມ"
+      "meaning": "ງາມ, ສະຫງ່າ"
     },
     "姿": {
-      "meaning": "ລັກສະນະ, ທ່າທາງ, ສະເໜ່"
+      "meaning": "ທ່າທາງ, ຄວາມງາມ"
     },
     "秀": {
       "meaning": "Elegant, ງາມ, ທີ່ດີເລີດ"
     },
     "彤": {
-      "meaning": "ສີແດງ, vermilion; ສະຫວ່າງ"
+      "meaning": "ສີແດງສົດ, ສະຫວ່າງ"
     },
     "嫣": {
-      "meaning": "ເປັນຕາຈັບໃຈ, ງົດງາມ, ມີສະເໜ່"
+      "meaning": "ງາມ, ຮອຍຍິ້ມທີ່ມີເສນ່"
     },
     "璇": {
-      "meaning": "ງາມ jade, constellation"
+      "meaning": "ແກ້ວມີຄ່າ"
     },
     "海": {
-      "meaning": "ທະເລ, ມະຫາສະຫມຸດ, ກວ້າງໃຫຍ່"
+      "meaning": "ທະເລກວ້າງໃຫຍ່"
     },
     "山": {
-      "meaning": "ພູ, ພູ"
+      "meaning": "ພູເຂົາ"
     },
     "林": {
-      "meaning": "ປ່າໄມ້, ໄມ້"
+      "meaning": "ປ່າໄມ້"
     },
     "云": {
       "meaning": "ເມກ, ສູງ"
@@ -1102,10 +1102,10 @@
       "meaning": "ຫິມະ, ສີຂາວບໍລິສຸດ"
     },
     "霜": {
-      "meaning": "ອາກາດຫນາວ; ບໍລິສຸດ, ຈະແຈ້ງ"
+      "meaning": "ໝອກແຂງ, ຄວາມບໍລິສຸດ"
     },
     "月": {
-      "meaning": "ເດືອນ, ເດືອນ"
+      "meaning": "ດວງຈັນ"
     },
     "星": {
       "meaning": "ດາວ, ຮ່າງກາຍຊັ້ນສູງ"
@@ -1120,7 +1120,7 @@
       "meaning": "ແມ່ນ້ໍາ, ນ້ໍາ, ທົ່ງພຽງ"
     },
     "岩": {
-      "meaning": "Rock, cliff, crag"
+      "meaning": "ຫີນແລະໜ້າຜາ"
     },
     "松": {
       "meaning": "ຕົ້ນແປກ; ອົດທົນ"
@@ -1144,10 +1144,10 @@
       "meaning": "ຕົ້ນໄມ້ Paulownia; ໂຊກ​ດີ"
     },
     "萱": {
-      "meaning": "ວັນ lily; ບໍ່ເປັນຫ່ວງ, ມີຄວາມສຸກ"
+      "meaning": "ດອກກຸຫຼາບ, ຄວາມສະບາຍໃຈ"
     },
     "露": {
-      "meaning": "ນ້ຳຕົກ; ສົດ, ບໍລິສຸດ"
+      "meaning": "ນ້ຳຄ້າງ, ຄວາມບໍລິສຸດ"
     },
     "春": {
       "meaning": "ພາກຮຽນ spring; ຄວາມແຂງແຮງ, ໄວຫນຸ່ມ"
@@ -1159,43 +1159,43 @@
       "meaning": "ແສງ​ຕາ​ເວັນ​ຂຶ້ນ​, ອາ​ລຸນ radiant​"
     },
     "福": {
-      "meaning": "ພອນ, ໂຊກ, ຄວາມສຸກ"
+      "meaning": "ພອນແລະຄວາມສຸກ"
     },
     "瑞": {
-      "meaning": "ໂຊກ​ດີ, ໂຊກ​ດີ"
+      "meaning": "ມຸງຄຸນແລະດີ"
     },
     "祥": {
-      "meaning": "ເປັນກຽດ, ມີກຽດ"
+      "meaning": "ມຸງຄຸນ"
     },
     "庆": {
       "meaning": "ສະເຫຼີມສະຫຼອງ, felicity"
     },
     "安": {
-      "meaning": "ສະຫງົບ, ປອດໄພ, ສະຫງົບ"
+      "meaning": "ສະຫງົບແລະປອດໄພ"
     },
     "康": {
-      "meaning": "ສຸຂະພາບແຂງແຮງ, ອຸດົມສົມບູນ, ຮັ່ງມີ"
+      "meaning": "ສຸຂະພາບດີແລະອຸດົມ"
     },
     "宁": {
-      "meaning": "ສະຫງົບ, ສະຫງົບ, ສະຫງົບ"
+      "meaning": "ສະຫງົບແລະສະບາຍ"
     },
     "禄": {
       "meaning": "ເງິນເດືອນທາງການ; ຄວາມຈະເລີນຮຸ່ງເຮືອງ"
     },
     "寿": {
-      "meaning": "ອາຍຸຍືນ, ອາຍຸຍືນ"
+      "meaning": "ອາຍຸຍືນ"
     },
     "嘉": {
-      "meaning": "ດີເລີດ, ໂຊກດີ, ດີ"
+      "meaning": "ດີເລີດແລະມຸງຄຸນ"
     },
     "盛": {
       "meaning": "ຈະເລີນຮຸ່ງເຮືອງ, ອຸດົມສົມບູນ, ຍິ່ງໃຫຍ່"
     },
     "昌": {
-      "meaning": "ຈະເລີນຮຸ່ງເຮືອງ, ຈະເລີນຮຸ່ງເຮືອງ"
+      "meaning": "ຈະເລີນຮຸ່ງເຮືອງ"
     },
     "裕": {
-      "meaning": "ອຸດົມສົມບູນ, ຮັ່ງມີ, ອຸດົມສົມບູນ"
+      "meaning": "ອຸດົມສົມບູນແລະອຸດົມ"
     },
     "恩": {
       "meaning": "ພຣະຄຸນ, ຄວາມເມດຕາ, ຄວາມໂປດປານ"
@@ -1204,19 +1204,19 @@
       "meaning": "ຈະເລີນຮຸ່ງເຮືອງ, ສະຫງ່າງາມ, ຮຸ່ງເຮືອງ"
     },
     "强": {
-      "meaning": "ແຂງແຮງ, ແຮງ, ແຮງ"
+      "meaning": "ແຂງແຮງແລະມີພະລັງ"
     },
     "坚": {
-      "meaning": "ແຂງ, ແຂງ, ໝັ້ນທ່ຽງ"
+      "meaning": "ແຂງແກ່ນແລະໝັ້ນຄົງ"
     },
     "磊": {
       "meaning": "ຫີນຊ້ອນກັນ; ເປີດແລະຕັ້ງ"
     },
     "峰": {
-      "meaning": "ສູງສຸດ, ສຸດຍອດ, ຈຸດສູງສຸດ"
+      "meaning": "ຈຸດສູງສຸດ"
     },
     "伟": {
-      "meaning": "ຍິ່ງໃຫຍ່, ຍິ່ງໃຫຍ່, ໂດດເດັ່ນ"
+      "meaning": "ຍິ່ງໃຫຍ່ແລະດີເດັ່ນ"
     },
     "鹏": {
       "meaning": "ນົກຍັກ mythical (roc); ຄວາມທະເຍີທະຍານທີ່ຍິ່ງໃຫຍ່"
@@ -1234,7 +1234,7 @@
       "meaning": "ທ້ອງຟ້າອັນກວ້າງໃຫຍ່, ສະຫວັນອັນມະຫາສານ"
     },
     "宇": {
-      "meaning": "ຈັກກະວານ, cosmos, ຊ່ອງ"
+      "meaning": "ຈັກກະວານກວ້າງໃຫຍ່"
     },
     "翔": {
       "meaning": "ບິນຂຶ້ນສູງ"
@@ -1243,67 +1243,67 @@
       "meaning": "ຄວາມສາມັກຄີ, ຄວາມສະຫງົບ, ອ່ອນໂຍນ"
     },
     "平": {
-      "meaning": "ຮາບພຽງ, ລະດັບ, ສະຫງົບ"
+      "meaning": "ຮາບພຽງສະຫງົບ"
     },
     "静": {
-      "meaning": "ງຽບ, ຍັງ, ງຽບ"
+      "meaning": "ງຽບສະຫງົບ, ສະບາຍ"
     },
     "怡": {
-      "meaning": "ຄວາມສຸກ, ຄວາມສຸກ, ຄວາມພໍໃຈ"
+      "meaning": "ສຸກໃຈ, ກົມກຽວ"
     },
     "悦": {
-      "meaning": "ຍິນດີ, ມີຄວາມສຸກ, ມີຄວາມສຸກ"
+      "meaning": "ຄວາມສຸກ, ຄວາມຍິນດີ"
     },
     "融": {
-      "meaning": "ເພື່ອປະສົມ, ປະສົມກົມກຽວ"
+      "meaning": "ລວມກັນເປັນອັນໜຶ່ງ"
     },
     "睦": {
-      "meaning": "ສາມັກຄີ, ເປັນມິດ, ມິດຕະພາບ"
+      "meaning": "ສາມັກຄີກັນດີ"
     },
     "顺": {
       "meaning": "ກ້ຽງ, ເອື້ອອໍານວຍ, ເຊື່ອຟັງ"
     },
     "雅": {
-      "meaning": "elegant, refined, ເຫມາະສົມ"
+      "meaning": "ສະຫງ່າງາມ, ດີ"
     },
     "淑": {
-      "meaning": "ມີຄຸນງາມຄວາມດີ, ອ່ອນໂຍນ, ໃຈດີ"
+      "meaning": "ສຸພາບ, ອ່ອນໂຍນ"
     },
     "温": {
-      "meaning": "ອົບອຸ່ນ, ອ່ອນໂຍນ, ອ່ອນໂຍນ"
+      "meaning": "ອຸ່ນໃຈແລະອ່ອນໂຍນ"
     },
     "韵": {
-      "meaning": "Rhyme, charm, ພຣະຄຸນ"
+      "meaning": "ສຽງກອນ, ຄວາມງາມ"
     },
     "璐": {
-      "meaning": "jade ງາມ, ແກ້ວປະເສີດ"
+      "meaning": "ແກ້ວງາມ"
     },
     "琪": {
-      "meaning": "jade ອັນ​ດີ​ງາມ​, exquisite​"
+      "meaning": "ແກ້ວປະເສີດ"
     },
     "珊": {
-      "meaning": "ປະກາລັງ; elegant, graceful"
+      "meaning": "ປະກາລັງ, ອ່ອນຊ້ອຍ"
     },
     "琳": {
-      "meaning": "jade ງາມ, tinkling ຂອງ jade"
+      "meaning": "ແກ້ວງາມ"
     },
     "瑾": {
-      "meaning": "ຫຸຍດີ; ຄວາມງາມຂອງລັກສະນະ"
+      "meaning": "ແກ້ວງາມ, ຄຸນງາມ"
     },
     "瑜": {
       "meaning": "ຫຸຍດີ; ຄຸນງາມຄວາມດີ, ເລີດ"
     },
     "轩": {
-      "meaning": "ສູງ, ສູງ; carriage elegant"
+      "meaning": "ສູງສົ່ງແລະສະຫງ່າ"
     },
     "逸": {
-      "meaning": "Carefree, leisurely, ໂດດເດັ່ນ"
+      "meaning": "ສະຫງົບງາມ"
     },
     "涵": {
       "meaning": "ເພື່ອບັນຈຸ, ລວມທັງ, ວັດທະນະທໍາ"
     },
     "玥": {
-      "meaning": "pearl mythical ຖືໂດຍວົງເດືອນ"
+      "meaning": "ໄຂ່ມຸກລືລື, ມີຄ່າ"
     },
     "珩": {
       "meaning": "ເຄື່ອງປະດັບຍອດຮິດຂອງພິທີການ"
@@ -1315,7 +1315,7 @@
       "meaning": "ຄຸນງາມຄວາມດີ, ສົມບັດສິນ, ຈັນຍາບັນ"
     },
     "仁": {
-      "meaning": "ຄວາມເມດຕາ, ຄວາມເມດຕາ, ມະນຸດ"
+      "meaning": "ເມດຕາແລະກະລຸນາ"
     },
     "义": {
       "meaning": "ຄວາມຊອບທໍາ, ຄວາມຍຸດຕິທໍາ, ຄວາມສັດຊື່"
@@ -1327,13 +1327,13 @@
       "meaning": "ຄວາມໄວ້ວາງໃຈ, ສັດທາ, ຄວາມຈິງໃຈ"
     },
     "诚": {
-      "meaning": "ຈິງໃຈ, ຊື່ສັດ, ຈິງໃຈ"
+      "meaning": "ຊື່ສັດຈິງໃຈ"
     },
     "孝": {
       "meaning": "ການ​ອຸທິດ​ຕົນ​ໃຫ້​ແກ່​ພໍ່​ແມ່"
     },
     "忠": {
-      "meaning": "ຊື່ສັດ, ຊື່ສັດ, ອຸທິດຕົນ"
+      "meaning": "ຊື່ສັດແລະຈົງຮັກ"
     },
     "善": {
       "meaning": "ດີ, ໃຈດີ, ມີຄຸນນະທໍາ"
@@ -1345,34 +1345,34 @@
       "meaning": "ຊື່ສັດ, ຂາດເຂີນ, ສະອາດ"
     },
     "谦": {
-      "meaning": "ຖ່ອມຕົວ, ຖ່ອມຕົວ, ບໍ່ສົມກຽດ"
+      "meaning": "ຖ່ອມຕົວແລະສຸພາບ"
     },
     "慈": {
-      "meaning": "ເມດຕາ, ເມດຕາ, ຮັກແພງ"
+      "meaning": "ເມດຕາ, ປະກຸນ"
     },
     "洁": {
-      "meaning": "ສະອາດ, ບໍລິສຸດ, ບໍ່ມີຈຸດດ່າງດຳ"
+      "meaning": "ບໍລິສຸດ, ສະອາດ"
     },
     "琴": {
-      "meaning": "Zither, ເຄື່ອງດົນຕີສາຍ"
+      "meaning": "ພິນ, ດົນຕີ"
     },
     "书": {
       "meaning": "ປື້ມ​ບັນ​ທຶກ​, calligraphy​, ການ​ຂຽນ​"
     },
     "画": {
-      "meaning": "ການແຕ້ມຮູບ, ຮູບແຕ້ມ, ຮູບ"
+      "meaning": "ຮູບແຕ້ມແລະສິລະປະ"
     },
     "诗": {
-      "meaning": "ບົດກະວີ, ບົດ, ບົດກະວີ"
+      "meaning": "ກອນ, ບົດກອນ"
     },
     "墨": {
       "meaning": "ຫມຶກ; ການຮຽນຮູ້, ວັນນະຄະດີ"
     },
     "歌": {
-      "meaning": "ເພງ, ຮ້ອງ, ຮ້ອງ"
+      "meaning": "ເພງ"
     },
     "舞": {
-      "meaning": "ເຕັ້ນ, ເຕັ້ນລໍາ"
+      "meaning": "ຟ້ອນ, ເຕັ້ນ"
     },
     "翰": {
       "meaning": "ແປງຂຽນ; ພອນສະຫວັນທາງດ້ານວັນນະຄະດີ"
@@ -1390,10 +1390,10 @@
       "meaning": "ຄລາສສິກ, canon, ພິທີ"
     },
     "浩": {
-      "meaning": "ກວ້າງໃຫຍ່, ຍິ່ງໃຫຍ່, ຍິ່ງໃຫຍ່"
+      "meaning": "ກວ້າງໃຫຍ່ໄພພຽງ"
     },
     "天": {
-      "meaning": "ຟ້າ, ຟ້າ, ວັນ"
+      "meaning": "ຟ້າແລະກາງເວັນ"
     },
     "子": {
       "meaning": "ເດັກ, ແກ່ນ; ຊື່​ຂອງ​ຄວາມ​ເຄົາ​ລົບ"
@@ -1405,22 +1405,22 @@
       "meaning": "ຕົ້ນໄມ້ Catalpa; ບ້ານເກີດເມືອງນອນ"
     },
     "若": {
-      "meaning": "ເຊັ່ນດຽວກັບ; ອ່ອນໂຍນ"
+      "meaning": "ຄືກັບ, ອ່ອນຊ້ອຍ"
     },
     "欣": {
-      "meaning": "ມີຄວາມສຸກ, ມີຄວາມສຸກ, ຈະເລີນຮຸ່ງເຮືອງ"
+      "meaning": "ມ່ວນຊື່ນ, ດີໃຈ"
     },
     "然": {
-      "meaning": "ດັ່ງນັ້ນ, ດັ່ງນັ້ນ; ທໍາມະຊາດ"
+      "meaning": "ເປັນທຳມະຊາດ"
     },
     "辉": {
-      "meaning": "ຄວາມສະຫງ່າງາມ, ຄວາມສະຫວ່າງ, ຄວາມສະຫວ່າງ"
+      "meaning": "ຄວາມສະຫງ່າງາມ"
     },
     "华": {
-      "meaning": "ສະຫງ່າງາມ, ສະຫງ່າງາມ; ຈີນ"
+      "meaning": "ງົດງາມ"
     },
     "国": {
-      "meaning": "ປະເທດ, ປະເທດ, ລັດ"
+      "meaning": "ປະເທດແລະຊາດ"
     },
     "新": {
       "meaning": "ໃຫມ່, ສົດ, ທັນສະໄຫມ"
@@ -1435,31 +1435,31 @@
       "meaning": "ແສງສະຫວ່າງ, ray, ລັດສະຫມີພາບ"
     },
     "永": {
-      "meaning": "ນິລັນດອນ, ນິລັນດອນ, ຕະຫຼອດໄປ"
+      "meaning": "ນິລັນດອນຕະຫຼອດໄປ"
     },
     "正": {
-      "meaning": "ຖືກຕ້ອງ, ຖືກຕ້ອງ, ພຽງແຕ່"
+      "meaning": "ຖືກຕ້ອງແລະຊື່ຕົງ"
     },
     "清": {
-      "meaning": "ສະອາດ, ບໍລິສຸດ, ສະອາດ"
+      "meaning": "ສະອາດແລະບໍລິສຸດ"
     },
     "玉": {
-      "meaning": "ຈາດ; ມີຄ່າ, ງາມ"
+      "meaning": "ແກ້ວ, ມີຄ່າ"
     },
     "蕊": {
-      "meaning": "ດອກກຸຫຼາບ; ຄວາມງາມທີ່ລະອຽດອ່ອນ"
+      "meaning": "ເກສອນ, ອ່ອນຊ້ອຍ"
     },
     "馨": {
-      "meaning": "ມີກິ່ນຫອມ, ມີກິ່ນຫອມ; ມີຄຸນນະທໍາ"
+      "meaning": "ຫອມ, ດີງາມ"
     },
     "芷": {
-      "meaning": "ເທວະດາ; ພືດສະຫມຸນໄພທີ່ມີກິ່ນຫອມ, ບໍລິສຸດ"
+      "meaning": "ພືດຫອມ, ຫຍ້າຫອມ"
     },
     "柔": {
-      "meaning": "ອ່ອນໂຍນ, ອ່ອນໂຍນ, ອ່ອນໂຍນ"
+      "meaning": "ອ່ອນໂຍນ, ນຸ່ມ"
     },
     "岚": {
-      "meaning": "ພູເຂົາໝອກ; ຄວາມງາມ ethereal"
+      "meaning": "ໝອກເຂົາ, ງາມ"
     },
     "晗": {
       "meaning": "ແສງກ່ອນອາລຸນ; ມີຄວາມຫວັງ"
@@ -1468,28 +1468,28 @@
       "meaning": "ສົດໃສ, ສີຂາວ, ສະຫວ່າງ"
     },
     "煜": {
-      "meaning": "ເຫລື້ອມ, ຮຸ່ງເຮືອງ, ສະຫວ່າງ"
+      "meaning": "ສະຫວ່າງແຈ້ງ"
     },
     "奕": {
       "meaning": "ຍິ່ງໃຫຍ່, ອຸດົມສົມບູນ; ສະຫວ່າງ"
     },
     "悠": {
-      "meaning": "ຫ່າງ​ໄກ​, ຍາວ​, leisurely​"
+      "meaning": "ສະຫງົບ, ສະບາຍ"
     },
     "恒": {
-      "meaning": "ຄົງທີ່, ຄົງທີ່, ນິລັນດອນ"
+      "meaning": "ຄົງທີ່ໝັ້ນຄົງ"
     },
     "航": {
       "meaning": "ເພື່ອ sail, ການນໍາທາງ"
     },
     "远": {
-      "meaning": "ໄກ, ໄກ; ທະເຍີທະຍານ"
+      "meaning": "ໄກແລະກວ້າງໄກ"
     },
     "晴": {
-      "meaning": "ບ່ອນມີແດດ, ອາກາດຈະແຈ້ງ"
+      "meaning": "ແຈ້ງ, ສົດໃສ"
     },
     "梦": {
-      "meaning": "ຄວາມຝັນ, ຄວາມປາຖະຫນາ"
+      "meaning": "ຄວາມຝັນ, ຄວາມຫວັງ"
     },
     "禾": {
       "meaning": "ເມັດພືດ, ເຂົ້າ; ການເກັບກ່ຽວ"
@@ -1501,649 +1501,649 @@
       "meaning": "ໃຫຍ່, ກວ້າງຂວາງ, ເສລີ"
     },
     "薇": {
-      "meaning": "Fern, delicate and graceful"
+      "meaning": "ຜັກກູດ, ອ່ອນຊ້ອຍງາມ"
     },
     "蕾": {
-      "meaning": "Flower bud, promising"
+      "meaning": "ດອກໄມ້ຕູມ, ມີຄວາມຫວັງ"
     },
     "茉": {
-      "meaning": "Jasmine, pure fragrance"
+      "meaning": "ດອກມະລິ, ກິ່ນຫອມບໍລິສຸດ"
     },
     "莉": {
-      "meaning": "Jasmine, graceful"
+      "meaning": "ດອກມະລິ, ງາມ"
     },
     "蓉": {
-      "meaning": "Lotus, hibiscus"
+      "meaning": "ດອກບົວ, ຊູຊີ"
     },
     "芮": {
-      "meaning": "Tender shoot, small and lovely"
+      "meaning": "ໜໍ່ອ່ອນ, ເລັກນ້ອຍໜ້າຮັກ"
     },
     "芯": {
-      "meaning": "Core, essence"
+      "meaning": "ແກນ, ຫົວໃຈ"
     },
     "荨": {
-      "meaning": "Nettle, resilient"
+      "meaning": "ພືດຕຳແສ້, ທົນທານ"
     },
     "芸": {
-      "meaning": "Rue herb, diligent"
+      "meaning": "ພືດຫອມ, ຂະຫຍັນ"
     },
     "婧": {
-      "meaning": "Slender and graceful"
+      "meaning": "ບາງງາມ, ສະຫງ່າ"
     },
     "婵": {
-      "meaning": "Elegant, the moon"
+      "meaning": "ສະຫງ່າ, ດວງຈັນ"
     },
     "姝": {
-      "meaning": "Beautiful, fair lady"
+      "meaning": "ຜູ້ຍິງງາມ, ສະຫງ່າ"
     },
     "婉": {
-      "meaning": "Gentle, tactful"
+      "meaning": "ອ່ອນໂຍນ, ລະມັດລະວັງ"
     },
     "娴": {
-      "meaning": "Refined, elegant and poised"
+      "meaning": "ສະຫງ່າງາມ, ສຸພາບ"
     },
     "娆": {
-      "meaning": "Charming, captivating"
+      "meaning": "ໜ້າຫຼິງໃຫ, ງາມ"
     },
     "婳": {
-      "meaning": "Elegant, composed"
+      "meaning": "ສະຫງ່າ, ສະຫງົບ"
     },
     "妘": {
-      "meaning": "Kind, gentle woman"
+      "meaning": "ຜູ້ຍິງອ່ອນໂຍນ, ໃຈດີ"
     },
     "姈": {
-      "meaning": "Clever, bright woman"
+      "meaning": "ຜູ້ຍິງສະຫຼາດ, ສົດໃສ"
     },
     "玟": {
-      "meaning": "Jade-like, beautiful"
+      "meaning": "ຄືແກ້ວ, ງາມ"
     },
     "珺": {
-      "meaning": "Beautiful jade"
+      "meaning": "ແກ້ວງາມ"
     },
     "珈": {
-      "meaning": "Jade hairpin, noble"
+      "meaning": "ກິ້ງແກ້ວ, ສູງສົ່ງ"
     },
     "珮": {
-      "meaning": "Jade ornament"
+      "meaning": "ເຄື່ອງປະດັບແກ້ວ"
     },
     "琬": {
-      "meaning": "Beautiful jade"
+      "meaning": "ແກ້ວງາມ"
     },
     "璟": {
-      "meaning": "Jade luster, brilliant"
+      "meaning": "ແສງແກ້ວ, ສະຫວ່າງ"
     },
     "碧": {
-      "meaning": "Green jade, clear blue"
+      "meaning": "ແກ້ວສີຂຽວ, ຟ້າໃສ"
     },
     "玫": {
-      "meaning": "Rose, beauty"
+      "meaning": "ດອກກຸຫຼາບ, ຄວາມງາມ"
     },
     "瑰": {
-      "meaning": "Rare, precious"
+      "meaning": "ຫາຍາກ, ມີຄ່າ"
     },
     "沁": {
-      "meaning": "Refreshing, penetrating"
+      "meaning": "ສົດຊື່ນ, ຊຶມ"
     },
     "涓": {
-      "meaning": "Gentle stream"
+      "meaning": "ຫ້ວຍນ້ອຍ, ອ່ອນໂຍນ"
     },
     "滢": {
-      "meaning": "Clear, sparkling water"
+      "meaning": "ນ້ຳໃສ, ສະຫວ່າງ"
     },
     "漪": {
-      "meaning": "Ripple, gentle wave"
+      "meaning": "ຄື້ນນ້ອຍ, ຄື້ນອ່ອນ"
     },
     "湘": {
-      "meaning": "Xiang river, fragrant"
+      "meaning": "ແມ່ນ້ຳຊຽງ, ຫອມ"
     },
     "汐": {
-      "meaning": "Evening tide"
+      "meaning": "ກະແສຕອນແລງ"
     },
     "汀": {
-      "meaning": "Sandbank, water's edge"
+      "meaning": "ຫາດຊາຍ, ຂອບນ້ຳ"
     },
     "澄": {
-      "meaning": "Clear, pure"
+      "meaning": "ໃສ, ບໍລິສຸດ"
     },
     "沐": {
-      "meaning": "Bathe, receive grace"
+      "meaning": "ອາບ, ໄດ້ຮັບພອນ"
     },
     "澈": {
-      "meaning": "Clear, limpid"
+      "meaning": "ໃສສະອາດ, ໂປ່ງ"
     },
     "玙": {
-      "meaning": "Beautiful gem"
+      "meaning": "ແກ້ວງາມ"
     },
     "钤": {
-      "meaning": "Seal, stamp of honor"
+      "meaning": "ຕົ້ມ, ກົ້ນຕົ້ນ"
     },
     "铃": {
-      "meaning": "Little bell, tinkling"
+      "meaning": "ກະດິງ, ດັງດັງ"
     },
     "铄": {
-      "meaning": "Melt, bright and shining"
+      "meaning": "ລະລາຍ, ສະຫວ່າງ"
     },
     "锦": {
-      "meaning": "Brocade, splendid"
+      "meaning": "ຜ້າໄໝ, ງົດງາມ"
     },
     "钗": {
-      "meaning": "Hairpin, feminine grace"
+      "meaning": "ກິ້ງ, ຄວາມງາມຂອງຜູ້ຍິງ"
     },
     "钿": {
-      "meaning": "Gold filigree ornament"
+      "meaning": "ເຄື່ອງປະດັບຄຳ"
     },
     "嫚": {
-      "meaning": "Graceful, delicate"
+      "meaning": "ສະຫງ່າ, ອ່ອນຊ້ອຍ"
     },
     "嫒": {
-      "meaning": "Lovely, beloved daughter"
+      "meaning": "ລູກສາວທີ່ຮັກ, ໜ້າຮັກ"
     },
     "娉": {
-      "meaning": "Graceful, charming"
+      "meaning": "ສະຫງ່າ, ມີເສນ່"
     },
     "妲": {
-      "meaning": "Beautiful name"
+      "meaning": "ຊື່ທີ່ງາມ"
     },
     "鸢": {
-      "meaning": "Kite, soaring"
+      "meaning": "ວ່າວ, ລອຍລົມ"
     },
     "霁": {
-      "meaning": "Clear after rain"
+      "meaning": "ຟ້າໃສຫຼັງຝົນ"
     },
     "旖": {
-      "meaning": "Charming, elegant"
+      "meaning": "ງາມ, ມີເສນ່"
     },
     "映": {
-      "meaning": "Reflect, shine"
+      "meaning": "ສະທ້ອນ, ສ່ອງ"
     },
     "昕": {
-      "meaning": "Dawn, bright"
+      "meaning": "ອາລຸນ, ສະຫວ່າງ"
     },
     "暖": {
-      "meaning": "Warm, gentle"
+      "meaning": "ອຸ່ນ, ອ່ອນໂຍນ"
     },
     "昭": {
-      "meaning": "Bright, luminous"
+      "meaning": "ສະຫວ່າງ, ເຫຼື້ອມ"
     },
     "曦": {
-      "meaning": "Morning sunlight"
+      "meaning": "ແສງແດດຕອນເຊົ້າ"
     },
     "雯": {
-      "meaning": "Colorful clouds"
+      "meaning": "ເມກຫຼາຍສີ"
     },
     "霞": {
-      "meaning": "Rosy clouds"
+      "meaning": "ເມກສີຊົມພູ"
     },
     "霏": {
-      "meaning": "Falling snow or mist"
+      "meaning": "ຫິມະຕົກ, ໝອກ"
     },
     "霈": {
-      "meaning": "Abundant rain, grace"
+      "meaning": "ຝົນຕົກໃຫຍ່, ພອນ"
     },
     "霭": {
-      "meaning": "Misty clouds, gentle"
+      "meaning": "ເມກອ່ອນ, ອ່ອນໂຍນ"
     },
     "采": {
-      "meaning": "Gather, bright colors"
+      "meaning": "ເກັບ, ສີສົດໃສ"
     },
     "灿": {
-      "meaning": "Bright, brilliant"
+      "meaning": "ສະຫວ່າງ, ເຫຼື້ອມ"
     },
     "霓": {
-      "meaning": "Rainbow, colorful"
+      "meaning": "ສາຍຮຸ້ງ, ຫຼາຍສີ"
     },
     "妙": {
-      "meaning": "Wonderful, exquisite"
+      "meaning": "ດີເລີດ, ງົດງາມ"
     },
     "纹": {
-      "meaning": "Pattern, texture"
+      "meaning": "ລາຍ, ເນື້ອ"
     },
     "绣": {
-      "meaning": "Embroider, elegant"
+      "meaning": "ປັກ, ງາມ"
     },
     "纤": {
-      "meaning": "Fine, delicate"
+      "meaning": "ບາງ, ອ່ອນຊ້ອຍ"
     },
     "纭": {
-      "meaning": "Myriad, abundant"
+      "meaning": "ຫຼາກຫຼາຍ, ຫຼາຍ"
     },
     "绾": {
-      "meaning": "Tie, coil (hair)"
+      "meaning": "ມັດ, ຮວບ"
     },
     "绯": {
-      "meaning": "Crimson, rosy"
+      "meaning": "ສີແດງເຂັ້ມ, ສີກຸຫຼາບ"
     },
     "绫": {
-      "meaning": "Fine silk"
+      "meaning": "ຜ້າໄໝບາງ"
     },
     "绢": {
-      "meaning": "Fine silk, delicate"
+      "meaning": "ຜ້າໄໝ, ອ່ອນ"
     },
     "娥": {
-      "meaning": "Beautiful woman, the moon goddess"
+      "meaning": "ຜູ້ຍິງງາມ, ເທບທິດາແຫ່ງດວງຈັນ"
     },
     "娇": {
-      "meaning": "Tender, lovely"
+      "meaning": "ອ່ອນຫວານ, ໜ້າຮັກ"
     },
     "娓": {
-      "meaning": "Compliant, gentle"
+      "meaning": "ອ່ອນນ້ອມ, ອ່ອນໂຍນ"
     },
     "虹": {
-      "meaning": "Rainbow, colorful bridge"
+      "meaning": "ສາຍຮຸ້ງ, ຂົວຫຼາຍສີ"
     },
     "楠": {
-      "meaning": "Nanmu tree, sturdy and noble"
+      "meaning": "ຕົ້ນນັນ, ແຂງແຮງ"
     },
     "柠": {
-      "meaning": "Lemon, fresh and bright"
+      "meaning": "ໝາກນາວ, ສົດຊື່ນ"
     },
     "樱": {
-      "meaning": "Cherry blossom"
+      "meaning": "ດອກຊາກຸຣາ"
     },
     "紫": {
-      "meaning": "Purple, noble color"
+      "meaning": "ສີມ່ວງ, ສີສູງສົ່ງ"
     },
     "笙": {
-      "meaning": "Sheng (reed pipe), music"
+      "meaning": "ຊຸ່ມ, ດົນຕີ"
     },
     "岳": {
-      "meaning": "High mountain, noble"
+      "meaning": "ພູສູງ, ສູງສົ່ງ"
     },
     "屹": {
-      "meaning": "Towering, steadfast"
+      "meaning": "ສູງຕັ້ງຊື່, ໝັ້ນຄົງ"
     },
     "峻": {
-      "meaning": "Lofty, severe"
+      "meaning": "ສູງຊັນ, ເຄັ່ງຄັດ"
     },
     "崇": {
-      "meaning": "Lofty, revere"
+      "meaning": "ສູງສົ່ງ, ນັບຖື"
     },
     "嵩": {
-      "meaning": "Lofty mountain"
+      "meaning": "ພູສູງ"
     },
     "培": {
-      "meaning": "Cultivate, nurture"
+      "meaning": "ບຳລຸງ, ເບິ່ງແຍງ"
     },
     "基": {
-      "meaning": "Foundation, base"
+      "meaning": "ພື້ນຖານ, ຮາກຖານ"
     },
     "坤": {
-      "meaning": "Earth, vast"
+      "meaning": "ແຜ່ນດິນ, ກວ້າງໃຫຍ່"
     },
     "城": {
-      "meaning": "City, wall, steadfast"
+      "meaning": "ເມືອງ, ກຳແພງ, ໝັ້ນຄົງ"
     },
     "坦": {
-      "meaning": "Level, candid"
+      "meaning": "ຮາບພຽງ, ຊື່ສັດ"
     },
     "锋": {
-      "meaning": "Blade, cutting edge"
+      "meaning": "ຄົມ, ແຫຼມ"
     },
     "铸": {
-      "meaning": "Cast, forge"
+      "meaning": "ຫຼໍ່, ຕີເຫຼັກ"
     },
     "鉴": {
-      "meaning": "Mirror, judge, model"
+      "meaning": "ກະຈົກ, ຕົວຢ່າງ"
     },
     "钦": {
-      "meaning": "Respect, admire"
+      "meaning": "ເຄົາລົບ, ຊົມເຊີຍ"
     },
     "铮": {
-      "meaning": "Clang of metal, upright"
+      "meaning": "ສຽງໂລຫະ, ຊື່ຕົງ"
     },
     "锡": {
-      "meaning": "Tin, bestow"
+      "meaning": "ກົ່ວ, ປະທານ"
     },
     "钧": {
-      "meaning": "Unit of weight, great"
+      "meaning": "ຫົວໜ່ວຍນ້ຳໜັກ, ໃຫຍ່"
     },
     "钊": {
-      "meaning": "Encourage, inspire"
+      "meaning": "ຊຸກຍູ້, ດົນໃຈ"
     },
     "镇": {
-      "meaning": "Guard, calm, steady"
+      "meaning": "ປົກປ້ອງ, ສະຫງົບ, ໝັ້ນຄົງ"
     },
     "炎": {
-      "meaning": "Flame, blazing"
+      "meaning": "ໄຟ, ລຸກ"
     },
     "炀": {
-      "meaning": "Blaze, warm"
+      "meaning": "ໄຟ, ອຸ່ນ"
     },
     "烈": {
-      "meaning": "Ardent, fierce"
+      "meaning": "ແຮງ, ຮຸນແຮງ"
     },
     "涛": {
-      "meaning": "Great waves"
+      "meaning": "ຄື້ນໃຫຍ່"
     },
     "渊": {
-      "meaning": "Deep pool, profound"
+      "meaning": "ນ້ຳເລິກ, ເລິກເຊິ່ງ"
     },
     "沧": {
-      "meaning": "Deep blue, vast"
+      "meaning": "ສີຟ້າເຂັ້ມ, ກວ້າງ"
     },
     "泓": {
-      "meaning": "Deep water, clear"
+      "meaning": "ນ້ຳເລິກໃສ"
     },
     "洺": {
-      "meaning": "River, clear water"
+      "meaning": "ແມ່ນ້ຳ, ນ້ຳໃສ"
     },
     "济": {
-      "meaning": "Cross river, aid"
+      "meaning": "ຂ້າມແມ່ນ້ຳ, ຊ່ວຍ"
     },
     "栋": {
-      "meaning": "Ridgepole, pillar"
+      "meaning": "ເສົາ, ຄັນ"
     },
     "楷": {
-      "meaning": "Model, pattern"
+      "meaning": "ແບບຢ່າງ"
     },
     "桦": {
-      "meaning": "Birch, tall and straight"
+      "meaning": "ຕົ້ນບຽດ, ສູງຊື່"
     },
     "枫": {
-      "meaning": "Maple, vibrant"
+      "meaning": "ຕົ້ນແຄບ, ສົດໃສ"
     },
     "杉": {
-      "meaning": "Fir, tall and upright"
+      "meaning": "ຕົ້ນສົນ, ສູງຊື່"
     },
     "柏": {
-      "meaning": "Cypress, evergreen"
+      "meaning": "ຕົ້ນສົນ, ຂຽວຕະຫຼອດ"
     },
     "桓": {
-      "meaning": "Pillar, martial"
+      "meaning": "ເສົາ, ກ້າຫານ"
     },
     "彬": {
-      "meaning": "Refined, elegant"
+      "meaning": "ສຸພາບ, ງາມ"
     },
     "腾": {
-      "meaning": "Soar, gallop"
+      "meaning": "ລຸກຂຶ້ນ, ແລ່ນ"
     },
     "宏": {
-      "meaning": "Vast, grand"
+      "meaning": "ກວ້າງໃຫຍ່, ຍິ່ງໃຫຍ່"
     },
     "恬": {
-      "meaning": "Tranquil, content"
+      "meaning": "ສະຫງົບ, ອີ່ມໃຈ"
     },
     "真": {
-      "meaning": "True, genuine"
+      "meaning": "ແທ້, ຈິງ"
     },
     "念": {
-      "meaning": "Remember, thought"
+      "meaning": "ຄິດ, ຈຳ"
     },
     "望": {
-      "meaning": "Hope, gaze"
+      "meaning": "ຄວາມຫວັງ, ເບິ່ງ"
     },
     "帆": {
-      "meaning": "Sail, voyage"
+      "meaning": "ໃບເຮືອ, ເດີນທະເລ"
     },
     "舟": {
-      "meaning": "Boat, journey"
+      "meaning": "ເຮືອ, ການເດີນທາງ"
     },
     "洲": {
-      "meaning": "Continent, islet"
+      "meaning": "ທະວີບ, ເກາະ"
     },
     "溪": {
-      "meaning": "Brook, stream"
+      "meaning": "ຫ້ວຍ, ລຳທານ"
     },
     "源": {
-      "meaning": "Source, origin"
+      "meaning": "ແຫຼ່ງກຳເນີດ"
     },
     "洋": {
-      "meaning": "Ocean, vast"
+      "meaning": "ມະຫາສະໝຸດ, ກວ້າງ"
     },
     "宙": {
-      "meaning": "Cosmos, eternity"
+      "meaning": "ຈັກກະວານ, ນິລັນດອນ"
     },
     "雷": {
-      "meaning": "Thunder, powerful"
+      "meaning": "ຟ້າຮ້ອງ, ແຮງ"
     },
     "震": {
-      "meaning": "Shake, awe"
+      "meaning": "ສັ່ນ, ຕື່ນຕາຕື່ນໃຈ"
     },
     "霆": {
-      "meaning": "Thunderbolt, mighty"
+      "meaning": "ຟ້າຜ່າ, ແຮງ"
     },
     "霖": {
-      "meaning": "Continuous rain, grace"
+      "meaning": "ຝົນຕົກຍາວ, ພອນ"
     },
     "晟": {
-      "meaning": "Bright, prospering"
+      "meaning": "ສະຫວ່າງ, ຈະເລີນ"
     },
     "昶": {
-      "meaning": "Bright, smooth"
+      "meaning": "ສະຫວ່າງ, ຮາບພຽງ"
     },
     "茂": {
-      "meaning": "Lush, flourishing"
+      "meaning": "ຂຽວສົດ, ຈະເລີນ"
     },
     "荣": {
-      "meaning": "Glory, flourish"
+      "meaning": "ກຽດຕິຍົດ, ຈະເລີນ"
     },
     "词": {
-      "meaning": "Words, poetry"
+      "meaning": "ຄຳ, ບົດກອນ"
     },
     "乐": {
-      "meaning": "Music, joy"
+      "meaning": "ດົນຕີ, ຄວາມສຸກ"
     },
     "砚": {
-      "meaning": "Inkstone, study"
+      "meaning": "ຫີນຝອຍ, ການສຶກສາ"
     },
     "石": {
-      "meaning": "Stone, firm"
+      "meaning": "ຫີນ, ແຂງ"
     },
     "金": {
-      "meaning": "Gold, valuable"
+      "meaning": "ຄຳ, ມີຄ່າ"
     },
     "宝": {
-      "meaning": "Treasure, precious"
+      "meaning": "ສົມບັດ, ມີຄ່າ"
     },
     "珠": {
-      "meaning": "Pearl, precious"
+      "meaning": "ໄຂ່ມຸກ, ມີຄ່າ"
     },
     "琦": {
-      "meaning": "Precious jade, remarkable"
+      "meaning": "ແກ້ວມີຄ່າ, ດີເດັ່ນ"
     },
     "琛": {
-      "meaning": "Treasure, gem"
+      "meaning": "ສົມບັດ, ອັນມະນີ"
     },
     "璞": {
-      "meaning": "Uncut jade, pure"
+      "meaning": "ຫີນແກ້ວ, ບໍລິສຸດ"
     },
     "生": {
-      "meaning": "Life, vitality"
+      "meaning": "ຊີວິດ, ຄວາມມີຊີວິດ"
     },
     "希": {
-      "meaning": "Hope, rare"
+      "meaning": "ຄວາມຫວັງ, ຫາຍາກ"
     },
     "千": {
-      "meaning": "Thousand, many"
+      "meaning": "ພັນ, ຫຼາຍ"
     },
     "凡": {
-      "meaning": "Ordinary, mortal"
+      "meaning": "ທຳມະດາ, ມະນຸດ"
     },
     "之": {
-      "meaning": "Of, elegant particle"
+      "meaning": "ຄຳຊ່ອຍທີ່ສະຫງ່າງາມ"
     },
     "岫": {
-      "meaning": "Mountain cave, serene"
+      "meaning": "ຖ້ຳເຂົາ, ສະຫງົບ"
     },
     "岑": {
-      "meaning": "Lofty peak, quiet"
+      "meaning": "ຍອດພູ, ງຽບ"
     },
     "屿": {
-      "meaning": "Islet, small island"
+      "meaning": "ເກາະນ້ອຍ"
     },
     "垄": {
-      "meaning": "Ridge, field bank"
+      "meaning": "ຄັນນາ, ແນວ"
     },
     "域": {
-      "meaning": "Territory, realm"
+      "meaning": "ອານາເຂດ, ຂົງເຂດ"
     },
     "野": {
-      "meaning": "Field, open country"
+      "meaning": "ທົ່ງ, ທຳມະຊາດ"
     },
     "敢": {
-      "meaning": "Daring, bold"
+      "meaning": "ກ້າຫານ, ກ້າ"
     },
     "闯": {
-      "meaning": "Charge, break through"
+      "meaning": "ບຸກ, ທະລຸ"
     },
     "征": {
-      "meaning": "Journey, conquer"
+      "meaning": "ເດີນທາງ, ພິຊິດ"
     },
     "骁": {
-      "meaning": "Brave, valiant"
+      "meaning": "ກ້າຫານ, ແຂງແກ່ນ"
     },
     "骋": {
-      "meaning": "Gallop, give rein"
+      "meaning": "ແລ່ນຄຶກ, ປ່ອຍ"
     },
     "焕": {
-      "meaning": "Shine, radiate"
+      "meaning": "ສ່ອງ, ສະຫວ່າງ"
     },
     "律": {
-      "meaning": "Melody, rule"
+      "meaning": "ທຳນອງ, ກົດ"
     },
     "弦": {
-      "meaning": "String, music"
+      "meaning": "ສາຍ, ດົນຕີ"
     },
     "箫": {
-      "meaning": "Flute, serene"
+      "meaning": "ຂຸ່ຍ, ງຽບ"
     },
     "弈": {
-      "meaning": "Play chess, strategy"
+      "meaning": "ຫຼິ້ນໝາກຮຸກ, ຍຸດທະສາດ"
     },
     "彩": {
-      "meaning": "Color, splendor"
+      "meaning": "ສີ, ສົດໃສ"
     },
     "赋": {
-      "meaning": "Poetic prose, bestow"
+      "meaning": "ບົດຮ້ອຍກອງ, ມອບ"
     },
     "谐": {
-      "meaning": "Harmony, accord"
+      "meaning": "ຄວາມກົມກຽວ"
     },
     "洽": {
-      "meaning": "Harmonious, agree"
+      "meaning": "ກົມກຽວ, ເຂົ້າກັນ"
     },
     "禧": {
-      "meaning": "Joy, blessing"
+      "meaning": "ຄວາມສຸກ, ພອນ"
     },
     "喜": {
-      "meaning": "Joy, delight"
+      "meaning": "ຄວາມສຸກ, ຄວາມປິຕິ"
     },
     "吉": {
-      "meaning": "Auspicious, lucky"
+      "meaning": "ມຸງຄຸນ, ໂຊກດີ"
     },
     "利": {
-      "meaning": "Benefit, sharp"
+      "meaning": "ຜົນປະໂຫຍດ, ແຫຼມ"
     },
     "青": {
-      "meaning": "Green, young"
+      "meaning": "ສີຂຽວ, ໜຸ່ມ"
     },
     "蓝": {
-      "meaning": "Blue, clear sky"
+      "meaning": "ສີຟ້າ, ທ້ອງຟ້າໃສ"
     },
     "翠": {
-      "meaning": "Jade green, vivid"
+      "meaning": "ສີມ່ວງຫີນ, ສົດໃສ"
     },
     "柳": {
-      "meaning": "Willow, graceful"
+      "meaning": "ຕົ້ນໄຄ, ອ່ອນຊ້ອຍ"
     },
     "森": {
-      "meaning": "Forest, dense"
+      "meaning": "ປ່າ, ທີບ"
     },
     "江": {
-      "meaning": "River, great"
+      "meaning": "ແມ່ນ້ຳ, ໃຫຍ່"
     },
     "湖": {
-      "meaning": "Lake, calm"
+      "meaning": "ໜອງນ້ຳ, ງຽບ"
     },
     "承": {
-      "meaning": "Uphold, inherit"
+      "meaning": "ສືບທອດ, ຮັບ"
     },
     "继": {
-      "meaning": "Continue, inherit"
+      "meaning": "ສືບຕໍ່, ສືບທອດ"
     },
     "守": {
-      "meaning": "Guard, keep"
+      "meaning": "ປົກປ້ອງ, ຮັກສາ"
     },
     "敬": {
-      "meaning": "Respect, revere"
+      "meaning": "ເຄົາລົບ, ນັບຖື"
     },
     "均": {
-      "meaning": "Balanced, even"
+      "meaning": "ສະເໝີພາບ, ຮາບພຽງ"
     },
     "坡": {
-      "meaning": "Slope, gentle rise"
+      "meaning": "ຄ້ອຍ, ຂຶ້ນຊັນອ່ອນໆ"
     },
     "坪": {
-      "meaning": "Level ground, peaceful"
+      "meaning": "ພື້ນທີ່ຮາບ, ສະຫງົບ"
     },
     "婀": {
-      "meaning": "Graceful, willowy"
+      "meaning": "ອ່ອນຊ້ອຍ, ງາມ"
     },
     "姞": {
-      "meaning": "Blessed, auspicious woman"
+      "meaning": "ຜູ້ຍິງທີ່ໄດ້ຮັບພອນ, ມຸງຄຸນ"
     },
     "婻": {
-      "meaning": "Beautiful woman"
+      "meaning": "ຜູ້ຍິງງາມ"
     },
     "忻": {
-      "meaning": "Joyful, delighted"
+      "meaning": "ດີໃຈ, ມ່ວນ"
     },
     "昱": {
-      "meaning": "Sunlight, bright"
+      "meaning": "ແສງແດດ, ສະຫວ່າງ"
     },
     "槿": {
-      "meaning": "Hibiscus, resilient"
+      "meaning": "ດອກຊູຊີ, ທົນທານ"
     },
     "泱": {
-      "meaning": "Vast, grand"
+      "meaning": "ກວ້າງໃຫຍ່, ຍິ່ງໃຫຍ່"
     },
     "璨": {
-      "meaning": "Bright jade, brilliant"
+      "meaning": "ແກ້ວເຫຼື້ອມ, ສະຫວ່າງ"
     },
     "凤": {
-      "meaning": "Phoenix, noble"
+      "meaning": "ນົກຟີນິກ, ສູງສົ່ງ"
     },
     "炜": {
-      "meaning": "Bright, brilliant"
+      "meaning": "ສະຫວ່າງ, ເຫຼື້ອມ"
     },
     "烨": {
-      "meaning": "Blazing, bright"
+      "meaning": "ລຸກ, ສະຫວ່າງ"
     },
     "瑛": {
-      "meaning": "Jade luster"
+      "meaning": "ແສງແກ້ວ"
     },
     "鹤": {
-      "meaning": "Crane, longevity"
+      "meaning": "ນົກກະຣຸນ, ອາຍຸຍືນ"
     },
     "雁": {
-      "meaning": "Wild goose, lofty"
+      "meaning": "ຫ່ານປ່າ, ສູງ"
     },
     "诺": {
-      "meaning": "Promise, honor"
+      "meaning": "ຄຳສັນຍາ, ກຽດ"
     },
     "奂": {
-      "meaning": "Brilliant, numerous"
+      "meaning": "ສະຫວ່າງ, ຫຼາຍ"
     },
     "苹": {
-      "meaning": "Duckweed, floating"
+      "meaning": "ແປ້ງນ້ຳ, ລອຍ"
     },
     "洵": {
-      "meaning": "Truly, sincere"
+      "meaning": "ຊື່ສັດ, ແທ້"
     },
     "竑": {
-      "meaning": "Vast, grand"
+      "meaning": "ກວ້າງ, ໃຫຍ່"
     },
     "翀": {
-      "meaning": "Soar upward"
+      "meaning": "ບິນຂຶ້ນສູງ"
     },
     "秉": {
-      "meaning": "Uphold, grasp"
+      "meaning": "ຖື, ຍຶດ"
     },
     "韬": {
-      "meaning": "Strategy, conceal"
+      "meaning": "ຍຸດທະສາດ, ຊ່ອນ"
     },
     "菡": {
-      "meaning": "Lotus bud, elegant"
+      "meaning": "ດອກບົວຕູມ, ງາມ"
     }
   },
   "figures": {

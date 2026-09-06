@@ -3,6 +3,11 @@ import React, { useState, useEffect } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { HistoricalFigure as HistoricalFigureType, HISTORICAL_FIGURES } from '../data/historical-figures';
 import historicalStoriesI18n from '../data/historical-stories-i18n.json';
+import figureImages from '../data/figure-images.json';
+
+// 有配图的人物清单(由 scripts/generate-figure-images-manifest.mjs 生成)，
+// 首帧即确定是否渲染图片，避免 404 触发 onError 后空框塌陷的布局跳动
+const FIGURE_IMAGE_SET = new Set<string>(figureImages);
 
 interface HistoricalFigureProps {
   figure: HistoricalFigureType;
@@ -37,11 +42,11 @@ export function HistoricalFigure({ figure, t, isPremium = false }: HistoricalFig
   // C6 修复: 用 codePointAt 处理 supplementary plane 字符
   const figCode = [...figure.name].map(c => c.codePointAt(0)!.toString(16)).join('_');
   const targetSrc = `/images/figures/${figCode}.webp`;
-  const [hasImage, setHasImage] = useState<boolean>(true);
+  const [hasImage, setHasImage] = useState<boolean>(FIGURE_IMAGE_SET.has(figCode));
 
   useEffect(() => {
-    setHasImage(true);
-  }, [targetSrc]);
+    setHasImage(FIGURE_IMAGE_SET.has(figCode));
+  }, [figCode]);
 
   const currentFig = HISTORICAL_FIGURES.find(f => f.name === figure.name) || figure;
 
@@ -55,7 +60,7 @@ export function HistoricalFigure({ figure, t, isPremium = false }: HistoricalFig
 
   return (
     <div className="editorial-layout" style={{ marginBottom: '40px' }}>
-      {/* 人物肖像/代表文物图 - 仅在图片加载成功时显示 */}
+      {/* 人物肖像/代表文物图 - 清单内有图且加载成功时才显示，无图人物首帧即不渲染 */}
       {hasImage && (
         <div className="editorial-frame" style={{ width: '100%', maxHeight: '350px' }}>
           <div className="editorial-image-inner">

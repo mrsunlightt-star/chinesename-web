@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { HistoricalFigure as HistoricalFigureType, HISTORICAL_FIGURES } from '../data/historical-figures';
 import historicalStoriesI18n from '../data/historical-stories-i18n.json';
 import figureImages from '../data/figure-images.json';
+import { assetUrl } from '../lib/asset-url';
 
 // 有配图的人物清单(由 scripts/generate-figure-images-manifest.mjs 生成)，
 // 首帧即确定是否渲染图片，避免 404 触发 onError 后空框塌陷的布局跳动
@@ -41,7 +42,7 @@ export function HistoricalFigure({ figure, t, isPremium = false }: HistoricalFig
   const figTr = tAll.raw('figures') as Record<string, { description: string; achievement: string; dynasty: string }>;
   // C6 修复: 用 codePointAt 处理 supplementary plane 字符
   const figCode = [...figure.name].map(c => c.codePointAt(0)!.toString(16)).join('_');
-  const targetSrc = `/images/figures/${figCode}.webp`;
+  const targetSrc = assetUrl(`/images/figures/${figCode}.webp`);
   const [hasImage, setHasImage] = useState<boolean>(FIGURE_IMAGE_SET.has(figCode));
 
   useEffect(() => {

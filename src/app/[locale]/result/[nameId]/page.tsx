@@ -15,6 +15,7 @@ import { ChapterEnd } from '@/components/ChapterEnd';
 import { useUser } from '@clerk/nextjs';
 import { SURNAMES } from '@/data/surnames';
 import type { Surname } from '@/data/surnames';
+import { assetUrl } from '@/lib/asset-url';
 
 /** Surname 的运行时扩展:i18n 翻译注入的多语言 origin(静态数据中无此字段) */
 type SurnameWithOrigins = Surname & { origins?: Record<string, string> };
@@ -28,7 +29,7 @@ function SurnameOriginCard({ surname }: { surname: SurnameWithOrigins }) {
   // C6 修复: 用 codePointAt 处理 supplementary plane 字符(如罕见姓氏 𠮷)
   // charCodeAt(0) 对代理对返回高位代理,永远匹配不到文件
   const charCode = surname.character.codePointAt(0)!.toString(16);
-  const targetSrc = `/images/surnames/${charCode}.webp`;
+  const targetSrc = assetUrl(`/images/surnames/${charCode}.webp`);
   const [hasImage, setHasImage] = useState<boolean>(true);
 
   useEffect(() => {

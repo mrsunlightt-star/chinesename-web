@@ -57,6 +57,18 @@ CREATE TABLE IF NOT EXISTS generation_limits (
     PRIMARY KEY (ip, date_key)
 );
 
+-- 名字收藏表（账户中心「我的收藏」数据来源）
+-- (user_id, name_id) 联合主键天然防止重复收藏;name_id 关联 names.name_id
+CREATE TABLE IF NOT EXISTS favorites (
+    user_id TEXT NOT NULL,                     -- Clerk User ID
+    name_id TEXT NOT NULL,                     -- 收藏的名字 ID (关联 names.name_id)
+    created_at INTEGER DEFAULT (strftime('%s', 'now')), -- 收藏时间戳
+    PRIMARY KEY (user_id, name_id)
+);
+
+-- 创建索引以加速账户中心按时间倒序拉取收藏列表
+CREATE INDEX IF NOT EXISTS idx_favorites_user ON favorites(user_id, created_at);
+
 -- TTS 接口限流表（按客户端 IP + 分钟维度，防止滥用 Google Translate 端点）
 CREATE TABLE IF NOT EXISTS tts_limits (
     ip TEXT NOT NULL,                         -- 客户端 IP 标识

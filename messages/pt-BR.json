@@ -2711,5 +2711,68 @@
         "imageAlt": ""
       }
     }
+  },
+  "account": {
+    "loading": "Carregando...",
+    "tryAgain": "Tentar novamente",
+    "signIn": "Entrar",
+    "signOut": "Sair",
+    "menuLabel": "Menu da conta",
+    "navLabel": "Navegação da conta",
+    "signInRequiredTitle": "Entre primeiro",
+    "signInRequiredHint": "Entre para ver seus favoritos, assinatura e dados da conta.",
+    "tabs": {
+      "favorites": "Favoritos",
+      "subscription": "Assinatura",
+      "profile": "Conta"
+    },
+    "favorite": {
+      "save": "Salvar nos favoritos",
+      "remove": "Remover dos favoritos"
+    },
+    "favorites": {
+      "title": "Meus favoritos",
+      "count": "{count, plural, =1 {1 nome salvo} other {# nomes salvos}}",
+      "loadFailed": "Não foi possível carregar seus favoritos.",
+      "empty": "Nenhum favorito ainda",
+      "emptyHint": "Gere um nome chinês e toque no ícone de coração para salvá-lo aqui.",
+      "browse": "Gerar um nome"
+    },
+    "subscription": {
+      "title": "Minha assinatura",
+      "renewSuccess": "Pagamento recebido — sua assinatura foi ampliada.",
+      "statusActive": "Premium ativo",
+      "statusFree": "Plano gratuito",
+      "expires": "Válido até {date}",
+      "daysRemaining": "{count, plural, one {Resta 1 dia} other {Restam # dias}}",
+      "expiresToday": "Expira hoje",
+      "unlimited": "geração ilimitada de nomes",
+      "upgradeTitle": "Desbloqueie a experiência completa",
+      "upgradeHint": "Membros geram nomes ilimitados e desbloqueiam caligrafia, selos e análises premium.",
+      "renewTitle": "Estender assinatura",
+      "buyTitle": "Escolha um plano",
+      "renewHint": "Renovando antes do prazo? O novo período é somado aos seus dias restantes — nada é perdido.",
+      "dayPass": "Passe de 24 Horas",
+      "monthly": "Passe de 30 dias",
+      "comparePlans": "Comparar todos os recursos",
+      "historyTitle": "Histórico de pagamentos",
+      "noHistory": "Nenhum pagamento ainda.",
+      "statusCompleted": "Concluído"
+    },
+    "profile": {
+      "title": "Minha conta",
+      "email": "E-mail",
+      "joined": "Membro desde",
+      "nickname": "Apelido",
+      "nicknamePlaceholder": "Seu apelido",
+      "nicknameSave": "Salvar",
+      "nicknameSaved": "Salvo",
+      "quota": "Geração de hoje",
+      "unlimited": "Geração ilimitada",
+      "quotaUsed": "{used} de {limit} usados hoje",
+      "security": "Segurança e gestão da conta",
+      "securityHint": "Altere sua senha, gerencie formas de login ou exclua sua conta.",
+      "deleteWarning": "Excluir sua conta remove permanentemente seus nomes salvos e seu histórico."
+    }
   }
 }

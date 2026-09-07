@@ -2711,5 +2711,68 @@
         "imageAlt": ""
       }
     }
+  },
+  "account": {
+    "loading": "Cargando...",
+    "tryAgain": "Reintentar",
+    "signIn": "Iniciar sesión",
+    "signOut": "Cerrar sesión",
+    "menuLabel": "Menú de cuenta",
+    "navLabel": "Navegación de cuenta",
+    "signInRequiredTitle": "Inicia sesión primero",
+    "signInRequiredHint": "Inicia sesión para ver tus favoritos, tu suscripción y los datos de tu cuenta.",
+    "tabs": {
+      "favorites": "Favoritos",
+      "subscription": "Suscripción",
+      "profile": "Cuenta"
+    },
+    "favorite": {
+      "save": "Guardar en favoritos",
+      "remove": "Quitar de favoritos"
+    },
+    "favorites": {
+      "title": "Mis favoritos",
+      "count": "{count, plural, =1 {1 nombre guardado} other {# nombres guardados}}",
+      "loadFailed": "No se pudieron cargar tus favoritos.",
+      "empty": "Aún no tienes favoritos",
+      "emptyHint": "Genera un nombre chino y toca el icono del corazón para guardarlo aquí.",
+      "browse": "Generar un nombre"
+    },
+    "subscription": {
+      "title": "Mi suscripción",
+      "renewSuccess": "Pago recibido: tu membresía ha sido ampliada.",
+      "statusActive": "Premium activo",
+      "statusFree": "Plan gratuito",
+      "expires": "Válido hasta {date}",
+      "daysRemaining": "{count, plural, one {Queda 1 día} other {Quedan # días}}",
+      "expiresToday": "Caduca hoy",
+      "unlimited": "generación ilimitada de nombres",
+      "upgradeTitle": "Desbloquea la experiencia completa",
+      "upgradeHint": "Los miembros generan nombres ilimitados y acceden a la caligrafía, los sellos y los análisis premium.",
+      "renewTitle": "Ampliar membresía",
+      "buyTitle": "Elige un plan",
+      "renewHint": "¿Renuevas antes de tiempo? El nuevo período se suma a tus días restantes: no pierdes nada.",
+      "dayPass": "Pase de 24 Horas",
+      "monthly": "Pase de 30 días",
+      "comparePlans": "Comparar todas las funciones",
+      "historyTitle": "Historial de pagos",
+      "noHistory": "Aún no hay pagos.",
+      "statusCompleted": "Completado"
+    },
+    "profile": {
+      "title": "Mi cuenta",
+      "email": "Correo electrónico",
+      "joined": "Miembro desde",
+      "nickname": "Apodo",
+      "nicknamePlaceholder": "Tu apodo",
+      "nicknameSave": "Guardar",
+      "nicknameSaved": "Guardado",
+      "quota": "Generación de hoy",
+      "unlimited": "Generación ilimitada",
+      "quotaUsed": "{used} de {limit} usados hoy",
+      "security": "Seguridad y gestión de la cuenta",
+      "securityHint": "Cambia tu contraseña, gestiona tus métodos de acceso o elimina tu cuenta.",
+      "deleteWarning": "Al eliminar tu cuenta se borrarán permanentemente tus nombres guardados y tu historial."
+    }
   }
 }

@@ -1,0 +1,274 @@
+'use client';
+
+import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
+import { useUser } from '@clerk/nextjs';
+import PayPalV6Button from '@/components/PayPalV6Button';
+
+interface OrderItem {
+  id: string;
+  amount: number;
+  currency: string;
+  status: string;
+  created_at: number;
+}
+
+export default function SubscriptionPage() {
+  const t = useTranslations('account');
+  const locale = useLocale();
+  const { user, isLoaded } = useUser();
+
+  const [orders, setOrders] = useState<OrderItem[] | null>(null);
+  const [renewSuccess, setRenewSuccess] = useState(false);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
+
+  const loadOrders = useCallback(async () => {
+    try {
+      const res = await fetch('/api/orders');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json() as { items: OrderItem[] };
+      setOrders(json.items ?? []);
+    } catch {
+      setOrders([]);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetch('/api/orders')
+      .then(res => (res.ok ? res.json() : null))
+      .then(json => {
+        setOrders((json as { items: OrderItem[] } | null)?.items ?? []);
+      })
+      .catch(() => {
+        setOrders([]);
+      });
+  }, []);
+
+  const premiumUntil = user?.publicMetadata?.premiumUntil as number | undefined;
+  const [nowSec] = useState(() => Math.floor(Date.now() / 1000));
+  const isPremium =
+    isLoaded && user?.publicMetadata?.isPremium === true && (!premiumUntil || nowSec < premiumUntil);
+
+  const handlePaymentSuccess = async () => {
+    setRenewSuccess(true);
+    setPaymentError(null);
+    await user?.reload();
+    loadOrders();
+  };
+
+  const dateFormatter = new Intl.DateTimeFormat(locale, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+  const pricingHref = locale === 'en' ? '/pricing' : `/${locale}/pricing`;
+
+  const remainingDays = premiumUntil ? Math.max(0, Math.ceil((premiumUntil - nowSec) / 86400)) : 0;
+  const remainingText =
+    remainingDays > 0
+      ? t('subscription.daysRemaining', { count: remainingDays })
+      : t('subscription.expiresToday');
+
+  return (
+    <section>
+      <h1 style={{ fontSize: '1.8rem', color: 'var(--text-primary)', fontFamily: 'var(--font-kaiti)', margin: '0 0 24px 0' }}>
+        {t('subscription.title')}
+      </h1>
+
+      {renewSuccess && (
+        <div style={{
+          marginBottom: '24px',
+          padding: '16px 20px',
+          background: 'rgba(76,175,80,0.08)',
+          border: '1px solid rgba(76,175,80,0.3)',
+          borderRadius: 'var(--radius-sm)',
+          color: '#2e7d32',
+          fontSize: '0.95rem',
+        }}>
+          ✓ {t('subscription.renewSuccess')}
+        </div>
+      )}
+      {paymentError && (
+        <div style={{
+          marginBottom: '24px',
+          padding: '16px 20px',
+          background: 'rgba(244,67,54,0.06)',
+          border: '1px solid rgba(244,67,54,0.3)',
+          borderRadius: 'var(--radius-sm)',
+          color: 'var(--primary-color)',
+          fontSize: '0.95rem',
+        }}>
+          ⚠️ {paymentError}
+        </div>
+      )}
+
+      {/* 会员状态卡 */}
+      <div style={{
+        padding: '28px 24px',
+        border: '1px solid var(--border-color)',
+        borderRadius: 'var(--radius-md)',
+        boxShadow: '0 1px 2px rgba(0,0,0,0.04)',
+        marginBottom: '40px',
+      }}>
+        {isLoaded && isPremium && premiumUntil ? (
+          <>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+              <span style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '4px 12px',
+                borderRadius: '999px',
+                background: 'rgba(212,175,55,0.12)',
+                border: '1px solid rgba(212,175,55,0.4)',
+                color: 'var(--secondary-color)',
+                fontSize: '0.85rem',
+                fontWeight: 600,
+              }}>
+                ★ {t('subscription.statusActive')}
+              </span>
+            </div>
+            <p style={{ margin: '0 0 6px 0', fontSize: '1.15rem', color: 'var(--text-primary)' }}>
+              {t('subscription.expires', { date: dateFormatter.format(new Date(premiumUntil * 1000)) })}
+            </p>
+            <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
+              {remainingText} · {t('subscription.unlimited')}
+            </p>
+          </>
+        ) : isLoaded ? (
+          <>
+            <span style={{
+              display: 'inline-flex',
+              padding: '4px 12px',
+              borderRadius: '999px',
+              border: '1px solid var(--border-color)',
+              color: 'var(--text-secondary)',
+              fontSize: '0.85rem',
+              fontWeight: 600,
+              marginBottom: '16px',
+            }}>
+              {t('subscription.statusFree')}
+            </span>
+            <p style={{ margin: '0 0 6px 0', fontSize: '1.05rem', color: 'var(--text-primary)' }}>
+              {t('subscription.upgradeTitle')}
+            </p>
+            <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
+              {t('subscription.upgradeHint')}
+            </p>
+          </>
+        ) : (
+          <p style={{ margin: 0, color: 'var(--text-secondary)' }}>{t('loading')}</p>
+        )}
+      </div>
+
+      {/* 续费/购买区 */}
+      <div style={{ marginBottom: '40px' }}>
+        <h2 style={{ fontSize: '1.15rem', color: 'var(--text-primary)', margin: '0 0 8px 0' }}>
+          {isPremium ? t('subscription.renewTitle') : t('subscription.buyTitle')}
+        </h2>
+        <p style={{ margin: '0 0 20px 0', color: 'var(--text-secondary)', fontSize: '0.88rem' }}>
+          {t('subscription.renewHint')}
+        </p>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
+          <div style={{
+            padding: '20px',
+            border: '1px solid var(--border-color)',
+            borderRadius: 'var(--radius-sm)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '12px',
+          }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
+              <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{t('subscription.dayPass')}</span>
+              <span style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--primary-color)' }}>$1.99</span>
+            </div>
+            <PayPalV6Button
+              tier="day_pass"
+              onSuccess={handlePaymentSuccess}
+              onError={setPaymentError}
+            />
+          </div>
+
+          <div style={{
+            padding: '20px',
+            border: '1px solid var(--secondary-color)',
+            borderRadius: 'var(--radius-sm)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '12px',
+            position: 'relative',
+          }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
+              <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{t('subscription.monthly')}</span>
+              <span style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--primary-color)' }}>$4.99</span>
+            </div>
+            <PayPalV6Button
+              tier="monthly_premium"
+              color="blue"
+              onSuccess={handlePaymentSuccess}
+              onError={setPaymentError}
+            />
+          </div>
+        </div>
+
+        <p style={{ margin: '12px 0 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', textAlign: 'center' }}>
+          <Link href={pricingHref} style={{ color: 'var(--primary-color)' }}>
+            {t('subscription.comparePlans')}
+          </Link>
+        </p>
+      </div>
+
+      {/* 支付历史 */}
+      <div>
+        <h2 style={{ fontSize: '1.15rem', color: 'var(--text-primary)', margin: '0 0 16px 0' }}>
+          {t('subscription.historyTitle')}
+        </h2>
+
+        {orders === null ? (
+          <p style={{ color: 'var(--text-secondary)', margin: 0 }}>{t('loading')}</p>
+        ) : orders.length === 0 ? (
+          <p style={{ color: 'var(--text-secondary)', margin: 0, padding: '16px 0' }}>
+            {t('subscription.noHistory')}
+          </p>
+        ) : (
+          <div style={{ border: '1px solid var(--border-color)', borderRadius: 'var(--radius-sm)', overflow: 'hidden' }}>
+            {orders.map((order, idx) => (
+              <div
+                key={order.id}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '12px',
+                  padding: '14px 18px',
+                  borderTop: idx === 0 ? 'none' : '1px solid var(--border-color)',
+                  fontSize: '0.9rem',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                  <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>
+                    {order.amount === 1.99 ? t('subscription.dayPass') : t('subscription.monthly')}
+                  </span>
+                  <span style={{ color: 'var(--text-secondary)', fontSize: '0.82rem' }}>
+                    {dateFormatter.format(new Date(order.created_at * 1000))}
+                  </span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <span style={{ color: 'var(--text-secondary)' }}>
+                    {order.status === 'COMPLETED' ? t('subscription.statusCompleted') : order.status}
+                  </span>
+                  <span style={{ color: 'var(--primary-color)', fontWeight: 600 }}>
+                    ${order.amount.toFixed(2)}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

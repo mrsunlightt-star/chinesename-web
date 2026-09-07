@@ -2711,5 +2711,68 @@
         "imageAlt": ""
       }
     }
+  },
+  "account": {
+    "loading": "Chargement...",
+    "tryAgain": "Réessayer",
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "menuLabel": "Menu du compte",
+    "navLabel": "Navigation du compte",
+    "signInRequiredTitle": "Connectez-vous d'abord",
+    "signInRequiredHint": "Connectez-vous pour voir vos favoris, votre abonnement et vos informations de compte.",
+    "tabs": {
+      "favorites": "Favoris",
+      "subscription": "Abonnement",
+      "profile": "Compte"
+    },
+    "favorite": {
+      "save": "Ajouter aux favoris",
+      "remove": "Retirer des favoris"
+    },
+    "favorites": {
+      "title": "Mes favoris",
+      "count": "{count, plural, =1 {1 nom enregistré} other {# noms enregistrés}}",
+      "loadFailed": "Impossible de charger vos favoris.",
+      "empty": "Aucun favori pour le moment",
+      "emptyHint": "Générez un nom chinois puis touchez l'icône cœur pour l'enregistrer ici.",
+      "browse": "Générer un nom"
+    },
+    "subscription": {
+      "title": "Mon abonnement",
+      "renewSuccess": "Paiement reçu — votre abonnement a été prolongé.",
+      "statusActive": "Premium actif",
+      "statusFree": "Offre gratuite",
+      "expires": "Valable jusqu'au {date}",
+      "daysRemaining": "{count, plural, one {1 jour restant} other {# jours restants}}",
+      "expiresToday": "Expire aujourd'hui",
+      "unlimited": "génération illimitée de noms",
+      "upgradeTitle": "Débloquez l'expérience complète",
+      "upgradeHint": "Les membres génèrent des noms illimités et accèdent à la calligraphie, aux sceaux et aux analyses premium.",
+      "renewTitle": "Prolonger l'abonnement",
+      "buyTitle": "Choisir une offre",
+      "renewHint": "Vous renouvelez en avance ? La nouvelle période s'ajoute à vos jours restants — rien n'est perdu.",
+      "dayPass": "Passe 24 Heures",
+      "monthly": "Pass de 30 jours",
+      "comparePlans": "Comparer toutes les fonctionnalités",
+      "historyTitle": "Historique des paiements",
+      "noHistory": "Aucun paiement pour le moment.",
+      "statusCompleted": "Terminé"
+    },
+    "profile": {
+      "title": "Mon compte",
+      "email": "E-mail",
+      "joined": "Membre depuis",
+      "nickname": "Pseudonyme",
+      "nicknamePlaceholder": "Votre pseudonyme",
+      "nicknameSave": "Enregistrer",
+      "nicknameSaved": "Enregistré",
+      "quota": "Génération du jour",
+      "unlimited": "Génération illimitée",
+      "quotaUsed": "{used} sur {limit} utilisés aujourd'hui",
+      "security": "Sécurité et gestion du compte",
+      "securityHint": "Modifiez votre mot de passe, gérez vos méthodes de connexion ou supprimez votre compte.",
+      "deleteWarning": "La suppression de votre compte efface définitivement vos noms enregistrés et votre historique."
+    }
   }
 }

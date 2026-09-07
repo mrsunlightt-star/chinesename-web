@@ -2711,5 +2711,68 @@
         "imageAlt": ""
       }
     }
+  },
+  "account": {
+    "loading": "Wird geladen...",
+    "tryAgain": "Erneut versuchen",
+    "signIn": "Einloggen",
+    "signOut": "Ausloggen",
+    "menuLabel": "Kontomenü",
+    "navLabel": "Konto-Navigation",
+    "signInRequiredTitle": "Bitte zuerst einloggen",
+    "signInRequiredHint": "Loggen Sie sich ein, um Ihre Favoriten, Ihr Abonnement und Ihre Kontodaten zu sehen.",
+    "tabs": {
+      "favorites": "Favoriten",
+      "subscription": "Abonnement",
+      "profile": "Konto"
+    },
+    "favorite": {
+      "save": "Zu Favoriten hinzufügen",
+      "remove": "Aus Favoriten entfernen"
+    },
+    "favorites": {
+      "title": "Meine Favoriten",
+      "count": "{count, plural, =1 {1 gespeicherter Name} other {# gespeicherte Namen}}",
+      "loadFailed": "Favoriten konnten nicht geladen werden.",
+      "empty": "Noch keine Favoriten",
+      "emptyHint": "Erstellen Sie einen chinesischen Namen und tippen Sie auf das Herz-Symbol, um ihn hier zu speichern.",
+      "browse": "Namen erstellen"
+    },
+    "subscription": {
+      "title": "Mein Abonnement",
+      "renewSuccess": "Zahlung erhalten — Ihre Mitgliedschaft wurde verlängert.",
+      "statusActive": "Premium aktiv",
+      "statusFree": "Kostenloser Plan",
+      "expires": "Gültig bis {date}",
+      "daysRemaining": "Noch {count, plural, one {1 Tag} other {# Tage}}",
+      "expiresToday": "Läuft heute ab",
+      "unlimited": "unbegrenzte Namensgenerierung",
+      "upgradeTitle": "Die volle Erfahrung freischalten",
+      "upgradeHint": "Mitglieder erstellen unbegrenzt Namen und schalten Premium-Kalligrafie, Siegel und Analysen frei.",
+      "renewTitle": "Mitgliedschaft verlängern",
+      "buyTitle": "Plan wählen",
+      "renewHint": "Bei früherer Verlängerung wird die neue Periode auf Ihre Resttage addiert — nichts geht verloren.",
+      "dayPass": "24-Stunden-Tagespass",
+      "monthly": "30-Tage-Pass",
+      "comparePlans": "Alle Planfunktionen vergleichen",
+      "historyTitle": "Zahlungshistorie",
+      "noHistory": "Noch keine Zahlungen.",
+      "statusCompleted": "Abgeschlossen"
+    },
+    "profile": {
+      "title": "Mein Konto",
+      "email": "E-Mail",
+      "joined": "Mitglied seit",
+      "nickname": "Spitzname",
+      "nicknamePlaceholder": "Ihr Spitzname",
+      "nicknameSave": "Speichern",
+      "nicknameSaved": "Gespeichert",
+      "quota": "Heutige Generierung",
+      "unlimited": "Unbegrenzte Generierung",
+      "quotaUsed": "{used} von {limit} heute verwendet",
+      "security": "Sicherheit & Kontoverwaltung",
+      "securityHint": "Ändern Sie Ihr Passwort, verwalten Sie Anmeldemethoden oder löschen Sie Ihr Konto.",
+      "deleteWarning": "Durch das Löschen Ihres Kontos werden Ihre gespeicherten Namen und Ihr Generierungsverlauf dauerhaft entfernt."
+    }
   }
 }

@@ -24,12 +24,20 @@ export function tierForPayment(amountValue: string, currency: string): PremiumTi
   return null;
 }
 
-/** 计算套餐对应的会员到期时间戳(秒) */
+/**
+ * 计算套餐对应的会员到期时间戳(秒)。
+ * 续费叠加:若用户当前仍有剩余有效期(currentUntil 在未来),
+ * 新到期时间 = 剩余到期时间 + 套餐时长,未到期续费不损失剩余天数。
+ */
 export function premiumUntilForTier(
   tier: PremiumTier,
-  nowSec = Math.floor(Date.now() / 1000)
+  nowSec = Math.floor(Date.now() / 1000),
+  currentUntil?: number
 ): number {
-  return tier === 'day_pass' ? nowSec + 24 * 60 * 60 : nowSec + 30 * 24 * 60 * 60;
+  const duration = tier === 'day_pass' ? 24 * 60 * 60 : 30 * 24 * 60 * 60;
+  const base =
+    typeof currentUntil === 'number' && currentUntil > nowSec ? currentUntil : nowSec;
+  return base + duration;
 }
 
 export interface GrantResult {
@@ -61,7 +69,17 @@ export async function grantPremiumForOrder(
     throw new Error('D1 database unavailable');
   }
 
-  const premiumUntil = premiumUntilForTier(tier);
+  // 读取当前有效期作为叠加基准(未到期续费时新期限顺延,而非从当下重算)
+  const existingUser = await db
+    .prepare(`SELECT premium_until FROM users WHERE id = ?`)
+    .bind(userId)
+    .first<{ premium_until: number | null }>();
+
+  const premiumUntil = premiumUntilForTier(
+    tier,
+    Math.floor(Date.now() / 1000),
+    existingUser?.premium_until ?? undefined
+  );
   const clerkSecretKey = getClerkSecretKey();
   const email = await getClerkUserEmail(userId, clerkSecretKey);
   const amount = TIER_AMOUNTS[tier];

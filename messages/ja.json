@@ -2711,5 +2711,68 @@
         "imageAlt": ""
       }
     }
+  },
+  "account": {
+    "loading": "読み込み中...",
+    "tryAgain": "再試行",
+    "signIn": "ログイン",
+    "signOut": "ログアウト",
+    "menuLabel": "アカウントメニュー",
+    "navLabel": "アカウントナビゲーション",
+    "signInRequiredTitle": "まずログインしてください",
+    "signInRequiredHint": "ログインすると、お気に入り・サブスクリプション・アカウント情報をご確認いただけます。",
+    "tabs": {
+      "favorites": "お気に入り",
+      "subscription": "サブスクリプション",
+      "profile": "アカウント"
+    },
+    "favorite": {
+      "save": "お気に入りに追加",
+      "remove": "お気に入りから削除"
+    },
+    "favorites": {
+      "title": "マイお気に入り",
+      "count": "保存した名前：{count}件",
+      "loadFailed": "お気に入りを読み込めませんでした。",
+      "empty": "お気に入りはまだありません",
+      "emptyHint": "中国語名を生成して、ハートアイコンをタップするとここに保存されます。",
+      "browse": "名前をつくる"
+    },
+    "subscription": {
+      "title": "マイサブスクリプション",
+      "renewSuccess": "お支払いを確認しました。会員期間が延長されました。",
+      "statusActive": "プレミアム有効",
+      "statusFree": "無料プラン",
+      "expires": "{date}まで有効",
+      "daysRemaining": "残り{count}日",
+      "expiresToday": "本日で期限切れ",
+      "unlimited": "名前の生成は無制限",
+      "upgradeTitle": "すべての機能を解放",
+      "upgradeHint": "会員になると名前の生成が無制限になり、プレミアムな書道・印鑑・分析が利用できます。",
+      "renewTitle": "会員期間を延長",
+      "buyTitle": "プランを選ぶ",
+      "renewHint": "早めの更新でも、新しい期間は残り日数に加算されます — 無駄にはなりません。",
+      "dayPass": "24時間デイパス",
+      "monthly": "30日パス",
+      "comparePlans": "プラン機能をすべて比較",
+      "historyTitle": "支払い履歴",
+      "noHistory": "支払い履歴はまだありません。",
+      "statusCompleted": "完了"
+    },
+    "profile": {
+      "title": "マイアカウント",
+      "email": "メールアドレス",
+      "joined": "登録日",
+      "nickname": "ニックネーム",
+      "nicknamePlaceholder": "ニックネームを入力",
+      "nicknameSave": "保存",
+      "nicknameSaved": "保存しました",
+      "quota": "今日の生成",
+      "unlimited": "無制限生成",
+      "quotaUsed": "今日 {used}/{limit} 使用済み",
+      "security": "セキュリティとアカウント管理",
+      "securityHint": "パスワードの変更、ログイン方法の管理、アカウントの削除ができます。",
+      "deleteWarning": "アカウントを削除すると、保存した名前と生成履歴が完全に消去されます。"
+    }
   }
 }

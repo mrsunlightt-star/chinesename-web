@@ -2711,5 +2711,68 @@
         "imageAlt": ""
       }
     }
+  },
+  "account": {
+    "loading": "Memuatkan...",
+    "tryAgain": "Cuba semula",
+    "signIn": "Log Masuk",
+    "signOut": "Log Keluar",
+    "menuLabel": "Menu akaun",
+    "navLabel": "Navigasi akaun",
+    "signInRequiredTitle": "Sila log masuk dahulu",
+    "signInRequiredHint": "Log masuk untuk melihat kegemaran, langganan dan maklumat akaun anda.",
+    "tabs": {
+      "favorites": "Kegemaran",
+      "subscription": "Langganan",
+      "profile": "Akaun"
+    },
+    "favorite": {
+      "save": "Simpan ke kegemaran",
+      "remove": "Buang daripada kegemaran"
+    },
+    "favorites": {
+      "title": "Kegemaran Saya",
+      "count": "{count} nama disimpan",
+      "loadFailed": "Gagal memuatkan kegemaran anda.",
+      "empty": "Belum ada kegemaran",
+      "emptyHint": "Jana nama Cina dan ketik ikon hati untuk menyimpannya di sini.",
+      "browse": "Jana Nama"
+    },
+    "subscription": {
+      "title": "Langganan Saya",
+      "renewSuccess": "Pembayaran diterima — keahlian anda telah dilanjutkan.",
+      "statusActive": "Premium Aktif",
+      "statusFree": "Pelan Percuma",
+      "expires": "Sah sehingga {date}",
+      "daysRemaining": "{count} hari lagi",
+      "expiresToday": "Tamat hari ini",
+      "unlimited": "penjanaan nama tanpa had",
+      "upgradeTitle": "Buka Kunci Pengalaman Penuh",
+      "upgradeHint": "Ahli menjana nama tanpa had dan membuka kaligrafi, cop serta analisis premium.",
+      "renewTitle": "Lanjutkan Keahlian",
+      "buyTitle": "Pilih Pelan",
+      "renewHint": "Memperbaharui lebih awal? Tempoh baharu ditambah pada baki hari anda — tiada yang hilang.",
+      "dayPass": "Pas Hari 24 Jam",
+      "monthly": "Pas 30 Hari",
+      "comparePlans": "Bandingkan semua ciri pelan",
+      "historyTitle": "Sejarah Pembayaran",
+      "noHistory": "Belum ada pembayaran.",
+      "statusCompleted": "Selesai"
+    },
+    "profile": {
+      "title": "Akaun Saya",
+      "email": "E-mel",
+      "joined": "Ahli sejak",
+      "nickname": "Nama panggilan",
+      "nicknamePlaceholder": "Nama panggilan anda",
+      "nicknameSave": "Simpan",
+      "nicknameSaved": "Disimpan",
+      "quota": "Penjanaan Hari Ini",
+      "unlimited": "Penjanaan tanpa had",
+      "quotaUsed": "{used} daripada {limit} digunakan hari ini",
+      "security": "Keselamatan & Pengurusan Akaun",
+      "securityHint": "Tukar kata laluan, urus kaedah log masuk atau padam akaun anda.",
+      "deleteWarning": "Memadam akaun anda akan menghapuskan nama yang disimpan dan sejarah penjanaan secara kekal."
+    }
   }
 }

@@ -16,6 +16,7 @@ import { useUser } from '@clerk/nextjs';
 import { SURNAMES } from '@/data/surnames';
 import type { Surname } from '@/data/surnames';
 import { assetUrl } from '@/lib/asset-url';
+import FavoriteButton from '@/components/FavoriteButton';
 
 /** Surname 的运行时扩展:i18n 翻译注入的多语言 origin(静态数据中无此字段) */
 type SurnameWithOrigins = Surname & { origins?: Record<string, string> };
@@ -649,7 +650,8 @@ export default function ResultPage() {
             ))}
           </div>
 
-          {/* 圆形红底发音小喇叭按钮 */}
+          {/* 发音 + 收藏按钮组 */}
+          <div style={{ display: 'flex', gap: '14px', justifyContent: 'center', zIndex: 2 }}>
           <button
             onClick={() => {
               if (isPlaying) return;
@@ -730,6 +732,8 @@ export default function ResultPage() {
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
             </svg>
           </button>
+          <FavoriteButton nameId={nameId} />
+          </div>
         </div>
 
         {/* 名字解析 */}

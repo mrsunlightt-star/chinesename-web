@@ -2711,5 +2711,68 @@
         "imageAlt": ""
       }
     }
+  },
+  "account": {
+    "loading": "Loading...",
+    "tryAgain": "Try Again",
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "menuLabel": "Account menu",
+    "navLabel": "Account navigation",
+    "signInRequiredTitle": "Please sign in first",
+    "signInRequiredHint": "Sign in to view your favorites, subscription, and account details.",
+    "tabs": {
+      "favorites": "Favorites",
+      "subscription": "Subscription",
+      "profile": "Account"
+    },
+    "favorite": {
+      "save": "Save to favorites",
+      "remove": "Remove from favorites"
+    },
+    "favorites": {
+      "title": "My Favorites",
+      "count": "{count, plural, =1 {1 saved name} other {# saved names}}",
+      "loadFailed": "Failed to load your favorites.",
+      "empty": "No favorites yet",
+      "emptyHint": "Generate a Chinese name and tap the heart icon to save it here.",
+      "browse": "Generate a Name"
+    },
+    "subscription": {
+      "title": "My Subscription",
+      "renewSuccess": "Payment received — your membership has been extended.",
+      "statusActive": "Premium Active",
+      "statusFree": "Free Plan",
+      "expires": "Valid until {date}",
+      "daysRemaining": "{count, plural, =1 {1 day remaining} other {# days remaining}}",
+      "expiresToday": "Expires today",
+      "unlimited": "unlimited name generation",
+      "upgradeTitle": "Unlock the full experience",
+      "upgradeHint": "Members generate unlimited names and unlock premium calligraphy, seals, and insights.",
+      "renewTitle": "Extend Membership",
+      "buyTitle": "Choose a Plan",
+      "renewHint": "Renewing early? The new period is added on top of your remaining days — nothing is lost.",
+      "dayPass": "24-Hour Day Pass",
+      "monthly": "30-Day Pass",
+      "comparePlans": "Compare all plan features",
+      "historyTitle": "Payment History",
+      "noHistory": "No payments yet.",
+      "statusCompleted": "Completed"
+    },
+    "profile": {
+      "title": "My Account",
+      "email": "Email",
+      "joined": "Member since",
+      "nickname": "Nickname",
+      "nicknamePlaceholder": "Your nickname",
+      "nicknameSave": "Save",
+      "nicknameSaved": "Saved",
+      "quota": "Today's Generation",
+      "unlimited": "Unlimited generation",
+      "quotaUsed": "{used} of {limit} used today",
+      "security": "Security & Account Management",
+      "securityHint": "Change your password, manage sign-in methods, or delete your account.",
+      "deleteWarning": "Deleting your account permanently removes your saved names and generation history."
+    }
   }
 }

@@ -39,10 +39,13 @@ export default async function BlogIndexPage({
       category: string;
     }
   >;
-  const posts = Object.entries(postsData).map(([slug, data]) => ({
-    slug,
-    ...data,
-  }));
+  const posts = Object.entries(postsData)
+    .map(([slug, data]) => ({
+      slug,
+      ...data,
+    }))
+    // 按发布日期降序排列，最新文章显示在最前
+    .sort((a, b) => b.date.localeCompare(a.date));
 
   return (
     <div

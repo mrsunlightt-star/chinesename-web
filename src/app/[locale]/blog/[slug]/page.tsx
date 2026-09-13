@@ -28,6 +28,7 @@ import styles from './page.module.css';
  * - chinese-nicknames-culture
  */
 const VALID_SLUGS = [
+  'top-10-chinese-surnames',
   'choose-authentic-chinese-name',
   'chinese-name-format-explained',
   'gender-in-chinese-names',

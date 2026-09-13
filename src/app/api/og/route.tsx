@@ -1,7 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { getD1Database } from '@/lib/cloudflare';
 
-export const runtime = 'edge';
 export const dynamic = 'force-dynamic';
 
 /**

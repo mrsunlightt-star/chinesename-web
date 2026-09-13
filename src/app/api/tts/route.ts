@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { checkTtsRateLimit, getClientIp } from '@/lib/rate-limit';
 
-export const runtime = 'edge';
-
 // TTS 文本长度上限:中文名通常 2-4 字,允许最长 50 字符(覆盖姓名+短语)
 const MAX_TEXT_LENGTH = 50;
 

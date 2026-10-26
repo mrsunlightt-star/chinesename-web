@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 import React, { useState, useEffect, useRef } from 'react';
+import { supportsCalligraphy } from '@/lib/calligraphy';
 
 interface CalligraphyDisplayProps {
   name: string;
@@ -47,18 +48,19 @@ export function CalligraphyDisplay({ name }: CalligraphyDisplayProps) {
       <style dangerouslySetInnerHTML={{
         __html: `
         .scroll-stage {
+          /* 去卡片化：不再套白色圆角容器，卷轴与书法暗纹直接落在版面上 */
           width: 100%;
-          padding: 40px 16px;
-          background: #FFFFFF;
-          border: 1px solid rgba(139, 69, 19, 0.15);
-          border-radius: var(--radius-md);
+          padding: 32px 16px;
+          background: transparent;
+          border: none;
+          border-radius: 0;
           display: flex;
           justify-content: center;
           align-items: center;
           position: relative;
           overflow: hidden;
-          box-shadow: inset 0 0 20px rgba(0,0,0,0.06), var(--shadow-sm);
-          min-height: 320px;
+          box-shadow: none;
+          min-height: 300px;
         }
 
         /* 虚化模糊背景书法暗纹 */
@@ -342,8 +344,11 @@ export function CalligraphyDisplay({ name }: CalligraphyDisplayProps) {
 
             {/* Content (Name & Seal) */}
             <div className="scroll-content">
-              {/* Calligraphy Name */}
-              <div className="scroll-text">
+              {/* Calligraphy Name — 含书法字体无法覆盖的字符时整名降级宋体，避免同名字混排割裂 */}
+              <div
+                className="scroll-text"
+                style={{ fontFamily: supportsCalligraphy(name) ? 'var(--font-calligraphy)' : 'var(--font-song)' }}
+              >
                 {name}
               </div>
 

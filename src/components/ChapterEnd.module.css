@@ -3,17 +3,19 @@
    与全站一致：透明背景 + 边框 + 轻阴影。右下「续」字书法水印点题。 */
 
 .shell {
-  margin-top: var(--space-10);
+  /* 40 → 24:与上方历史人物卡片的间距减半,收尾区更贴近正文 */
+  margin-top: var(--space-6);
   position: relative;
 }
 
 .card {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-md);
+  /* 去框化：只用一条顶部发丝线收束本章，不再画一个圆角盒子 */
+  border-radius: 0;
   background: transparent;
-  border: 1px solid var(--border-color);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  border: none;
+  border-top: 1px solid var(--border-color);
 }
 
 .watermark {
@@ -41,7 +43,7 @@
 
 .label {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--text-secondary);
@@ -49,8 +51,8 @@
 
 .opening {
   margin: 0;
-  font-family: var(--font-kaiti);
-  font-size: 1.05rem;
+  font-family: var(--font-kaiti-ui);
+  font-size: 1.125rem;
   line-height: 1.9;
   color: var(--text-primary);
   max-width: 34em;
@@ -76,7 +78,7 @@
 
 .hook {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   line-height: 1.7;
   color: var(--text-primary);
   max-width: 30em;
@@ -92,7 +94,7 @@
   border: none;
   cursor: pointer;
   color: var(--primary-color);
-  font-size: 1.05rem;
+  font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   transition: color var(--transition-fast);

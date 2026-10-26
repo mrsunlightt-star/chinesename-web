@@ -63,7 +63,7 @@ export default function GlobalError({
             <p
               style={{
                 color: '#757575',
-                fontSize: '1.05rem',
+                fontSize: '1.125rem',
                 lineHeight: 1.7,
                 margin: '0 0 32px',
               }}

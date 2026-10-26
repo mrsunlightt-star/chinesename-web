@@ -55,7 +55,7 @@ export default function Error({
         <p
           style={{
             color: 'var(--text-secondary)',
-            fontSize: '1.05rem',
+            fontSize: '1.125rem',
             lineHeight: 1.7,
             marginTop: '12px',
           }}

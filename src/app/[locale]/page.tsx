@@ -126,6 +126,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
         </div>
       </div>
+
+      {/* 完整故宫/长城画面：单独成段，保持原始 2048×972 比例，避免二次缩放造成接缝 */}
+      <section className={styles.landscapeBand} aria-hidden="true" />
     </>
   );
 }

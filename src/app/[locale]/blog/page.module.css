@@ -1,27 +1,32 @@
 .postList {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 0;
+  /* 列表用发丝线分隔，不再用卡片：内容获得整列宽度，主次靠字号建立 */
+  border-top: 1px solid var(--border-color);
 }
 
-/* 卡片去掉浅黄背景,改用边框 + 轻阴影,与页面背景融为一体 */
 .postCard {
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0;
   background: transparent;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: none;
+  transition: none;
 }
 
 .postCard:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  border-color: var(--primary-color);
+  transform: none;
+  box-shadow: none;
+}
+
+.postCard:hover .postTitle {
+  color: var(--primary-color);
 }
 
 .postLink {
   display: block;
-  padding: 18px 22px;
+  padding: 24px 0;
   text-decoration: none;
   color: inherit;
 }
@@ -40,24 +45,27 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  font-size: 0.6875rem;
+  /* 从 0.75rem(11px)提升到 12px:小字加字距低于可读性下限 */
+  font-size: 0.75rem;
 }
 
 .postDate,
 .postReadTime {
-  color: var(--text-tertiary, var(--text-secondary));
+  color: var(--text-secondary);
 }
 
 .postTitle {
-  font-size: 1.25rem;
-  margin: 0 0 6px;
+  /* 去掉卡片后可用宽度变大，标题可以更实一档 */
+  font-size: 1.4rem;
+  margin: 0 0 8px;
   color: var(--text-primary);
   line-height: 1.35;
+  transition: color var(--transition-fast);
 }
 
 .postExcerpt {
   color: var(--text-secondary);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
   margin: 0 0 10px;
   /* 限制 2 行,避免长摘要把卡片撑过高,保持信息密度 */
@@ -70,12 +78,12 @@
 .readMore {
   color: var(--primary-color);
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 
 @media (max-width: 640px) {
   .postLink {
-    padding: 16px 18px;
+    padding: 18px 0;
   }
 
   .postTitle {

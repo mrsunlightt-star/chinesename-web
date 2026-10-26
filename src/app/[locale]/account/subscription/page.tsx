@@ -72,7 +72,7 @@ export default function SubscriptionPage() {
 
   return (
     <section>
-      <h1 style={{ fontSize: '1.8rem', color: 'var(--text-primary)', fontFamily: 'var(--font-kaiti)', margin: '0 0 24px 0' }}>
+      <h1 style={{ fontSize: '2rem', color: 'var(--text-primary)', fontFamily: 'var(--font-sans)', margin: '0 0 24px 0' }}>
         {t('subscription.title')}
       </h1>
 
@@ -84,7 +84,7 @@ export default function SubscriptionPage() {
           border: '1px solid rgba(76,175,80,0.3)',
           borderRadius: 'var(--radius-sm)',
           color: '#2e7d32',
-          fontSize: '0.95rem',
+          fontSize: '1rem',
         }}>
           ✓ {t('subscription.renewSuccess')}
         </div>
@@ -97,7 +97,7 @@ export default function SubscriptionPage() {
           border: '1px solid rgba(244,67,54,0.3)',
           borderRadius: 'var(--radius-sm)',
           color: 'var(--primary-color)',
-          fontSize: '0.95rem',
+          fontSize: '1rem',
         }}>
           ⚠️ {paymentError}
         </div>
@@ -122,17 +122,17 @@ export default function SubscriptionPage() {
                 borderRadius: '999px',
                 background: 'rgba(212,175,55,0.12)',
                 border: '1px solid rgba(212,175,55,0.4)',
-                color: 'var(--secondary-color)',
-                fontSize: '0.85rem',
+                color: 'var(--secondary-text)',
+                fontSize: '0.875rem',
                 fontWeight: 600,
               }}>
                 ★ {t('subscription.statusActive')}
               </span>
             </div>
-            <p style={{ margin: '0 0 6px 0', fontSize: '1.15rem', color: 'var(--text-primary)' }}>
+            <p style={{ margin: '0 0 6px 0', fontSize: '1.125rem', color: 'var(--text-primary)' }}>
               {t('subscription.expires', { date: dateFormatter.format(new Date(premiumUntil * 1000)) })}
             </p>
-            <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
+            <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '1rem' }}>
               {remainingText} · {t('subscription.unlimited')}
             </p>
           </>
@@ -144,16 +144,16 @@ export default function SubscriptionPage() {
               borderRadius: '999px',
               border: '1px solid var(--border-color)',
               color: 'var(--text-secondary)',
-              fontSize: '0.85rem',
+              fontSize: '0.875rem',
               fontWeight: 600,
               marginBottom: '16px',
             }}>
               {t('subscription.statusFree')}
             </span>
-            <p style={{ margin: '0 0 6px 0', fontSize: '1.05rem', color: 'var(--text-primary)' }}>
+            <p style={{ margin: '0 0 6px 0', fontSize: '1.125rem', color: 'var(--text-primary)' }}>
               {t('subscription.upgradeTitle')}
             </p>
-            <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
+            <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '1rem' }}>
               {t('subscription.upgradeHint')}
             </p>
           </>
@@ -164,10 +164,10 @@ export default function SubscriptionPage() {
 
       {/* 续费/购买区 */}
       <div style={{ marginBottom: '40px' }}>
-        <h2 style={{ fontSize: '1.15rem', color: 'var(--text-primary)', margin: '0 0 8px 0' }}>
+        <h2 style={{ fontSize: '1.125rem', color: 'var(--text-primary)', margin: '0 0 8px 0' }}>
           {isPremium ? t('subscription.renewTitle') : t('subscription.buyTitle')}
         </h2>
-        <p style={{ margin: '0 0 20px 0', color: 'var(--text-secondary)', fontSize: '0.88rem' }}>
+        <p style={{ margin: '0 0 20px 0', color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
           {t('subscription.renewHint')}
         </p>
 
@@ -182,7 +182,7 @@ export default function SubscriptionPage() {
           }}>
             <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
               <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{t('subscription.dayPass')}</span>
-              <span style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--primary-color)' }}>$1.99</span>
+              <span style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--primary-color)', fontVariantNumeric: 'tabular-nums' }}>$1.99</span>
             </div>
             <PayPalV6Button
               tier="day_pass"
@@ -202,7 +202,7 @@ export default function SubscriptionPage() {
           }}>
             <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
               <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{t('subscription.monthly')}</span>
-              <span style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--primary-color)' }}>$4.99</span>
+              <span style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--primary-color)', fontVariantNumeric: 'tabular-nums' }}>$4.99</span>
             </div>
             <PayPalV6Button
               tier="monthly_premium"
@@ -213,7 +213,7 @@ export default function SubscriptionPage() {
           </div>
         </div>
 
-        <p style={{ margin: '12px 0 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', textAlign: 'center' }}>
+        <p style={{ margin: '12px 0 0 0', fontSize: '0.75rem', color: 'var(--text-secondary)', textAlign: 'center' }}>
           <Link href={pricingHref} style={{ color: 'var(--primary-color)' }}>
             {t('subscription.comparePlans')}
           </Link>
@@ -222,7 +222,7 @@ export default function SubscriptionPage() {
 
       {/* 支付历史 */}
       <div>
-        <h2 style={{ fontSize: '1.15rem', color: 'var(--text-primary)', margin: '0 0 16px 0' }}>
+        <h2 style={{ fontSize: '1.125rem', color: 'var(--text-primary)', margin: '0 0 16px 0' }}>
           {t('subscription.historyTitle')}
         </h2>
 
@@ -244,7 +244,7 @@ export default function SubscriptionPage() {
                   gap: '12px',
                   padding: '14px 18px',
                   borderTop: idx === 0 ? 'none' : '1px solid var(--border-color)',
-                  fontSize: '0.9rem',
+                  fontSize: '0.875rem',
                   flexWrap: 'wrap',
                 }}
               >
@@ -252,7 +252,7 @@ export default function SubscriptionPage() {
                   <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>
                     {order.amount === 1.99 ? t('subscription.dayPass') : t('subscription.monthly')}
                   </span>
-                  <span style={{ color: 'var(--text-secondary)', fontSize: '0.82rem' }}>
+                  <span style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
                     {dateFormatter.format(new Date(order.created_at * 1000))}
                   </span>
                 </div>

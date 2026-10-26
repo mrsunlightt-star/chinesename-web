@@ -8,7 +8,7 @@
 .label {
   font-weight: 500;
   color: var(--text-primary);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .input {
@@ -36,5 +36,5 @@
 
 .errorText {
   color: var(--element-fire);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }

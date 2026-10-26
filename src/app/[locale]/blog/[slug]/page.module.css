@@ -1,7 +1,13 @@
 .content {
-  font-size: 1.0625rem;
-  line-height: 1.8;
+  /* 18px / 1.7 / 640px 行宽 ≈ 每行 70 字符，落在舒适阅读区间(60–75)；
+     原先 17px / 1.8 / 720px 是每行 85 字符，眼睛回行容易串行 */
+  font-size: 1.125rem;
+  line-height: 1.7;
+  /* 长文用衬线：屏幕长读时行基线更明确；界面与标题仍是 Inter */
+  font-family: var(--font-serif);
   color: var(--text-primary);
+  /* 避免段落末尾出现孤词(渐进增强,旧浏览器忽略) */
+  text-wrap: pretty;
 }
 
 /* Hero 配图 */
@@ -27,7 +33,8 @@
 }
 
 .content p {
-  margin: 0 0 24px;
+  /* 与全站共用一个段间距变量 */
+  margin: 0 0 var(--para-gap);
 }
 
 .content p:first-letter {
@@ -36,10 +43,12 @@
 }
 
 .content > p:first-child::first-letter {
-  font-size: 3rem;
+  /* 3.75rem × line-height 1 ≈ 两行正文(2 × 30.6px)，让首字母真正压住两行；
+     原来 3rem 只占 1.6 行，第二行被缩进却没有字压在旁边 */
+  font-size: 3.75rem;
   float: left;
   line-height: 1;
-  padding: 4px 12px 0 0;
+  padding: 0 12px 0 0;
   color: var(--primary-color);
   font-weight: 700;
 }

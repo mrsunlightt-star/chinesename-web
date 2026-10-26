@@ -63,25 +63,31 @@ export function HistoricalFigure({ figure, t, isPremium = false }: HistoricalFig
     <div className="editorial-layout" style={{ marginBottom: '40px' }}>
       {/* 人物肖像/代表文物图 - 清单内有图且加载成功时才显示，无图人物首帧即不渲染 */}
       {hasImage && (
-        <div className="editorial-frame" style={{ width: '100%', maxHeight: '350px' }}>
-          <div className="editorial-image-inner">
-            <img
-              src={targetSrc}
-              alt={figure.name}
-              onError={() => setHasImage(false)}
-              style={{ width: '100%', height: '100%', maxHeight: '350px', objectFit: 'contain' }}
-              loading="lazy"
-              decoding="async"
-              width={400}
-              height={300}
-            />
-          </div>
-        </div>
+        /* 去卡片化：不再套 editorial-frame 的双层描边与白底，插图直接落在版面上 */
+        <img
+          src={targetSrc}
+          alt={figure.name}
+          onError={() => setHasImage(false)}
+          style={{
+            display: 'block',
+            /* 按图片自身比例定尺寸：竖构图不会被拉成通栏留白 */
+            width: 'auto',
+            maxWidth: '100%',
+            maxHeight: '350px',
+            margin: '0 auto',
+            objectFit: 'contain',
+            borderRadius: 'var(--radius-sm)'
+          }}
+          loading="lazy"
+          decoding="async"
+          width={400}
+          height={300}
+        />
       )}
 
       <div>
         <div style={{ marginBottom: '16px' }}>
-          <h4 className="editorial-title" style={{ fontSize: '1.75rem', marginBottom: '8px' }}>
+          <h4 className="editorial-title" style={{ fontSize: '1.5rem', marginBottom: '8px' }}>
             {figure.name} <span style={{ color: 'var(--text-secondary)', fontSize: '1rem', fontFamily: 'var(--font-sans)', fontWeight: 400 }}>({figure.pinyin})</span>
           </h4>
           <div className="editorial-meta">
@@ -93,14 +99,14 @@ export function HistoricalFigure({ figure, t, isPremium = false }: HistoricalFig
           </div>
         </div>
         
-        <p style={{ fontSize: '1.05rem', lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: '16px' }}>
+        <p style={{ fontSize: '1.125rem', lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: '16px' }}>
           {figTr?.[figure.name]?.description || currentFig.description || figure.description}
         </p>
         
         <div className="editorial-h-divider"></div>
 
-        <div style={{ fontSize: '0.95rem', lineHeight: 1.6 }}>
-          <span style={{ color: 'var(--secondary-color)', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', fontSize: '0.8rem', marginRight: '8px' }}>
+        <div style={{ fontSize: '1rem', lineHeight: 1.6 }}>
+          <span style={{ color: 'var(--secondary-text)', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', fontSize: '0.75rem', marginRight: '8px' }}>
             {t('achievement') || 'Achievement'}
           </span>
           <span style={{ color: 'var(--text-secondary)' }}>
@@ -112,9 +118,6 @@ export function HistoricalFigure({ figure, t, isPremium = false }: HistoricalFig
         {isPremium && (
           <div className="editorial-callout">
             <h5 className="editorial-callout-title">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
-              </svg>
               {t('premiumStoryTitle') || 'Premium Historical Story'}
             </h5>
             <p className="editorial-callout-text" style={{ fontStyle: 'italic' }}>

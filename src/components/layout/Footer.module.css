@@ -49,7 +49,7 @@
 }
 
 .description {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--text-secondary);
   line-height: 1.6;
   margin: 0;
@@ -70,7 +70,7 @@
 }
 
 .columnTitle {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -79,7 +79,7 @@
 }
 
 .link {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--text-secondary);
   text-decoration: none;
   transition: color var(--transition-fast);
@@ -102,13 +102,13 @@
 }
 
 .copyright {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--text-secondary);
   margin: 0;
 }
 
 .disclaimer {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   max-width: 600px;
   margin: 0;

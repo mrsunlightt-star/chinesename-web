@@ -12,35 +12,41 @@ export const dynamic = 'force-dynamic';
  * - 站点品牌名 ChineseName
  *
  * 字体策略:
- * - 中文名: 用项目内置的 Zhi Mang Xing 子集字体(书法风格)
- * - 拉丁字符: 用系统默认(不需要加载额外字体,节省体积)
+ * - 中文名「名」图标与大字: 用项目内置的 Zhi Mang Xing 子集字体(书法风格)
+ * - 拉丁文本(品牌名/拼音/英文名/标语): 用项目内置的 Inter 合并子集
+ *   inter-og.woff2 = inter-latin + inter-latin-ext 合并而成,
+ *   基础拉丁 + Latin Extended-B(覆盖 ǎǐǒǔ 等拼音声调符号)全覆盖
+ * - ⚠️ satori 没有逐字形回退: 指定字体缺少某个字形时会直接丢弃该文本,
+ *   不报错、不回退。因此每个文本节点必须显式指定 fontFamily,
+ *   不能只在根容器上设置(否则拉丁文本会被书法子集字体整段吞掉)
  *
  * 缓存策略: 名字数据不变,长期缓存(1 天 stale-while-revalidate)
  *
  * 兜底: 若 D1 不可用或 nameId 不存在,返回 302 重定向到静态 og-card.jpg
  */
 
+import { supportsCalligraphy } from '@/lib/calligraphy';
+
 // P2 修复: 书法字体模块级缓存
 // Workers isolate 在处理多个请求时会复用此模块作用域,缓存字体 ArrayBuffer 避免每次 HTTP fetch
-// 字体文件不变,缓存安全;首次加载失败会重置标志允许下次重试
-let cachedFontData: ArrayBuffer | null = null;
-let fontFetchAttempted = false;
+// 字体文件不变,缓存安全;加载失败不缓存,下次请求会重试
+const fontCache = new Map<string, ArrayBuffer>();
 
-async function loadCalligraphyFont(request: Request): Promise<ArrayBuffer | null> {
-  if (fontFetchAttempted) return cachedFontData;
-  fontFetchAttempted = true;
+async function loadFont(request: Request, path: string): Promise<ArrayBuffer | null> {
+  const cached = fontCache.get(path);
+  if (cached) return cached;
   try {
-    const fontUrl = new URL('/fonts/zhi-mang-xing.subset.woff2', request.url);
+    const fontUrl = new URL(path, request.url);
     const fontRes = await fetch(fontUrl);
     if (fontRes.ok) {
-      cachedFontData = await fontRes.arrayBuffer();
+      const data = await fontRes.arrayBuffer();
+      fontCache.set(path, data);
+      return data;
     }
   } catch (err) {
-    // 字体加载失败也能渲染,只是中文用默认字体;重置标志允许下次请求重试
-    fontFetchAttempted = false;
-    console.error('OG font load failed:', err);
+    console.error(`OG font load failed (${path}):`, err);
   }
-  return cachedFontData;
+  return null;
 }
 
 export async function GET(request: Request) {
@@ -87,16 +93,39 @@ export async function GET(request: Request) {
     return redirectToFallback();
   }
 
-  // P2 修复: 书法字体模块级缓存,避免每次 OG 请求都发起 HTTP fetch
+  // P2 修复: 字体二进制模块级缓存,避免每次 OG 请求都发起 HTTP fetch
   // Workers isolate 复用时可命中缓存,字体文件不变所以缓存安全
-  const calligraphyFontData = await loadCalligraphyFont(request);
+  // P0 修复: 拉丁文本必须配 Inter 子集;书法子集零拉丁字符,只用于中文节点
+  const [calligraphyFontData, interFontData, serifFontData] = await Promise.all([
+    loadFont(request, '/fonts/zhi-mang-xing.subset.woff2'),
+    loadFont(request, '/fonts/inter-og.woff2'),
+    loadFont(request, '/fonts/noto-serif-sc-og.woff2'),
+  ]);
 
-  const fonts: Array<{ name: string; data: ArrayBuffer; weight: 400 }> = [];
+  const fonts: Array<{ name: string; data: ArrayBuffer; weight: 400; style: 'normal' }> = [];
   if (calligraphyFontData) {
     fonts.push({
       name: 'ZhiMangXing',
       data: calligraphyFontData,
       weight: 400,
+      style: 'normal',
+    });
+  }
+  if (interFontData) {
+    fonts.push({
+      name: 'Inter',
+      data: interFontData,
+      weight: 400,
+      style: 'normal',
+    });
+  }
+  // 书法字体缺失字（GB2312 之外）的降级宋体：satori 无逐字形回退，缺字形会直接丢字
+  if (serifFontData) {
+    fonts.push({
+      name: 'NotoSerifSC',
+      data: serifFontData,
+      weight: 400,
+      style: 'normal',
     });
   }
 
@@ -113,10 +142,9 @@ export async function GET(request: Request) {
             alignItems: 'center',
             background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)',
             padding: '60px 80px',
-            fontFamily: calligraphyFontData ? 'ZhiMangXing' : undefined,
           }}
         >
-          {/* 顶部: 站点品牌名 */}
+          {/* 顶部: 站点品牌名(「名」用书法体,英文用 Inter) */}
           <div
             style={{
               display: 'flex',
@@ -127,8 +155,8 @@ export async function GET(request: Request) {
               letterSpacing: 2,
             }}
           >
-            <span style={{ marginRight: 12 }}>名</span>
-            <span>ChineseName</span>
+            <span style={{ marginRight: 12, fontFamily: 'ZhiMangXing' }}>名</span>
+            <span style={{ fontFamily: 'Inter' }}>ChineseName</span>
           </div>
 
           {/* 中部: 中文名大字 + 拼音 */}
@@ -148,6 +176,8 @@ export async function GET(request: Request) {
                 lineHeight: 1.1,
                 textAlign: 'center',
                 textShadow: '0 4px 20px rgba(233, 69, 96, 0.4)',
+                /* satori 无逐字形回退：含书法字体缺失字的名字整名切宋体，否则字形被直接丢弃 */
+                fontFamily: supportsCalligraphy(chineseName) ? 'ZhiMangXing' : 'NotoSerifSC',
               }}
             >
               {chineseName}
@@ -158,7 +188,7 @@ export async function GET(request: Request) {
                 color: '#a8b2d1',
                 marginTop: 24,
                 letterSpacing: 4,
-                fontStyle: 'italic',
+                fontFamily: 'Inter',
               }}
             >
               {pinyin}
@@ -176,12 +206,12 @@ export async function GET(request: Request) {
               width: '100%',
             }}
           >
-            <div style={{ fontSize: 28, color: '#e94560', fontWeight: 600 }}>
-              {englishName}
-            </div>
-            <div style={{ fontSize: 20, color: '#8892b0', marginTop: 8 }}>
-              Discover Your Chinese Name · getyourchinesename.com
-            </div>
+              <div style={{ fontSize: 28, color: '#e94560', fontWeight: 600, fontFamily: 'Inter' }}>
+                {englishName}
+              </div>
+              <div style={{ fontSize: 20, color: '#8892b0', marginTop: 8, fontFamily: 'Inter' }}>
+                Discover Your Chinese Name · getyourchinesename.com
+              </div>
           </div>
         </div>
       ),

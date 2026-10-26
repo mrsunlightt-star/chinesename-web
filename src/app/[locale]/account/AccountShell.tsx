@@ -87,7 +87,7 @@ export default function AccountShell({ children }: { children: React.ReactNode }
                 border: `1px solid ${active ? 'var(--primary-color)' : 'var(--border-color)'}`,
                 background: 'transparent',
                 color: active ? 'var(--primary-color)' : 'var(--text-secondary)',
-                fontSize: '0.95rem',
+                fontSize: '1rem',
                 fontWeight: active ? 600 : 500,
                 textDecoration: 'none',
                 boxShadow: active ? '0 2px 6px rgba(211,47,47,0.08)' : '0 1px 2px rgba(0,0,0,0.03)',

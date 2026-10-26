@@ -272,7 +272,7 @@ export default async function BlogPostPage({
           marginBottom: '32px',
           color: 'var(--text-secondary)',
           textDecoration: 'none',
-          fontSize: '0.875rem',
+          fontSize: 'var(--text-sm)',
         }}
       >
         ← {t('backToList')}
@@ -285,7 +285,7 @@ export default async function BlogPostPage({
             display: 'flex',
             alignItems: 'center',
             gap: '16px',
-            fontSize: '0.875rem',
+            fontSize: 'var(--text-sm)',
             color: 'var(--text-secondary)',
             marginBottom: '16px',
           }}
@@ -296,7 +296,7 @@ export default async function BlogPostPage({
               fontWeight: 600,
               textTransform: 'uppercase',
               letterSpacing: '0.05em',
-              fontSize: '0.75rem',
+              fontSize: 'var(--text-xs)',
             }}
           >
             {post.category}
@@ -315,7 +315,7 @@ export default async function BlogPostPage({
         </h1>
         <p
           style={{
-            fontSize: '1.25rem',
+            fontSize: 'var(--text-xl)',
             /* 导语与标题同一档灰度 —— 层级靠字号建立，正文才是浅一档 */
             color: 'var(--text-strong)',
             fontWeight: 400,
@@ -399,7 +399,7 @@ export default async function BlogPostPage({
           border: '1px solid var(--border-color)',
         }}
       >
-        <h2 style={{ marginBottom: '8px', fontSize: '1.5rem' }}>
+        <h2 style={{ marginBottom: '8px', fontSize: 'var(--text-2xl)' }}>
           {t('cta.title')}
         </h2>
         <p

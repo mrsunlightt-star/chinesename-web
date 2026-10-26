@@ -43,7 +43,7 @@
 
 .label {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--text-secondary);
@@ -52,7 +52,7 @@
 .opening {
   margin: 0;
   font-family: var(--font-kaiti-ui);
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
   line-height: 1.9;
   color: var(--text-primary);
   max-width: 34em;
@@ -72,13 +72,13 @@
 }
 
 .diamond {
-  font-size: 0.6rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
 }
 
 .hook {
   margin: 0;
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
   line-height: 1.7;
   color: var(--text-primary);
   max-width: 30em;
@@ -94,7 +94,7 @@
   border: none;
   cursor: pointer;
   color: var(--primary-color);
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
   font-weight: 600;
   letter-spacing: 0.02em;
   transition: color var(--transition-fast);

@@ -28,7 +28,7 @@ export default function AboutPage() {
           {t('sections.tradition.metaTag')}
         </span>
         <h1 className="editorial-title" style={{ fontSize: 'var(--text-page-title)', margin: '16px 0' }}>{t('title')}</h1>
-        <p style={{ color: 'var(--text-strong)', fontSize: '1.25rem', fontWeight: 400, lineHeight: 1.6 }}>{t('subtitle')}</p>
+        <p style={{ color: 'var(--text-strong)', fontSize: 'var(--text-xl)', fontWeight: 400, lineHeight: 1.6 }}>{t('subtitle')}</p>
       </header>
 
       {/* Tradition */}
@@ -37,12 +37,12 @@ export default function AboutPage() {
         <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
           {t('sections.tradition.chapter')}
         </span>
-        <h2 className="editorial-title" style={{ fontSize: '2rem', margin: '16px 0 8px 0' }}>{t('sections.tradition.title')}</h2>
-        <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--text-secondary)', fontSize: '1.125rem', marginBottom: 'var(--para-gap)', marginTop: 0, lineHeight: 1.5 }}>
+        <h2 className="editorial-title" style={{ fontSize: 'var(--text-3xl)', margin: '16px 0 8px 0' }}>{t('sections.tradition.title')}</h2>
+        <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--text-secondary)', fontSize: 'var(--text-lg)', marginBottom: 'var(--para-gap)', marginTop: 0, lineHeight: 1.5 }}>
           {t('sections.tradition.italic')}
         </p>
         {t('sections.tradition.content').split('\n\n').map((paragraph, index) => (
-          <p key={index} style={{ fontFamily: 'var(--font-serif)', fontSize: '1.125rem', lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: 'var(--para-gap)' }}>
+          <p key={index} style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--text-lg)', lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: 'var(--para-gap)' }}>
             {paragraph}
           </p>
         ))}
@@ -54,20 +54,20 @@ export default function AboutPage() {
         <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
           {t('sections.structure.chapter')}
         </span>
-        <h2 className="editorial-title" style={{ fontSize: '2rem', margin: '16px 0 8px 0' }}>{t('sections.structure.title')}</h2>
-        <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--text-secondary)', fontSize: '1.125rem', marginBottom: 'var(--para-gap)', marginTop: 0, lineHeight: 1.5 }}>
+        <h2 className="editorial-title" style={{ fontSize: 'var(--text-3xl)', margin: '16px 0 8px 0' }}>{t('sections.structure.title')}</h2>
+        <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--text-secondary)', fontSize: 'var(--text-lg)', marginBottom: 'var(--para-gap)', marginTop: 0, lineHeight: 1.5 }}>
           {t('sections.structure.italic')}
         </p>
         {t('sections.structure.content').split('\n\n').map((paragraph, index) => {
           if (isSubheading(paragraph, 'structure')) {
             return (
-              <h3 key={index} className="editorial-title" style={{ fontSize: '1.4rem', marginTop: '32px', marginBottom: '12px' }}>
+              <h3 key={index} className="editorial-title" style={{ fontSize: 'var(--text-2xl)', marginTop: '32px', marginBottom: '12px' }}>
                 {paragraph}
               </h3>
             );
           }
           return (
-            <p key={index} style={{ fontFamily: 'var(--font-serif)', fontSize: '1.125rem', lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: 'var(--para-gap)' }}>
+            <p key={index} style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--text-lg)', lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: 'var(--para-gap)' }}>
               {paragraph}
             </p>
           );
@@ -77,7 +77,7 @@ export default function AboutPage() {
           <div className="editorial-grid-row" style={{ padding: '24px', alignItems: 'center' }}>
             <div className="editorial-character-box">姓</div>
             <div>
-              <div style={{ fontWeight: 600, fontSize: '1.25rem', marginBottom: '8px' }}>
+              <div style={{ fontWeight: 600, fontSize: 'var(--text-xl)', marginBottom: '8px' }}>
                 {t('sections.structure.familyName')}
               </div>
               <div style={{ color: 'var(--text-secondary)' }}>
@@ -88,7 +88,7 @@ export default function AboutPage() {
           <div className="editorial-grid-row" style={{ padding: '24px', alignItems: 'center' }}>
             <div className="editorial-character-box" style={{ color: 'var(--primary-color)' }}>名</div>
             <div>
-              <div style={{ fontWeight: 600, fontSize: '1.25rem', marginBottom: '8px' }}>
+              <div style={{ fontWeight: 600, fontSize: 'var(--text-xl)', marginBottom: '8px' }}>
                 {t('sections.structure.givenName')}
               </div>
               <div style={{ color: 'var(--text-secondary)' }}>
@@ -105,20 +105,20 @@ export default function AboutPage() {
         <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
           {t('sections.surnameOrigin.chapter')}
         </span>
-        <h2 className="editorial-title" style={{ fontSize: '2rem', margin: '16px 0 8px 0' }}>{t('sections.surnameOrigin.title')}</h2>
-        <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--text-secondary)', fontSize: '1.125rem', marginBottom: 'var(--para-gap)', marginTop: 0, lineHeight: 1.5 }}>
+        <h2 className="editorial-title" style={{ fontSize: 'var(--text-3xl)', margin: '16px 0 8px 0' }}>{t('sections.surnameOrigin.title')}</h2>
+        <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--text-secondary)', fontSize: 'var(--text-lg)', marginBottom: 'var(--para-gap)', marginTop: 0, lineHeight: 1.5 }}>
           {t('sections.surnameOrigin.italic')}
         </p>
         {t('sections.surnameOrigin.content').split('\n\n').map((paragraph, index) => {
           if (isSubheading(paragraph, 'surnameOrigin')) {
             return (
-              <h3 key={index} className="editorial-title" style={{ fontSize: '1.4rem', marginTop: '32px', marginBottom: '12px' }}>
+              <h3 key={index} className="editorial-title" style={{ fontSize: 'var(--text-2xl)', marginTop: '32px', marginBottom: '12px' }}>
                 {paragraph}
               </h3>
             );
           }
           return (
-            <p key={index} style={{ fontFamily: 'var(--font-serif)', fontSize: '1.125rem', lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: 'var(--para-gap)' }}>
+            <p key={index} style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--text-lg)', lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: 'var(--para-gap)' }}>
               {paragraph}
             </p>
           );
@@ -126,7 +126,7 @@ export default function AboutPage() {
         
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '32px' }}>
           <div className="editorial-frame" style={{ padding: '32px' }}>
-            <h3 className="editorial-title" style={{ fontSize: '1.4rem', marginBottom: '16px' }}>
+            <h3 className="editorial-title" style={{ fontSize: 'var(--text-2xl)', marginBottom: '16px' }}>
               {t('sections.surnameOrigin.xingTitle')}
             </h3>
             <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7 }}>
@@ -134,7 +134,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="editorial-frame" style={{ padding: '32px', borderColor: 'var(--primary-color)' }}>
-            <h3 className="editorial-title" style={{ fontSize: '1.4rem', marginBottom: '16px', color: 'var(--primary-color)' }}>
+            <h3 className="editorial-title" style={{ fontSize: 'var(--text-2xl)', marginBottom: '16px', color: 'var(--primary-color)' }}>
               {t('sections.surnameOrigin.shiTitle')}
             </h3>
             <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7 }}>
@@ -150,20 +150,20 @@ export default function AboutPage() {
         <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
           {t('sections.yinyangOrigin.chapter')}
         </span>
-        <h2 className="editorial-title" style={{ fontSize: '2rem', margin: '16px 0 8px 0' }}>{t('sections.yinyangOrigin.title')}</h2>
-        <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--text-secondary)', fontSize: '1.125rem', marginBottom: 'var(--para-gap)', marginTop: 0, lineHeight: 1.5 }}>
+        <h2 className="editorial-title" style={{ fontSize: 'var(--text-3xl)', margin: '16px 0 8px 0' }}>{t('sections.yinyangOrigin.title')}</h2>
+        <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--text-secondary)', fontSize: 'var(--text-lg)', marginBottom: 'var(--para-gap)', marginTop: 0, lineHeight: 1.5 }}>
           {t('sections.yinyangOrigin.italic')}
         </p>
         {t('sections.yinyangOrigin.content').split('\n\n').map((paragraph, index) => {
           if (isSubheading(paragraph, 'yinyangOrigin')) {
             return (
-              <h3 key={index} className="editorial-title" style={{ fontSize: '1.4rem', marginTop: '32px', marginBottom: '12px' }}>
+              <h3 key={index} className="editorial-title" style={{ fontSize: 'var(--text-2xl)', marginTop: '32px', marginBottom: '12px' }}>
                 {paragraph}
               </h3>
             );
           }
           return (
-            <p key={index} style={{ fontFamily: 'var(--font-serif)', fontSize: '1.125rem', lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: 'var(--para-gap)' }}>
+            <p key={index} style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--text-lg)', lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: 'var(--para-gap)' }}>
               {paragraph}
             </p>
           );
@@ -178,10 +178,10 @@ export default function AboutPage() {
             <circle cx="50" cy="74" r="6" fill="#111111" />
           </svg>
           <div style={{ flex: 1, minWidth: '300px' }}>
-            <h3 className="editorial-title" style={{ fontSize: '1.5rem', marginBottom: '16px' }}>
+            <h3 className="editorial-title" style={{ fontSize: 'var(--text-2xl)', marginBottom: '16px' }}>
               {t('sections.yinyangOrigin.universeTitle')}
             </h3>
-            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7, fontSize: '1.125rem' }}>
+            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7, fontSize: 'var(--text-lg)' }}>
               {t('sections.yinyangOrigin.universeDesc')}
             </p>
           </div>
@@ -194,20 +194,20 @@ export default function AboutPage() {
         <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
           {t('sections.fiveElements.chapter')}
         </span>
-        <h2 className="editorial-title" style={{ fontSize: '2rem', margin: '16px 0 8px 0' }}>{t('sections.fiveElements.title')}</h2>
-        <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--text-secondary)', fontSize: '1.125rem', marginBottom: 'var(--para-gap)', marginTop: 0, lineHeight: 1.5 }}>
+        <h2 className="editorial-title" style={{ fontSize: 'var(--text-3xl)', margin: '16px 0 8px 0' }}>{t('sections.fiveElements.title')}</h2>
+        <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--text-secondary)', fontSize: 'var(--text-lg)', marginBottom: 'var(--para-gap)', marginTop: 0, lineHeight: 1.5 }}>
           {t('sections.fiveElements.italic')}
         </p>
         {t('sections.fiveElements.content').split('\n\n').map((paragraph, index) => {
           if (isSubheading(paragraph, 'fiveElements')) {
             return (
-              <h3 key={index} className="editorial-title" style={{ fontSize: '1.4rem', marginTop: '32px', marginBottom: '12px' }}>
+              <h3 key={index} className="editorial-title" style={{ fontSize: 'var(--text-2xl)', marginTop: '32px', marginBottom: '12px' }}>
                 {paragraph}
               </h3>
             );
           }
           return (
-            <p key={index} style={{ fontFamily: 'var(--font-serif)', fontSize: '1.125rem', lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: 'var(--para-gap)' }}>
+            <p key={index} style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--text-lg)', lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: 'var(--para-gap)' }}>
               {paragraph}
             </p>
           );
@@ -224,7 +224,7 @@ export default function AboutPage() {
             <div key={el.key} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
               <div
                 className="editorial-character-box"
-                style={{ width: '72px', height: '72px', fontSize: '2rem', background: 'var(--surface-color)', borderColor: `var(--element-${el.key})`, color: `var(--element-${el.key})` }}
+                style={{ width: '72px', height: '72px', fontSize: 'var(--text-3xl)', background: 'var(--surface-color)', borderColor: `var(--element-${el.key})`, color: `var(--element-${el.key})` }}
               >
                 {el.zh}
               </div>
@@ -242,20 +242,20 @@ export default function AboutPage() {
         <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
           {t('sections.namingAssociation.chapter')}
         </span>
-        <h2 className="editorial-title" style={{ fontSize: '2rem', margin: '16px 0 8px 0' }}>{t('sections.namingAssociation.title')}</h2>
-        <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--text-secondary)', fontSize: '1.125rem', marginBottom: 'var(--para-gap)', marginTop: 0, lineHeight: 1.5 }}>
+        <h2 className="editorial-title" style={{ fontSize: 'var(--text-3xl)', margin: '16px 0 8px 0' }}>{t('sections.namingAssociation.title')}</h2>
+        <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--text-secondary)', fontSize: 'var(--text-lg)', marginBottom: 'var(--para-gap)', marginTop: 0, lineHeight: 1.5 }}>
           {t('sections.namingAssociation.italic')}
         </p>
         {t('sections.namingAssociation.content').split('\n\n').map((paragraph, index) => {
           if (isSubheading(paragraph, 'namingAssociation')) {
             return (
-              <h3 key={index} className="editorial-title" style={{ fontSize: '1.4rem', marginTop: '32px', marginBottom: '12px' }}>
+              <h3 key={index} className="editorial-title" style={{ fontSize: 'var(--text-2xl)', marginTop: '32px', marginBottom: '12px' }}>
                 {paragraph}
               </h3>
             );
           }
           return (
-            <p key={index} style={{ fontFamily: 'var(--font-serif)', fontSize: '1.125rem', lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: 'var(--para-gap)' }}>
+            <p key={index} style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--text-lg)', lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: 'var(--para-gap)' }}>
               {paragraph}
             </p>
           );
@@ -268,10 +268,10 @@ export default function AboutPage() {
                 <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
               </svg>
             </div>
-            <h3 className="editorial-title" style={{ fontSize: '1.25rem', marginBottom: '12px' }}>
+            <h3 className="editorial-title" style={{ fontSize: 'var(--text-xl)', marginBottom: '12px' }}>
               {t('sections.namingAssociation.strokeTitle')}
             </h3>
-            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, fontSize: '1rem' }}>
+            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, fontSize: 'var(--text-base)' }}>
               {t('sections.namingAssociation.strokeDesc')}
             </p>
           </div>
@@ -281,10 +281,10 @@ export default function AboutPage() {
                 <path d="M12 2v20"/><path d="m17 12-5-5-5 5"/>
               </svg>
             </div>
-            <h3 className="editorial-title" style={{ fontSize: '1.25rem', marginBottom: '12px' }}>
+            <h3 className="editorial-title" style={{ fontSize: 'var(--text-xl)', marginBottom: '12px' }}>
               {t('sections.namingAssociation.radicalTitle')}
             </h3>
-            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, fontSize: '1rem' }}>
+            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, fontSize: 'var(--text-base)' }}>
               {t('sections.namingAssociation.radicalDesc')}
             </p>
           </div>
@@ -294,10 +294,10 @@ export default function AboutPage() {
                 <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
               </svg>
             </div>
-            <h3 className="editorial-title" style={{ fontSize: '1.25rem', marginBottom: '12px' }}>
+            <h3 className="editorial-title" style={{ fontSize: 'var(--text-xl)', marginBottom: '12px' }}>
               {t('sections.namingAssociation.toneTitle')}
             </h3>
-            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, fontSize: '1rem' }}>
+            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, fontSize: 'var(--text-base)' }}>
               {t('sections.namingAssociation.toneDesc')}
             </p>
           </div>

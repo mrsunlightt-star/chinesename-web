@@ -474,7 +474,7 @@ export default function PayPalV6Button({
         padding: '12px',
         textAlign: 'center',
         color: 'var(--element-fire, #D32F2F)',
-        fontSize: '0.875rem',
+        fontSize: 'var(--text-sm)',
         background: 'rgba(244,67,54,0.06)',
         borderRadius: '4px',
       }}>
@@ -495,7 +495,7 @@ export default function PayPalV6Button({
           background: 'rgba(0,0,0,0.03)',
           borderRadius: '4px',
           color: 'var(--text-secondary)',
-          fontSize: '0.875rem',
+          fontSize: 'var(--text-sm)',
         }}>
           ⏳ Loading PayPal...
         </div>
@@ -518,7 +518,7 @@ export default function PayPalV6Button({
           }}>
             <div style={{ flex: 1, height: '1px', background: 'var(--border-color)' }} />
             <span style={{
-              fontSize: '0.75rem',
+              fontSize: 'var(--text-xs)',
               color: 'var(--text-secondary)',
               letterSpacing: '0.05em',
             }}>
@@ -539,7 +539,7 @@ export default function PayPalV6Button({
               border: `1px solid ${showCardForm ? 'var(--primary-color)' : 'var(--border-color)'}`,
               borderRadius: '8px',
               cursor: 'pointer',
-              fontSize: '1rem',
+              fontSize: 'var(--text-base)',
               fontWeight: 500,
               transition: 'all 0.15s ease',
             }}
@@ -554,7 +554,7 @@ export default function PayPalV6Button({
               <div style={{ marginBottom: '12px' }}>
                 <label style={{
                   display: 'block',
-                  fontSize: '0.75rem',
+                  fontSize: 'var(--text-xs)',
                   color: 'var(--text-secondary)',
                   marginBottom: '6px',
                   fontWeight: 500,
@@ -574,7 +574,7 @@ export default function PayPalV6Button({
                 <div>
                   <label style={{
                     display: 'block',
-                    fontSize: '0.75rem',
+                    fontSize: 'var(--text-xs)',
                     color: 'var(--text-secondary)',
                     marginBottom: '6px',
                     fontWeight: 500,
@@ -586,7 +586,7 @@ export default function PayPalV6Button({
                 <div>
                   <label style={{
                     display: 'block',
-                    fontSize: '0.75rem',
+                    fontSize: 'var(--text-xs)',
                     color: 'var(--text-secondary)',
                     marginBottom: '6px',
                     fontWeight: 500,
@@ -601,7 +601,7 @@ export default function PayPalV6Button({
               <div style={{ marginBottom: '12px' }}>
                 <label style={{
                   display: 'block',
-                  fontSize: '0.75rem',
+                  fontSize: 'var(--text-xs)',
                   color: 'var(--text-secondary)',
                   marginBottom: '6px',
                   fontWeight: 500,
@@ -619,7 +619,7 @@ export default function PayPalV6Button({
                     width: '100%',
                     padding: '12px 16px',
                     minHeight: '44px',
-                    fontSize: '16px',
+                    fontSize: 'var(--text-base)',
                     border: '1px solid #E0E0E0',
                     borderRadius: '8px',
                     boxSizing: 'border-box',
@@ -638,7 +638,7 @@ export default function PayPalV6Button({
                   background: 'rgba(244,67,54,0.06)',
                   borderRadius: '6px',
                   color: 'var(--element-fire, #D32F2F)',
-                  fontSize: '0.875rem',
+                  fontSize: 'var(--text-sm)',
                 }}>
                   ⚠️ {cardError}
                 </div>
@@ -658,7 +658,7 @@ export default function PayPalV6Button({
                   border: 'none',
                   borderRadius: '8px',
                   cursor: cardSubmitting ? 'not-allowed' : 'pointer',
-                  fontSize: '1rem',
+                  fontSize: 'var(--text-base)',
                   fontWeight: 600,
                   opacity: cardSubmitting ? 0.7 : 1,
                 }}
@@ -669,7 +669,7 @@ export default function PayPalV6Button({
               {/* PayPal 合规提示（必需） */}
               <p style={{
                 marginTop: '12px',
-                fontSize: '0.72rem',
+                fontSize: 'var(--text-xs)',
                 color: 'var(--text-secondary)',
                 lineHeight: 1.5,
                 textAlign: 'center',

@@ -46,7 +46,7 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   /* 从 0.75rem(11px)提升到 12px:小字加字距低于可读性下限 */
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
 }
 
 .postDate,
@@ -56,7 +56,7 @@
 
 .postTitle {
   /* 去掉卡片后可用宽度变大，标题可以更实一档 */
-  font-size: 1.4rem;
+  font-size: var(--text-2xl);
   margin: 0 0 8px;
   color: var(--text-primary);
   line-height: 1.35;
@@ -65,7 +65,7 @@
 
 .postExcerpt {
   color: var(--text-secondary);
-  font-size: 1rem;
+  font-size: var(--text-base);
   line-height: 1.5;
   margin: 0 0 10px;
   /* 限制 2 行,避免长摘要把卡片撑过高,保持信息密度 */
@@ -78,7 +78,7 @@
 .readMore {
   color: var(--primary-color);
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 @media (max-width: 640px) {
@@ -87,7 +87,7 @@
   }
 
   .postTitle {
-    font-size: 1.125rem;
+    font-size: var(--text-lg);
   }
 
   .postMeta {

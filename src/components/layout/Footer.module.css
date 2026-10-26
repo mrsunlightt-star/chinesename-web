@@ -42,14 +42,14 @@
 }
 
 .logoText {
-  font-size: 1.25rem;
+  font-size: var(--text-xl);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--primary-color);
 }
 
 .description {
-  font-size: 1rem;
+  font-size: var(--text-base);
   color: var(--text-secondary);
   line-height: 1.6;
   margin: 0;
@@ -70,7 +70,7 @@
 }
 
 .columnTitle {
-  font-size: 1rem;
+  font-size: var(--text-base);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -79,7 +79,7 @@
 }
 
 .link {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   text-decoration: none;
   transition: color var(--transition-fast);
@@ -102,13 +102,13 @@
 }
 
 .copyright {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   margin: 0;
 }
 
 .disclaimer {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   max-width: 600px;
   margin: 0;

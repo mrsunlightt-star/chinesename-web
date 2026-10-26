@@ -9,15 +9,15 @@ export default function TermsPage() {
   const isEn = true; // 项目不支持 zh 路由，统一使用英文合规文件
 
   return (
-    <div className="container" style={{ padding: '60px 24px', maxWidth: '800px' }}>
+    <div className="container" style={{ padding: '60px 24px', maxWidth: '720px' }}>
       <div style={{ marginBottom: '40px' }}>
-        <Link href={`/${locale}`} style={{ fontSize: '0.875rem', color: 'var(--primary-color)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
+        <Link href={`/${locale}`} style={{ fontSize: 'var(--text-sm)', color: 'var(--primary-color)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
           ← {isEn ? 'Back to Home' : '返回首页'}
         </Link>
         <h1 style={{ fontSize: 'var(--text-page-title)', color: 'var(--text-primary)', marginTop: '16px', marginBottom: '8px', fontWeight: 700 }}>
           {isEn ? 'Terms of Service' : '服务条款'}
         </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '1rem' }}>
+        <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-base)' }}>
           {isEn ? 'Last updated: June 12, 2026' : '最近更新日期：2026年6月12日'}
         </p>
       </div>

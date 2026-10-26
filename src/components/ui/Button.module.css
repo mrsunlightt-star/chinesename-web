@@ -63,15 +63,15 @@
 /* Sizes */
 .size-sm {
   padding: 8px 16px;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 .size-md {
   padding: 12px 24px;
-  font-size: 1rem;
+  font-size: var(--text-base);
 }
 .size-lg {
   padding: 16px 32px;
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
 }
 
 /* Loading state */

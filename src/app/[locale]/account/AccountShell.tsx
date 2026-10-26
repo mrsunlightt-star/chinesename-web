@@ -50,7 +50,7 @@ export default function AccountShell({ children }: { children: React.ReactNode }
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
         </div>
-        <h1 style={{ fontSize: '1.5rem', color: 'var(--text-primary)', margin: 0 }}>{t('signInRequiredTitle')}</h1>
+        <h1 style={{ fontSize: 'var(--text-2xl)', color: 'var(--text-primary)', margin: 0 }}>{t('signInRequiredTitle')}</h1>
         <p style={{ color: 'var(--text-secondary)', margin: 0, maxWidth: '400px' }}>{t('signInRequiredHint')}</p>
         <SignInButton mode="modal">
           <Button size="lg">{t('signIn')}</Button>
@@ -87,7 +87,7 @@ export default function AccountShell({ children }: { children: React.ReactNode }
                 border: `1px solid ${active ? 'var(--primary-color)' : 'var(--border-color)'}`,
                 background: 'transparent',
                 color: active ? 'var(--primary-color)' : 'var(--text-secondary)',
-                fontSize: '1rem',
+                fontSize: 'var(--text-base)',
                 fontWeight: active ? 600 : 500,
                 textDecoration: 'none',
                 boxShadow: active ? '0 2px 6px rgba(211,47,47,0.08)' : '0 1px 2px rgba(0,0,0,0.03)',

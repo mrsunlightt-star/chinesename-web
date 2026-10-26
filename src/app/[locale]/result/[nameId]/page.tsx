@@ -93,7 +93,7 @@ function SurnameOriginCard({ surname }: { surname: SurnameWithOrigins }) {
       )}
 
       <div>
-        <h3 style={{ margin: '0 0 10px 0', fontSize: '1.125rem', color: 'var(--primary-color)', fontWeight: 600 }}>
+        <h3 style={{ margin: '0 0 10px 0', fontSize: 'var(--text-lg)', color: 'var(--primary-color)', fontWeight: 600 }}>
           {t('originOfSurname', { character: surname.character, pinyin: surname.pinyin })}
         </h3>
         {originText ? (
@@ -105,7 +105,7 @@ function SurnameOriginCard({ surname }: { surname: SurnameWithOrigins }) {
                 style={{
                   margin: 0,
                   fontFamily: 'var(--font-serif)',
-                  fontSize: '1.125rem',
+                  fontSize: 'var(--text-lg)',
                   lineHeight: 1.7,
                   color: 'var(--text-primary)',
                   textAlign: 'left',
@@ -116,7 +116,7 @@ function SurnameOriginCard({ surname }: { surname: SurnameWithOrigins }) {
               </p>
             ))
         ) : (
-          <p style={{ margin: 0, fontFamily: 'var(--font-serif)', fontSize: '1.125rem', lineHeight: 1.6, color: 'var(--text-secondary)', fontStyle: 'italic', textAlign: 'left' }}>
+          <p style={{ margin: 0, fontFamily: 'var(--font-serif)', fontSize: 'var(--text-lg)', lineHeight: 1.6, color: 'var(--text-secondary)', fontStyle: 'italic', textAlign: 'left' }}>
             {t('surnameGenericOrigin')}
           </p>
         )}
@@ -238,7 +238,7 @@ export default function ResultPage() {
     // 数据加载失败:提供友好的恢复路径,而非永远卡在 "Loading..."
     return (
       <div className="container flex-center" style={{ minHeight: '60vh', flexDirection: 'column', gap: '20px' }}>
-        <p style={{ fontSize: '1.125rem', color: 'var(--text-secondary)' }}>
+        <p style={{ fontSize: 'var(--text-lg)', color: 'var(--text-secondary)' }}>
           {t('notFoundOrExpired')}
         </p>
         <Link href={`/${locale}/generate`} className={styles.primaryLinkButton}>
@@ -582,7 +582,7 @@ export default function ResultPage() {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          fontSize: '0.875rem'
+          fontSize: 'var(--text-sm)'
         }}>
           <span style={{ color: 'var(--primary-color)', fontWeight: 600 }}>
             🧪 测试工具栏 (Developer Mode): 模拟会员身份来测试分享功能
@@ -597,7 +597,7 @@ export default function ResultPage() {
               borderRadius: '4px',
               cursor: 'pointer',
               fontWeight: 500,
-              fontSize: '0.875rem'
+              fontSize: 'var(--text-sm)'
             }}
           >
             {isPremium ? '切换为普通用户 (Free)' : '切换为已付费会员 (Premium)'}
@@ -609,7 +609,7 @@ export default function ResultPage() {
         <h1 style={{ fontSize: 'var(--text-page-title)', color: 'var(--primary-color)', marginBottom: '8px' }}>
           {t('title')}
         </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '1.125rem' }}>
+        <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-lg)' }}>
           {t('subtitle')}
         </p>
       </div>
@@ -678,7 +678,7 @@ export default function ResultPage() {
           }}>
             {pinyinList.map((syl, i) => (
               <span key={i} style={{
-                fontSize: '1.25rem',
+                fontSize: 'var(--text-xl)',
                 color: 'var(--text-secondary)',
                 fontFamily: 'var(--font-sans)',
                 fontWeight: 500,
@@ -793,7 +793,7 @@ export default function ResultPage() {
           boxShadow: 'none'
         }}>
           <h2 style={{
-            fontSize: '1rem',
+            fontSize: 'var(--text-base)',
             color: 'var(--primary-color)',
             fontWeight: 600,
             letterSpacing: '0.1em',
@@ -804,7 +804,7 @@ export default function ResultPage() {
           </h2>
           <p style={{
             fontFamily: 'var(--font-serif)',
-            fontSize: '1.125rem',
+            fontSize: 'var(--text-lg)',
             lineHeight: 1.7,
             color: 'var(--text-primary)',
             margin: 0,
@@ -817,14 +817,14 @@ export default function ResultPage() {
         {/* 书法展示 - 毛笔卷轴展示 (在寓意解读的下方) */}
         <div style={{ marginBottom: '32px' }}>
           <CalligraphyDisplay name={data.fullName} />
-          <p style={{ fontFamily: 'var(--font-serif)', textAlign: 'center', color: 'var(--text-secondary)', fontSize: '0.875rem', marginTop: '10px', fontStyle: 'italic' }}>
+          <p style={{ fontFamily: 'var(--font-serif)', textAlign: 'center', color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', marginTop: '10px', fontStyle: 'italic' }}>
             {t('calligraphyCaption')}
           </p>
         </div>
 
         {/* Cultural Background & Surname Origin */}
         <div style={{ marginTop: '24px', borderTop: '1px dashed var(--border-color)', paddingTop: '20px' }}>
-          <h2 style={{ fontSize: '1.25rem', marginBottom: '12px', color: 'var(--primary-color)' }}>
+          <h2 style={{ fontSize: 'var(--text-xl)', marginBottom: '12px', color: 'var(--primary-color)' }}>
             {t('culturalBackground')}
           </h2>
           {String(t('surnameImportance'))
@@ -834,7 +834,7 @@ export default function ResultPage() {
                 key={i}
                 style={{
                   fontFamily: 'var(--font-serif)',
-                  fontSize: '1.125rem',
+                  fontSize: 'var(--text-lg)',
                   lineHeight: 1.7,
                   color: 'var(--text-primary)',
                   textAlign: 'left',
@@ -860,7 +860,7 @@ export default function ResultPage() {
             });
 
             return (
-              <p style={{ fontFamily: 'var(--font-serif)', color: 'var(--text-secondary)', fontStyle: 'italic', fontSize: '1rem', lineHeight: 1.5, marginBottom: '24px' }}>
+              <p style={{ fontFamily: 'var(--font-serif)', color: 'var(--text-secondary)', fontStyle: 'italic', fontSize: 'var(--text-base)', lineHeight: 1.5, marginBottom: '24px' }}>
                 {culturalNote}
               </p>
             );
@@ -870,7 +870,7 @@ export default function ResultPage() {
         {/* Historical Figures (Moved inside the card, directly following the origin section) */}
         {data.historicalFigures && data.historicalFigures.length > 0 && (
           <div style={{ marginTop: '24px', borderTop: '1px dashed var(--border-color)', paddingTop: '24px' }}>
-            <h2 style={{ fontSize: '1.25rem', marginBottom: '16px', color: 'var(--primary-color)' }}>
+            <h2 style={{ fontSize: 'var(--text-xl)', marginBottom: '16px', color: 'var(--primary-color)' }}>
               {t('historicalFigures')}
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -886,10 +886,10 @@ export default function ResultPage() {
         {isPremium && (
           <div style={{ marginTop: '32px', paddingTop: '32px', textAlign: 'center' }}>
             <div>
-              <h2 style={{ fontSize: '1.25rem', color: 'var(--primary-color)', marginBottom: '8px' }}>
+              <h2 style={{ fontSize: 'var(--text-xl)', color: 'var(--primary-color)', marginBottom: '8px' }}>
                 🎉 {t('share.title')}
               </h2>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', marginBottom: '24px' }}>
+              <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-base)', marginBottom: '24px' }}>
                 {t('share.description')}
               </p>
 

@@ -1,7 +1,7 @@
 .content {
   /* 18px / 1.7 / 640px 行宽 ≈ 每行 70 字符，落在舒适阅读区间(60–75)；
      原先 17px / 1.8 / 720px 是每行 85 字符，眼睛回行容易串行 */
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
   line-height: 1.7;
   /* 长文用衬线：屏幕长读时行基线更明确；界面与标题仍是 Inter */
   font-family: var(--font-serif);
@@ -54,7 +54,7 @@
 }
 
 .subtitle {
-  font-size: 1.4rem;
+  font-size: var(--text-2xl);
   color: var(--primary-color);
   margin: 32px 0 12px;
   font-weight: 600;
@@ -89,7 +89,7 @@
 
 .contentCaption {
   margin-top: 10px;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   font-style: italic;
   line-height: 1.5;
@@ -97,11 +97,11 @@
 
 @media (max-width: 640px) {
   .content {
-    font-size: 1rem;
+    font-size: var(--text-base);
     line-height: 1.7;
   }
 
   .content > p:first-child::first-letter {
-    font-size: 2.5rem;
+    font-size: var(--text-4xl);
   }
 }

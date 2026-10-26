@@ -89,7 +89,7 @@ export function NameAnalysis({ data, t }: NameAnalysisProps) {
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
-              <span style={{ fontWeight: 600, fontSize: '1.125rem', letterSpacing: '0.05em' }}>{t('familyNameLabel')}</span>
+              <span style={{ fontWeight: 600, fontSize: 'var(--text-lg)', letterSpacing: '0.05em' }}>{t('familyNameLabel')}</span>
               <span className="editorial-meta">
                 {data.surname.pinyin}
               </span>
@@ -105,7 +105,7 @@ export function NameAnalysis({ data, t }: NameAnalysisProps) {
                 </svg>
               </button>
             </div>
-            <p style={{ fontWeight: 400, fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+            <p style={{ fontWeight: 400, fontSize: 'var(--text-base)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
               {surnameTr?.[data.surname.character]?.meaning || currentSurname.meaning || data.surname.meaning}
             </p>
           </div>
@@ -121,7 +121,7 @@ export function NameAnalysis({ data, t }: NameAnalysisProps) {
               </div>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px', flexWrap: 'wrap' }}>
-                  <span style={{ fontWeight: 600, fontSize: '1.125rem', letterSpacing: '0.05em' }}>{t('givenNameLabel')}</span>
+                  <span style={{ fontWeight: 600, fontSize: 'var(--text-lg)', letterSpacing: '0.05em' }}>{t('givenNameLabel')}</span>
                   <span className="editorial-meta">
                     {char.pinyin}
                   </span>
@@ -158,7 +158,7 @@ export function NameAnalysis({ data, t }: NameAnalysisProps) {
                     </svg>
                   </button>
                 </div>
-                <p style={{ fontWeight: 400, fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+                <p style={{ fontWeight: 400, fontSize: 'var(--text-base)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
                   {givenNameTr?.[char.character]?.meaning || currentChar.meaning || char.meaning}
                 </p>
               </div>

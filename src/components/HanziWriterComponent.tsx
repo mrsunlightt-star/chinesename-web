@@ -218,7 +218,7 @@ export function HanziWriterComponent({ character }: HanziWriterComponentProps) {
         {status === 'loading' && (
           <span style={{
             position: 'absolute',
-            fontSize: '0.875rem',
+            fontSize: 'var(--text-sm)',
             color: 'var(--text-secondary)',
             pointerEvents: 'none'
           }}>加载中…</span>
@@ -239,7 +239,7 @@ export function HanziWriterComponent({ character }: HanziWriterComponentProps) {
           disabled={btnDisabled}
           style={{
             padding: '10px 16px',
-            fontSize: '1rem',
+            fontSize: 'var(--text-base)',
             background: btnDisabled ? '#ccc' : 'var(--primary-color)',
             color: 'var(--text-on-primary)',
             border: 'none',
@@ -258,7 +258,7 @@ export function HanziWriterComponent({ character }: HanziWriterComponentProps) {
             onClick={togglePause}
             style={{
               padding: '10px 16px',
-              fontSize: '1rem',
+              fontSize: 'var(--text-base)',
               background: '#E0E0E0',
               color: '#333',
               border: 'none',
@@ -280,7 +280,7 @@ export function HanziWriterComponent({ character }: HanziWriterComponentProps) {
           disabled={btnDisabled}
           style={{
             padding: '10px 16px',
-            fontSize: '1rem',
+            fontSize: 'var(--text-base)',
             background: 'transparent',
             color: btnDisabled ? '#aaa' : 'var(--text-secondary)',
             border: '1px solid var(--border-color)',

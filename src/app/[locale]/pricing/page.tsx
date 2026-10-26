@@ -81,7 +81,7 @@ export default function PricingPage() {
           <h1 style={{ fontSize: 'var(--text-page-title)', color: 'var(--primary-color)', marginBottom: '12px' }}>
             {t('title')}
           </h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1.25rem' }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-xl)' }}>
             {t('subtitle')}
           </p>
         </div>
@@ -133,15 +133,15 @@ export default function PricingPage() {
             height: '100%' 
           }}>
             <div>
-              <h2 style={{ fontSize: '1.4rem', marginBottom: '12px', fontFamily: 'var(--font-kaiti-ui)' }}>{t('free.name')}</h2>
+              <h2 style={{ fontSize: 'var(--text-2xl)', marginBottom: '12px', fontFamily: 'var(--font-kaiti-ui)' }}>{t('free.name')}</h2>
               <div style={{ marginBottom: '24px' }}>
-                <span style={{ fontSize: '2.5rem', fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{formatUsd(0, locale)}</span>
+                <span style={{ fontSize: 'var(--text-4xl)', fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{formatUsd(0, locale)}</span>
                 <span style={{ color: 'var(--text-secondary)' }}> / {t('free.period')}</span>
               </div>
               
               <ul style={{ listStyle: 'none', marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '14px', padding: 0 }}>
                 {t.raw('free.features').map((feature: string, i: number) => (
-                  <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'baseline', fontSize: '1rem' }}>
+                  <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'baseline', fontSize: 'var(--text-base)' }}>
                     <span aria-hidden="true" style={{ color: 'var(--element-wood)', flex: 'none', width: '0.9em' }}>✓</span>
                     <span style={{ color: 'var(--text-primary)' }}>{feature}</span>
                   </li>
@@ -176,7 +176,7 @@ export default function PricingPage() {
               color: 'var(--text-on-primary)',
               padding: '2px 14px',
               borderRadius: '0',
-              fontSize: '0.75rem',
+              fontSize: 'var(--text-xs)',
               fontWeight: 600,
               whiteSpace: 'nowrap',
               border: '1px solid var(--primary-color)',
@@ -186,15 +186,15 @@ export default function PricingPage() {
             </div>
             
             <div>
-              <h2 style={{ fontSize: '1.4rem', marginBottom: '12px', color: 'var(--primary-color)', fontFamily: 'var(--font-kaiti-ui)' }}>{t('dayPass.name')}</h2>
+              <h2 style={{ fontSize: 'var(--text-2xl)', marginBottom: '12px', color: 'var(--primary-color)', fontFamily: 'var(--font-kaiti-ui)' }}>{t('dayPass.name')}</h2>
               <div style={{ marginBottom: '24px' }}>
-                <span style={{ fontSize: '2.5rem', fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{formatUsd(PRICING.day_pass.amountCents, locale)}</span>
+                <span style={{ fontSize: 'var(--text-4xl)', fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{formatUsd(PRICING.day_pass.amountCents, locale)}</span>
                 <span style={{ color: 'var(--text-secondary)' }}> / {t('dayPass.period')}</span>
               </div>
               
               <ul style={{ listStyle: 'none', marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '14px', padding: 0 }}>
                 {t.raw('dayPass.features').map((feature: string, i: number) => (
-                  <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'baseline', fontSize: '1rem' }}>
+                  <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'baseline', fontSize: 'var(--text-base)' }}>
                     <span aria-hidden="true" style={{ color: 'var(--primary-color)', flex: 'none', width: '0.9em' }}>✓</span>
                     <span style={{ color: 'var(--text-primary)' }}>{feature}</span>
                   </li>
@@ -228,7 +228,7 @@ export default function PricingPage() {
                   onError={(msg) => setPaymentError(msg)}
                 />
               )}
-              <p style={{ textAlign: 'center', fontSize: '0.75rem', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>
+              <p style={{ textAlign: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>
                 {t('preview.oneTimePayment')}
               </p>
             </div>
@@ -254,7 +254,7 @@ export default function PricingPage() {
               color: 'var(--surface-color)',
               padding: '2px 14px',
               borderRadius: '0',
-              fontSize: '0.75rem',
+              fontSize: 'var(--text-xs)',
               fontWeight: 600,
               whiteSpace: 'nowrap',
               border: '1px solid var(--text-primary)',
@@ -264,15 +264,15 @@ export default function PricingPage() {
             </div>
             
             <div>
-              <h2 style={{ fontSize: '1.4rem', marginBottom: '12px', color: 'var(--text-primary)', fontFamily: 'var(--font-kaiti-ui)' }}>{t('premium.name')}</h2>
+              <h2 style={{ fontSize: 'var(--text-2xl)', marginBottom: '12px', color: 'var(--text-primary)', fontFamily: 'var(--font-kaiti-ui)' }}>{t('premium.name')}</h2>
               <div style={{ marginBottom: '24px' }}>
-                <span style={{ fontSize: '2.5rem', fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{formatUsd(PRICING.monthly_premium.amountCents, locale)}</span>
+                <span style={{ fontSize: 'var(--text-4xl)', fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{formatUsd(PRICING.monthly_premium.amountCents, locale)}</span>
                 <span style={{ color: 'var(--text-secondary)' }}> / {t('premium.period')}</span>
               </div>
               
               <ul style={{ listStyle: 'none', marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '14px', padding: 0 }}>
                 {t.raw('premium.features').map((feature: string, i: number) => (
-                  <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'baseline', fontSize: '1rem' }}>
+                  <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'baseline', fontSize: 'var(--text-base)' }}>
                     <span aria-hidden="true" style={{ color: 'var(--text-primary)', flex: 'none', width: '0.9em' }}>✓</span>
                     <span style={{ color: 'var(--text-primary)' }}>{feature}</span>
                   </li>
@@ -306,7 +306,7 @@ export default function PricingPage() {
                   onError={(msg) => setPaymentError(msg)}
                 />
               )}
-              <p style={{ textAlign: 'center', fontSize: '0.75rem', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>
+              <p style={{ textAlign: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>
                 {t('preview.termsOfService')}
               </p>
             </div>
@@ -315,10 +315,10 @@ export default function PricingPage() {
 
         {/* Premium Features Preview Showcase Section */}
         <div style={{ marginTop: '80px', textAlign: 'center' }}>
-          <h3 style={{ fontSize: '2rem', color: 'var(--primary-color)', marginBottom: '16px' }}>
+          <h3 style={{ fontSize: 'var(--text-3xl)', color: 'var(--primary-color)', marginBottom: '16px' }}>
             {t('preview.title')}
           </h3>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1.125rem', maxWidth: '600px', margin: '0 auto 40px' }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-lg)', maxWidth: '600px', margin: '0 auto 40px' }}>
             {t('preview.subtitle')}
           </p>
 
@@ -336,13 +336,13 @@ export default function PricingPage() {
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', right: '10px' }}>卦</span>
               <div style={{ flex: '1.5', minWidth: '280px' }}>
                 <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 01 · 易经五行</span>
-                <h4 className="editorial-title" style={{ fontSize: '1.5rem', margin: '8px 0 16px 0' }}>
+                <h4 className="editorial-title" style={{ fontSize: 'var(--text-2xl)', margin: '8px 0 16px 0' }}>
                   {t('preview.wuxingTitle')}
                 </h4>
-                <p style={{ fontSize: '1rem', color: 'var(--text-primary)', lineHeight: 1.8, marginBottom: '12px' }}>
+                <p style={{ fontSize: 'var(--text-base)', color: 'var(--text-primary)', lineHeight: 1.8, marginBottom: '12px' }}>
                   {t('preview.wuxingDesc1')}
                 </p>
-                <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>
+                <p style={{ fontSize: 'var(--text-base)', color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>
                   {t('preview.wuxingDesc2')}
                 </p>
               </div>
@@ -362,7 +362,7 @@ export default function PricingPage() {
                       <line x1="20" y1="94" x2="100" y2="94" />
                     </g>
                   </svg>
-                  <span style={{ fontSize: '0.7rem', color: '#D32F2F', fontWeight: 700, marginTop: '6px' }}>{t('preview.wuxingTrigram')}</span>
+                  <span style={{ fontSize: 'var(--text-xs)', color: '#D32F2F', fontWeight: 700, marginTop: '6px' }}>{t('preview.wuxingTrigram')}</span>
                 </div>
                 {/* Pentagram */}
                 <div style={{ display: 'flex', scale: '1.05' }}>
@@ -387,13 +387,13 @@ export default function PricingPage() {
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', right: '10px' }}>名</span>
               <div style={{ flex: '1.2', minWidth: '280px' }}>
                 <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 02 · 个性定制</span>
-                <h4 className="editorial-title" style={{ fontSize: '1.5rem', margin: '8px 0 16px 0' }}>
+                <h4 className="editorial-title" style={{ fontSize: 'var(--text-2xl)', margin: '8px 0 16px 0' }}>
                   {t('preview.customNamingTitle')}
                 </h4>
-                <p style={{ fontSize: '1rem', color: 'var(--text-primary)', lineHeight: 1.8, marginBottom: '12px' }}>
+                <p style={{ fontSize: 'var(--text-base)', color: 'var(--text-primary)', lineHeight: 1.8, marginBottom: '12px' }}>
                   {t('preview.customNamingDesc1')}
                 </p>
-                <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>
+                <p style={{ fontSize: 'var(--text-base)', color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>
                   {t('preview.customNamingDesc2')}
                 </p>
               </div>
@@ -409,63 +409,63 @@ export default function PricingPage() {
                 minHeight: '200px'
               }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)' }}>Birth Date / 出生日期 (YYYY/MM/DD)</span>
+                  <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-secondary)' }}>Birth Date / 出生日期 (YYYY/MM/DD)</span>
                   <div style={{ display: 'flex', gap: '10px' }}>
                     <div style={{ 
                       flex: 2, 
                       background: '#FFF', 
                       border: '1px solid var(--primary-color)', 
                       padding: '8px 12px', 
-                      fontSize: '0.875rem', 
+                      fontSize: 'var(--text-sm)', 
                       borderRadius: '4px', 
                       color: 'var(--text-primary)',
                       boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.02)',
                       fontWeight: 600
                     }}>
-                      1999 <span style={{ fontSize: '0.7rem', color: '#888', fontWeight: 400, marginLeft: '4px' }}>Year (年)</span>
+                      1999 <span style={{ fontSize: 'var(--text-xs)', color: '#888', fontWeight: 400, marginLeft: '4px' }}>Year (年)</span>
                     </div>
                     <div style={{ 
                       flex: 1.5, 
                       background: '#FFF', 
                       border: '1px solid #E0E0E0', 
                       padding: '8px 12px', 
-                      fontSize: '0.875rem', 
+                      fontSize: 'var(--text-sm)', 
                       borderRadius: '4px', 
                       color: 'var(--text-primary)',
                       boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.02)'
                     }}>
-                      10 <span style={{ fontSize: '0.7rem', color: '#888', marginLeft: '4px' }}>Month (月)</span>
+                      10 <span style={{ fontSize: 'var(--text-xs)', color: '#888', marginLeft: '4px' }}>Month (月)</span>
                     </div>
                     <div style={{ 
                       flex: 1.5, 
                       background: '#FFF', 
                       border: '1px solid #E0E0E0', 
                       padding: '8px 12px', 
-                      fontSize: '0.875rem', 
+                      fontSize: 'var(--text-sm)', 
                       borderRadius: '4px', 
                       color: 'var(--text-primary)',
                       boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.02)'
                     }}>
-                      24 <span style={{ fontSize: '0.7rem', color: '#888', marginLeft: '4px' }}>Day (日)</span>
+                      24 <span style={{ fontSize: 'var(--text-xs)', color: '#888', marginLeft: '4px' }}>Day (日)</span>
                     </div>
                   </div>
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)' }}>Five Elements Bias / 五行偏好</span>
+                  <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-secondary)' }}>Five Elements Bias / 五行偏好</span>
                   <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                    <span style={{ padding: '4px 10px', fontSize: '0.75rem', borderRadius: '4px', background: 'rgba(0,0,0,0.03)', color: '#666', border: '1px solid #E0E0E0' }}>Wood (木)</span>
-                    <span style={{ padding: '4px 10px', fontSize: '0.75rem', borderRadius: '4px', background: 'rgba(0,0,0,0.03)', color: '#666', border: '1px solid #E0E0E0' }}>Fire (火)</span>
-                    <span style={{ padding: '4px 10px', fontSize: '0.75rem', borderRadius: '4px', background: 'rgba(0,0,0,0.03)', color: '#666', border: '1px solid #E0E0E0' }}>Earth (土)</span>
-                    <span style={{ padding: '4px 10px', fontSize: '0.75rem', borderRadius: '4px', background: 'rgba(0,0,0,0.03)', color: '#666', border: '1px solid #E0E0E0' }}>Metal (金)</span>
-                    <span style={{ padding: '4px 10px', fontSize: '0.75rem', borderRadius: '4px', background: '#D32F2F', color: '#FFF', fontWeight: 600 }}>Water (水) ✨</span>
+                    <span style={{ padding: '4px 10px', fontSize: 'var(--text-xs)', borderRadius: '4px', background: 'rgba(0,0,0,0.03)', color: '#666', border: '1px solid #E0E0E0' }}>Wood (木)</span>
+                    <span style={{ padding: '4px 10px', fontSize: 'var(--text-xs)', borderRadius: '4px', background: 'rgba(0,0,0,0.03)', color: '#666', border: '1px solid #E0E0E0' }}>Fire (火)</span>
+                    <span style={{ padding: '4px 10px', fontSize: 'var(--text-xs)', borderRadius: '4px', background: 'rgba(0,0,0,0.03)', color: '#666', border: '1px solid #E0E0E0' }}>Earth (土)</span>
+                    <span style={{ padding: '4px 10px', fontSize: 'var(--text-xs)', borderRadius: '4px', background: 'rgba(0,0,0,0.03)', color: '#666', border: '1px solid #E0E0E0' }}>Metal (金)</span>
+                    <span style={{ padding: '4px 10px', fontSize: 'var(--text-xs)', borderRadius: '4px', background: '#D32F2F', color: '#FFF', fontWeight: 600 }}>Water (水) ✨</span>
                   </div>
                 </div>
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '8px', borderTop: '1px solid #EEE' }}>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                    <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)' }}>Yin & Yang Balance / 阴阳调和</span>
-                    <span style={{ fontSize: '0.7rem', color: '#4CAF50', fontWeight: 600 }}>☯️ Perfectly Harmonized (阴阳平衡)</span>
+                    <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-secondary)' }}>Yin & Yang Balance / 阴阳调和</span>
+                    <span style={{ fontSize: 'var(--text-xs)', color: '#4CAF50', fontWeight: 600 }}>☯️ Perfectly Harmonized (阴阳平衡)</span>
                   </div>
                   <div style={{ width: '80px', height: '6px', background: '#E0E0E0', borderRadius: '3px', position: 'relative' }}>
                     <div style={{ position: 'absolute', left: 'calc(50% - 5px)', top: '-2px', width: '10px', height: '10px', borderRadius: '50%', background: '#D32F2F' }} />
@@ -479,10 +479,10 @@ export default function PricingPage() {
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', left: '10px' }}>印</span>
               <div style={{ flex: '1.2', minWidth: '280px' }}>
                 <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 03 · 专属印章</span>
-                <h4 className="editorial-title" style={{ fontSize: '1.5rem', margin: '8px 0 16px 0' }}>
+                <h4 className="editorial-title" style={{ fontSize: 'var(--text-2xl)', margin: '8px 0 16px 0' }}>
                   {t('preview.sealTitle')}
                 </h4>
-                <p style={{ fontSize: '1rem', color: 'var(--text-primary)', lineHeight: 1.8, marginBottom: '12px' }}>
+                <p style={{ fontSize: 'var(--text-base)', color: 'var(--text-primary)', lineHeight: 1.8, marginBottom: '12px' }}>
                   {t('preview.sealDesc1')}
                 </p>
                 {String(t('preview.sealDesc2'))
@@ -491,7 +491,7 @@ export default function PricingPage() {
                     <p
                       key={i}
                       style={{
-                        fontSize: '1rem',
+                        fontSize: 'var(--text-base)',
                         color: 'var(--text-secondary)',
                         lineHeight: 1.7,
                         margin: 0,
@@ -531,33 +531,33 @@ export default function PricingPage() {
                     boxShadow: '0 4px 12px rgba(211,47,47,0.06)'
                   }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none' }}>
-                      <span style={{ fontFamily: 'var(--font-calligraphy)', fontSize: '1.5rem', lineHeight: 1 }}>清</span>
+                      <span style={{ fontFamily: 'var(--font-calligraphy)', fontSize: 'var(--text-2xl)', lineHeight: 1 }}>清</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none' }}>
-                      <span style={{ fontFamily: 'var(--font-calligraphy)', fontSize: '1.5rem', lineHeight: 1 }}>钱</span>
+                      <span style={{ fontFamily: 'var(--font-calligraphy)', fontSize: 'var(--text-2xl)', lineHeight: 1 }}>钱</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none' }}>
-                      <span style={{ fontFamily: 'var(--font-calligraphy)', fontSize: '1.5rem', lineHeight: 1 }}>印</span>
+                      <span style={{ fontFamily: 'var(--font-calligraphy)', fontSize: 'var(--text-2xl)', lineHeight: 1 }}>印</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none' }}>
-                      <span style={{ fontFamily: 'var(--font-calligraphy)', fontSize: '1.5rem', lineHeight: 1 }}>熙</span>
+                      <span style={{ fontFamily: 'var(--font-calligraphy)', fontSize: 'var(--text-2xl)', lineHeight: 1 }}>熙</span>
                     </div>
                   </div>
-                  <span style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', fontWeight: 500 }}>{t('preview.sealStamped')}</span>
+                  <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', fontWeight: 500 }}>{t('preview.sealStamped')}</span>
                 </div>
                 {/* View 2: Upright */}
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
                   <div style={{ width: '100px', height: '100px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                     <img src="/images/jade_seal_upright.webp" alt="Upright Jade Seal" width={100} height={100} loading="lazy" decoding="async" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
                   </div>
-                  <span style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', fontWeight: 500 }}>{t('preview.sealUpright')}</span>
+                  <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', fontWeight: 500 }}>{t('preview.sealUpright')}</span>
                 </div>
                 {/* View 3: Bottom */}
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
                   <div style={{ width: '100px', height: '100px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                     <img src="/images/jade_seal_side.webp" alt="Jade Seal Bottom" width={100} height={100} loading="lazy" decoding="async" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
                   </div>
-                  <span style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', fontWeight: 500 }}>{t('preview.sealBottom')}</span>
+                  <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', fontWeight: 500 }}>{t('preview.sealBottom')}</span>
                 </div>
               </div>
             </div>
@@ -567,13 +567,13 @@ export default function PricingPage() {
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', right: '10px' }}>书</span>
               <div style={{ flex: '1.5', minWidth: '280px' }}>
                 <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 04 · 精美壁纸</span>
-                <h4 className="editorial-title" style={{ fontSize: '1.5rem', margin: '8px 0 16px 0' }}>
+                <h4 className="editorial-title" style={{ fontSize: 'var(--text-2xl)', margin: '8px 0 16px 0' }}>
                   {t('preview.wallpaperTitle')}
                 </h4>
-                <p style={{ fontSize: '1rem', color: 'var(--text-primary)', lineHeight: 1.7, marginBottom: '16px' }}>
+                <p style={{ fontSize: 'var(--text-base)', color: 'var(--text-primary)', lineHeight: 1.7, marginBottom: '16px' }}>
                   {t('preview.wallpaperDesc1')}
                 </p>
-                <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
+                <p style={{ fontSize: 'var(--text-base)', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
                   {t('preview.wallpaperDesc2')}
                 </p>
               </div>
@@ -593,13 +593,13 @@ export default function PricingPage() {
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', left: '10px' }}>笔</span>
               <div style={{ flex: '1.5', minWidth: '280px' }}>
                 <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 05 · 笔画顺序</span>
-                <h4 className="editorial-title" style={{ fontSize: '1.5rem', margin: '8px 0 16px 0' }}>
+                <h4 className="editorial-title" style={{ fontSize: 'var(--text-2xl)', margin: '8px 0 16px 0' }}>
                   {t('preview.strokeTitle')}
                 </h4>
-                <p style={{ fontSize: '1rem', color: 'var(--text-primary)', lineHeight: 1.7, marginBottom: '16px' }}>
+                <p style={{ fontSize: 'var(--text-base)', color: 'var(--text-primary)', lineHeight: 1.7, marginBottom: '16px' }}>
                   {t('preview.strokeDesc1')}
                 </p>
-                <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
+                <p style={{ fontSize: 'var(--text-base)', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
                   {t('preview.strokeDesc2')}
                 </p>
               </div>
@@ -609,8 +609,8 @@ export default function PricingPage() {
                   <div style={{ position: 'absolute', top: 6, left: 12, width: 8, height: 8, borderLeft: '2px solid #D32F2F', borderTop: '2px solid #D32F2F', transform: 'rotate(-45deg)' }} />
                 </div>
                 <div style={{ display: 'flex', gap: '10px' }}>
-                  <span style={{ padding: '4px 12px', fontSize: '0.75rem', background: '#D32F2F', color: 'white', borderRadius: '4px', fontWeight: 700, cursor: 'default' }}>▶ {t('preview.play')}</span>
-                  <span style={{ padding: '4px 12px', fontSize: '0.75rem', background: '#E0E0E0', color: '#333', borderRadius: '4px', fontWeight: 700, cursor: 'default' }}>⏸ {t('preview.pause')}</span>
+                  <span style={{ padding: '4px 12px', fontSize: 'var(--text-xs)', background: '#D32F2F', color: 'white', borderRadius: '4px', fontWeight: 700, cursor: 'default' }}>▶ {t('preview.play')}</span>
+                  <span style={{ padding: '4px 12px', fontSize: 'var(--text-xs)', background: '#E0E0E0', color: '#333', borderRadius: '4px', fontWeight: 700, cursor: 'default' }}>⏸ {t('preview.pause')}</span>
                 </div>
               </div>
             </div>
@@ -634,7 +634,7 @@ export default function PricingPage() {
               }).replace(/</g, '\\u003c'),
             }}
           />
-          <h3 style={{ fontSize: '2rem', textAlign: 'center', marginBottom: '40px', color: 'var(--primary-color)' }}>
+          <h3 style={{ fontSize: 'var(--text-3xl)', textAlign: 'center', marginBottom: '40px', color: 'var(--primary-color)' }}>
             {t('faq.title')}
           </h3>
           <div style={{
@@ -665,14 +665,14 @@ export default function PricingPage() {
                       cursor: 'pointer',
                       textAlign: 'left',
                       fontFamily: 'inherit',
-                      fontSize: '1.125rem',
+                      fontSize: 'var(--text-lg)',
                       fontWeight: 700,
                       color: 'var(--text-primary)',
                       minHeight: '44px',
                     }}
                   >
                     <span>{item.question}</span>
-                    <span aria-hidden="true" style={{ flexShrink: 0, fontSize: '1.4rem', color: 'var(--primary-color)', lineHeight: 1, transition: 'transform 0.2s ease', transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}>+</span>
+                    <span aria-hidden="true" style={{ flexShrink: 0, fontSize: 'var(--text-2xl)', color: 'var(--primary-color)', lineHeight: 1, transition: 'transform 0.2s ease', transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}>+</span>
                   </button>
                   <div
                     id={`faq-panel-${i}`}
@@ -682,7 +682,7 @@ export default function PricingPage() {
                     style={{
                       padding: isOpen ? '0 24px 20px 24px' : '0 24px',
                       color: 'var(--text-secondary)',
-                      fontSize: '1rem',
+                      fontSize: 'var(--text-base)',
                       lineHeight: 1.6,
                       margin: 0,
                     }}

@@ -72,7 +72,7 @@ export default async function BlogIndexPage({
         </h1>
         <p
           style={{
-            fontSize: '1.125rem',
+            fontSize: 'var(--text-lg)',
             color: 'var(--text-secondary)',
             maxWidth: '600px',
             margin: '0 auto',
@@ -110,7 +110,7 @@ export default async function BlogIndexPage({
           textAlign: 'center',
         }}
       >
-        <h2 style={{ marginBottom: '12px', fontSize: '2rem' }}>
+        <h2 style={{ marginBottom: '12px', fontSize: 'var(--text-3xl)' }}>
           {t('cta.title')}
         </h2>
         <p

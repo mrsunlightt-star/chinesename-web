@@ -75,7 +75,7 @@
   border-radius: 0;
   background: transparent;
   color: var(--primary-color);
-  font-size: 2rem;
+  font-size: var(--text-3xl);
   font-weight: 700;
   letter-spacing: 0.05em;
   outline: none;
@@ -86,7 +86,7 @@
 .nameCalligraphyInput::placeholder {
   color: var(--text-secondary);
   font-weight: 400;
-  font-size: 1.25rem;
+  font-size: var(--text-xl);
   opacity: 0.5;
 }
 
@@ -282,7 +282,7 @@
   color: var(--text-primary);
   outline: none;
   /* 字号必须 >=16px,否则 iOS Safari 聚焦时会自动放大整个页面 */
-  font-size: 1rem;
+  font-size: var(--text-base);
   font-family: inherit;
   box-sizing: border-box;
   transition: border-color var(--transition-fast);

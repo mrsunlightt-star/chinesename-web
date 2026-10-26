@@ -313,7 +313,7 @@ export default function GeneratePage() {
           <span className="ghost-character" aria-hidden="true">筆</span>
           <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>{t('eyebrow')}</span>
           <h1 className="editorial-title" style={{ fontSize: 'var(--text-page-title)', marginTop: '16px' }}>{t('title')}</h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1.125rem', marginTop: '12px', lineHeight: 1.6 }}>{t('subtitle')}</p>
+          <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-lg)', marginTop: '12px', lineHeight: 1.6 }}>{t('subtitle')}</p>
         </div>
         
         {/* 用 <form> 承载：输入框内按 Enter 即可提交（此前只能点按钮） */}
@@ -338,7 +338,7 @@ export default function GeneratePage() {
                 ref={errorRef}
                 id="generate-name-error"
                 role="alert"
-                style={{ color: 'var(--primary-color)', fontSize: '0.875rem', marginTop: '8px', display: 'block' }}
+                style={{ color: 'var(--primary-color)', fontSize: 'var(--text-sm)', marginTop: '8px', display: 'block' }}
               >
                 {nameError}
               </span>
@@ -536,7 +536,7 @@ export default function GeneratePage() {
                           activeColor={WUXING_COLORS[elem]}
                           onClick={isPremiumUser ? () => setWuxingPreference(elem) : undefined}
                         >
-                          <span style={{ fontSize: '0.875rem' }}>
+                          <span style={{ fontSize: 'var(--text-sm)' }}>
                             {elem === 'none' 
                               ? t('form.wuxingPrefOptions.none') 
                               : tResult(`elements.${elem}`) || elem}
@@ -560,7 +560,7 @@ export default function GeneratePage() {
                           activeColor={YINYANG_COLORS[pref]}
                           onClick={isPremiumUser ? () => setYinyangPreference(pref) : undefined}
                         >
-                          <span style={{ fontSize: '0.875rem' }}>
+                          <span style={{ fontSize: 'var(--text-sm)' }}>
                             {pref === 'none'
                               ? t('form.yinyangPrefOptions.none')
                               : t(`form.yinyangPrefOptions.${pref}`) || pref}

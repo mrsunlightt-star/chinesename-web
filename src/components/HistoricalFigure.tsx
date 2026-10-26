@@ -87,8 +87,8 @@ export function HistoricalFigure({ figure, t, isPremium = false }: HistoricalFig
 
       <div>
         <div style={{ marginBottom: '16px' }}>
-          <h4 className="editorial-title" style={{ fontSize: '1.5rem', marginBottom: '8px' }}>
-            {figure.name} <span style={{ color: 'var(--text-secondary)', fontSize: '1rem', fontFamily: 'var(--font-sans)', fontWeight: 400 }}>({figure.pinyin})</span>
+          <h4 className="editorial-title" style={{ fontSize: 'var(--text-2xl)', marginBottom: '8px' }}>
+            {figure.name} <span style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-base)', fontFamily: 'var(--font-sans)', fontWeight: 400 }}>({figure.pinyin})</span>
           </h4>
           <div className="editorial-meta">
             <span className="editorial-meta-tag">
@@ -99,14 +99,14 @@ export function HistoricalFigure({ figure, t, isPremium = false }: HistoricalFig
           </div>
         </div>
         
-        <p style={{ fontSize: '1.125rem', lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: '16px' }}>
+        <p style={{ fontSize: 'var(--text-lg)', lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: '16px' }}>
           {figTr?.[figure.name]?.description || currentFig.description || figure.description}
         </p>
         
         <div className="editorial-h-divider"></div>
 
-        <div style={{ fontSize: '1rem', lineHeight: 1.6 }}>
-          <span style={{ color: 'var(--secondary-text)', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', fontSize: '0.75rem', marginRight: '8px' }}>
+        <div style={{ fontSize: 'var(--text-base)', lineHeight: 1.6 }}>
+          <span style={{ color: 'var(--secondary-text)', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', fontSize: 'var(--text-xs)', marginRight: '8px' }}>
             {t('achievement') || 'Achievement'}
           </span>
           <span style={{ color: 'var(--text-secondary)' }}>

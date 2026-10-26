@@ -39,7 +39,7 @@ export default function GlobalError({
             <span
               style={{
                 display: 'block',
-                fontSize: '0.72rem',
+                fontSize: 'var(--text-xs)',
                 fontWeight: 700,
                 letterSpacing: '0.18em',
                 textTransform: 'uppercase',
@@ -52,7 +52,7 @@ export default function GlobalError({
             <h1
               style={{
                 fontFamily: "'Ma Shan Zheng', serif",
-                fontSize: '2.5rem',
+                fontSize: 'var(--text-4xl)',
                 color: '#D32F2F',
                 margin: '0 0 16px',
                 lineHeight: 1.2,
@@ -63,7 +63,7 @@ export default function GlobalError({
             <p
               style={{
                 color: '#757575',
-                fontSize: '1.125rem',
+                fontSize: 'var(--text-lg)',
                 lineHeight: 1.7,
                 margin: '0 0 32px',
               }}
@@ -84,7 +84,7 @@ export default function GlobalError({
                 borderRadius: '9999px',
                 border: 'none',
                 cursor: 'pointer',
-                fontSize: '1rem',
+                fontSize: 'var(--text-base)',
               }}
             >
               Try Again

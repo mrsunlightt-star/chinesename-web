@@ -43,7 +43,7 @@ export default function NotFound() {
         <p
           style={{
             color: 'var(--text-secondary)',
-            fontSize: '1.125rem',
+            fontSize: 'var(--text-lg)',
             lineHeight: 1.7,
             marginTop: '12px',
           }}

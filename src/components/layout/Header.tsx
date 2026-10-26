@@ -254,7 +254,7 @@ export default function Header() {
                               padding: '10px 14px',
                               borderRadius: 'var(--radius-sm)',
                               color: 'var(--text-primary)',
-                              fontSize: '1rem',
+                              fontSize: 'var(--text-base)',
                               textDecoration: 'none',
                             }}
                           >
@@ -280,7 +280,7 @@ export default function Header() {
                             border: 'none',
                             background: 'transparent',
                             color: 'var(--text-secondary)',
-                            fontSize: '1rem',
+                            fontSize: 'var(--text-base)',
                             cursor: 'pointer',
                             textAlign: 'left',
                             width: '100%',
@@ -392,7 +392,7 @@ export default function Header() {
                   background: 'transparent',
                   border: 'none',
                   color: 'var(--text-secondary)',
-                  fontSize: '1rem',
+                  fontSize: 'var(--text-base)',
                   cursor: 'pointer',
                   textAlign: 'left',
                   width: '100%',

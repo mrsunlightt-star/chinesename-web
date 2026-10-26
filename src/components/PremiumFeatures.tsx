@@ -898,8 +898,8 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                   ? '0 1px 3px rgba(0,0,0,0.8)'
                   : '0 1px 2px rgba(0,0,0,0.1)'
               }}>
-                <span style={{ fontSize: '2rem', fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>12:30</span>
-                <span style={{ fontSize: '1rem' }}>{t('premium.wallpaperDate')}</span>
+                <span style={{ fontSize: 'var(--text-3xl)', fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>12:30</span>
+                <span style={{ fontSize: 'var(--text-base)' }}>{t('premium.wallpaperDate')}</span>
               </div>
 
               {/* Calligraphy Name in Wallpaper */}
@@ -909,7 +909,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                 alignItems: 'center',
                 color: WALLPAPERS[selectedWallpaper].fontColor,
                 fontFamily: "'Zhi Mang Xing Local', 'STKaiti', 'Songti SC', serif",
-                fontSize: '3.5rem',
+                fontSize: 'var(--text-5xl)',
                 lineHeight: 1.2,
                 letterSpacing: '4px',
                 writingMode: 'vertical-rl',
@@ -924,7 +924,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                 {data.fullName}
 
                 <span style={{
-                  fontSize: '1rem',
+                  fontSize: 'var(--text-base)',
                   fontFamily: 'sans-serif',
                   opacity: 0.8,
                   letterSpacing: '2px',
@@ -971,7 +971,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                 alignItems: 'center',
                 color: WALLPAPERS[selectedWallpaper].fontColor,
                 opacity: 0.5,
-                fontSize: '1.25rem',
+                fontSize: 'var(--text-xl)',
                 zIndex: 2,
                 textShadow: WALLPAPERS[selectedWallpaper].isDark
                   ? '0 1px 3px rgba(0,0,0,0.8)'
@@ -1014,7 +1014,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                     role="status"
                     aria-live="polite"
                     style={{
-                      fontSize: '1rem',
+                      fontSize: 'var(--text-base)',
                       color: downloadStatus.includes('fail') || downloadStatus.includes('错误')
                         ? 'var(--primary-color)'
                         : 'var(--text-secondary)',
@@ -1153,7 +1153,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                       {t('premium.yangLabel')} ({yangPercentage}%)
                     </div>
                   </div>
-                  <p style={{ margin: 0, fontSize: '1rem', color: '#3A4550', lineHeight: 1.7 }}>
+                  <p style={{ margin: 0, fontSize: 'var(--text-base)', color: '#3A4550', lineHeight: 1.7 }}>
                     {yangPercentage === 50 ? (
                       t('premium.yinYangEquilibrium')
                     ) : yangPercentage > 50 ? (
@@ -1360,15 +1360,15 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
 
                 {/* Cultural Advice */}
                 <div style={{ borderTop: '1px dashed #E0E0E0', paddingTop: '16px' }}>
-                  <h6 className={styles.sectionTitle} style={{ fontSize: '1.125rem', margin: '0 0 8px 0', color: '#111' }}>{t('premium.harmonizerAdviceTitle')}</h6>
-                  <p style={{ margin: 0, fontSize: '1rem', color: '#555', lineHeight: 1.7 }}>
+                  <h6 className={styles.sectionTitle} style={{ fontSize: 'var(--text-lg)', margin: '0 0 8px 0', color: '#111' }}>{t('premium.harmonizerAdviceTitle')}</h6>
+                  <p style={{ margin: 0, fontSize: 'var(--text-base)', color: '#555', lineHeight: 1.7 }}>
                     {t('premium.harmonizerAdviceDesc', { elements: data.givenName.map(c => t(`elements.${c.element}`) || c.element).join(' & ') })}
                   </p>
                 </div>
 
                 {/* Cultural Foundations Glossary (阴阳五行与易经八卦的国学文化科普) */}
                 <div style={{ borderTop: '2px solid rgba(211,47,47,0.15)', marginTop: '24px', paddingTop: '20px' }}>
-                  <h6 className={styles.sectionTitle} style={{ fontSize: '1.4rem', margin: '0 0 16px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <h6 className={styles.sectionTitle} style={{ fontSize: 'var(--text-2xl)', margin: '0 0 16px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     {t('premium.culturalFoundationsTitle')}
                   </h6>
                   <div className={styles.glossary}>

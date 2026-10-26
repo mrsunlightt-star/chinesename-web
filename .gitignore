@@ -92,3 +92,13 @@ clerk_*.log
 /scripts/cdp-debug.mjs
 /scripts/cdp-phone-flow.mjs
 /scripts/cdp-phone-test.mjs
+
+# 本地调试图与设计比对截图(约 100MB,仅本地保留,不入库)
+/screenshots/
+/*.png
+# 根目录的一次性字体/版式试验页(非站点资源,public/ 之外的 html 都不会被服务)
+/FONT-MAP.html
+/masa.html
+/mt.html
+/rel.html
+

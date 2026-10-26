@@ -6,6 +6,49 @@
   font-display: swap;
 }
 
+/*
+ * Noto Sans Thai / Lao —— 只含对应文字区块，单文件约 9KB。
+ *
+ * 为什么不靠系统字体：泰文在三类系统上的字形风格差异极大
+ * （macOS 的 Thonburi 是几何风、Windows 的 Leelawadee UI 偏圆润、
+ * Android 的 Noto Sans Thai 是中性人文风），同一页面在三种设备上气质不同。
+ *
+ * unicode-range 是这里的关键：声明了范围后，只有页面真的渲染到泰文/老挝文
+ * 才会请求该文件。en/de/ja 等页面永远不会下载这 35KB。
+ */
+@font-face {
+  font-family: 'Noto Sans Thai Local';
+  src: url('/fonts/noto-sans-thai-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: 'Noto Sans Thai Local';
+  src: url('/fonts/noto-sans-thai-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: 'Noto Sans Lao Local';
+  src: url('/fonts/noto-sans-lao-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0E81-0EDF, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: 'Noto Sans Lao Local';
+  src: url('/fonts/noto-sans-lao-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0E81-0EDF, U+200C-200D, U+25CC;
+}
+
 :root {
   /* Color Palette */
   --primary-color: #D32F2F; /* Chinese Red */
@@ -158,6 +201,58 @@
   :root {
     --text-page-title: 2.25rem;
   }
+}
+
+/* =========================================
+   分语言字体栈
+   =========================================
+   默认栈（--font-sans）是"Inter → 系统 UI → 中文字体"，适合拉丁语与中文，
+   但对日/韩/泰/老四个语言是错的：
+
+   - 日文：栈里只有中文字体（PingFang SC / Hiragino Sans GB / 微软雅黑），
+     而它们排在 kana/kanji 之前 → 日文汉字会按简体中文写法渲染
+     （直/骨/步/每 这类字的中日字形差异肉眼可见）。这是**字形错误**，不只是字体不同。
+   - 韩文：栈里没有任何韩文字体，只能落到 sans-serif 由系统兜底，结果不确定。
+   - 泰/老：Noto Sans Thai/Lao 写在 4 个中文字体之后；且 macOS 没有 Noto Sans Thai。
+
+   修法不是"再托管一套 CJK 字体"（那是 500KB 起步），而是把各平台的专属
+   系统字体按语言指名 —— macOS 命中 Hiragino / Apple SD / Thonburi / Lao Sangam，
+   Windows 命中 Yu Gothic / Malgun Gothic / Leelawadee UI，Android 命中 Noto Sans CJK。
+
+   注意 --font-serif 必须一起改：博客与法务正文走的是衬线栈，
+   只改 sans 的话，日语博客正文仍是宋体而不是明朝体。
+   ========================================= */
+
+/* 日文 */
+:lang(ja) {
+  --font-sans: var(--font-inter), 'Hiragino Kaku Gothic ProN', 'Hiragino Sans',
+    'Yu Gothic UI', 'Yu Gothic', 'Meiryo', 'Noto Sans CJK JP', sans-serif;
+  --font-serif: var(--font-source-serif), 'Hiragino Mincho ProN', 'Yu Mincho',
+    'Noto Serif CJK JP', serif;
+}
+
+/* 韩文 */
+:lang(ko) {
+  --font-sans: var(--font-inter), 'Apple SD Gothic Neo', 'Malgun Gothic',
+    'Noto Sans CJK KR', sans-serif;
+  --font-serif: var(--font-source-serif), 'Apple SD Gothic Neo', 'Batang',
+    'Malgun Gothic', 'Noto Serif CJK KR', serif;
+}
+
+/* 泰文：自托管 Noto 优先（跨平台一致），系统字体作兜底 */
+:lang(th) {
+  --font-sans: var(--font-inter), 'Noto Sans Thai Local', 'Thonburi',
+    'Noto Sans Thai', 'Leelawadee UI', sans-serif;
+  --font-serif: var(--font-inter), 'Noto Sans Thai Local', 'Thonburi',
+    'Noto Sans Thai', 'Leelawadee UI', sans-serif;
+}
+
+/* 老挝文 */
+:lang(lo) {
+  --font-sans: var(--font-inter), 'Noto Sans Lao Local', 'Lao Sangam MN',
+    'Noto Sans Lao', 'Leelawadee UI', sans-serif;
+  --font-serif: var(--font-inter), 'Noto Sans Lao Local', 'Lao Sangam MN',
+    'Noto Sans Lao', 'Leelawadee UI', sans-serif;
 }
 
 * {

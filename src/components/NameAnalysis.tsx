@@ -134,12 +134,6 @@ export function NameAnalysis({ data, t }: NameAnalysisProps) {
                       {currentChar.strokeCount} {t('strokeCount')}
                     </span>
                   )}
-                  {/* 繁体字: 与简体不同才展示 */}
-                  {currentChar.traditional && currentChar.traditional !== char.character && (
-                    <span className="editorial-meta-tag" title={t('traditional')}>
-                      {t('traditional')} {currentChar.traditional}
-                    </span>
-                  )}
                   {/* 风格标签 */}
                   {Array.isArray(currentChar.nameStyles) && currentChar.nameStyles.length > 0 && (
                     <span className="editorial-meta-tag" title={t('nameStyleLabel')}>

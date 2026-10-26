@@ -3,9 +3,41 @@ import React, { useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import Link from 'next/link';
 import { GeneratedName } from '../lib/name-generator';
+import { supportsCalligraphy } from '@/lib/calligraphy';
 import { Button } from './ui/Button';
 import { HanziWriterComponent } from './HanziWriterComponent';
 import styles from './PremiumFeatures.module.css';
+
+/**
+ * 正文按空行（\n\n）拆分为多个 <p>，段距与全站 --para-gap 统一。
+ * 与博客/关于页的拆段规则配套：messages 里的长文案已按句切分为多段，
+ * 单段时渲染结果与普通 <p> 完全一致（全局 reset 下 p 无默认边距）。
+ */
+function SplitParagraphs({
+  text,
+  className,
+  style,
+}: {
+  text: string;
+  className?: string;
+  style?: React.CSSProperties;
+}) {
+  return (
+    <>
+      {String(text)
+        .split(/\n\n+/)
+        .map((para, i) => (
+          <p
+            key={i}
+            className={className}
+            style={{ ...style, ...(i > 0 ? { marginTop: 'var(--para-gap)' } : null) }}
+          >
+            {para}
+          </p>
+        ))}
+    </>
+  );
+}
 
 interface PremiumFeaturesProps {
   data: GeneratedName;
@@ -370,6 +402,14 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
     }
   }, [data.birthDate]);
 
+  // 手机端 5 个标签必然横向溢出：切换时把激活项滚到可视区中间，
+  // 配合右缘渐隐（见 module.css）解决"第 5 个标签看不见"的问题。
+  React.useEffect(() => {
+    document
+      .getElementById(`premium-tab-${activeTab}`)
+      ?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  }, [activeTab]);
+
   // Handle missing data to prevent TypeErrors
   if (!data || !data.fullName || !data.surname || !data.givenName) {
     return null;
@@ -385,6 +425,8 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
   ];
 
   const sealChars = buildSealChars(data.fullName);
+  // 书法覆盖检测：名字含 14 个 GB2312 之外用字时，印章/壁纸整名降级宋体（与卷轴、下载卡策略一致）
+  const useCalligraphy = supportsCalligraphy(data.fullName);
 
   // Helper to trigger printing of report
   const handlePrint = () => {
@@ -392,10 +434,18 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
   };
 
   // Clientside canvas rendering to generate 1080x1920 HD calligraphy wallpaper
-  const handleDownloadWallpaper = (styleIndex: number) => {
+  const handleDownloadWallpaper = async (styleIndex: number) => {
     if (isDownloading) return;
     setIsDownloading(true);
     setDownloadStatus('');
+
+    // Canvas 不会等待 CSS 字体加载，必须显式等待，否则下载图会回退到宋体
+    await Promise.allSettled([
+      // 书法缺失字时壁纸名字降级宋体（系统字体无需显式 load），仅书法路径需要 load
+      document.fonts.load(useCalligraphy ? "170px 'Zhi Mang Xing Local'" : "170px 'Songti SC'"),
+      document.fonts.load("bold 44px Inter"),
+    ]);
+    await document.fonts.ready;
 
     const wp = WALLPAPERS[styleIndex];
     const W = 1080, H = 1920;
@@ -426,7 +476,9 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
       ctx.fillStyle = wp.fontColor;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = "170px 'Zhi Mang Xing', 'Ma Shan Zheng', 'STKaiti', 'Songti SC', serif";
+      ctx.font = useCalligraphy
+        ? "170px 'Zhi Mang Xing Local', 'STKaiti', serif"
+        : "170px 'Songti SC', 'STSong', 'SimSun', serif";
 
       const chars = [...data.fullName];
       const startY = H / 2 - ((chars.length - 1) * 210) / 2 - 60;
@@ -588,14 +640,23 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
 
   // Download the personal seal as a standalone SVG file
   const handleDownloadSeal = () => {
+    // 独立 SVG 不会继承页面字体，嵌入 @font-face 让下载后的印章仍使用行书
+    const fontUrl = `${window.location.origin}/fonts/zhi-mang-xing.subset.woff2`;
+    // 含书法字体缺失字时整印降级宋体，避免印章内行书/楷体混排
+    const sealFontStack = useCalligraphy
+      ? "'Zhi Mang Xing Local', 'STKaiti', serif"
+      : "'Songti SC', 'STSong', 'SimSun', serif";
     const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <defs>
+    <style>@font-face{font-family:'Zhi Mang Xing Local';src:url('${fontUrl}') format('woff2');font-weight:400;font-style:normal;}</style>
+  </defs>
   <!-- Outer border -->
   <rect x="7.5" y="7.5" width="165" height="165" fill="#FAF9F6" stroke="#D32F2F" stroke-width="12" />
   <!-- Characters -->
-  <text x="58" y="58" font-family="'Zhi Mang Xing', cursive" font-size="64" text-anchor="middle" dominant-baseline="central" fill="#D32F2F">${sealChars[0]}</text>
-  <text x="122" y="58" font-family="'Zhi Mang Xing', cursive" font-size="64" text-anchor="middle" dominant-baseline="central" fill="#D32F2F">${sealChars[1]}</text>
-  <text x="58" y="122" font-family="'Zhi Mang Xing', cursive" font-size="64" text-anchor="middle" dominant-baseline="central" fill="#D32F2F">${sealChars[2]}</text>
-  <text x="122" y="122" font-family="'Zhi Mang Xing', cursive" font-size="64" text-anchor="middle" dominant-baseline="central" fill="#D32F2F">${sealChars[3]}</text>
+  <text x="58" y="58" font-family="${sealFontStack}" font-size="64" text-anchor="middle" dominant-baseline="central" fill="#D32F2F">${sealChars[0]}</text>
+  <text x="122" y="58" font-family="${sealFontStack}" font-size="64" text-anchor="middle" dominant-baseline="central" fill="#D32F2F">${sealChars[1]}</text>
+  <text x="58" y="122" font-family="${sealFontStack}" font-size="64" text-anchor="middle" dominant-baseline="central" fill="#D32F2F">${sealChars[2]}</text>
+  <text x="122" y="122" font-family="${sealFontStack}" font-size="64" text-anchor="middle" dominant-baseline="central" fill="#D32F2F">${sealChars[3]}</text>
 </svg>`;
 
     const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
@@ -640,22 +701,44 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
 
   return (
     <section className={`editorial-layout ${styles.shell}`} style={{ padding: '32px 0' }}>
-      {/* Tab navigation — underline style */}
-      <div className={`${styles.tabBar} no-print`}>
-        {TABS.map(tab => (
-          <button
-            key={tab.key}
-            className={activeTab === tab.key ? styles.tabActive : styles.tab}
-            onClick={() => setActiveTab(tab.key)}
-          >
-            {tab.label}
-          </button>
-        ))}
+      {/* Tab navigation — underline style
+          语义化：tablist/tab + aria-selected + aria-controls，
+          并支持左右方向键在标签间移动（此前读屏只能听到一串无状态的按钮） */}
+      <div className={`${styles.tabBar} no-print`} role="tablist" aria-label={t('premium.tabsLabel')}>
+        {TABS.map((tab, index) => {
+          const isActive = activeTab === tab.key;
+          return (
+            <button
+              key={tab.key}
+              id={`premium-tab-${tab.key}`}
+              role="tab"
+              aria-selected={isActive}
+              aria-controls={`premium-panel-${tab.key}`}
+              tabIndex={isActive ? 0 : -1}
+              className={isActive ? styles.tabActive : styles.tab}
+              onClick={() => setActiveTab(tab.key)}
+              onKeyDown={event => {
+                if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+                event.preventDefault();
+                const offset = event.key === 'ArrowRight' ? 1 : -1;
+                const next = TABS[(index + offset + TABS.length) % TABS.length];
+                setActiveTab(next.key);
+                document.getElementById(`premium-tab-${next.key}`)?.focus();
+              }}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
       </div>
 
       {/* Tab Content */}
       <div
         className={styles.tabContent}
+        role="tabpanel"
+        id={`premium-panel-${activeTab}`}
+        aria-labelledby={`premium-tab-${activeTab}`}
+        tabIndex={0}
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
       >
@@ -666,8 +749,8 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
         {activeTab === 'seal' && (
           <div style={{ position: 'relative' }}>
             <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>印</span>
-            <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Seal of Identity · 个人印章</span>
-            <h4 className={styles.sectionTitle} style={{ margin: '16px 0 8px 0' }}>{t('premium.sealTitle')}</h4>
+            <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>{t('premium.sealEyebrow')}</span>
+            <h3 className={styles.sectionTitle} style={{ margin: '16px 0 8px 0' }}>{t('premium.sealTitle')}</h3>
 
             {/* Three Views */}
             <div className={styles.sealViews}>
@@ -684,7 +767,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                           textAnchor="middle"
                           dominantBaseline="central"
                           fill="currentColor"
-                          style={{ fontFamily: 'var(--font-calligraphy)' }}
+                          style={{ fontFamily: useCalligraphy ? 'var(--font-calligraphy)' : 'var(--font-song)' }}
                         >
                           {ch}
                         </text>
@@ -729,12 +812,12 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
             </div>
 
             <div className={styles.sealNoticeCallout}>
-              <h5 className={styles.sealNoticeTitle}>{t('premium.sealDesc1Title')}</h5>
-              <p className={styles.bodyText} style={{ fontStyle: 'italic' }}>{t('premium.sealDesc1')}</p>
+              <h4 className={styles.sealNoticeTitle}>{t('premium.sealDesc1Title')}</h4>
+              <SplitParagraphs text={t('premium.sealDesc1')} className={styles.bodyText} style={{ fontStyle: 'italic' }} />
             </div>
 
             <div className={styles.sealDescGroup}>
-              <p className={styles.bodyText} style={{ fontStyle: 'italic' }}>{t('premium.sealDesc2')}</p>
+              <SplitParagraphs text={t('premium.sealDesc2')} className={styles.bodyText} style={{ fontStyle: 'italic' }} />
               <img
                 src="/images/hall_of_supreme_harmony.webp"
                 alt="Hall of Supreme Harmony, Forbidden City"
@@ -745,7 +828,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                 height={1254}
               />
               <p className={styles.bodyText} style={{ fontStyle: 'italic' }}>{t('premium.sealDesc4')}</p>
-              <p className={styles.bodyText} style={{ fontStyle: 'italic' }}>{t('premium.sealDesc3')}</p>
+              <SplitParagraphs text={t('premium.sealDesc3')} className={styles.bodyText} style={{ fontStyle: 'italic' }} />
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'center', marginTop: '10px' }}>
@@ -771,7 +854,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
           <div className={styles.wpCol} style={{ position: 'relative' }}>
             <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>壁</span>
             <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Calligraphy Wallpaper · 书法壁纸</span>
-            <h4 className={styles.sectionTitle} style={{ margin: '16px 0 0 0' }}>{t('premium.wallpaperTitle')}</h4>
+            <h3 className={styles.sectionTitle} style={{ margin: '16px 0 0 0' }}>{t('premium.wallpaperTitle')}</h3>
 
             {/* Phone simulator preview */}
             <div
@@ -815,8 +898,8 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                   ? '0 1px 3px rgba(0,0,0,0.8)'
                   : '0 1px 2px rgba(0,0,0,0.1)'
               }}>
-                <span style={{ fontSize: '1.8rem', fontWeight: 600 }}>12:30</span>
-                <span style={{ fontSize: '0.95rem' }}>{t('premium.wallpaperDate')}</span>
+                <span style={{ fontSize: '2rem', fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>12:30</span>
+                <span style={{ fontSize: '1rem' }}>{t('premium.wallpaperDate')}</span>
               </div>
 
               {/* Calligraphy Name in Wallpaper */}
@@ -825,7 +908,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                 flexDirection: 'column',
                 alignItems: 'center',
                 color: WALLPAPERS[selectedWallpaper].fontColor,
-                fontFamily: "'Zhi Mang Xing', 'Ma Shan Zheng', 'STKaiti', 'Songti SC', serif",
+                fontFamily: "'Zhi Mang Xing Local', 'STKaiti', 'Songti SC', serif",
                 fontSize: '3.5rem',
                 lineHeight: 1.2,
                 letterSpacing: '4px',
@@ -931,7 +1014,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                     role="status"
                     aria-live="polite"
                     style={{
-                      fontSize: '0.95rem',
+                      fontSize: '1rem',
                       color: downloadStatus.includes('fail') || downloadStatus.includes('错误')
                         ? 'var(--primary-color)'
                         : 'var(--text-secondary)',
@@ -961,7 +1044,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
           <div style={{ position: 'relative' }}>
             <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>笔</span>
             <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Stroke Guide · 笔顺指引</span>
-            <h4 className={styles.sectionTitle} style={{ margin: '16px 0 8px 0' }}>{t('premium.strokeTitle')}</h4>
+            <h3 className={styles.sectionTitle} style={{ margin: '16px 0 8px 0' }}>{t('premium.strokeTitle')}</h3>
             <p className={styles.bodyText} style={{ marginBottom: '24px' }}>
               {t('premium.strokeDesc')}
             </p>
@@ -1053,9 +1136,9 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
               <div id="wuxing-report" className={styles.reportCard}>
                 {/* Header */}
                 <div className={styles.reportHead}>
-                  <h5 className={styles.reportHeadTitle}>
+                  <h3 className={styles.reportHeadTitle}>
                     {t('premium.reportTitle')}
-                  </h5>
+                  </h3>
                   <span className={styles.reportHeadName}>{t('premium.reportNameLabel')}: {data.fullName}</span>
                 </div>
 
@@ -1085,7 +1168,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                 <div className={styles.ichingCallout}>
                   {/* Bagua & Taiji & Trigrams Vector diagram */}
                   <div className={styles.ichingDiagram}>
-                    <svg viewBox="0 0 120 120" width="140" height="140">
+                    <svg viewBox="0 0 120 120" width="168" height="168">
                       {/* Outer Bagua Octagon container */}
                       <polygon points="60,5 99,21 115,60 99,99 60,115 21,99 5,60 21,21" fill="none" stroke="#D32F2F" strokeWidth="1" opacity="0.4" />
 
@@ -1277,7 +1360,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
 
                 {/* Cultural Advice */}
                 <div style={{ borderTop: '1px dashed #E0E0E0', paddingTop: '16px' }}>
-                  <h6 className={styles.sectionTitle} style={{ fontSize: '1.15rem', margin: '0 0 8px 0', color: '#111' }}>{t('premium.harmonizerAdviceTitle')}</h6>
+                  <h6 className={styles.sectionTitle} style={{ fontSize: '1.125rem', margin: '0 0 8px 0', color: '#111' }}>{t('premium.harmonizerAdviceTitle')}</h6>
                   <p style={{ margin: 0, fontSize: '1rem', color: '#555', lineHeight: 1.7 }}>
                     {t('premium.harmonizerAdviceDesc', { elements: data.givenName.map(c => t(`elements.${c.element}`) || c.element).join(' & ') })}
                   </p>
@@ -1289,19 +1372,19 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                     {t('premium.culturalFoundationsTitle')}
                   </h6>
                   <div className={styles.glossary}>
-                    <div className={styles.glossaryItemInk}>
+                    <div className={styles.glossaryItem}>
                       <strong className={styles.glossaryTitle}>{t('premium.whatIsYinyangTitle')}</strong>
-                      {t('premium.whatIsYinyangDesc')}
+                      <SplitParagraphs text={t('premium.whatIsYinyangDesc')} />
                     </div>
 
-                    <div className={styles.glossaryItemRed}>
+                    <div className={styles.glossaryItem}>
                       <strong className={styles.glossaryTitle}>{t('premium.whatIsWuxingTitle')}</strong>
-                      {t('premium.whatIsWuxingDesc')}
+                      <SplitParagraphs text={t('premium.whatIsWuxingDesc')} />
                     </div>
 
-                    <div className={styles.glossaryItemGold}>
+                    <div className={styles.glossaryItem}>
                       <strong className={styles.glossaryTitle}>{t('premium.originIchingTitle')}</strong>
-                      {t('premium.originIchingDesc')}
+                      <SplitParagraphs text={t('premium.originIchingDesc')} />
                     </div>
                   </div>
                 </div>
@@ -1342,9 +1425,9 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
           return (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px' }}>
               <div className={styles.zodiacCard}>
-                <h5 className={styles.zodiacTitle}>
+                <h3 className={styles.zodiacTitle}>
                   {t('premium.zodiacTitle')}
-                </h5>
+                </h3>
                 <p className={styles.zodiacDesc}>
                   {t('premium.zodiacDesc')}
                 </p>

@@ -7,7 +7,8 @@
       "generate": "이름 만들기",
       "pricing": "요금제",
       "about": "중국어 이름 소개",
-      "blog": "블로그"
+      "blog": "블로그",
+      "primary": "주요 메뉴"
     },
     "footer": {
       "copyright": "© 2026 ChineseName. 모든 권리 보유.",
@@ -24,7 +25,8 @@
     "learnMore": "더 알아보기",
     "loading": "로딩 중...",
     "error": "문제가 발생했습니다",
-    "tryAgain": "다시 시도"
+    "tryAgain": "다시 시도",
+    "skipToContent": "본문으로 바로가기"
   },
   "home": {
     "hero": {
@@ -107,10 +109,12 @@
       "customSurnameLabel": "사용자 지정 성씨 (선택)",
       "customSurnamePlaceholder": "예: 王",
       "customSurnameInvalid": "중국의 일반적인 성씨를 입력해 주세요",
-      "customSurnameHint": "선택 사항 — 특정 성씨를 원하면 입력하고, 원하지 않으면 건너뛰세요"
+      "customSurnameHint": "선택 사항 — 특정 성씨를 원하면 입력하고, 원하지 않으면 건너뛰세요",
+      "birthDateInvalid": "올바른 날짜를 입력해 주세요"
     },
     "freeLimit": "무료 사용자는 하루에 한 번 생성할 수 있습니다",
-    "upgradeHint": "무제한 생성을 위해 프리미엄으로 업그레이드하세요"
+    "upgradeHint": "무제한 생성을 위해 프리미엄으로 업그레이드하세요",
+    "eyebrow": "이름 짓기 시작"
   },
   "result": {
     "title": "당신의 중국어 이름",
@@ -143,8 +147,8 @@
     "premiumOnly": "프리미엄 기능",
     "unlockSharing": "무료 계정은 하루에 하나의 이름만 생성할 수 있습니다. 프리미엄으로 업그레이드하여 무제한 이름 생성을 즐기세요!\n스타일, 생년월일, 별자리에 따라 이름을 유연하게 맞춤 설정할 수 있습니다. 음양, 오행, 주역, 팔괘에 대한 전문적인 해석도 제공합니다. 인터랙티브 획순 가이드로 쓰기 연습을 하고, 독점 개인 도장과 맞춤 배경화면도 받으세요.",
     "premiumCtaButton": "프리미엄 기능 및 미리보기 살펴보기",
-    "premiumCtaSubtext": "$1.99부터 일회성 결제 · 자동 갱신 없음.",
-    "premiumBannerTitle": "✨ 더 많은 것을 발견하세요",
+    "premiumCtaSubtext": "{price}부터 일회성 결제 · 자동 갱신 없음.",
+    "premiumBannerTitle": "더 많은 것을 발견하세요",
     "dynasty": "왕조",
     "achievement": "주요 업적",
     "premium": {
@@ -171,7 +175,7 @@
       "yinYangEquilibrium": "완벽한 균형: 활동적인 에너지(양)와 수용적인 에너지(음)가 조화를 이루어, 뛰어난 적응력과 내면의 평화를 제공합니다.",
       "yangDominant": "활동적 에너지 우세 (양 성향): 에너지가 외향적이고 활기차며, 낙천성, 소통력, 명확한 야망을 나타냅니다.",
       "yinDominant": "조용한 성찰 우세 (음 성향): 에너지가 내면으로 향하며 깊은 통찰력, 지성, 단단한 내면의 힘을 나타냅니다.",
-      "ichingReading": "📖 주역 괘상 해석:",
+      "ichingReading": "주역 괘상 해석:",
       "trigramLabel": "괘상",
       "wuxingProfileTitle": "2. 오행 분석:",
       "charPrefix": "글자",
@@ -183,14 +187,14 @@
       "weeklyStatusPeak": "최고",
       "weeklyStatusSmooth": "원활",
       "weeklyStatusStable": "안정",
-      "harmonizerAdviceTitle": "💡 운세 조절 조언:",
+      "harmonizerAdviceTitle": "운세 조절 조언:",
       "harmonizerAdviceDesc": "이름의 에너지를 강화하기 위해 오행에 맞는 악세사리를 착용하거나 {elements}의 속성(물-명상, 불-행동력, 흙-인내심)을 기르는 것을 권장합니다.",
-      "culturalFoundationsTitle": "📖 국학 문화 기초 상식:",
-      "whatIsYinyangTitle": "☯️ 음양(Yin-Yang)이란 무엇인가요?",
+      "culturalFoundationsTitle": "국학 문화 기초 상식:",
+      "whatIsYinyangTitle": "음양(Yin-Yang)이란 무엇인가요?",
       "whatIsYinyangDesc": "전통 동양 철학에서 음과 양은 우주를 형성하는 상반되면서도 보완적인 두 가지 힘입니다. 양(阳)은 밝음, 활동성, 팽창을 상징하고, 음(阴)은 어둠, 수용성, 수축을 상징합니다. 균형 잡힌 이름은 획수와 발음을 통해 음양의 조화를 이루어 평화롭고 활기찬 삶을 돕습니다.",
-      "whatIsWuxingTitle": "🔥 오행(Five Elements)이란 무엇인가요?",
+      "whatIsWuxingTitle": "오행(Five Elements)이란 무엇인가요?",
       "whatIsWuxingDesc": "오행—목(木), 화(火), 토(土), 금(金), 수(水)—은 자연과 인간의 운명을 지배하는 다섯 가지 기본 에너지 블록입니다. 상생(相生 - 목생화, 화생토 등)과 상극(相克 - 수극화, 목극토 등)의 관계를 통해 끊임없이 상호작용합니다. 이름의 오행을 맞추면 우주의 자연스러운 흐름과 동기화됩니다.",
-      "originIchingTitle": "📜 주역(I Ching)과 팔괘(Bagua)의 유래",
+      "originIchingTitle": "주역(I Ching)과 팔괘(Bagua)의 유래",
       "originIchingDesc": "주역은 동양 최고의 경전으로 3,000년이 넘는 지혜의 결정체입니다. 신화 속 인물 복희(伏羲)가 천지의 무늬를 관찰해 만든 팔괘(八卦)에서 시작되어, 이후 주나라 문왕이 64괘로 확장하고 해설을 덧붙였습니다. 괘상은 삶의 궤적을 맵핑하는 상징적 모델 역할을 합니다.",
       "zodiacTitle": "개인 생초(생년) 매칭기",
       "zodiacDesc": "생년월일을 입력하여 십이지신 동물과 타고난 오행을 확인하고 이름과의 궁합을 분석해 보세요.",
@@ -315,13 +319,15 @@
       "wallpaperDate": "6월 5일 금요일",
       "downloadReportPdf": "전체 분석 리포트 다운로드 (PDF)",
       "sealDesc1Title": "참고",
-      "sealDesc4": "이곳은 중국 마지막 왕조의 황제와 신하들이 국정을 처리하던 장소입니다. 황제는 이곳에서 상소문을 검토했고, 옥새는 교태전에 보관되었습니다. 공식 칙서는 특별히 임명된 관리가 옥새를 찍은 후 전국으로 발송되었습니다."
+      "sealDesc4": "이곳은 중국 마지막 왕조의 황제와 신하들이 국정을 처리하던 장소입니다. 황제는 이곳에서 상소문을 검토했고, 옥새는 교태전에 보관되었습니다. 공식 칙서는 특별히 임명된 관리가 옥새를 찍은 후 전국으로 발송되었습니다.",
+      "sealEyebrow": "신분의 인장",
+      "tabsLabel": "프리미엄 기능 섹션"
     },
     "surnameImportance": "중국 문화에서 성씨는 심오한 역사적 계보와 조상의 유산을 담고 있습니다. 이름이 먼저 오는 서양의 명명법과 달리, 중국의 이름은 성(family name)이 먼저 오니다. 이는 자신의 혈통과 근원에 대한 깊은 존경을 나타내며, 개인이 항상 가계도의 한 가지임을 보여줍니다. 다음은 귀하의 특정 성씨에 대한 역사적 기원과 문화적 의의입니다:",
     "familyNameLabel": "성씨 (姓)",
     "givenNameLabel": "이름 (名)",
     "originOfSurname": "성씨 \"{character}\"의 기원 ({pinyin})",
-    "premiumStoryTitle": "👑 프리미엄 역사 인물 일화",
+    "premiumStoryTitle": "프리미엄 역사 인물 일화",
     "culturalNoteTemplate": "이 이름은 {categories}의 가치를 반영합니다. 대표하는 오행 요소는 {elements}입니다.",
     "surnameGenericOrigin": "이것은 유효한 중국 성씨입니다. 상세한 기원 이야기는 아직 제공되지 않습니다.",
     "chapterEnd": {

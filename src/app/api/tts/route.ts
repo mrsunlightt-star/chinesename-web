@@ -20,11 +20,13 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  // 字符校验:拒绝控制字符(防止注入/异常行为)
-  // 允许:字母、数字、中文、CJK、常用标点、空格
-  if (/[\x00-\x1F\x7F]/.test(text)) {
+  // 字符白名单:中文/CJK、拉丁字母（含 pinyin 声调符号 \u00C0-\u024F）、
+  // 数字、空格与常用标点。收紧原因:本端点本质是"把任意文本转发给第三方 TTS"
+  // 的代理，只拒绝控制字符等于允许任意内容被代理，容易被当作免费中继滥用。
+  const ALLOWED_TEXT = /^[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFFA-Za-z0-9\u00C0-\u024F\s·・、。，．,.!?！？'"’\-]+$/;
+  if (!ALLOWED_TEXT.test(text)) {
     return NextResponse.json(
-      { error: 'Text contains invalid characters' },
+      { error: 'Text contains unsupported characters' },
       { status: 400 }
     );
   }

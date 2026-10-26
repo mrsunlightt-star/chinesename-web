@@ -7,7 +7,8 @@
       "generate": "名前を作成",
       "pricing": "料金プラン",
       "about": "中国語の名前について",
-      "blog": "ブログ"
+      "blog": "ブログ",
+      "primary": "メインナビゲーション"
     },
     "footer": {
       "copyright": "© 2026 ChineseName. All rights reserved.",
@@ -24,7 +25,8 @@
     "learnMore": "詳細を見る",
     "loading": "読み込み中...",
     "error": "問題が発生しました",
-    "tryAgain": "もう一度試す"
+    "tryAgain": "もう一度試す",
+    "skipToContent": "メインコンテンツへスキップ"
   },
   "home": {
     "hero": {
@@ -107,10 +109,12 @@
       "customSurnameLabel": "カスタム姓（任意）",
       "customSurnamePlaceholder": "例: 王",
       "customSurnameInvalid": "中国の一般的な姓を入力してください",
-      "customSurnameHint": "任意 — 特定の姓を入力するか、スキップできます"
+      "customSurnameHint": "任意 — 特定の姓を入力するか、スキップできます",
+      "birthDateInvalid": "正しい日付を入力してください"
     },
     "freeLimit": "無料ユーザーは1日に1回生成できます",
-    "upgradeHint": "プレミアムにアップグレードして無制限に生成"
+    "upgradeHint": "プレミアムにアップグレードして無制限に生成",
+    "eyebrow": "名づけを始める"
   },
   "result": {
     "title": "あなたの中国語の名前",
@@ -143,8 +147,8 @@
     "premiumOnly": "プレミアム機能",
     "unlockSharing": "無料アカウントの生成は1日1回に制限されています。プレミアムにアップグレードして無制限の名前生成をお楽しみください！\nスタイル、誕生日、星座ごとに名前を柔軟にカスタマイズできます。また、陰陽、五行、易経、八卦のプロの解釈も提供しています。インタラクティブな筆順ガイドで書き方を練習できるほか、限定の個人印鑑やカスタム壁紙も入手できます。",
     "premiumCtaButton": "プレミアム機能とプレビューを探索",
-    "premiumCtaSubtext": "1回限りの支払いは$1.99から・定期課金なし。",
-    "premiumBannerTitle": "✨ さらなる発見",
+    "premiumCtaSubtext": "1回限りの支払いは{price}から・定期課金なし。",
+    "premiumBannerTitle": "さらなる発見",
     "dynasty": "朝代",
     "achievement": "主な功績",
     "premium": {
@@ -171,7 +175,7 @@
       "yinYangEquilibrium": "完璧な調和: 活動的なエネルギー（陽）と受容的なエネルギー（陰）が完璧に調和しており、高い適応力と心の平穏をもたらします。",
       "yangDominant": "活発な輝き（陽優位）: エネルギーが外向的で活気に満ちており、楽観性、コミュニケーション力、明確な向上心を示しています。",
       "yinDominant": "静かなる洞察（陰優位）: エネルギーが内面に向かい、深い洞察力、知性、そして揺るぎない精神力を表しています。",
-      "ichingReading": "📖 易経卦象の解釈:",
+      "ichingReading": "易経卦象の解釈:",
       "trigramLabel": "卦象",
       "wuxingProfileTitle": "2. 五行プロフィール:",
       "charPrefix": "文字",
@@ -183,14 +187,14 @@
       "weeklyStatusPeak": "ピーク",
       "weeklyStatusSmooth": "好調",
       "weeklyStatusStable": "安定",
-      "harmonizerAdviceTitle": "💡 開運アドバイス:",
+      "harmonizerAdviceTitle": "開運アドバイス:",
       "harmonizerAdviceDesc": "この名前の運気をより高めるために、五行に対応するアクセサリーを身につけたり、{elements}の属性（水は瞑想、火は行動、土は忍耐など）を育むことをお勧めします。",
-      "culturalFoundationsTitle": "📖 東洋文化の基礎知識:",
-      "whatIsYinyangTitle": "☯️ 陰陽（インヤン）とは？",
+      "culturalFoundationsTitle": "東洋文化の基礎知識:",
+      "whatIsYinyangTitle": "陰陽（インヤン）とは？",
       "whatIsYinyangDesc": "伝統的な東洋哲学において、陰と陽は宇宙を形成する相反しながらも補い合う2つの力です。陽（阳）は光、活動、強さを象徴し、陰（阴）は闇、受容、静けさを象徴します。バランスの取れた名前は、画数と発音を通じて陰陽の調和を生み出し、平和で活気に満ちた人生を支えます。",
-      "whatIsWuxingTitle": "🔥 五行（ごぎょう）とは？",
+      "whatIsWuxingTitle": "五行（ごぎょう）とは？",
       "whatIsWuxingDesc": "五行—木（もく）、火（か）、土（と）、金（ごん）、水（すい）—は、自然と人間の運命を支配する5つの基本エネルギーです。相生（木生火、火生土など）と相克（水克火、木克土など）の関係を通じて絶えず作用し合います。名前に五行を調和させることで、宇宙의自然な流れと同調することができます。",
-      "originIchingTitle": "📜 易経（えききょう）と八卦の由来",
+      "originIchingTitle": "易経（えききょう）と八卦の由来",
       "originIchingDesc": "易経は東洋最古の古典であり、3,000年以上の知恵の結晶です。神話の人物である伏羲（ふくぎ）が天地の法則を観察して作った八卦から始まり、後に周の文王が六十四卦に拡張し、解説を加えました。卦象は人生の方向性を示すシンボルとなります。",
       "zodiacTitle": "干支（十二支）マッチング",
       "zodiacDesc": "生年月日を入力して、あなたの干支と生まれ持った五行を調べ、名前との相性を診断します。",
@@ -315,13 +319,15 @@
       "wallpaperDate": "6月5日 金曜日",
       "downloadReportPdf": "詳細レポートをダウンロード (PDF)",
       "sealDesc1Title": "ご注意",
-      "sealDesc4": "ここは中国最後の王朝の皇帝と大臣が国政を執り行った場所です。皇帝はここで奏折を検討し、玉璽は交泰殿に保管されていました。公式の詔書は、特別に任命された役人によって玉璽が押印された後、全国各地に発送されました。"
+      "sealDesc4": "ここは中国最後の王朝の皇帝と大臣が国政を執り行った場所です。皇帝はここで奏折を検討し、玉璽は交泰殿に保管されていました。公式の詔書は、特別に任命された役人によって玉璽が押印された後、全国各地に発送されました。",
+      "sealEyebrow": "身分の印",
+      "tabsLabel": "プレミアム機能のセクション"
     },
     "surnameImportance": "中国文化において、苗字は深い歴史的血統と先祖の伝統を伝えています。名前が先に来る多くの西洋の命名の伝統とは異なり、中国の名前は家族名（苗字）が先に来ます。これは家系と起源に対する深い敬意を表しており、個人が常に家系図の枝であることを示しています。以下は、あなたの特定の苗字の歴史的起源と文化的意義です：",
     "familyNameLabel": "苗字 (姓)",
     "givenNameLabel": "名前 (名)",
     "originOfSurname": "苗字「{character}」の起源 ({pinyin})",
-    "premiumStoryTitle": "👑 プレミアム歴史エピソード",
+    "premiumStoryTitle": "プレミアム歴史エピソード",
     "culturalNoteTemplate": "この名前は{categories}の価値観を反映しています。表される五行要素は{elements}です。",
     "surnameGenericOrigin": "これは有効な中国の姓です。詳細な由来はまだありません。",
     "chapterEnd": {

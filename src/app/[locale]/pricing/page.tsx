@@ -4,6 +4,7 @@ import { useTranslations, useLocale } from 'next-intl';
 import { Button } from '@/components/ui/Button';
 import { useUser, useClerk } from '@clerk/nextjs';
 import PayPalV6Button from '@/components/PayPalV6Button';
+import { PRICING, formatUsd } from '@/lib/pricing';
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 
@@ -57,7 +58,17 @@ export default function PricingPage() {
     }
   }, [paymentSuccess]);
 
-  const isPremium = user?.publicMetadata?.isPremium === true;
+  // 与 generate / result 页保持一致：只有 isPremium 且未过期才算在期内。
+  // 旧实现只看 isPremium 布尔值，会员到期后这里仍显示 "Already Active"。
+  //
+  // 时间戳在挂载时取一次（惰性初始化），避免在 render 期反复调用 Date.now()
+  // 导致的 SSR/CSR 不一致与 React Compiler 的"渲染期不纯调用"告警。
+  const metadataPremium = user?.publicMetadata?.isPremium === true;
+  const premiumUntil = user?.publicMetadata?.premiumUntil as number | undefined;
+  const [mountedAt] = useState(() => Math.floor(Date.now() / 1000));
+
+  const isPremium =
+    metadataPremium && (!premiumUntil || mountedAt < premiumUntil);
 
 
   const alreadyActiveText = alreadyActiveLabels[locale] || alreadyActiveLabels.en;
@@ -67,10 +78,10 @@ export default function PricingPage() {
     <>
       <div className="container" style={{ padding: '60px 24px', maxWidth: '1000px' }}>
         <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-          <h1 style={{ fontSize: '2.5rem', color: 'var(--primary-color)', marginBottom: '12px' }}>
+          <h1 style={{ fontSize: 'var(--text-page-title)', color: 'var(--primary-color)', marginBottom: '12px' }}>
             {t('title')}
           </h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem' }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '1.25rem' }}>
             {t('subtitle')}
           </p>
         </div>
@@ -122,16 +133,16 @@ export default function PricingPage() {
             height: '100%' 
           }}>
             <div>
-              <h2 style={{ fontSize: '1.4rem', marginBottom: '12px', fontFamily: 'var(--font-kaiti)' }}>{t('free.name')}</h2>
+              <h2 style={{ fontSize: '1.4rem', marginBottom: '12px', fontFamily: 'var(--font-kaiti-ui)' }}>{t('free.name')}</h2>
               <div style={{ marginBottom: '24px' }}>
-                <span style={{ fontSize: '2.5rem', fontWeight: 800 }}>{t('free.price')}</span>
+                <span style={{ fontSize: '2.5rem', fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{formatUsd(0, locale)}</span>
                 <span style={{ color: 'var(--text-secondary)' }}> / {t('free.period')}</span>
               </div>
               
               <ul style={{ listStyle: 'none', marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '14px', padding: 0 }}>
                 {t.raw('free.features').map((feature: string, i: number) => (
-                  <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'center', fontSize: '0.95rem' }}>
-                    <span style={{ color: 'var(--element-wood)' }}>✓</span>
+                  <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'baseline', fontSize: '1rem' }}>
+                    <span aria-hidden="true" style={{ color: 'var(--element-wood)', flex: 'none', width: '0.9em' }}>✓</span>
                     <span style={{ color: 'var(--text-primary)' }}>{feature}</span>
                   </li>
                 ))}
@@ -162,10 +173,10 @@ export default function PricingPage() {
               left: '50%', 
               transform: 'translateX(-50%)',
               background: 'var(--primary-color)',
-              color: 'white',
+              color: 'var(--text-on-primary)',
               padding: '2px 14px',
               borderRadius: '0',
-              fontSize: '0.8rem',
+              fontSize: '0.75rem',
               fontWeight: 600,
               whiteSpace: 'nowrap',
               border: '1px solid var(--primary-color)',
@@ -175,16 +186,16 @@ export default function PricingPage() {
             </div>
             
             <div>
-              <h2 style={{ fontSize: '1.4rem', marginBottom: '12px', color: 'var(--primary-color)', fontFamily: 'var(--font-kaiti)' }}>{t('dayPass.name')}</h2>
+              <h2 style={{ fontSize: '1.4rem', marginBottom: '12px', color: 'var(--primary-color)', fontFamily: 'var(--font-kaiti-ui)' }}>{t('dayPass.name')}</h2>
               <div style={{ marginBottom: '24px' }}>
-                <span style={{ fontSize: '2.5rem', fontWeight: 800 }}>{t('dayPass.price')}</span>
+                <span style={{ fontSize: '2.5rem', fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{formatUsd(PRICING.day_pass.amountCents, locale)}</span>
                 <span style={{ color: 'var(--text-secondary)' }}> / {t('dayPass.period')}</span>
               </div>
               
               <ul style={{ listStyle: 'none', marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '14px', padding: 0 }}>
                 {t.raw('dayPass.features').map((feature: string, i: number) => (
-                  <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'center', fontSize: '0.95rem' }}>
-                    <span style={{ color: 'var(--primary-color)' }}>✓</span>
+                  <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'baseline', fontSize: '1rem' }}>
+                    <span aria-hidden="true" style={{ color: 'var(--primary-color)', flex: 'none', width: '0.9em' }}>✓</span>
                     <span style={{ color: 'var(--text-primary)' }}>{feature}</span>
                   </li>
                 ))}
@@ -243,7 +254,7 @@ export default function PricingPage() {
               color: 'var(--surface-color)',
               padding: '2px 14px',
               borderRadius: '0',
-              fontSize: '0.8rem',
+              fontSize: '0.75rem',
               fontWeight: 600,
               whiteSpace: 'nowrap',
               border: '1px solid var(--text-primary)',
@@ -253,16 +264,16 @@ export default function PricingPage() {
             </div>
             
             <div>
-              <h2 style={{ fontSize: '1.4rem', marginBottom: '12px', color: 'var(--text-primary)', fontFamily: 'var(--font-kaiti)' }}>{t('premium.name')}</h2>
+              <h2 style={{ fontSize: '1.4rem', marginBottom: '12px', color: 'var(--text-primary)', fontFamily: 'var(--font-kaiti-ui)' }}>{t('premium.name')}</h2>
               <div style={{ marginBottom: '24px' }}>
-                <span style={{ fontSize: '2.5rem', fontWeight: 800 }}>{t('premium.price')}</span>
+                <span style={{ fontSize: '2.5rem', fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{formatUsd(PRICING.monthly_premium.amountCents, locale)}</span>
                 <span style={{ color: 'var(--text-secondary)' }}> / {t('premium.period')}</span>
               </div>
               
               <ul style={{ listStyle: 'none', marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '14px', padding: 0 }}>
                 {t.raw('premium.features').map((feature: string, i: number) => (
-                  <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'center', fontSize: '0.95rem' }}>
-                    <span style={{ color: 'var(--text-primary)' }}>✓</span>
+                  <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'baseline', fontSize: '1rem' }}>
+                    <span aria-hidden="true" style={{ color: 'var(--text-primary)', flex: 'none', width: '0.9em' }}>✓</span>
                     <span style={{ color: 'var(--text-primary)' }}>{feature}</span>
                   </li>
                 ))}
@@ -304,10 +315,10 @@ export default function PricingPage() {
 
         {/* Premium Features Preview Showcase Section */}
         <div style={{ marginTop: '80px', textAlign: 'center' }}>
-          <h3 style={{ fontSize: '1.8rem', color: 'var(--primary-color)', marginBottom: '16px' }}>
+          <h3 style={{ fontSize: '2rem', color: 'var(--primary-color)', marginBottom: '16px' }}>
             {t('preview.title')}
           </h3>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', maxWidth: '600px', margin: '0 auto 40px' }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '1.125rem', maxWidth: '600px', margin: '0 auto 40px' }}>
             {t('preview.subtitle')}
           </p>
 
@@ -325,13 +336,13 @@ export default function PricingPage() {
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', right: '10px' }}>卦</span>
               <div style={{ flex: '1.5', minWidth: '280px' }}>
                 <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 01 · 易经五行</span>
-                <h4 className="editorial-title" style={{ fontSize: '1.6rem', margin: '8px 0 16px 0', fontWeight: 700 }}>
+                <h4 className="editorial-title" style={{ fontSize: '1.5rem', margin: '8px 0 16px 0' }}>
                   {t('preview.wuxingTitle')}
                 </h4>
                 <p style={{ fontSize: '1rem', color: 'var(--text-primary)', lineHeight: 1.8, marginBottom: '12px' }}>
                   {t('preview.wuxingDesc1')}
                 </p>
-                <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>
+                <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>
                   {t('preview.wuxingDesc2')}
                 </p>
               </div>
@@ -351,7 +362,7 @@ export default function PricingPage() {
                       <line x1="20" y1="94" x2="100" y2="94" />
                     </g>
                   </svg>
-                  <span style={{ fontSize: '0.7rem', color: '#D32F2F', fontWeight: 'bold', marginTop: '6px' }}>{t('preview.wuxingTrigram')}</span>
+                  <span style={{ fontSize: '0.7rem', color: '#D32F2F', fontWeight: 700, marginTop: '6px' }}>{t('preview.wuxingTrigram')}</span>
                 </div>
                 {/* Pentagram */}
                 <div style={{ display: 'flex', scale: '1.05' }}>
@@ -376,13 +387,13 @@ export default function PricingPage() {
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', right: '10px' }}>名</span>
               <div style={{ flex: '1.2', minWidth: '280px' }}>
                 <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 02 · 个性定制</span>
-                <h4 className="editorial-title" style={{ fontSize: '1.6rem', margin: '8px 0 16px 0', fontWeight: 700 }}>
+                <h4 className="editorial-title" style={{ fontSize: '1.5rem', margin: '8px 0 16px 0' }}>
                   {t('preview.customNamingTitle')}
                 </h4>
                 <p style={{ fontSize: '1rem', color: 'var(--text-primary)', lineHeight: 1.8, marginBottom: '12px' }}>
                   {t('preview.customNamingDesc1')}
                 </p>
-                <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>
+                <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>
                   {t('preview.customNamingDesc2')}
                 </p>
               </div>
@@ -405,7 +416,7 @@ export default function PricingPage() {
                       background: '#FFF', 
                       border: '1px solid var(--primary-color)', 
                       padding: '8px 12px', 
-                      fontSize: '0.85rem', 
+                      fontSize: '0.875rem', 
                       borderRadius: '4px', 
                       color: 'var(--text-primary)',
                       boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.02)',
@@ -418,7 +429,7 @@ export default function PricingPage() {
                       background: '#FFF', 
                       border: '1px solid #E0E0E0', 
                       padding: '8px 12px', 
-                      fontSize: '0.85rem', 
+                      fontSize: '0.875rem', 
                       borderRadius: '4px', 
                       color: 'var(--text-primary)',
                       boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.02)'
@@ -430,7 +441,7 @@ export default function PricingPage() {
                       background: '#FFF', 
                       border: '1px solid #E0E0E0', 
                       padding: '8px 12px', 
-                      fontSize: '0.85rem', 
+                      fontSize: '0.875rem', 
                       borderRadius: '4px', 
                       color: 'var(--text-primary)',
                       boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.02)'
@@ -468,15 +479,28 @@ export default function PricingPage() {
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', left: '10px' }}>印</span>
               <div style={{ flex: '1.2', minWidth: '280px' }}>
                 <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 03 · 专属印章</span>
-                <h4 className="editorial-title" style={{ fontSize: '1.6rem', margin: '8px 0 16px 0', fontWeight: 700 }}>
+                <h4 className="editorial-title" style={{ fontSize: '1.5rem', margin: '8px 0 16px 0' }}>
                   {t('preview.sealTitle')}
                 </h4>
                 <p style={{ fontSize: '1rem', color: 'var(--text-primary)', lineHeight: 1.8, marginBottom: '12px' }}>
                   {t('preview.sealDesc1')}
                 </p>
-                <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>
-                  {t('preview.sealDesc2')}
-                </p>
+                {String(t('preview.sealDesc2'))
+                  .split(/\n\n+/)
+                  .map((para, i) => (
+                    <p
+                      key={i}
+                      style={{
+                        fontSize: '1rem',
+                        color: 'var(--text-secondary)',
+                        lineHeight: 1.7,
+                        margin: 0,
+                        ...(i > 0 ? { marginTop: 'var(--para-gap)' } : {}),
+                      }}
+                    >
+                      {para}
+                    </p>
+                  ))}
               </div>
               {/* Visual simulation box for Seal (Directly matches user's mockup) */}
               <div className="editorial-frame" style={{ 
@@ -507,16 +531,16 @@ export default function PricingPage() {
                     boxShadow: '0 4px 12px rgba(211,47,47,0.06)'
                   }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none' }}>
-                      <span style={{ fontFamily: 'var(--font-calligraphy)', fontSize: '1.6rem', lineHeight: 1 }}>清</span>
+                      <span style={{ fontFamily: 'var(--font-calligraphy)', fontSize: '1.5rem', lineHeight: 1 }}>清</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none' }}>
-                      <span style={{ fontFamily: 'var(--font-calligraphy)', fontSize: '1.6rem', lineHeight: 1 }}>钱</span>
+                      <span style={{ fontFamily: 'var(--font-calligraphy)', fontSize: '1.5rem', lineHeight: 1 }}>钱</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none' }}>
-                      <span style={{ fontFamily: 'var(--font-calligraphy)', fontSize: '1.6rem', lineHeight: 1 }}>印</span>
+                      <span style={{ fontFamily: 'var(--font-calligraphy)', fontSize: '1.5rem', lineHeight: 1 }}>印</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none' }}>
-                      <span style={{ fontFamily: 'var(--font-calligraphy)', fontSize: '1.6rem', lineHeight: 1 }}>熙</span>
+                      <span style={{ fontFamily: 'var(--font-calligraphy)', fontSize: '1.5rem', lineHeight: 1 }}>熙</span>
                     </div>
                   </div>
                   <span style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', fontWeight: 500 }}>{t('preview.sealStamped')}</span>
@@ -543,13 +567,13 @@ export default function PricingPage() {
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', right: '10px' }}>书</span>
               <div style={{ flex: '1.5', minWidth: '280px' }}>
                 <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 04 · 精美壁纸</span>
-                <h4 className="editorial-title" style={{ fontSize: '1.6rem', margin: '8px 0 16px 0', fontWeight: 700 }}>
+                <h4 className="editorial-title" style={{ fontSize: '1.5rem', margin: '8px 0 16px 0' }}>
                   {t('preview.wallpaperTitle')}
                 </h4>
-                <p style={{ fontSize: '0.98rem', color: 'var(--text-primary)', lineHeight: 1.7, marginBottom: '16px' }}>
+                <p style={{ fontSize: '1rem', color: 'var(--text-primary)', lineHeight: 1.7, marginBottom: '16px' }}>
                   {t('preview.wallpaperDesc1')}
                 </p>
-                <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
+                <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
                   {t('preview.wallpaperDesc2')}
                 </p>
               </div>
@@ -569,13 +593,13 @@ export default function PricingPage() {
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', left: '10px' }}>笔</span>
               <div style={{ flex: '1.5', minWidth: '280px' }}>
                 <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 05 · 笔画顺序</span>
-                <h4 className="editorial-title" style={{ fontSize: '1.6rem', margin: '8px 0 16px 0', fontWeight: 700 }}>
+                <h4 className="editorial-title" style={{ fontSize: '1.5rem', margin: '8px 0 16px 0' }}>
                   {t('preview.strokeTitle')}
                 </h4>
-                <p style={{ fontSize: '0.98rem', color: 'var(--text-primary)', lineHeight: 1.7, marginBottom: '16px' }}>
+                <p style={{ fontSize: '1rem', color: 'var(--text-primary)', lineHeight: 1.7, marginBottom: '16px' }}>
                   {t('preview.strokeDesc1')}
                 </p>
-                <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
+                <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
                   {t('preview.strokeDesc2')}
                 </p>
               </div>
@@ -585,8 +609,8 @@ export default function PricingPage() {
                   <div style={{ position: 'absolute', top: 6, left: 12, width: 8, height: 8, borderLeft: '2px solid #D32F2F', borderTop: '2px solid #D32F2F', transform: 'rotate(-45deg)' }} />
                 </div>
                 <div style={{ display: 'flex', gap: '10px' }}>
-                  <span style={{ padding: '4px 12px', fontSize: '0.75rem', background: '#D32F2F', color: 'white', borderRadius: '4px', fontWeight: 'bold', cursor: 'default' }}>▶ {t('preview.play')}</span>
-                  <span style={{ padding: '4px 12px', fontSize: '0.75rem', background: '#E0E0E0', color: '#333', borderRadius: '4px', fontWeight: 'bold', cursor: 'default' }}>⏸ {t('preview.pause')}</span>
+                  <span style={{ padding: '4px 12px', fontSize: '0.75rem', background: '#D32F2F', color: 'white', borderRadius: '4px', fontWeight: 700, cursor: 'default' }}>▶ {t('preview.play')}</span>
+                  <span style={{ padding: '4px 12px', fontSize: '0.75rem', background: '#E0E0E0', color: '#333', borderRadius: '4px', fontWeight: 700, cursor: 'default' }}>⏸ {t('preview.pause')}</span>
                 </div>
               </div>
             </div>
@@ -610,7 +634,7 @@ export default function PricingPage() {
               }).replace(/</g, '\\u003c'),
             }}
           />
-          <h3 style={{ fontSize: '1.8rem', textAlign: 'center', marginBottom: '40px', color: 'var(--primary-color)' }}>
+          <h3 style={{ fontSize: '2rem', textAlign: 'center', marginBottom: '40px', color: 'var(--primary-color)' }}>
             {t('faq.title')}
           </h3>
           <div style={{
@@ -641,7 +665,7 @@ export default function PricingPage() {
                       cursor: 'pointer',
                       textAlign: 'left',
                       fontFamily: 'inherit',
-                      fontSize: '1.05rem',
+                      fontSize: '1.125rem',
                       fontWeight: 700,
                       color: 'var(--text-primary)',
                       minHeight: '44px',
@@ -658,7 +682,7 @@ export default function PricingPage() {
                     style={{
                       padding: isOpen ? '0 24px 20px 24px' : '0 24px',
                       color: 'var(--text-secondary)',
-                      fontSize: '0.95rem',
+                      fontSize: '1rem',
                       lineHeight: 1.6,
                       margin: 0,
                     }}

@@ -4,7 +4,7 @@
   justify-content: center;
   padding: 7px 16px;
   border-radius: var(--radius-sm);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 500;
   transition: all var(--transition-fast);
 }
@@ -14,13 +14,18 @@
   user-select: none;
 }
 
+.clickable:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
 .variant-default {
-  background: rgba(0, 0, 0, 0.05);
+  background: var(--surface-subtle);
   color: var(--text-secondary);
   border: 1px solid transparent;
 }
 .clickable.variant-default:hover {
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--surface-hover);
 }
 
 .variant-outline {
@@ -33,8 +38,11 @@
   color: var(--primary-color);
 }
 
+/* 选中态：底色来自调用方的 activeColor（寓意分类的 10 种色相），
+   文字色由 JS 按相对亮度算出（见 Badge.tsx contrastText），
+   避免白字压在 #eab308 / #22c55e 这类亮色上只有 1.9~2.3:1。 */
 .activeBadge {
   background: var(--badge-active-color, #ff6699) !important;
-  color: #ffffff !important;
+  color: var(--badge-active-text, #ffffff) !important;
   border-color: var(--badge-active-color, #ff6699) !important;
 }

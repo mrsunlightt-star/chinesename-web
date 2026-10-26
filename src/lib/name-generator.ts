@@ -32,6 +32,39 @@ export interface GeneratedName {
   birthDate?: string;
 }
 
+/** 单次请求最多生成的名字数（服务端与客户端共用的硬上限） */
+export const MAX_GENERATION_COUNT = 5;
+/** 未显式指定时的默认生成数 */
+export const DEFAULT_GENERATION_COUNT = 3;
+
+/**
+ * 把外部传入的 count 收敛到合法整数。
+ *
+ * 必须在这里兜底：`count` 来自 HTTP body，运行时可能是字符串、浮点、
+ * NaN 或超大数。历史实现只在 `typeof === 'number'` 时钳制，导致
+ * `{"count":"5000"}` 绕过上限（`i < "5000"` 会隐式转数字），
+ * 单请求可产出任意数量名字并打爆 D1 / IndexNow 提交量。
+ */
+export function normalizeCount(value: unknown): number {
+  if (value === undefined || value === null || value === '') return DEFAULT_GENERATION_COUNT;
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed)) return DEFAULT_GENERATION_COUNT;
+  return Math.min(Math.max(Math.trunc(parsed), 1), MAX_GENERATION_COUNT);
+}
+
+/**
+ * 生成不可枚举的记录 ID。
+ *
+ * 历史实现用的是 `base64(姓名 + '_f'/'_p')` —— 确定性派生，任何人算出
+ * base64 就能遍历全站记录。改为 64 位随机十六进制：不可预测、不会撞主键。
+ * 老记录仍可读（路由只做格式校验）。
+ */
+function createNameId(): string {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+}
+
 function calculateYangPercentage(fullName: string): number {
   const charCodes = [...fullName].map(c => c.charCodeAt(0));
   const strokeSum = charCodes.reduce((acc, code) => acc + (code % 12 + 3), 0);
@@ -43,7 +76,7 @@ function calculateYangPercentage(fullName: string): number {
 }
 
 export function generateNames(input: NameInput): GeneratedName[] {
-  const count = input.count || 3;
+  const count = normalizeCount(input.count);
   const results: GeneratedName[] = [];
   
   // Filter given names based on input criteria
@@ -175,9 +208,8 @@ export function generateNames(input: NameInput): GeneratedName[] {
     const categoriesMention = Array.from(new Set(givenName.flatMap(c => c.categories))).join(', ');
     const culturalNote = `This name reflects values of ${categoriesMention}. The elements represented are ${givenName.map(c => c.element).join(' and ')}.`;
     
-    // 6. Generate a stable URL-safe ID
-    const suffix = input.isPremium ? '_p' : '_f';
-    const id = Buffer.from(encodeURIComponent(fullName + suffix)).toString('base64').replace(/=/g, '');
+    // 6. 生成不可枚举的 URL-safe ID（不再由姓名派生）
+    const id = createNameId();
     
     results.push({
       id,

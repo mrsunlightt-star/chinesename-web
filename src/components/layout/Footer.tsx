@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
+import ProtectedEmail, { EMAIL_LOCAL_SUPPORT } from '../ProtectedEmail';
 import styles from './Footer.module.css';
 
 export default function Footer() {
@@ -40,7 +41,7 @@ export default function Footer() {
         <div className={styles.links}>
           {/* Column 1: Navigation */}
           <div className={styles.column}>
-            <h4 className={styles.columnTitle}>{t('footer.navigation')}</h4>
+            <h2 className={styles.columnTitle}>{t('footer.navigation')}</h2>
             <Link href={locale === 'en' ? '/' : `/${locale}`} className={styles.link}>{t('nav.home')}</Link>
             <Link href={locale === 'en' ? '/generate' : `/${locale}/generate`} className={styles.link}>{t('nav.generate')}</Link>
             <Link href={locale === 'en' ? '/pricing' : `/${locale}/pricing`} className={styles.link}>{t('nav.pricing')}</Link>
@@ -48,17 +49,19 @@ export default function Footer() {
 
           {/* Column 2: Legal & Safety */}
           <div className={styles.column}>
-            <h4 className={styles.columnTitle}>{t('footer.legal')}</h4>
+            <h2 className={styles.columnTitle}>{t('footer.legal')}</h2>
             <Link href={locale === 'en' ? '/privacy' : `/${locale}/privacy`} className={styles.link}>{t('footer.privacy')}</Link>
             <Link href={locale === 'en' ? '/terms' : `/${locale}/terms`} className={styles.link}>{t('footer.terms')}</Link>
           </div>
 
-          {/* Column 3: Contact */}
+          {/* Column 3: Contact — 防收割：明文邮箱不进 HTML，点击按钮后才解码显示（可再点 mailto 发信） */}
           <div className={styles.column}>
-            <h4 className={styles.columnTitle}>{t('footer.contact')}</h4>
-            <a href="mailto:support@getyourchinesename.com" className={styles.link}>
-              support@getyourchinesename.com
-            </a>
+            <h2 className={styles.columnTitle}>{t('footer.contact')}</h2>
+            <ProtectedEmail
+              local={EMAIL_LOCAL_SUPPORT}
+              buttonLabel={t('footer.contact')}
+              className={styles.link}
+            />
           </div>
         </div>
       </div>

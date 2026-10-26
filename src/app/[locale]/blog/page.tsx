@@ -66,7 +66,7 @@ export default async function BlogIndexPage({
         </span>
         <h1
           className="editorial-title"
-          style={{ fontSize: 'clamp(2.5rem, 5vw, 3.5rem)', margin: '16px 0' }}
+          style={{ fontSize: 'clamp(2.5rem, 4vw, var(--text-page-title))', margin: '16px 0' }}
         >
           {t('title')}
         </h1>
@@ -102,19 +102,15 @@ export default async function BlogIndexPage({
         ))}
       </div>
 
-      {/* CTA: 引导用户去生成名字(与文章卡片风格一致: 透明背景 + 边框 + 轻阴影) */}
+      {/* CTA: 引导用户去生成名字(与列表同一语言:无框,只靠留白与字号) */}
       <div
         style={{
-          marginTop: '56px',
-          padding: '32px',
-          borderRadius: 'var(--radius-md)',
-          background: 'transparent',
-          boxShadow: '0 1px 2px rgba(0, 0, 0, 0.04)',
+          marginTop: '64px',
+          padding: '0 0 8px',
           textAlign: 'center',
-          border: '1px solid var(--border-color)',
         }}
       >
-        <h2 style={{ marginBottom: '12px', fontSize: '1.75rem' }}>
+        <h2 style={{ marginBottom: '12px', fontSize: '2rem' }}>
           {t('cta.title')}
         </h2>
         <p
@@ -133,9 +129,9 @@ export default async function BlogIndexPage({
           style={{
             display: 'inline-block',
             padding: '14px 32px',
-            borderRadius: 'var(--radius-md)',
+            borderRadius: 'var(--radius-full)',
             background: 'var(--primary-color)',
-            color: 'white',
+            color: 'var(--text-on-primary)',
             textDecoration: 'none',
             fontWeight: 600,
           }}

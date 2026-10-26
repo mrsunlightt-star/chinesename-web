@@ -262,7 +262,7 @@ export default async function BlogPostPage({
       )}
     <article
       className="editorial-layout"
-      style={{ maxWidth: '760px', margin: '0 auto', padding: '64px 20px' }}
+      style={{ maxWidth: '680px', margin: '0 auto', padding: '64px 20px' }}
     >
       {/* 返回链接 */}
       <Link
@@ -272,7 +272,7 @@ export default async function BlogPostPage({
           marginBottom: '32px',
           color: 'var(--text-secondary)',
           textDecoration: 'none',
-          fontSize: '0.9rem',
+          fontSize: '0.875rem',
         }}
       >
         ← {t('backToList')}
@@ -306,9 +306,9 @@ export default async function BlogPostPage({
         </div>
         <h1
           style={{
-            fontSize: 'clamp(2rem, 4vw, 3rem)',
+            fontSize: 'clamp(2.5rem, 4vw, var(--text-page-title))',
             margin: '0 0 16px',
-            lineHeight: 1.2,
+            lineHeight: 'var(--heading-line-height)',
           }}
         >
           {post.title}
@@ -316,7 +316,9 @@ export default async function BlogPostPage({
         <p
           style={{
             fontSize: '1.25rem',
-            color: 'var(--text-secondary)',
+            /* 导语与标题同一档灰度 —— 层级靠字号建立，正文才是浅一档 */
+            color: 'var(--text-strong)',
+            fontWeight: 400,
             lineHeight: 1.5,
             margin: 0,
           }}
@@ -415,7 +417,7 @@ export default async function BlogPostPage({
             padding: '12px 28px',
             borderRadius: 'var(--radius-md)',
             background: 'var(--primary-color)',
-            color: 'white',
+            color: 'var(--text-on-primary)',
             textDecoration: 'none',
             fontWeight: 600,
           }}

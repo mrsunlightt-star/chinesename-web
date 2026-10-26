@@ -13,7 +13,8 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS orders (
     id TEXT PRIMARY KEY,                       -- PayPal Order ID
     user_id TEXT NOT NULL,                     -- 用户 ID (关联 users.id)
-    amount REAL NOT NULL,                      -- 支付金额 (例如 1.99 或 4.99)
+    amount REAL NOT NULL,                      -- 支付金额 (历史列，兼容保留)
+    amount_cents INTEGER,                      -- 支付金额（分）—— 账务以此为准，避免浮点误差
     currency TEXT NOT NULL,                    -- 币种 (例如 USD)
     status TEXT NOT NULL,                      -- 订单状态 (COMPLETED, PENDING, FAILED)
     created_at INTEGER DEFAULT (strftime('%s', 'now')), -- 创建时间戳
@@ -34,15 +35,28 @@ CREATE TABLE IF NOT EXISTS names_history (
 
 -- 名字持久化表（用于分享链接/SEO/用户回访）
 -- 完整 GeneratedName 对象以 JSON 序列化存储,避免扁平化复杂嵌套结构
+-- 注意: data_json 中**不得**包含 birthDate（个人数据），生日见 names_private
 CREATE TABLE IF NOT EXISTS names (
-    name_id TEXT PRIMARY KEY,                  -- 业务主键 (GeneratedName.id, 与前端 sessionStorage key 一致)
+    name_id TEXT PRIMARY KEY,                  -- 业务主键 (GeneratedName.id, 16 位随机十六进制)
     user_id TEXT,                              -- 生成者 ID (匿名用户为 NULL)
     english_name TEXT NOT NULL,                -- 用户输入的英文名 (用于 SEO/title)
     chinese_name TEXT NOT NULL,                -- 生成的中文名 (用于 SEO/title)
     pinyin TEXT NOT NULL,                      -- 拼音 (用于 SEO/description)
-    data_json TEXT NOT NULL,                   -- 完整 GeneratedName JSON
+    data_json TEXT NOT NULL,                   -- 完整 GeneratedName JSON（不含生日）
     created_at INTEGER DEFAULT (strftime('%s', 'now')) -- 生成时间戳
 );
+
+-- 个人数据私有表（出生日期）
+-- 与 names 分离的原因: /api/names/[id] 是公开可读端点,
+-- 生日必须只在「归属者本人」请求时返回，且不能被边缘缓存命中他人。
+CREATE TABLE IF NOT EXISTS names_private (
+    name_id TEXT PRIMARY KEY,                  -- 关联 names.name_id
+    user_id TEXT NOT NULL,                     -- 归属者 Clerk User ID
+    birth_date TEXT NOT NULL,                  -- YYYY-MM-DD
+    created_at INTEGER DEFAULT (strftime('%s', 'now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_names_private_user ON names_private(user_id);
 
 -- 创建索引以加速用户历史与订单查询
 CREATE INDEX IF NOT EXISTS idx_orders_user ON orders(user_id);

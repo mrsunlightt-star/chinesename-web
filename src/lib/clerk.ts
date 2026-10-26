@@ -23,22 +23,60 @@ export function getClerkSecretKey(): string {
 }
 
 /**
+ * 解析 Cookie 头为 Map。
+ *
+ * 注意事项（旧实现会踩的坑）:
+ * - 值里可能含 `=`（JWT 的 base64 padding / 签名），必须只按第一个 `=` 切分
+ * - 值可能是 URL 编码的，需要 decodeURIComponent
+ */
+function parseCookies(cookieHeader: string): Map<string, string> {
+  const cookies = new Map<string, string>();
+  for (const part of cookieHeader.split(';')) {
+    const separatorIndex = part.indexOf('=');
+    if (separatorIndex < 0) continue;
+
+    const name = part.slice(0, separatorIndex).trim();
+    const rawValue = part.slice(separatorIndex + 1).trim();
+    if (!name) continue;
+
+    try {
+      cookies.set(name, decodeURIComponent(rawValue));
+    } catch {
+      // 非法百分号编码时按原文保留，交给验签环节拒绝
+      cookies.set(name, rawValue);
+    }
+  }
+  return cookies;
+}
+
+/**
  * 从请求中提取 Clerk session token。
- * 优先取 Authorization: Bearer,再回退到 __session Cookie。
+ * 优先取 Authorization: Bearer，再回退到 Cookie。
+ *
+ * Cookie 回退同时支持单块与分片形态：Clerk 在 token 超长时会把
+ * `__session` 拆成多个分片，只读 `__session` 会静默失联（表现为随机 401）。
  */
 export function getSessionToken(request: Request): string | null {
   const authHeader = request.headers.get('Authorization');
   if (authHeader && authHeader.startsWith('Bearer ')) {
     return authHeader.substring(7);
   }
-  const cookieHeader = request.headers.get('cookie') || '';
-  const cookies = Object.fromEntries(
-    cookieHeader.split(';').map(c => {
-      const [k, ...v] = c.trim().split('=');
-      return [k, v.join('=')];
-    })
-  );
-  return cookies['__session'] || null;
+
+  const cookies = parseCookies(request.headers.get('cookie') || '');
+
+  const direct = cookies.get('__session');
+  if (direct) return direct;
+
+  // 分片Cookie：__session_0 / __session_1 ... 按序号拼接
+  const shards: Array<[number, string]> = [];
+  for (const [name, value] of cookies) {
+    const match = /^__session_(\d+)$/.exec(name);
+    if (match) shards.push([Number(match[1]), value]);
+  }
+  if (shards.length === 0) return null;
+
+  shards.sort((a, b) => a[0] - b[0]);
+  return shards.map(([, value]) => value).join('');
 }
 
 /**

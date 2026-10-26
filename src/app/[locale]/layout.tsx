@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Inter, Source_Serif_4 } from 'next/font/google';
 import Script from 'next/script';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
@@ -7,6 +8,26 @@ import Header from '../../components/layout/Header';
 import Footer from '../../components/layout/Footer';
 import '../globals.css';
 
+// 自托管正文与编辑标题字体：构建时下载并本地提供，避免运行时访问 Google。
+const inter = Inter({
+  subsets: ['latin', 'latin-ext', 'cyrillic'],
+  weight: 'variable',
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-inter',
+});
+
+// 长文正文用的衬线体：只服务博客正文，界面/按钮/标题仍然是 Inter。
+const sourceSerif = Source_Serif_4({
+  subsets: ['latin'],
+  weight: 'variable',
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-source-serif',
+});
+
+// 全站只保留两套字形：Inter（界面/正文/标题）与本地 Zhi Mang Xing（书法）。
+// 马善政已移除：它的字形气质与志莽行重叠，却只服务三个英文标题。
 // 移动端 viewport 配置:
 // - viewportFit=cover 启用 iPhone 刘海屏/底部安全区 (env(safe-area-inset-*))
 // - themeColor 让移动浏览器顶栏适配品牌色
@@ -145,8 +166,16 @@ export default async function LocaleLayout({
 
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} className={`${inter.variable} ${sourceSerif.variable}`} suppressHydrationWarning>
       <head>
+        {/* 书法字体用于首屏“名字”大字，提前预加载避免字体切换造成布局跳动 */}
+        <link
+          rel="preload"
+          href="/fonts/zhi-mang-xing.subset.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         {/* 预连接 PayPal 域名,加速 pricing 页面 PayPal SDK 加载
             - paypal.com: SDK core 脚本 + API 调用
             - paypalobjects.com: PayPal 静态资源(图标/iframe 资源)
@@ -157,6 +186,10 @@ export default async function LocaleLayout({
         <link rel="dns-prefetch" href="https://www.paypalobjects.com" />
       </head>
       <body>
+        {/* 键盘用户的第一站：跳过 Header 的 5 个导航项与登录按钮 */}
+        <a href="#main-content" className="skip-link">
+          {messages.common?.skipToContent ?? 'Skip to main content'}
+        </a>
         <ClerkProvider
           signInUrl={clerkSignInUrl}
           signUpUrl={clerkSignUpUrl}
@@ -165,7 +198,7 @@ export default async function LocaleLayout({
         >
           <NextIntlClientProvider messages={messages}>
             <Header />
-            <main>
+            <main id="main-content" tabIndex={-1}>
               {children}
             </main>
             <Footer />

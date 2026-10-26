@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useTranslations, useLocale } from 'next-intl';
 import { SignInButton, SignUpButton, useUser, useClerk } from '@clerk/nextjs';
 import styles from './Header.module.css';
@@ -62,14 +63,56 @@ export default function Header() {
   const t = useTranslations('common');
   const tAccount = useTranslations('account');
   const locale = useLocale();
+  const pathname = usePathname() || '';
   const loginText = loginLabels[locale] || loginLabels.en;
   const { user, isSignedIn, isLoaded } = useUser();
-  const { signOut } = useClerk();
+  const { signOut, openSignIn, openSignUp } = useClerk();
   const [menuOpen, setMenuOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const accountTriggerRef = useRef<HTMLButtonElement>(null);
+  const hamburgerRef = useRef<HTMLButtonElement>(null);
 
   // en 为默认 locale 不带前缀,其余语言带 /{locale} 前缀
   const localePath = (path: string) => (locale === 'en' ? path : `/${locale}${path}`);
+
+  // 去掉 locale 前缀后的路径，用于计算当前页高亮
+  const pathWithoutLocale =
+    locale !== 'en' && pathname.startsWith(`/${locale}`)
+      ? pathname.slice(locale.length + 1) || '/'
+      : pathname;
+
+  const isActive = (path: string) =>
+    path === '/'
+      ? pathWithoutLocale === '/' || pathWithoutLocale === ''
+      : pathWithoutLocale === path || pathWithoutLocale.startsWith(`${path}/`);
+
+  const navItems = [
+    { path: '/', label: t('nav.home') },
+    { path: '/generate', label: t('nav.generate') },
+    { path: '/about', label: t('nav.about') },
+    { path: '/blog', label: t('nav.blog') },
+    { path: '/pricing', label: t('nav.pricing') },
+  ];
+
+  // Esc 关闭浮层并把焦点还给触发按钮（键盘用户此前只能靠点击遮罩）
+  useEffect(() => {
+    if (!menuOpen && !accountOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      if (accountOpen) {
+        setAccountOpen(false);
+        accountTriggerRef.current?.focus();
+      }
+      if (menuOpen) {
+        setMenuOpen(false);
+        hamburgerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [menuOpen, accountOpen]);
 
   const accountMenuLinks = ACCOUNT_MENU_ITEMS.map(item => ({
     ...item,
@@ -108,36 +151,45 @@ export default function Header() {
           <span className={styles.logoText}>ChineseName</span>
         </Link>
 
-        <nav className={styles.nav}>
-          <Link href={locale === 'en' ? '/' : `/${locale}`} className={styles.navLink}>{t('nav.home')}</Link>
-          <Link href={locale === 'en' ? '/generate' : `/${locale}/generate`} className={styles.navLink}>{t('nav.generate')}</Link>
-          <Link href={locale === 'en' ? '/about' : `/${locale}/about`} className={styles.navLink}>{t('nav.about')}</Link>
-          <Link href={locale === 'en' ? '/blog' : `/${locale}/blog`} className={styles.navLink}>{t('nav.blog')}</Link>
-          <Link href={locale === 'en' ? '/pricing' : `/${locale}/pricing`} className={styles.navLink}>{t('nav.pricing')}</Link>
+        <nav className={styles.nav} aria-label={t('nav.primary')}>
+          {navItems.map(item => (
+            <Link
+              key={item.path}
+              href={localePath(item.path)}
+              className={styles.navLink}
+              aria-current={isActive(item.path) ? 'page' : undefined}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
         <div className={styles.actions} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <LanguageSwitcher />
+          <div className={styles.desktopOnly}>
+            <LanguageSwitcher />
+          </div>
 
           {isLoaded && (
             <>
               {!isSignedIn ? (
-                <>
+                <div className={styles.authButtons}>
                   <SignInButton mode="modal">
                     <Button size="sm" variant="ghost">{loginText}</Button>
                   </SignInButton>
                   <SignUpButton mode="modal">
                     <Button size="sm">{t('getStarted')}</Button>
                   </SignUpButton>
-                </>
+                </div>
               ) : (
                 /* 自定义头像菜单:账户中心三个入口 + 退出登录 */
                 <div style={{ position: 'relative' }}>
                   <button
+                    ref={accountTriggerRef}
                     onClick={() => setAccountOpen(v => !v)}
                     aria-label={tAccount('menuLabel')}
                     aria-expanded={accountOpen}
                     aria-haspopup="menu"
+                    aria-controls="account-menu"
                     style={{
                       width: '36px',
                       height: '36px',
@@ -154,7 +206,7 @@ export default function Header() {
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={user?.imageUrl}
+                      src={user?.imageUrl ?? ''}
                       alt=""
                       width={34}
                       height={34}
@@ -172,6 +224,7 @@ export default function Header() {
                       />
                       <div
                         role="menu"
+                        id="account-menu"
                         style={{
                           position: 'absolute',
                           top: 'calc(100% + 10px)',
@@ -201,7 +254,7 @@ export default function Header() {
                               padding: '10px 14px',
                               borderRadius: 'var(--radius-sm)',
                               color: 'var(--text-primary)',
-                              fontSize: '0.95rem',
+                              fontSize: '1rem',
                               textDecoration: 'none',
                             }}
                           >
@@ -227,7 +280,7 @@ export default function Header() {
                             border: 'none',
                             background: 'transparent',
                             color: 'var(--text-secondary)',
-                            fontSize: '0.95rem',
+                            fontSize: '1rem',
                             cursor: 'pointer',
                             textAlign: 'left',
                             width: '100%',
@@ -248,10 +301,12 @@ export default function Header() {
             </>
           )}
           <button
+            ref={hamburgerRef}
             className={styles.hamburger}
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle navigation menu"
+            aria-label={t('nav.primary')}
             aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
           >
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <line x1="3" y1="6" x2="21" y2="6" />
@@ -262,12 +317,49 @@ export default function Header() {
         </div>
       </div>
       {menuOpen && (
-        <nav className={styles.mobileNav}>
-          <Link href={locale === 'en' ? '/' : `/${locale}`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.home')}</Link>
-          <Link href={locale === 'en' ? '/generate' : `/${locale}/generate`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.generate')}</Link>
-          <Link href={locale === 'en' ? '/about' : `/${locale}/about`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.about')}</Link>
-          <Link href={locale === 'en' ? '/blog' : `/${locale}/blog`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.blog')}</Link>
-          <Link href={locale === 'en' ? '/pricing' : `/${locale}/pricing`} className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>{t('nav.pricing')}</Link>
+        <nav className={styles.mobileNav} id="mobile-navigation" aria-label={t('nav.primary')}>
+          {navItems.map(item => (
+            <Link
+              key={item.path}
+              href={localePath(item.path)}
+              className={styles.mobileNavLink}
+              aria-current={isActive(item.path) ? 'page' : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
+
+          {/* 移动端语言切换与登录入口都收进汉堡菜单，避免 Header 横向溢出 */}
+          <div style={{ padding: '8px 24px' }}>
+            <LanguageSwitcher />
+          </div>
+
+          {isLoaded && !isSignedIn && (
+            <>
+              <div style={{ height: '1px', background: 'var(--border-color)', margin: '8px 0' }} />
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  openSignIn();
+                }}
+                className={styles.mobileNavLink}
+                style={{ border: 'none', background: 'transparent', cursor: 'pointer', textAlign: 'left' }}
+              >
+                {loginText}
+              </button>
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  openSignUp();
+                }}
+                className={styles.mobileNavLink}
+                style={{ border: 'none', background: 'transparent', cursor: 'pointer', textAlign: 'left', color: 'var(--primary-color)', fontWeight: 700 }}
+              >
+                {t('getStarted')}
+              </button>
+            </>
+          )}
 
           {/* 已登录:账户中心入口 + 退出 */}
           {isLoaded && isSignedIn && (

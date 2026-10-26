@@ -77,6 +77,9 @@ clerk_*.log
 # clerk configuration (can include secrets)
 /.clerk/
 
+# 工具会话状态与工作记忆（非项目代码，避免被 git add -A 带入）
+/.workbuddy/
+
 # 图片抓取工具脚本（本地使用，不提交）
 /scripts/fetch_artifact_images.py
 /scripts/artifact_attribution.json

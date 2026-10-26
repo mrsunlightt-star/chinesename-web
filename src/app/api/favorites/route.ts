@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getD1Database } from '@/lib/cloudflare';
 import { verifySessionUserId } from '@/lib/clerk';
 import { checkGenerationRateLimit } from '@/lib/rate-limit';
+import { rejectCrossOrigin } from '@/lib/request-guard';
 
 // name_id 格式约束(GeneratedName.id 为短随机串),防注入与超长存储
 const NAME_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
@@ -70,6 +71,9 @@ export async function GET(request: Request) {
  * 仅允许收藏 names 表中真实存在的名字,防止垃圾数据。
  */
 export async function POST(request: Request) {
+  const crossOriginRejected = rejectCrossOrigin(request);
+  if (crossOriginRejected) return crossOriginRejected;
+
   const userId = await verifySessionUserId(request);
   if (!userId) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });

@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { CHINESE_SURNAMES } from '@/data/chinese-surnames';
 import { getPinyinWithTone } from '@/lib/pinyin';
+import { PRICING, formatUsd } from '@/lib/pricing';
 import { getErrorMessage } from '@/lib/errors';
 import styles from './page.module.css';
 
@@ -97,28 +98,49 @@ export default function GeneratePage() {
   const [gender, setGender] = useState<'male'|'female'|'neutral'>('neutral');
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
-  const [error, setError] = useState('');
+  // 字段级错误（名字为空）与表单级错误（额度用尽 / 服务端失败）分开：
+  // 前者挂在 input 的 aria-describedby 上，后者显示在提交按钮上方，
+  // 避免"额度已用完"这种整体性提示跑到姓名输入框底下。
+  const [nameError, setNameError] = useState('');
+  const [formError, setFormError] = useState('');
   const errorRef = useRef<HTMLSpanElement>(null);
+  const formErrorRef = useRef<HTMLSpanElement>(null);
 
-  // 错误提示出现时自动滚动到可视区域,避免用户在按钮下方看不到提示
+  // 错误提示出现时自动滚动到可视区域
   useEffect(() => {
-    if (error && errorRef.current) {
-      errorRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  }, [error]);
+    const target = nameError ? errorRef.current : formError ? formErrorRef.current : null;
+    target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [nameError, formError]);
   const [birthDate, setBirthDate] = useState('');
   const [birthYear, setBirthYear] = useState('');
   const [birthMonth, setBirthMonth] = useState('');
   const [birthDay, setBirthDay] = useState('');
+  const [birthDateInvalid, setBirthDateInvalid] = useState(false);
 
+  // 三格日期是自由输入，必须校验真实日历（2 月 31 日、13 月等要拦住），
+  // 否则会把非法 birthDate 写进八字/生肖计算。
   const updateBirthDate = (y: string, m: string, d: string) => {
-    if (y && m && d) {
-      const formattedMonth = m.padStart(2, '0');
-      const formattedDay = d.padStart(2, '0');
-      setBirthDate(`${y}-${formattedMonth}-${formattedDay}`);
-    } else {
+    if (!y || !m || !d) {
       setBirthDate('');
+      setBirthDateInvalid(false);
+      return;
     }
+    const year = Number(y);
+    const month = Number(m);
+    const day = Number(d);
+    const candidate = new Date(Date.UTC(year, month - 1, day));
+    const isValid =
+      Number.isInteger(year) && year >= 1900 &&
+      candidate.getUTCFullYear() === year &&
+      candidate.getUTCMonth() === month - 1 &&
+      candidate.getUTCDate() === day;
+
+    setBirthDateInvalid(!isValid);
+    setBirthDate(
+      isValid
+        ? `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+        : ''
+    );
   };
 
   const [wuxingPreference, setWuxingPreference] = useState<'none' | 'wood' | 'fire' | 'earth' | 'metal' | 'water'>('none');
@@ -131,7 +153,8 @@ export default function GeneratePage() {
   const [devIsPremium, setDevIsPremium] = useState<boolean>(true);
   const [isPremiumExpanded, setIsPremiumExpanded] = useState(false);
 
-  const [isPremiumUser, setIsPremiumUser] = useState(true);
+  // 默认按「非会员」渲染：在身份/会员状态确认之前，不能先展示付费能力
+  const [isPremiumUser, setIsPremiumUser] = useState(false);
 
   // 初次挂载时检测开发环境,并设置默认会员状态。
   // 必须与下面的会员状态 useEffect 合并到同一帧执行,否则会出现:
@@ -145,7 +168,7 @@ export default function GeneratePage() {
       setIsPremiumUser(devIsPremium);
       if (devIsPremium) {
         localStorage.removeItem('last_gen_date');
-        setError('');
+        setFormError('');
       }
     } else if (isLoaded && user) {
       const premiumUntil = user.publicMetadata?.premiumUntil as number | undefined;
@@ -154,7 +177,6 @@ export default function GeneratePage() {
     } else {
       setIsPremiumUser(false);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [devIsPremium, isLoaded, user]);
 
   const toggleCategory = (cat: string) => {
@@ -187,9 +209,17 @@ export default function GeneratePage() {
     setSurnamePinyin(capitalized !== value ? capitalized : '');
   };
 
-  const handleGenerate = async () => {
+  /**
+   * 提交入口。既供 <form onSubmit> 使用（回车可提交），
+   * 也供按钮点击（type="submit" 会触发同一个路径）。
+   */
+  const handleGenerate = async (event?: React.FormEvent<HTMLFormElement>) => {
+    event?.preventDefault();
+    setNameError('');
+    setFormError('');
+
     if (!name.trim()) {
-      setError(t('form.nameError'));
+      setNameError(t('form.nameError'));
       return;
     }
     
@@ -197,13 +227,12 @@ export default function GeneratePage() {
       const todayStr = new Date().toISOString().slice(0, 10);
       const lastGenDate = localStorage.getItem('last_gen_date');
       if (lastGenDate === todayStr) {
-        setError(t('freeLimit'));
+        setFormError(t('freeLimit'));
         return;
       }
     }
     
     setIsGenerating(true);
-    setError('');
     
     try {
       const res = await fetch('/api/generate', {
@@ -253,7 +282,7 @@ export default function GeneratePage() {
         throw new Error(data.error || 'Failed to generate');
       }
     } catch (err) {
-      setError(getErrorMessage(err, tCommon('error')));
+      setFormError(getErrorMessage(err, tCommon('error')));
     } finally {
       setIsGenerating(false);
     }
@@ -282,31 +311,43 @@ export default function GeneratePage() {
 
         <div className="editorial-header" style={{ textAlign: 'left', borderBottom: 'none', paddingBottom: '16px' }}>
           <span className="ghost-character" aria-hidden="true">筆</span>
-          <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Begin Your Name · 开启命名之旅</span>
-          <h1 className="editorial-title" style={{ fontSize: '2.5rem', marginTop: '16px' }}>{t('title')}</h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', marginTop: '12px', lineHeight: 1.6 }}>{t('subtitle')}</p>
+          <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>{t('eyebrow')}</span>
+          <h1 className="editorial-title" style={{ fontSize: 'var(--text-page-title)', marginTop: '16px' }}>{t('title')}</h1>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '1.125rem', marginTop: '12px', lineHeight: 1.6 }}>{t('subtitle')}</p>
         </div>
         
-        <div>
+        {/* 用 <form> 承载：输入框内按 Enter 即可提交（此前只能点按钮） */}
+        <form onSubmit={handleGenerate} noValidate>
           {/* Name input — calligraphy signature field */}
           <div className={styles.formGroup}>
-            <label htmlFor="generate-name" className={styles.label}>{t('form.name')} · 姓名</label>
+            <label htmlFor="generate-name" className={styles.label}>{t('form.name')}</label>
             <div className={styles.nameInputWrapper}>
               <input
                 id="generate-name"
                 className={styles.nameCalligraphyInput}
                 placeholder={t('form.namePlaceholder')}
                 value={name}
-                onChange={e => { setName(e.target.value); setError(''); }}
+                aria-invalid={nameError ? true : undefined}
+                aria-describedby={nameError ? 'generate-name-error' : undefined}
+                onChange={e => { setName(e.target.value); setNameError(''); setFormError(''); }}
               />
               <div className={styles.nameInputBrush} />
             </div>
-            {error && <span ref={errorRef} role="alert" style={{ color: 'var(--primary-color)', fontSize: '0.85rem', marginTop: '8px', display: 'block' }}>{error}</span>}
+            {nameError && (
+              <span
+                ref={errorRef}
+                id="generate-name-error"
+                role="alert"
+                style={{ color: 'var(--primary-color)', fontSize: '0.875rem', marginTop: '8px', display: 'block' }}
+              >
+                {nameError}
+              </span>
+            )}
           </div>
 
           {/* Gender */}
-          <div className={styles.formGroup}>
-            <span className={styles.label}>{t('form.gender')} · 性别</span>
+          <div className={styles.formGroup} role="group" aria-labelledby="generate-gender-label">
+            <span id="generate-gender-label" className={styles.label}>{t('form.gender')}</span>
             <div className={styles.radioGroup} style={{ flexWrap: 'wrap' }}>
               {GENDER_OPTIONS.map(g => (
                 <Badge 
@@ -323,9 +364,9 @@ export default function GeneratePage() {
           </div>
 
           {/* Categories */}
-          <div className={styles.formGroup}>
-            <span className={styles.label}>
-              {t('form.meaning')} · 含义 <span className={styles.hint}>{t('form.selectLimitHint')}</span>
+          <div className={styles.formGroup} role="group" aria-labelledby="generate-category-label">
+            <span id="generate-category-label" className={styles.label}>
+              {t('form.meaning')} <span className={styles.hint}>{t('form.selectLimitHint')}</span>
             </span>
             <div className={styles.categoryGrid}>
               {CATEGORIES.map(cat => (
@@ -344,37 +385,44 @@ export default function GeneratePage() {
 
           {/* Premium Options Panel */}
           <div className={styles.premiumDivider}>
-            <div 
+            <button
+              type="button"
               className={styles.premiumToggle}
               onClick={() => setIsPremiumExpanded(!isPremiumExpanded)}
+              aria-expanded={isPremiumExpanded}
+              aria-controls="premium-options-panel"
             >
               <span className={styles.premiumToggleLabel}>
                 {t('form.premiumOptionsTitle')}
               </span>
               <span 
                 className={styles.premiumToggleArrow}
+                aria-hidden="true"
                 style={{ transform: isPremiumExpanded ? 'rotate(180deg)' : 'rotate(0deg)' }}
               >
                 ▼
               </span>
-            </div>
+            </button>
             
             {isPremiumExpanded && (
-              <div className={styles.premiumBody}>
-                {/* Lock overlay for non-premium */}
+              <div className={styles.premiumBody} id="premium-options-panel">
+                {/* Lock overlay for non-premium —— 必须是可聚焦的按钮，否则键盘用户到不了定价页 */}
                 {!isPremiumUser && (
-                  <div 
+                  <button
+                    type="button"
                     className={styles.premiumLock}
                     onClick={() => router.push(`/${locale}/pricing`)}
                   >
-                    <div className={styles.premiumLockIcon}>🔒</div>
+                    <span className={styles.premiumLockIcon} aria-hidden="true">🔒</span>
                     <span className={styles.premiumLockTitle}>
                       {t('form.premiumOptionsLock')}
                     </span>
                     <span className={styles.premiumLockSubtitle}>
-                      {tResult('premiumCtaSubtext') || 'Starting from $1.99, one-time payment'}
+                      {tResult('premiumCtaSubtext', {
+                        price: formatUsd(PRICING.day_pass.amountCents, locale),
+                      })}
                     </span>
-                  </div>
+                  </button>
                 )}
 
                 <div className={isPremiumUser ? styles.premiumFields : styles.premiumFieldsDimmed}>
@@ -467,6 +515,11 @@ export default function GeneratePage() {
                         }}
                       />
                     </div>
+                    {birthDateInvalid && (
+                      <span role="alert" style={{ color: 'var(--primary-color)', fontSize: 'var(--text-sm)' }}>
+                        {t('form.birthDateInvalid')}
+                      </span>
+                    )}
                   </div>
 
                   {/* 2. Five Elements Preference */}
@@ -483,7 +536,7 @@ export default function GeneratePage() {
                           activeColor={WUXING_COLORS[elem]}
                           onClick={isPremiumUser ? () => setWuxingPreference(elem) : undefined}
                         >
-                          <span style={{ fontSize: '0.88rem' }}>
+                          <span style={{ fontSize: '0.875rem' }}>
                             {elem === 'none' 
                               ? t('form.wuxingPrefOptions.none') 
                               : tResult(`elements.${elem}`) || elem}
@@ -507,7 +560,7 @@ export default function GeneratePage() {
                           activeColor={YINYANG_COLORS[pref]}
                           onClick={isPremiumUser ? () => setYinyangPreference(pref) : undefined}
                         >
-                          <span style={{ fontSize: '0.88rem' }}>
+                          <span style={{ fontSize: '0.875rem' }}>
                             {pref === 'none'
                               ? t('form.yinyangPrefOptions.none')
                               : t(`form.yinyangPrefOptions.${pref}`) || pref}
@@ -522,17 +575,32 @@ export default function GeneratePage() {
           </div>
 
           <div className={styles.submitArea}>
-            <p className={styles.limitText}>{t('freeLimit')}</p>
+            {/* 免费额度提示只对非会员展示：付费会员看到"每天只能生成一次"是错误承诺 */}
+            {!isPremiumUser && <p className={styles.limitText}>{t('freeLimit')}</p>}
+            {formError && (
+              <span
+                ref={formErrorRef}
+                role="alert"
+                style={{
+                  display: 'block',
+                  color: 'var(--primary-color)',
+                  fontSize: '0.9375rem',
+                  marginBottom: '12px',
+                }}
+              >
+                {formError}
+              </span>
+            )}
             <Button 
+              type="submit"
               size="lg" 
               className={styles.generateBtn}
-              onClick={handleGenerate}
               isLoading={isGenerating}
             >
               {isGenerating ? t('form.generating') : t('form.submit')}
             </Button>
           </div>
-        </div>
+        </form>
       </div>
     </div>
   );

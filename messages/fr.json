@@ -7,7 +7,8 @@
       "generate": "Obtenir Votre Nom",
       "pricing": "Tarifs",
       "about": "À Propos des Noms Chinois",
-      "blog": "Blog"
+      "blog": "Blog",
+      "primary": "Navigation principale"
     },
     "footer": {
       "copyright": "© 2026 ChineseName. Tous droits réservés.",
@@ -24,7 +25,8 @@
     "learnMore": "En Savoir Plus",
     "loading": "Chargement...",
     "error": "Une erreur est survenue",
-    "tryAgain": "Réessayer"
+    "tryAgain": "Réessayer",
+    "skipToContent": "Aller au contenu principal"
   },
   "home": {
     "hero": {
@@ -107,10 +109,12 @@
       "customSurnameLabel": "Nom de famille personnalisé (Optionnel)",
       "customSurnamePlaceholder": "ex. 王",
       "customSurnameInvalid": "Veuillez entrer un nom de famille chinois courant",
-      "customSurnameHint": "Facultatif — entrez un nom de famille si vous en voulez un spécifique, ou ignorez"
+      "customSurnameHint": "Facultatif — entrez un nom de famille si vous en voulez un spécifique, ou ignorez",
+      "birthDateInvalid": "Veuillez saisir une date valide"
     },
     "freeLimit": "Les utilisateurs gratuits peuvent générer une fois par jour",
-    "upgradeHint": "Passez à Premium pour des générations illimitées"
+    "upgradeHint": "Passez à Premium pour des générations illimitées",
+    "eyebrow": "Commencez votre nom"
   },
   "result": {
     "title": "Votre Nom Chinois",
@@ -143,8 +147,8 @@
     "premiumOnly": "Fonction Premium",
     "unlockSharing": "Les comptes gratuits ne peuvent générer qu'un seul nom par jour. Passez à Premium pour profiter d'une génération de noms illimitée !\nVous pouvez personnaliser les noms de manière flexible par style, date de naissance et signe du zodiaque. Nous proposons des interprétations professionnelles du Yin-Yang, des Cinq Éléments, du Yi Jing et des Huit Trigrammes. Entraînez-vous à écrire avec des guides de tracés interactifs et obtenez des sceaux personnels exclusifs et des fonds d'écran personnalisés.",
     "premiumCtaButton": "Explorer les fonctionnalités et aperçus Premium",
-    "premiumCtaSubtext": "Paiement unique à partir de 1,99 $ · Aucun frais récurrent.",
-    "premiumBannerTitle": "✨ Plus à découvrir",
+    "premiumCtaSubtext": "Paiement unique à partir de {price} · Aucun frais récurrent.",
+    "premiumBannerTitle": "Plus à découvrir",
     "dynasty": "Dynastie",
     "achievement": "Réalisation Notable",
     "premium": {
@@ -171,7 +175,7 @@
       "yinYangEquilibrium": "Équilibre parfait : Les forces actives (Yang) et réceptives (Yin) sont parfaitement équilibrées, offrant une grande adaptabilité et la paix intérieure.",
       "yangDominant": "Éclat actif (Yang dominant) : Le modèle énergétique est dynamique et extraverti, représentant l'optimisme, la communication et des ambitions claires.",
       "yinDominant": "Introspection paisible (Yin dominant) : L'énergie favorise la profondeur, l'intellect et la force intérieure, représentant une approche stratégique et la sagesse.",
-      "ichingReading": "📖 Lecture du Yi Jing :",
+      "ichingReading": "Lecture du Yi Jing :",
       "trigramLabel": "Trigramme",
       "wuxingProfileTitle": "2. Profil des Cinq Éléments :",
       "charPrefix": "Caractère",
@@ -183,14 +187,14 @@
       "weeklyStatusPeak": "Pic",
       "weeklyStatusSmooth": "Fluide",
       "weeklyStatusStable": "Stable",
-      "harmonizerAdviceTitle": "💡 Conseils d'harmonisation :",
+      "harmonizerAdviceTitle": "Conseils d'harmonisation :",
       "harmonizerAdviceDesc": "Pour améliorer le flux de ce nom, il est recommandé de porter des accessoires reflétant les éléments ou de cultiver les attributs de {elements} (comme l'attention pour l'Eau, l'action pour le Feu ou la patience pour la Terre).",
-      "culturalFoundationsTitle": "📖 Fondements culturels anciens :",
-      "whatIsYinyangTitle": "☯️ Qu'est-ce que le Yin-Yang ?",
+      "culturalFoundationsTitle": "Fondements culturels anciens :",
+      "whatIsYinyangTitle": "Qu'est-ce que le Yin-Yang ?",
       "whatIsYinyangDesc": "Dans la philosophie traditionnelle chinoise, le Yin et le Yang représentent deux forces cosmiques opposées mais complémentaires. Le Yang (Yang) représente la lumière, l'activité et la force, tandis que le Yin (Yin) symbolise l'obscurité, la passivité et la douceur. Un nom équilibré vise l'harmonie de ces forces pour un chemin de vie paisible.",
-      "whatIsWuxingTitle": "🔥 Quels sont les Cinq Éléments ?",
+      "whatIsWuxingTitle": "Quels sont les Cinq Éléments ?",
       "whatIsWuxingDesc": "Les Cinq Éléments—Bois (木), Feu (火), Terre (土), Métal (金) et Eau (水)—sont les blocs énergétiques qui régissent l'univers. Ils interagissent par le Cycle de Génération (相生) et le Cycle de Contrôle (相克). Équilibrer ces éléments dans le nom aligne votre énergie.",
-      "originIchingTitle": "📜 Origine du Yi Jing et des Huit Trigrammes",
+      "originIchingTitle": "Origine du Yi Jing et des Huit Trigrammes",
       "originIchingDesc": "Le Yi Jing (Livre des Changements) est un chef-d'œuvre de sagesse vieux de 3 000 ans. Il se concentre sur les Huit Trigrammes (八卦) créés par Fu Xi. Le roi Wen de Zhou les a étendus à 64 hexagrammes.",
       "zodiacTitle": "Calculateur de Zodiaque Chinois",
       "zodiacDesc": "Entrez votre date de naissance pour découvrir votre zodiaque chinois, votre élément et vérifier la compatibilité.",
@@ -315,13 +319,15 @@
       "wallpaperDate": "Vendredi 5 juin",
       "downloadReportPdf": "Télécharger le rapport complet (PDF)",
       "sealDesc1Title": "Remarque",
-      "sealDesc4": "C'était le lieu où les empereurs et les ministres de la dernière dynastie de Chine traitaient les affaires de l'État. Les empereurs y examinaient les mémoires, tandis que les sceaux impériaux étaient conservés dans la Salle de l'Union. Les édits officiels étaient estampillés des sceaux impériaux par des fonctionnaires spécialement désignés avant d'être expédiés dans tout le pays."
+      "sealDesc4": "C'était le lieu où les empereurs et les ministres de la dernière dynastie de Chine traitaient les affaires de l'État. Les empereurs y examinaient les mémoires, tandis que les sceaux impériaux étaient conservés dans la Salle de l'Union. Les édits officiels étaient estampillés des sceaux impériaux par des fonctionnaires spécialement désignés avant d'être expédiés dans tout le pays.",
+      "sealEyebrow": "Sceau d’identité",
+      "tabsLabel": "Sections des fonctions premium"
     },
     "surnameImportance": "Dans la culture chinoise, le nom de famille est porteur d'une lignée historique profonde et d'un héritage ancestral. Contrairement à de nombreuses traditions de dénomination occidentales où le prénom vient en premier, un nom chinois place le nom de famille en premier. Cela représente un profond respect pour sa lignée et ses origines, montrant qu'un individu est toujours une branche de son arbre généalogique. Vous trouverez ci-dessous l'origine historique et la signification culturelle de votre nom de famille spécifique :",
     "familyNameLabel": "Nom de famille (姓)",
     "givenNameLabel": "Prénom (名)",
     "originOfSurname": "Origine du nom de famille \"{character}\" ({pinyin})",
-    "premiumStoryTitle": "👑 Anecdote historique Premium",
+    "premiumStoryTitle": "Anecdote historique Premium",
     "culturalNoteTemplate": "Ce nom reflète les valeurs de {categories}. Les éléments représentés sont {elements}.",
     "surnameGenericOrigin": "Ceci est un nom de famille chinois valide. L'histoire d'origine détaillée n'est pas encore disponible.",
     "chapterEnd": {

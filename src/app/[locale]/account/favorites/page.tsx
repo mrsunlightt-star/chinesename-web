@@ -82,11 +82,11 @@ export default function FavoritesPage() {
   return (
     <section>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '12px', marginBottom: '24px' }}>
-        <h1 style={{ fontSize: '1.8rem', color: 'var(--text-primary)', fontFamily: 'var(--font-kaiti)', margin: 0 }}>
+        <h1 style={{ fontSize: '2rem', color: 'var(--text-primary)', fontFamily: 'var(--font-sans)', margin: 0 }}>
           {t('favorites.title')}
         </h1>
         {items && items.length > 0 && (
-          <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+          <span style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
             {t('favorites.count', { count: items.length })}
           </span>
         )}
@@ -129,13 +129,13 @@ export default function FavoritesPage() {
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
           <p style={{ margin: 0, color: 'var(--text-primary)', fontWeight: 600 }}>{t('favorites.empty')}</p>
-          <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem', maxWidth: '360px' }}>
+          <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '1rem', maxWidth: '360px' }}>
             {t('favorites.emptyHint')}
           </p>
           <Link href={generateHref} style={{
             padding: '10px 24px',
             background: 'var(--primary-color)',
-            color: 'white',
+            color: 'var(--text-on-primary)',
             borderRadius: 'var(--radius-sm)',
             textDecoration: 'none',
             fontWeight: 600,
@@ -184,11 +184,11 @@ export default function FavoritesPage() {
                 }}>
                   {item.chinese_name || item.name_id}
                 </span>
-                <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <span style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {item.pinyin}
                   {item.english_name ? ` · ${item.english_name}` : ''}
                 </span>
-                <span style={{ color: 'var(--text-secondary)', fontSize: '0.8rem' }}>
+                <span style={{ color: 'var(--text-secondary)', fontSize: '0.75rem' }}>
                   {dateFormatter.format(new Date(item.created_at * 1000))}
                 </span>
               </Link>

@@ -19,18 +19,18 @@
   /* 与 More to Discover 板块统一的杂志编辑风 */
   font-size: 1.4rem;
   color: var(--primary-color);
-  font-family: var(--font-kaiti);
+  font-family: var(--font-kaiti-ui);
   font-weight: 700;
   margin-bottom: var(--space-4);
 }
 
 .bodyText {
-  font-family: var(--font-sans), sans-serif;
-  /* 1.02rem 与 More to Discover / HistoricalFigure 正文一致 */
-  font-size: 1.02rem;
-  line-height: 1.75;
+  /* 报告正文与博客长文统一:衬线 / 1.7 行高 / 左对齐 pretty(不再 justify) */
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.7;
   color: var(--text-primary);
-  text-align: justify;
+  text-wrap: pretty;
 }
 
 /* =========================================
@@ -38,9 +38,15 @@
    ========================================= */
 .tabBar {
   display: flex;
-  gap: var(--space-2);
+  gap: 28px;
   overflow-x: auto;
-  padding-bottom: var(--space-2);
+  /* 目录式标签：整排共用一条基线。基线用背景画，而不是 border，
+     因为 overflow-x:auto 会把探出盒子底边的 ::after 下划线裁掉 */
+  background-image: linear-gradient(to right, var(--border-color), var(--border-color));
+  background-size: 100% 1px;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  padding-bottom: 0;
   -webkit-overflow-scrolling: touch;
   /* 隐藏横向滚动条:移动端滚动条不可拖动且易误导用户,
      滑动切换由内容区手势处理 */
@@ -52,39 +58,46 @@
   display: none;
 }
 
+/* 右缘渐隐：5 个多语言标签在手机上必然溢出，滚动条又被隐藏，
+   没有这个提示用户不知道右侧还有"生肖"等内容（也是付费钩子）。 */
+@media (max-width: 900px) {
+  .tabBar {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent 100%);
+  }
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: -2px;
+}
+
 .tab {
-  padding: var(--space-3) var(--space-4);
+  flex: none;
+  padding: 12px 2px 14px;
   background: transparent;
   color: var(--text-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border: none;
+  border-radius: 0;
   font-weight: 600;
-  /* 0.875rem → 0.95rem:tab 按钮也是核心导航,需清晰可读 */
-  font-size: 0.95rem;
+  /* 0.875rem → 1rem:tab 按钮也是核心导航,需清晰可读 */
+  font-size: 1rem;
   letter-spacing: 0.02em;
   cursor: pointer;
   white-space: nowrap;
   position: relative;
-  transition: color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  transition: color var(--transition-fast);
 }
 
 .tab:hover {
   color: var(--text-primary);
-  border-color: var(--text-secondary);
 }
 
 .tabActive {
   composes: tab;
   color: var(--primary-color);
-  border-color: var(--primary-color);
-  box-shadow: 0 2px 6px rgba(211, 47, 47, 0.08);
-}
-
-/* 激活态不再需要底部红色下划线,边框+阴影已足够区分
-   保留此规则作为空操作,避免旧浏览器缓存问题 */
-.tabActive::after {
-  content: none;
+  /* 选中项的红线画在自身底边，正好压住容器基线 */
+  box-shadow: inset 0 -2px 0 0 var(--primary-color);
 }
 
 /* =========================================
@@ -109,8 +122,8 @@
 }
 
 .sealViewLabel {
-  /* 0.85rem → 0.95rem:印章视图标签需清晰指明三种状态 */
-  font-size: 0.95rem;
+  /* 0.875rem → 1rem:印章视图标签需清晰指明三种状态 */
+  font-size: 1rem;
   color: var(--text-secondary);
   font-weight: 500;
 }
@@ -159,20 +172,29 @@
      避免段落被居中后宽度抖动 */
   align-items: stretch;
   max-width: 100%;
-  /* 与 sealNoticeCallout 容器样式一致:金色渐变背景 + 金色 2px 左边线 + padding */
-  background: linear-gradient(90deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
-  border-left: 2px solid var(--secondary-color);
-  padding: var(--space-5) var(--space-6);
+  /* 隔段显示：金色渐变背景 + 金色左边线从整组容器下放到段落级,
+     奇数段带色块、偶数段留白,整组不再连成一片 */
+  padding: 0;
   position: relative;
   box-sizing: border-box;
 }
 
-/* sealDescGroup 内的多段正文:与上文 HistoricalFigure callout 一致
-   (Inter 0.95rem / 行高 1.8 / 墨黑),左对齐避免英文长段落两端对齐的间距不均 */
+/* 段落统一内边距:有无背景的段落文本左缘保持一致 */
+.sealDescGroup > p {
+  padding: var(--space-5) var(--space-6);
+}
+
+/* 奇数段（第1、3、5…段）显示背景与竖线 */
+.sealDescGroup > p:nth-of-type(odd) {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
+  border-left: 2px solid var(--secondary-color);
+}
+
+/* sealDescGroup 内的多段正文:与全站长文统一(衬线 1rem / 行高 1.7),左对齐 */
 .sealDescGroup .bodyText {
-  font-family: var(--font-sans), sans-serif;
-  font-size: 0.95rem;
-  line-height: 1.8;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.7;
   text-align: left;
 }
 
@@ -182,7 +204,6 @@
   height: auto;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-color);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 /* =========================================
@@ -223,12 +244,12 @@
 
 .wpSwatch {
   padding: 12px 20px;
-  border-radius: 20px;
+  border-radius: var(--radius-full);
   border: 1px solid var(--border-color);
   color: var(--text-primary);
   cursor: pointer;
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   background-size: cover;
   background-position: center;
   min-height: 44px;
@@ -252,9 +273,10 @@
 }
 
 .strokeCell {
+  /* 去框：字符格不再画成一个盒子，只保留底部的分隔线 */
   background: transparent;
-  border: 1px solid var(--border-color);
-  padding: var(--space-5);
+  border: none;
+  padding: 8px 0 var(--space-4);
   /* 使用 minmax 思路:小屏占满,大屏不超过 180px */
   width: 100%;
   max-width: 180px;
@@ -263,7 +285,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .strokeCellFooter {
@@ -276,16 +297,16 @@
 }
 
 .strokeCellLabel {
-  /* 0.8rem → 0.95rem:"姓/名"标签是关键索引 */
-  font-size: 0.95rem;
+  /* 0.75rem → 1rem:"姓/名"标签是关键索引 */
+  font-size: 1rem;
   font-weight: 600;
   color: var(--primary-color);
   text-align: center;
 }
 
 .strokeCellChar {
-  /* 0.85rem → 0.95rem:汉字字符需清晰 */
-  font-size: 0.95rem;
+  /* 0.875rem → 1rem:汉字字符需清晰 */
+  font-size: 1rem;
   color: var(--text-primary);
   font-weight: 500;
 }
@@ -295,14 +316,14 @@
    print/PDF-safe: @media print 保留白底,保证打印可读性
    ========================================= */
 .reportCard {
+  /* 去卡片化：报告直接排在版面上，只靠标题红线与留白分节 */
   width: 100%;
   max-width: 100%;
-  padding: 28px;
+  padding: 0;
   background: transparent;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
+  border: none;
+  border-radius: 0;
   color: #1A1A1A;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .reportHead {
@@ -320,12 +341,12 @@
   margin: 0;
   color: #D32F2F;
   font-weight: 700;
-  font-family: var(--font-kaiti);
+  font-family: var(--font-kaiti-ui);
 }
 
 .reportHeadName {
-  /* 0.9rem → 0.95rem:姓名标签需可读 */
-  font-size: 0.95rem;
+  /* 0.875rem → 1rem:姓名标签需可读 */
+  font-size: 1rem;
   color: #4A5560;
   font-weight: 600;
 }
@@ -335,8 +356,8 @@
 }
 
 .reportBlockTitle {
-  /* 1.05rem → 1.15rem:子标题与正文形成更明显层次 */
-  font-size: 1.15rem;
+  /* 1.125rem → 1.125rem:子标题与正文形成更明显层次 */
+  font-size: 1.125rem;
   margin: 0 0 10px 0;
   font-weight: 700;
   color: #1A1A1A;
@@ -346,7 +367,7 @@
   display: flex;
   /* 26px → 32px:容纳更大字号 */
   height: 32px;
-  border-radius: 16px;
+  border-radius: var(--radius-full);
   overflow: hidden;
   border: 1px solid #C5D0DA;
   margin-bottom: 12px;
@@ -356,26 +377,23 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /* 0.8rem → 0.9rem:阴阳比例标签清晰可读 */
-  font-size: 0.9rem;
+  /* 0.75rem → 0.875rem:阴阳比例标签清晰可读 */
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
 /* I-Ching callout — 太极八卦图单独占一行居中,文字解释在下方(与 pentagramWrap 一致的列式布局)
-   透明背景 + 左红竖线 + 轻边框 */
+   去框化：与全站正文对齐,不再画左红竖线与上下边线 */
 .ichingCallout {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
   margin-bottom: 24px;
-  padding: 20px;
+  padding: 20px 0;
   background: transparent;
-  border-left: 4px solid #D32F2F;
-  border-top: 1px solid var(--border-color);
-  border-right: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
-  border-radius: 6px;
+  border: none;
+  border-radius: 0;
 }
 
 .ichingDiagram {
@@ -389,9 +407,9 @@
 }
 
 .ichingDiagramLabel {
-  /* 0.8rem → 0.95rem:"泰卦"等卦名标签需清晰 */
-  font-size: 0.95rem;
-  font-weight: bold;
+  /* 0.75rem → 1rem:"泰卦"等卦名标签需清晰 */
+  font-size: 1rem;
+  font-weight: 700;
   color: #D32F2F;
   margin-top: 6px;
 }
@@ -410,6 +428,7 @@
 
 .ichingQuote {
   margin: 0;
+  font-family: var(--font-serif);
   font-size: 1rem;
   color: #3A4550;
   line-height: 1.7;
@@ -425,19 +444,19 @@
 }
 
 .elementChip {
+  /* 去框：字与五行属性直接排在版面上，横向靠间距分隔 */
   flex: 1;
   min-width: 120px;
   background: transparent;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  /* 12px → 14px:配合更大字号 */
-  padding: 14px;
+  border: none;
+  border-radius: 0;
+  padding: 8px 0 12px;
   text-align: center;
 }
 
 .elementChipLabel {
-  /* 0.8rem → 0.9rem:"Surname Element" 标签 */
-  font-size: 0.9rem;
+  /* 0.75rem → 0.875rem:"Surname Element" 标签 */
+  font-size: 0.875rem;
   color: #4A5560;
   margin-bottom: 4px;
 }
@@ -445,16 +464,16 @@
 .elementChipChar {
   /* 1.5rem → 1.7rem:五行汉字主体 */
   font-size: 1.7rem;
-  font-weight: bold;
+  font-weight: 700;
   color: #1A1A1A;
   margin-bottom: 6px;
 }
 
 .elementChipBadge {
-  /* 0.75rem → 0.85rem:五行属性徽章 */
-  font-size: 0.85rem;
+  /* 0.75rem → 0.875rem:五行属性徽章 */
+  font-size: 0.875rem;
   padding: 3px 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-full);
   color: white;
   font-weight: 700;
   text-transform: uppercase;
@@ -467,20 +486,21 @@
   align-items: center;
   margin: 20px 0;
   background: transparent;
-  padding: 16px;
-  border-radius: 8px;
-  border: 1px solid var(--border-color);
+  padding: 16px 0;
+  border-radius: 0;
+  border: none;
 }
 
 .pentagramCaption {
-  /* 0.75rem → 0.9rem:图示说明文字需可读 */
-  font-size: 0.9rem;
+  /* 0.75rem → 0.875rem:图示说明文字需可读 */
+  font-size: 0.875rem;
   color: #6B7680;
   margin-top: 12px;
 }
 
 .energyFlow {
   margin: 0;
+  font-family: var(--font-serif);
   font-size: 1rem;
   color: #3A4550;
   line-height: 1.7;
@@ -508,30 +528,30 @@
 }
 
 .weeklyCell {
-  /* 8px 4px → 10px 6px:cell 内部更宽松 */
-  padding: 10px 6px;
+  /* 与其余付费区块一致：无边框、无圆角 */
+  padding: 8px 4px;
   background: transparent;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
+  border: none;
+  border-radius: 0;
 }
 
 .weeklyDay {
-  /* 0.85rem → 0.9rem:周一~周日标签 */
-  font-size: 0.9rem;
+  /* 0.875rem → 0.875rem:周一~周日标签 */
+  font-size: 0.875rem;
   font-weight: 600;
   color: #4A5560;
   margin-bottom: 4px;
 }
 
 .weeklyStatus {
-  /* 0.8rem → 0.85rem:吉/凶状态 */
-  font-size: 0.85rem;
+  /* 0.75rem → 0.875rem:吉/凶状态 */
+  font-size: 0.875rem;
   font-weight: 700;
 }
 
 .weeklyStars {
-  /* 0.75rem → 0.85rem:星级评分 */
-  font-size: 0.85rem;
+  /* 0.75rem → 0.875rem:星级评分 */
+  font-size: 0.875rem;
   color: #FFD700;
   margin-top: 2px;
   letter-spacing: -0.5px;
@@ -539,7 +559,8 @@
 
 .weeklyGuidance {
   margin: 0;
-  font-size: 0.95rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
   color: #3A4550;
   line-height: 1.7;
 }
@@ -548,39 +569,35 @@
 .glossary {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  /* 条目间距与全站段距统一（博客/关于页同为 --para-gap） */
+  gap: var(--para-gap);
   /* 0.92rem → 1rem:与 energyFlow / ichingQuote 正文一致 */
+  font-family: var(--font-serif);
   font-size: 1rem;
   color: #4A5560;
   line-height: 1.7;
 }
 
 .glossaryItem {
-  padding: 10px 14px;
+  /* 与全站版式对齐：无竖线、无底色，词条内多段用同一段距 */
+  padding: 0;
   background: transparent;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border: none;
+  border-radius: 0;
 }
 
-.glossaryItemInk {
-  composes: glossaryItem;
-  border-left: 3px solid #111;
+.glossaryItem p {
+  margin: 0;
 }
 
-.glossaryItemRed {
-  composes: glossaryItem;
-  border-left: 3px solid var(--primary-color);
-}
-
-.glossaryItemGold {
-  composes: glossaryItem;
-  border-left: 3px solid var(--secondary-color);
+.glossaryItem p + p {
+  margin-top: var(--para-gap);
 }
 
 .glossaryTitle {
   color: #111;
-  /* 0.95rem → 1.05rem:词条标题与 reportBlockTitle 一致 */
-  font-size: 1.05rem;
+  /* 1rem → 1.125rem:词条标题与 reportBlockTitle 一致 */
+  font-size: 1.125rem;
   display: block;
   margin-bottom: 6px;
 }
@@ -596,14 +613,14 @@
    print/PDF-safe: @media print 保留白底
    ========================================= */
 .zodiacCard {
+  /* 与 reportCard 一致：不再套卡片 */
   width: 100%;
   max-width: 100%;
-  padding: 28px;
+  padding: 0;
   background: transparent;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
+  border: none;
+  border-radius: 0;
   color: #333;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .zodiacTitle {
@@ -612,12 +629,13 @@
   margin: 0 0 16px 0;
   color: #D32F2F;
   font-weight: 700;
-  font-family: var(--font-kaiti);
+  font-family: var(--font-kaiti-ui);
   text-align: center;
 }
 
 .zodiacDesc {
   /* 与 .bodyText 视觉重量一致 */
+  font-family: var(--font-serif);
   font-size: 1rem;
   color: #555;
   text-align: center;
@@ -639,8 +657,8 @@
 }
 
 .zodiacDateLabel {
-  /* 0.8rem → 0.9rem:Year/Month/Day 标签 */
-  font-size: 0.9rem;
+  /* 0.75rem → 0.875rem:Year/Month/Day 标签 */
+  font-size: 0.875rem;
   font-weight: 600;
   color: #555;
 }
@@ -687,19 +705,19 @@
   align-items: center;
   justify-content: center;
   font-size: 3rem;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .zodiacResultName {
-  /* 1.2rem → 1.3rem:生肖结果名是关键信息 */
-  font-size: 1.3rem;
-  font-weight: bold;
+  /* 1.25rem → 1.4rem:生肖结果名是关键信息 */
+  font-size: 1.4rem;
+  font-weight: 700;
   color: #111;
 }
 
 .zodiacResultElement {
-  /* 0.9rem → 0.95rem:五行属性副信息 */
-  font-size: 0.95rem;
+  /* 0.875rem → 1rem:五行属性副信息 */
+  font-size: 1rem;
   color: #666;
 }
 
@@ -708,6 +726,7 @@
   background: rgba(0, 0, 0, 0.02);
   padding: 16px;
   border-radius: 6px;
+  font-family: var(--font-serif);
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -721,8 +740,9 @@
   border-bottom: 1px solid var(--border-color);
   padding: 12px 16px;
   border-radius: 4px;
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.7;
   color: #555;
 }
 
@@ -741,21 +761,20 @@
 
 /* Callout 标题:与 editorial-callout-title(HistoricalFigure)样式一致 */
 .sealNoticeTitle {
-  font-family: var(--font-kaiti);
+  font-family: var(--font-kaiti-ui);
   font-size: var(--text-lg);
-  color: var(--secondary-color);
+  color: var(--secondary-text);
   margin-bottom: var(--space-2);
   display: flex;
   align-items: center;
   gap: var(--space-2);
 }
 
-/* Callout 内的正文:与 sealDescGroup 一致(Inter 0.95rem / 1.8 / 左对齐),
-   与上文 HistoricalFigure callout 风格统一 */
+/* Callout 内的正文:与 sealDescGroup 一致(衬线 1rem / 1.7 / 左对齐) */
 .sealNoticeCallout .bodyText {
-  font-family: var(--font-sans), sans-serif;
-  font-size: 0.95rem;
-  line-height: 1.8;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.7;
   text-align: left;
 }
 
@@ -791,10 +810,34 @@
    ========================================= */
 @media print {
   .reportCard,
-  .zodiacCard,
+  .zodiacCard {
+    /* 打印/导出 PDF 时恢复边框与内边距，避免内容贴边 */
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+    border: 1px solid #CCC !important;
+    padding: 24px !important;
+  }
+
   .strokeCell {
     background: #FFFFFF !important;
     box-shadow: none !important;
     border: 1px solid #CCC !important;
+    padding: var(--space-5) !important;
+  }
+}
+
+/* =========================================
+   Dark mode — 五行报告 / 生肖两张"纸质"面板
+   这两个 tab 的文字色是为浅色纸面写死的（同时保证打印/PDF 可读），
+   不改它们的色值，而是在暗色主题下补一层纸面底色。
+   否则 #1A1A1A / #333 的正文会落在 #121212 背景上（约 1.2:1，等于不可读）。
+   ========================================= */
+@media (prefers-color-scheme: dark) {
+  .reportCard,
+  .zodiacCard {
+    background: #FAF9F6;
+    border-radius: var(--radius-md);
+    padding: clamp(16px, 4vw, 32px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   }
 }

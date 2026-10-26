@@ -2,8 +2,18 @@ import { NextResponse } from 'next/server';
 import { getD1Database } from '@/lib/cloudflare';
 import { verifySessionUserId } from '@/lib/clerk';
 
+interface OrderRow {
+  id: string;
+  amount: number | null;
+  amount_cents: number | null;
+  currency: string;
+  status: string;
+  created_at: number;
+}
+
 interface OrderItem {
   id: string;
+  /** 金额（美元，两位小数）。由整数分还原，避免浮点累加误差 */
   amount: number;
   currency: string;
   status: string;
@@ -28,16 +38,26 @@ export async function GET(request: Request) {
   try {
     const rows = await db
       .prepare(
-        `SELECT id, amount, currency, status, created_at
+        `SELECT id, amount, amount_cents, currency, status, created_at
          FROM orders
          WHERE user_id = ?
          ORDER BY created_at DESC
          LIMIT 50`
       )
       .bind(userId)
-      .all<OrderItem>();
+      .all<OrderRow>();
 
-    return NextResponse.json({ items: rows.results ?? [] });
+    // amount_cents 是账务真值（整数分）；老数据没有该列时回退到 amount
+    const items: OrderItem[] = (rows.results ?? []).map(row => ({
+      id: row.id,
+      amount:
+        typeof row.amount_cents === 'number' ? row.amount_cents / 100 : Number(row.amount ?? 0),
+      currency: row.currency,
+      status: row.status,
+      created_at: row.created_at,
+    }));
+
+    return NextResponse.json({ items });
   } catch (err) {
     console.error('Orders GET failed:', err);
     return NextResponse.json({ error: 'Failed to load orders' }, { status: 500 });

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getPayPalConfig, getPayPalAccessToken } from '@/lib/paypal';
 import { checkPayPalRateLimit } from '@/lib/rate-limit';
+import { PRICING, isPremiumTier } from '@/lib/pricing';
 
 export async function POST(request: Request) {
   try {
@@ -21,16 +22,19 @@ export async function POST(request: Request) {
     }
 
     // 2. 解析请求体
-    const { tier } = await request.json() as { tier: 'day_pass' | 'monthly_premium' };
-    if (tier !== 'day_pass' && tier !== 'monthly_premium') {
+    let payload: { tier?: unknown };
+    try {
+      payload = await request.json() as { tier?: unknown };
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
+    }
+
+    if (!isPremiumTier(payload.tier)) {
       return NextResponse.json({ error: 'Invalid tier selection' }, { status: 400 });
     }
 
-    // 根据套餐设定金额
-    const price = tier === 'day_pass' ? '1.99' : '4.99';
-    const description = tier === 'day_pass'
-      ? 'ChineseName 24-Hour Day Pass'
-      : 'ChineseName Monthly Premium Membership';
+    // 金额/币种/描述只从 PRICING 取，客户端无法影响价格
+    const { amount, currency, description } = PRICING[payload.tier];
 
     // 3. 从统一的 PayPal 模块中读取配置
     const { clientId, clientSecret, apiUrl } = getPayPalConfig();
@@ -52,8 +56,8 @@ export async function POST(request: Request) {
         intent: 'CAPTURE',
         purchase_units: [{
           amount: {
-            currency_code: 'USD',
-            value: price,
+            currency_code: currency,
+            value: amount,
           },
           description: description,
           custom_id: userId,

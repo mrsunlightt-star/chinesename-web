@@ -51,6 +51,8 @@ export async function POST(request: Request) {
       await db.batch([
         db.prepare(`DELETE FROM favorites WHERE user_id = ?`).bind(userId),
         db.prepare(`DELETE FROM names_history WHERE user_id = ?`).bind(userId),
+        // 个人数据(出生日期)彻底删除；公开名字页仅做匿名化
+        db.prepare(`DELETE FROM names_private WHERE user_id = ?`).bind(userId),
         db.prepare(`UPDATE names SET user_id = NULL WHERE user_id = ?`).bind(userId),
         db.prepare(`DELETE FROM users WHERE id = ?`).bind(userId),
       ]);

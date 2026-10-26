@@ -7,7 +7,8 @@
       "generate": "Dapatkan Nama Anda",
       "pricing": "Harga",
       "about": "Mengenai Nama Cina",
-      "blog": "Blog"
+      "blog": "Blog",
+      "primary": "Navigasi utama"
     },
     "footer": {
       "copyright": "© 2026 ChineseName. Hak cipta terpelihara.",
@@ -24,7 +25,8 @@
     "learnMore": "Ketahui Lebih Lanjut",
     "loading": "Memuatkan...",
     "error": "Sesuatu telah berlaku",
-    "tryAgain": "Cuba Lagi"
+    "tryAgain": "Cuba Lagi",
+    "skipToContent": "Langkau ke kandungan utama"
   },
   "home": {
     "hero": {
@@ -107,10 +109,12 @@
       "customSurnameLabel": "Nama keluarga tersuai (Pilihan)",
       "customSurnamePlaceholder": "cth. 王",
       "customSurnameInvalid": "Sila masukkan nama keluarga Cina yang biasa",
-      "customSurnameHint": "Pilihan — masukkan nama keluarga jika mahu yang khusus, atau langkau"
+      "customSurnameHint": "Pilihan — masukkan nama keluarga jika mahu yang khusus, atau langkau",
+      "birthDateInvalid": "Sila masukkan tarikh yang sah"
     },
     "freeLimit": "Pengguna percuma boleh menjana sekali sehari",
-    "upgradeHint": "Naik taraf ke Premium untuk penjanaan tanpa had"
+    "upgradeHint": "Naik taraf ke Premium untuk penjanaan tanpa had",
+    "eyebrow": "Mulakan Nama Anda"
   },
   "result": {
     "title": "Nama Cina Anda",
@@ -143,8 +147,8 @@
     "premiumOnly": "Ciri Premium",
     "unlockSharing": "Akaun percuma hanya boleh menjana satu nama setiap hari. Naik taraf ke Premium untuk menikmati penjanaan nama tanpa had!\nAnda boleh menyesuaikan nama secara fleksibel mengikut gaya, tarikh lahir dan tanda zodiak. Kami juga menyediakan tafsiran profesional tentang Yin-Yang, Lima Elemen, I Ching dan Lapan Trigram. Anda boleh berlatih menulis dengan panduan strok interaktif, serta mendapatkan cop peribadi eksklusif dan kertas dinding tersuai.",
     "premiumCtaButton": "Terokai Ciri & Pratonton Premium",
-    "premiumCtaSubtext": "Pembayaran sekali sahaja bermula dari $1.99 · Tiada caj berulang.",
-    "premiumBannerTitle": "✨ Lebih untuk Diterokai",
+    "premiumCtaSubtext": "Pembayaran sekali sahaja bermula dari {price} · Tiada caj berulang.",
+    "premiumBannerTitle": "Lebih untuk Diterokai",
     "dynasty": "Dinasti",
     "achievement": "Pencapaian Terkenal",
     "premium": {
@@ -171,7 +175,7 @@
       "yinYangEquilibrium": "Keseimbangan Sempurna: Struktur tenaga aktif (Yang) and reseptif (Yin) seimbang secara ideal, menawarkan kebolehsuaian dan ketenangan dalaman.",
       "yangDominant": "Sinaran Aktif (Dominan Yang): Tenaga menunjukkan corak dinamik dan ekstrovert, mewakili keyakinan, komunikasi dan cita-cita yang jelas.",
       "yinDominant": "Introspeksi Tenang (Dominan Yin): Tenaga memihak kepada kedalaman, intelek dan kekuatan dalaman, mewakili fokus strategik.",
-      "ichingReading": "📖 Bacaan I Ching:",
+      "ichingReading": "Bacaan I Ching:",
       "trigramLabel": "Trigram",
       "wuxingProfileTitle": "2. Profil Lima Elemen:",
       "charPrefix": "Aksara",
@@ -183,14 +187,14 @@
       "weeklyStatusPeak": "Puncak",
       "weeklyStatusSmooth": "Lancar",
       "weeklyStatusStable": "Stabil",
-      "harmonizerAdviceTitle": "💡 Nasihat Harmonisasi:",
+      "harmonizerAdviceTitle": "Nasihat Harmonisasi:",
       "harmonizerAdviceDesc": "Untuk meningkatkan aliran tuah nama ini, anda disyorkan memakai aksesori yang mencerminkan elemen atau memupuk sifat {elements}.",
-      "culturalFoundationsTitle": "📖 Pengetahuan Asas Kebudayaan:",
-      "whatIsYinyangTitle": "☯️ Apakah Yin-Yang?",
+      "culturalFoundationsTitle": "Pengetahuan Asas Kebudayaan:",
+      "whatIsYinyangTitle": "Apakah Yin-Yang?",
       "whatIsYinyangDesc": "Dalam falsafah Cina, Yin dan Yang mewakili dua kuasa kosmik yang bertentangan tetapi saling melengkapi. Yang mewakili cahaya dan aktiviti, manakala Yin melambangkan kegelapan dan ketenangan.",
-      "whatIsWuxingTitle": "🔥 Apakah Lima Elemen?",
+      "whatIsWuxingTitle": "Apakah Lima Elemen?",
       "whatIsWuxingDesc": "Lima Elemen—Kayu (木), Api (火), Tanah (土), Logam (金) dan Air (水)—adalah blok tenaga asas yang mengawal alam semesta melalui kitaran menjana (相生) dan mengawal (相克).",
-      "originIchingTitle": "📜 Asal-usul I Ching & Lapan Trigram",
+      "originIchingTitle": "Asal-usul I Ching & Lapan Trigram",
       "originIchingDesc": "I Ching (Buku Perubahan) ialah karya kebijaksanaan berusia 3,000 tahun. Ia berpusat pada Lapan Trigram (八卦) yang dicipta oleh Fu Xi.",
       "zodiacTitle": "Alat Padanan Zodiak Peribadi",
       "zodiacDesc": "Masukkan tarikh lahir anda untuk mengetahui haiwan zodiak Cina, elemen semula jadi dan keserasian nama.",
@@ -315,13 +319,15 @@
       "wallpaperDate": "Jumaat, 5 Jun",
       "downloadReportPdf": "Muat Turun Laporan Penuh (PDF)",
       "sealDesc1Title": "Sila ambil perhatian",
-      "sealDesc4": "Ini adalah tempat di mana maharaja dan menteri-menteri dinasti terakhir China menguruskan hal ehwal negara. Maharaja menyemak memorial di sini, manakala mohor diraja disimpan di Dewan Perpaduan. Titah rasmi dicop dengan mohor diraja oleh pegawai yang ditugaskan khas sebelum dihantar ke seluruh negara."
+      "sealDesc4": "Ini adalah tempat di mana maharaja dan menteri-menteri dinasti terakhir China menguruskan hal ehwal negara. Maharaja menyemak memorial di sini, manakala mohor diraja disimpan di Dewan Perpaduan. Titah rasmi dicop dengan mohor diraja oleh pegawai yang ditugaskan khas sebelum dihantar ke seluruh negara.",
+      "sealEyebrow": "Cop Identiti",
+      "tabsLabel": "Bahagian ciri premium"
     },
     "surnameImportance": "Dalam budaya Cina, nama keluarga membawa keturunan sejarah yang mendalam dan warisan nenek moyang. Tidak seperti dalam kebanyakan tradisi penamaan Barat di mana nama diberi didahulukan, nama Cina meletakkan nama keluarga (nama keluarga) dahulu. Ini mewakili rasa hormat yang mendalam terhadap keturunan dan asal-usul seseorang, menunjukkan bahawa individu sentiasa menjadi cabang daripada salasilah keluarga mereka. Di bawah ialah asal usul sejarah dan kepentingan budaya nama keluarga khusus anda:",
     "familyNameLabel": "Nama keluarga (姓)",
     "givenNameLabel": "Nama pertama (名)",
     "originOfSurname": "Asal usul nama keluarga \"{character}\" ({pinyin})",
-    "premiumStoryTitle": "👑 Kisah sejarah premium",
+    "premiumStoryTitle": "Kisah sejarah premium",
     "culturalNoteTemplate": "Nama ini mencerminkan nilai {categories}. Elemen yang diwakili adalah {elements}.",
     "surnameGenericOrigin": "Ini adalah nama keluarga Cina yang sah. Kisah asal-usul terperinci belum tersedia.",
     "chapterEnd": {

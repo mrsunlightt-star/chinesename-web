@@ -53,10 +53,36 @@ jobs:
           PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
           # PAYPAL_API_URL: 已在 wrangler.toml [vars] 配置生产 live 端点（https://api-m.paypal.com）
 
+      # 只上传"运行时真的需要"的机密。
+      # 之前只推了 CLERK_SECRET_KEY / PAYPAL_CLIENT_SECRET，
+      # 导致 PAYPAL_WEBHOOK_ID 与 CLERK_WEBHOOK_SECRET 缺失：
+      # 两个 webhook 都是 fail-closed 503 —— 支付补偿授权与注销数据清理会静默失效。
+      #
+      # 用 env 传值而不是把 ${{ secrets.X }} 直接插进 shell 字符串：
+      # 后者在密钥含引号/换行时会破坏命令（甚至注入）。
       - name: Upload Worker Secrets to Cloudflare
-        run: |
-          echo "${{ secrets.CLERK_SECRET_KEY }}" | npx wrangler secret put CLERK_SECRET_KEY
-          echo "${{ secrets.PAYPAL_CLIENT_SECRET }}" | npx wrangler secret put PAYPAL_CLIENT_SECRET
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
+          PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
+          PAYPAL_WEBHOOK_ID: ${{ secrets.PAYPAL_WEBHOOK_ID }}
+          CLERK_WEBHOOK_SECRET: ${{ secrets.CLERK_WEBHOOK_SECRET }}
+        run: |
+          set -euo pipefail
+
+          put_secret() {
+            local name="$1"
+            local value="${2:-}"
+            if [ -z "$value" ]; then
+              # 未配置时明确告警而不是写入空值（空值会让端点 500 而非可读的 503）
+              echo "::warning::GitHub Secret $name 未配置，跳过上传；对应功能会处于 fail-closed 状态"
+              return 0
+            fi
+            printf '%s' "$value" | npx wrangler secret put "$name"
+          }
+
+          put_secret CLERK_SECRET_KEY "$CLERK_SECRET_KEY"
+          put_secret PAYPAL_CLIENT_SECRET "$PAYPAL_CLIENT_SECRET"
+          put_secret PAYPAL_WEBHOOK_ID "$PAYPAL_WEBHOOK_ID"
+          put_secret CLERK_WEBHOOK_SECRET "$CLERK_WEBHOOK_SECRET"

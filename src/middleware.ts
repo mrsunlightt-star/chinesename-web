@@ -48,8 +48,16 @@ export default async function middleware(request: NextRequest) {
   }
 
   // 豁免 API 路由，不让 next-intl 强加语言前缀而导致 404
+  // 同时**清除**客户端可能伪造的 x-clerk-user-id：
+  // 该头只允许由本中间件在 PayPal 分支写入，绝不能让外部请求带进下游路由。
   if (pathname.startsWith('/api/')) {
-    return NextResponse.next();
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.delete('x-clerk-user-id');
+    return NextResponse.next({
+      request: {
+        headers: requestHeaders,
+      },
+    });
   }
 
 

@@ -86,7 +86,7 @@
 .nameCalligraphyInput::placeholder {
   color: var(--text-secondary);
   font-weight: 400;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   opacity: 0.5;
 }
 
@@ -155,9 +155,22 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  /* 从 div 改为 button：必须清掉 UA 默认样式，否则会出现灰底和边框 */
+  width: 100%;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
   cursor: pointer;
   user-select: none;
   padding: var(--space-1) 0;
+}
+
+.premiumToggle:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .premiumToggleLabel {
@@ -190,7 +203,8 @@
 .premiumLock {
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.5);
+  /* 毛玻璃遮罩：跟随主题（深色下不应该是白色薄纱） */
+  background: var(--glass-bg);
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
   display: flex;
@@ -204,6 +218,15 @@
   padding: var(--space-5);
   text-align: center;
   transition: background-color 0.2s;
+  /* button 重置 */
+  width: 100%;
+  font: inherit;
+  color: inherit;
+}
+
+.premiumLock:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
 }
 
 .premiumLock:hover {

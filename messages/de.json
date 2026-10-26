@@ -7,7 +7,8 @@
       "generate": "Namen Erhalten",
       "pricing": "Preise",
       "about": "Über Chinesische Namen",
-      "blog": "Blog"
+      "blog": "Blog",
+      "primary": "Hauptnavigation"
     },
     "footer": {
       "copyright": "© 2026 ChineseName. Alle Rechte vorbehalten.",
@@ -24,7 +25,8 @@
     "learnMore": "Mehr Erfahren",
     "loading": "Laden...",
     "error": "Etwas ist schiefgelaufen",
-    "tryAgain": "Erneut Versuchen"
+    "tryAgain": "Erneut Versuchen",
+    "skipToContent": "Zum Hauptinhalt springen"
   },
   "home": {
     "hero": {
@@ -107,10 +109,12 @@
       "customSurnameLabel": "Benutzerdefinierter Nachname (Optional)",
       "customSurnamePlaceholder": "z.B. 王",
       "customSurnameInvalid": "Bitte geben Sie einen häufigen chinesischen Nachnamen ein",
-      "customSurnameHint": "Optional — gib einen Nachnamen ein, wenn du einen bestimmten möchtest, oder überspringe"
+      "customSurnameHint": "Optional — gib einen Nachnamen ein, wenn du einen bestimmten möchtest, oder überspringe",
+      "birthDateInvalid": "Bitte ein gültiges Kalenderdatum eingeben"
     },
     "freeLimit": "Kostenlose Nutzer können einmal pro Tag generieren",
-    "upgradeHint": "Upgrade auf Premium für unbegrenzte Generierungen"
+    "upgradeHint": "Upgrade auf Premium für unbegrenzte Generierungen",
+    "eyebrow": "Der Name beginnt hier"
   },
   "result": {
     "title": "Dein Chinesischer Name",
@@ -143,8 +147,8 @@
     "premiumOnly": "Premium-Funktion",
     "unlockSharing": "Kostenlose Konten können nur einen Namen pro Tag generieren. Upgraden Sie auf Premium für unbegrenzte Namensgenerierung!\nSie können Namen flexibel nach Stil, Geburtstag und Sternzeichen anpassen. Wir bieten professionelle Interpretationen von Yin-Yang, den Fünf Elementen, dem I Ging und den Acht Trigrammen. Üben Sie das Schreiben mit interaktiven Strichanleitungen und erhalten Sie exklusive persönliche Siegel und individuelle Hintergrundbilder.",
     "premiumCtaButton": "Premium-Funktionen & Vorschauen entdecken",
-    "premiumCtaSubtext": "Einmalzahlung ab $1,99 · Keine wiederkehrenden Gebühren.",
-    "premiumBannerTitle": "✨ Mehr zu entdecken",
+    "premiumCtaSubtext": "Einmalzahlung ab {price} · Keine wiederkehrenden Gebühren.",
+    "premiumBannerTitle": "Mehr zu entdecken",
     "dynasty": "Dynastie",
     "achievement": "Bemerkenswerte Leistung",
     "premium": {
@@ -171,7 +175,7 @@
       "yinYangEquilibrium": "Perfektes Gleichgewicht: Die aktiven (Yang) und rezeptiven (Yin) Energiestrukturen sind perfekt ausgewogen, was für hohe Anpassungsfähigkeit und innere Ruhe sorgt.",
       "yangDominant": "Aktive Ausstrahlung (Yang-dominant): Die Energie zeigt dynamische, nach außen gerichtete Muster, was für Optimismus, Kommunikationsstärke und klare Ambitionen steht.",
       "yinDominant": "Stille Selbstbeobachtung (Yin-dominant): Die Energie neigt zu Tiefe, Intellekt und starker innerer Kraft, was strategischen Fokus und durchdachte Weisheit repräsentiert.",
-      "ichingReading": "📖 I-Ging-Interpretation:",
+      "ichingReading": "I-Ging-Interpretation:",
       "trigramLabel": "Trigramm",
       "wuxingProfileTitle": "2. Fünf-Elemente-Profil:",
       "charPrefix": "Zeichen",
@@ -183,14 +187,14 @@
       "weeklyStatusPeak": "Spitze",
       "weeklyStatusSmooth": "Fließend",
       "weeklyStatusStable": "Stabil",
-      "harmonizerAdviceTitle": "💡 Empfehlungen zur Harmonisierung:",
+      "harmonizerAdviceTitle": "Empfehlungen zur Harmonisierung:",
       "harmonizerAdviceDesc": "Um den glücksverheißenden Energiefluss dieses Namens zu stärken, wird dringend empfohlen, Accessoires zu tragen, die die Elemente widerspiegeln, oder Eigenschaften von {elements} zu kultivieren (wie Achtsamkeit für Wasser, Tatkraft für Feuer oder Geduld für Erde).",
-      "culturalFoundationsTitle": "📖 Kulturhistorische Grundlagen:",
-      "whatIsYinyangTitle": "☯️ Was ist Yin und Yang?",
+      "culturalFoundationsTitle": "Kulturhistorische Grundlagen:",
+      "whatIsYinyangTitle": "Was ist Yin und Yang?",
       "whatIsYinyangDesc": "In der traditionellen chinesischen Philosophie stehen Yin und Yang für zwei entgegengesetzte, sich jedoch ergänzende kosmische Kräfte, die das gesamte Leben und das Universum formen. Yang (Yang) symbolisiert Helligkeit, Aktivität, Stärke und Expansion, während Yin (Yin) für Dunkelheit, Rezeptivität, Sanftheit und Kontraktion steht. Ein harmonischer Name strebt nach einer ausgewogenen Vereinigung dieser Kräfte (gespiegelt in den Strichzahlen und der Phonetik), um einen friedvollen und zugleich energiegeladenen Lebensweg zu ebnen.",
-      "whatIsWuxingTitle": "🔥 Was sind die Fünf Elemente?",
+      "whatIsWuxingTitle": "Was sind die Fünf Elemente?",
       "whatIsWuxingDesc": "Die Fünf Elemente—Holz (木), Feuer (火), Erde (土), Metall (金) und Wasser (水)—sind die energetischen Grundbausteine der Natur und des Schicksals. Sie interagieren ständig im Zyklus der Hervorbringung (相生 - z.B. Holz nährt Feuer, Feuer wird zu Erde) und der Überwindung (相克 - z.B. Wasser löscht Feuer, Holz beherrscht die Erde). Das Ausbalancieren dieser Elemente im Namen richtet Ihr persönliches Energiefeld mit dem kosmischen Fluss aus.",
-      "originIchingTitle": "📜 Ursprung des I-Ging & der Acht Trigramme",
+      "originIchingTitle": "Ursprung des I-Ging & der Acht Trigramme",
       "originIchingDesc": "Das I-Ging (Buch der Wandlungen) gilt als das älteste der klassischen chinesischen Werke und ist ein über 3.000 Jahre altes Meisterwerk der Weisheit. Es basiert auf den Acht Trigrammen (八卦), die der mythologische Ahnherr Fu Xi (伏羲) durch die Beobachtung der Natur schuf. Später erweiterte König Wen von Zhou (周文王) diese auf 64 Hexagramme. Die Trigramme dienen als symbolische Modelle für Naturphänomene und menschliche Lebenslagen, die die innere Struktur eines Namens auf einzigartige Lebenspfade abbilden.",
       "zodiacTitle": "Persönlicher Tierkreiszeichen-Rechner",
       "zodiacDesc": "Geben Sie Ihr Geburtsdatum ein, um Ihr chinesisches Tierkreiszeichen und Element zu ermitteln und die Namenskompatibilität zu prüfen.",
@@ -315,13 +319,15 @@
       "wallpaperDate": "Freitag, 5. Juni",
       "downloadReportPdf": "Vollständigen Bericht herunterladen (PDF)",
       "sealDesc1Title": "Bitte beachten",
-      "sealDesc4": "Dies war der Ort, an dem Kaiser und Minister der letzten Dynastie Chinas Staatsgeschäfte erledigten. Die Kaiser prüften hier die Memoriale, während die kaiserlichen Siegel in der Halle der Vereinigung aufbewahrt wurden. Offizielle Erlasse wurden von eigens beauftragten Beamten mit den kaiserlichen Siegeln gestempelt, bevor sie ins ganze Land verschickt wurden."
+      "sealDesc4": "Dies war der Ort, an dem Kaiser und Minister der letzten Dynastie Chinas Staatsgeschäfte erledigten. Die Kaiser prüften hier die Memoriale, während die kaiserlichen Siegel in der Halle der Vereinigung aufbewahrt wurden. Offizielle Erlasse wurden von eigens beauftragten Beamten mit den kaiserlichen Siegeln gestempelt, bevor sie ins ganze Land verschickt wurden.",
+      "sealEyebrow": "Siegel der Identität",
+      "tabsLabel": "Bereiche der Premium-Funktionen"
     },
     "surnameImportance": "In der chinesischen Kultur trägt der Nachname eine tiefe historische Abstammung und das Erbe der Vorfahren. Im Gegensatz zu vielen westlichen Namenstraditionen, bei denen der Vorname an erster Stelle steht, steht bei einem chinesischen Namen der Familienname (Nachname) an erster Stelle. Dies repräsentiert einen tiefen Respekt vor der Abstammung und Herkunft und zeigt, dass ein Individuum immer ein Zweig seines Stammbaums ist. Nachfolgend finden Sie den historischen Ursprung und die kulturelle Bedeutung Ihres spezifischen Nachnamens:",
     "familyNameLabel": "Nachname (姓)",
     "givenNameLabel": "Vorname (名)",
     "originOfSurname": "Herkunft des Nachnamens \"{character}\" ({pinyin})",
-    "premiumStoryTitle": "👑 Premium Historische Anekdote",
+    "premiumStoryTitle": "Premium Historische Anekdote",
     "culturalNoteTemplate": "Dieser Name spiegelt die Werte von {categories} wider. Die dargestellten Elemente sind {elements}.",
     "surnameGenericOrigin": "Dies ist ein gültiger chinesischer Nachname. Die detaillierte Ursprungsgeschichte ist noch nicht verfügbar.",
     "chapterEnd": {

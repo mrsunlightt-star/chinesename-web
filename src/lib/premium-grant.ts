@@ -7,38 +7,12 @@
 import { getD1Database } from '@/lib/cloudflare';
 import { getClerkSecretKey, getClerkUserEmail, updateClerkUserMetadata } from '@/lib/clerk';
 import { getPayPalAccessToken, getPayPalConfig } from '@/lib/paypal';
+import { PRICING, tierForPayment, premiumUntilForTier, type PremiumTier } from '@/lib/pricing';
 
-export type PremiumTier = 'day_pass' | 'monthly_premium';
-
-/** 各套餐的精确金额(USD),金额校验的唯一事实来源 */
-const TIER_AMOUNTS: Record<PremiumTier, string> = {
-  day_pass: '1.99',
-  monthly_premium: '4.99',
-};
-
-/** 校验金额与币种,返回对应套餐;非法返回 null */
-export function tierForPayment(amountValue: string, currency: string): PremiumTier | null {
-  if (currency !== 'USD') return null;
-  if (amountValue === TIER_AMOUNTS.day_pass) return 'day_pass';
-  if (amountValue === TIER_AMOUNTS.monthly_premium) return 'monthly_premium';
-  return null;
-}
-
-/**
- * 计算套餐对应的会员到期时间戳(秒)。
- * 续费叠加:若用户当前仍有剩余有效期(currentUntil 在未来),
- * 新到期时间 = 剩余到期时间 + 套餐时长,未到期续费不损失剩余天数。
- */
-export function premiumUntilForTier(
-  tier: PremiumTier,
-  nowSec = Math.floor(Date.now() / 1000),
-  currentUntil?: number
-): number {
-  const duration = tier === 'day_pass' ? 24 * 60 * 60 : 30 * 24 * 60 * 60;
-  const base =
-    typeof currentUntil === 'number' && currentUntil > nowSec ? currentUntil : nowSec;
-  return base + duration;
-}
+// 定价与套餐时长的唯一来源在 @/lib/pricing；
+// 这里 re-export 以保持既有调用点的导入路径不变。
+export { tierForPayment, premiumUntilForTier };
+export type { PremiumTier };
 
 export interface GrantResult {
   /** true 表示订单此前已被处理过(幂等重入) */
@@ -82,16 +56,17 @@ export async function grantPremiumForOrder(
   );
   const clerkSecretKey = getClerkSecretKey();
   const email = await getClerkUserEmail(userId, clerkSecretKey);
-  const amount = TIER_AMOUNTS[tier];
+  // 金额与币种只从 PRICING 取；orders 同时写整数分，账务不受浮点误差影响
+  const { amount, amountCents, currency } = PRICING[tier];
 
   try {
     // 优先录入订单表(幂等锁:UNIQUE 主键原子地阻止重复处理)
     await db
       .prepare(
-        `INSERT INTO orders (id, user_id, amount, currency, status, created_at, updated_at)
-         VALUES (?, ?, ?, ?, 'COMPLETED', strftime('%s', 'now'), strftime('%s', 'now'))`
+        `INSERT INTO orders (id, user_id, amount, amount_cents, currency, status, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, 'COMPLETED', strftime('%s', 'now'), strftime('%s', 'now'))`
       )
-      .bind(orderId, userId, amount, 'USD')
+      .bind(orderId, userId, amount, amountCents, currency)
       .run();
   } catch (err) {
     // 主键冲突 = 订单已被处理过,进入幂等恢复路径

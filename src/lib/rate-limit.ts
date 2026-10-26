@@ -2,8 +2,8 @@
  * 基于 Cloudflare D1 的服务端限流工具。
  *
  * Workers 运行时无持久内存,限流计数通过 D1 持久化:
- * - generation_limits 表: 生成接口(按日)与 PayPal 接口(10 分钟窗口)共用
- * - tts_limits 表: TTS 接口按 IP 每分钟限流
+ * - generation_limits 表: 生成接口(按日)与支付/收藏接口(窗口桶)共用
+ * - tts_limits 表: TTS 接口按 IP 按小时限流(带概率清理)
  *
  * 统一 fail-closed 策略:D1 不可用或检查异常时拒绝请求,防止无限访问。
  */
@@ -36,8 +36,10 @@ export function getClientIp(request: Request): string {
 /**
  * generation_limits 表通用计数限流。
  *
- * 先查后增:超限后不再自增,避免并发下计数漂移;
- * upsert + RETURNING 原子自增,窗口键由调用方决定(日期/时间片)。
+ * 单条 `INSERT ... ON CONFLICT DO UPDATE ... RETURNING` 完成「判断 + 自增」，
+ * 不再先 SELECT 再写：并发请求同时读到 count=0 会双双放行（旧实现的竞态）。
+ *
+ * 代价是超限后计数仍会继续增长（同一行、整数），换取判定原子性，值得。
  */
 export async function checkGenerationRateLimit(
   key: string,
@@ -53,16 +55,6 @@ export async function checkGenerationRateLimit(
 
   try {
     const row = await db
-      .prepare(`SELECT count FROM generation_limits WHERE ip = ? AND date_key = ?`)
-      .bind(key, windowKey)
-      .first<{ count: number }>();
-
-    const currentCount = row?.count ?? 0;
-    if (currentCount >= limit) {
-      return { allowed: false, count: currentCount, limit };
-    }
-
-    const result = await db
       .prepare(
         `INSERT INTO generation_limits (ip, date_key, count)
          VALUES (?, ?, 1)
@@ -72,7 +64,8 @@ export async function checkGenerationRateLimit(
       .bind(key, windowKey)
       .first<{ count: number }>();
 
-    const count = result?.count ?? 1;
+    // RETURNING 缺失时按「已超限」处理，保持 fail-closed
+    const count = row?.count ?? limit + 1;
     return { allowed: count <= limit, count, limit };
   } catch (err) {
     console.error('Rate limit check failed:', err);
@@ -97,7 +90,25 @@ export async function checkPayPalRateLimit(
   return result.allowed;
 }
 
-/** TTS 限流: 每 IP 每分钟最多 20 次(防滥用与上游限流) */
+/** TTS 限流窗口：每 IP 每小时 120 次（约 2 次/分钟，覆盖正常朗读需求） */
+const TTS_HOURLY_LIMIT = 120;
+/** 清理概率：约每 50 次请求触发一次，避免每次都做 DELETE */
+const TTS_CLEANUP_PROBABILITY = 0.02;
+/** 历史数据保留天数 */
+const TTS_RETENTION_DAYS = 2;
+
+/** 把时间戳格式化为小时桶键 YYYY-MM-DDTHH (UTC)，可直接按字符串比较排序 */
+function toHourKey(date: Date): string {
+  return date.toISOString().slice(0, 13);
+}
+
+/**
+ * TTS 限流: 每 IP 每小时最多 120 次。
+ *
+ * 窗口粒度从「分钟」改为「小时」: 旧的分钟桶会让单 IP 每天产生 1440 行，
+ * 一个爬虫即可把 tts_limits 撑到千万行。小时桶把行数压缩 60 倍，
+ * 并附带概率性清理（Workers 无定时任务的轻量替代）。
+ */
 export async function checkTtsRateLimit(ip: string): Promise<boolean> {
   const db = await getD1Database();
   if (!db) {
@@ -105,8 +116,7 @@ export async function checkTtsRateLimit(ip: string): Promise<boolean> {
     return false;
   }
 
-  // 分钟级时间键: YYYY-MM-DDTHH-MM (UTC),过期待 GC
-  const minuteKey = new Date().toISOString().slice(0, 16);
+  const windowKey = toHourKey(new Date());
 
   try {
     const result = await db
@@ -116,10 +126,25 @@ export async function checkTtsRateLimit(ip: string): Promise<boolean> {
          ON CONFLICT(ip, minute_key) DO UPDATE SET count = count + 1
          RETURNING count`
       )
-      .bind(ip, minuteKey)
+      .bind(ip, windowKey)
       .first<{ count: number }>();
 
-    return (result?.count ?? 21) <= 20;
+    // 低概率清理过期窗口（不 await 会丢；这里 await 但只在 2% 请求上发生）
+    if (Math.random() < TTS_CLEANUP_PROBABILITY) {
+      const cutoff = toHourKey(
+        new Date(Date.now() - TTS_RETENTION_DAYS * 24 * 60 * 60 * 1000)
+      );
+      try {
+        await db
+          .prepare(`DELETE FROM tts_limits WHERE minute_key < ?`)
+          .bind(cutoff)
+          .run();
+      } catch (cleanupErr) {
+        console.warn('TTS limit cleanup failed (non-fatal):', cleanupErr);
+      }
+    }
+
+    return (result?.count ?? TTS_HOURLY_LIMIT + 1) <= TTS_HOURLY_LIMIT;
   } catch (err) {
     console.error('TTS rate limit check failed:', err);
     return false;

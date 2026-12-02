@@ -32,6 +32,8 @@ export async function generateMetadata({
   let pinyin: string | null = null;
   let englishName: string | null = null;
   let createdAt: number | null = null;
+  /** 记录是否存在。不存在时必须让搜索引擎不要收录这个 URL（见下方 robots） */
+  let recordExists = false;
 
   try {
     const db = await getD1Database();
@@ -51,6 +53,7 @@ export async function generateMetadata({
         | null;
 
       if (row) {
+        recordExists = true;
         fullName = row.chinese_name;
         pinyin = row.pinyin;
         englishName = row.english_name;
@@ -62,6 +65,14 @@ export async function generateMetadata({
   } catch {
     // D1 不可用时回退到默认 metadata,不阻塞页面渲染
   }
+
+  // ── soft 404 处理 ──────────────────────────────────────────────────
+  // 结果页是客户端组件（含 canvas/hooks），无法在其中调用 notFound()，
+  // 而页面自己的「名字不存在」UI 又是 200 流式响应 —— Google 会把这种
+  // 「200 + 提示文字」判成 soft 404，长期污染索引质量。
+  // 这里在 metadata 层显式声明 noindex：URL 不消失、用户仍能看到重新生成入口，
+  // 但爬虫不会把它当有效页收录。（Next 对流式 notFound 也是同样处理）
+  const isMissing = !recordExists;
 
   const siteUrl = 'https://getyourchinesename.com';
   const route = `/result/${nameId}`;
@@ -77,6 +88,11 @@ export async function generateMetadata({
   return {
     title,
     description,
+    ...(isMissing
+      ? {
+          robots: { index: false, follow: false, nocache: true },
+        }
+      : {}),
     openGraph: {
       title,
       description,

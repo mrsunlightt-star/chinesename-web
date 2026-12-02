@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
 import { getD1Database } from '@/lib/cloudflare';
+import { BLOG_SLUGS } from '@/lib/blog';
 
 /**
  * 站点 sitemap。
@@ -16,14 +17,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = ['', '/generate', '/pricing', '/about', '/blog', '/privacy', '/terms'];
   // 静态路由用当前构建时间,让爬虫认为内容是新鲜的
   const staticLastModified = new Date();
-  // Blog 文章 slug 列表(与 [slug]/page.tsx 的 VALID_SLUGS 保持一致)
-  const blogSlugs = [
-    'choose-authentic-chinese-name',
-    'chinese-name-format-explained',
-    'gender-in-chinese-names',
-    'homophone-pitfalls',
-    'chinese-nicknames-culture',
-  ];
+  // Blog 文章 slug 列表来自 @/lib/blog（与路由共用同一份清单）
+  const blogSlugs = BLOG_SLUGS;
 
   // 辅助函数：根据语言前缀规则生成完整 URL
   const getLocaleUrl = (locale: string, route: string) => {

@@ -96,9 +96,7 @@ clerk_*.log
 # 本地调试图与设计比对截图(约 100MB,仅本地保留,不入库)
 /screenshots/
 /*.png
-# 根目录的一次性字体/版式试验页(非站点资源,public/ 之外的 html 都不会被服务)
-/FONT-MAP.html
-/masa.html
-/mt.html
-/rel.html
+
+# 归档的本地工作产物:设计比对图、版式试验页、一次性计划(仅本地保留)
+/docs/archive/
 

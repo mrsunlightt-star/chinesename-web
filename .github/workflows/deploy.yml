@@ -86,3 +86,30 @@ jobs:
           put_secret PAYPAL_CLIENT_SECRET "$PAYPAL_CLIENT_SECRET"
           put_secret PAYPAL_WEBHOOK_ID "$PAYPAL_WEBHOOK_ID"
           put_secret CLERK_WEBHOOK_SECRET "$CLERK_WEBHOOK_SECRET"
+
+      # ── 部署后 smoke ────────────────────────────────────────────────
+      # 这个项目 push main 就直接改生产：没有 staging、没有 canary、没有自动回滚，
+      # CI 里只有 lint + tsc 两道门。构建通过但运行时报错的例子真实发生过：
+      # /api/og 长期 500（satori 解析不了 WOFF2）、sitemap 少收一篇博客、
+      # 两个 webhook 因密钥缺失静默 503、TTS 白名单未上线。
+      #
+      # 这些都不会让构建失败，只有对着真实域名打一遍才能发现。
+      # 失败时 job 变红（部署本身已经完成，红色 = 需要人工介入）。
+      - name: Post-deploy smoke test
+        run: |
+          set -euo pipefail
+          # 边缘节点刚拿到新版本，给 CDN 一点传播时间；失败重试两次
+          for attempt in 1 2 3; do
+            echo "::group::smoke attempt $attempt"
+            if node scripts/smoke.mjs; then
+              echo "::endgroup::"
+              exit 0
+            fi
+            echo "::endgroup::"
+            if [ "$attempt" -lt 3 ]; then
+              echo "smoke 未通过，60s 后重试（等待边缘传播）"
+              sleep 60
+            fi
+          done
+          echo "::error::部署后 smoke 连续 3 次未通过，请查看上方失败项"
+          exit 1

@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { routing } from '@/i18n/routing';
 import styles from './page.module.css';
+import { isValidBlogSlug } from '@/lib/blog';
 
 /**
  * Blog 文章详情页。
@@ -20,21 +21,10 @@ import styles from './page.module.css';
  * - `**text**`: 渲染为 <strong>(行内加粗)
  * - 其它: 普通段落 <p>
  *
- * 当前已实现的文章 slug:
- * - choose-authentic-chinese-name
- * - chinese-name-format-explained
- * - gender-in-chinese-names
- * - homophone-pitfalls
- * - chinese-nicknames-culture
+ * 可访问的 slug 集合来自 `@/lib/blog`（从 messages/en.json 的 blog.posts 键推导），
+ * 与 sitemap 共用同一份清单 —— 新增文章只需改语言包，不会出现
+ * 页面有内容但 sitemap 漏收的情况。
  */
-const VALID_SLUGS = [
-  'top-10-chinese-surnames',
-  'choose-authentic-chinese-name',
-  'chinese-name-format-explained',
-  'gender-in-chinese-names',
-  'homophone-pitfalls',
-  'chinese-nicknames-culture',
-];
 
 const SITE_URL = 'https://getyourchinesename.com';
 
@@ -59,7 +49,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
 
-  if (!VALID_SLUGS.includes(slug)) {
+  if (!isValidBlogSlug(slug)) {
     return {};
   }
 
@@ -218,7 +208,7 @@ export default async function BlogPostPage({
 }) {
   const { locale, slug } = await params;
 
-  if (!VALID_SLUGS.includes(slug)) {
+  if (!isValidBlogSlug(slug)) {
     notFound();
   }
 

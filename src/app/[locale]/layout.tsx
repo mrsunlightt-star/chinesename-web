@@ -8,6 +8,19 @@ import Header from '../../components/layout/Header';
 import Footer from '../../components/layout/Footer';
 import '../globals.css';
 
+// Clerk 预置组件跟随网站当前语言显示。Lao 暂无 Clerk 官方语言包，因此会回退为英文。
+const clerkLocalizationLoaders = {
+  es: () => import('@clerk/localizations/es-ES').then(({ esES }) => esES),
+  'pt-BR': () => import('@clerk/localizations/pt-BR').then(({ ptBR }) => ptBR),
+  de: () => import('@clerk/localizations/de-DE').then(({ deDE }) => deDE),
+  fr: () => import('@clerk/localizations/fr-FR').then(({ frFR }) => frFR),
+  ru: () => import('@clerk/localizations/ru-RU').then(({ ruRU }) => ruRU),
+  ko: () => import('@clerk/localizations/ko-KR').then(({ koKR }) => koKR),
+  ja: () => import('@clerk/localizations/ja-JP').then(({ jaJP }) => jaJP),
+  th: () => import('@clerk/localizations/th-TH').then(({ thTH }) => thTH),
+  ms: () => import('@clerk/localizations/ms-MY').then(({ msMY }) => msMY),
+} as const;
+
 // 自托管正文与编辑标题字体：构建时下载并本地提供，避免运行时访问 Google。
 const inter = Inter({
   subsets: ['latin', 'latin-ext', 'cyrillic'],
@@ -153,6 +166,11 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   const messages = await getMessages();
+  const loadClerkLocalization =
+    clerkLocalizationLoaders[locale as keyof typeof clerkLocalizationLoaders];
+  const clerkLocalization = loadClerkLocalization
+    ? await loadClerkLocalization()
+    : undefined;
   // Cloudflare Web Analytics token (免费、无 cookie)
   // 本地开发留空则不注入脚本,避免污染统计
   const cfAnalyticsToken = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN;
@@ -195,6 +213,7 @@ export default async function LocaleLayout({
           signUpUrl={clerkSignUpUrl}
           signInFallbackRedirectUrl={`/${locale}`}
           signUpFallbackRedirectUrl={`/${locale}`}
+          localization={clerkLocalization}
         >
           <NextIntlClientProvider messages={messages}>
             <Header />

@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { getD1Database } from '@/lib/cloudflare';
+import { CALLIGRAPHY_MISSING_CHARS } from '@/lib/calligraphy';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,6 +31,12 @@ export const dynamic = 'force-dynamic';
  *    缺的字（当前只有「洺」）自动落到 2KB 的宋体子集上。
  *    早期实现是「整名切宋体」，一个生僻字会把整个名字的书法感打掉。
  *
+ * 5. **只加载这次真的会用到的字体**。satori 会把每个 font 解析成字形表，
+ *    内存开销远大于文件体积。无条件加载四份字体时，线上仍会偶发 503
+ *    （CPU/内存临界，重试即成功）。现在只按名字实际需要挑选：
+ *    常规名字 = 拉丁 + 书法（2 份），只有含生僻字时才多带 2KB 的宋体子集，
+ *    品牌角标直接复用名字字体栈。
+ *
  * ── 渲染时机 ────────────────────────────────────────────────────────
  * `await imageResponse.arrayBuffer()` 把渲染提前到 try 内：ImageResponse 是
  * 延迟渲染的，直接 return 等于把 satori 异常推给响应流，那时已经发不出 302。
@@ -42,7 +49,6 @@ export const dynamic = 'force-dynamic';
 const FONT_CALLIGRAPHY = { path: '/fonts/og-calligraphy.ttf', family: 'ZhiMangXing' } as const;
 const FONT_FALLBACK = { path: '/fonts/og-fallback.ttf', family: 'NotoSerifSC' } as const;
 const FONT_LATIN = { path: '/fonts/og-latin.ttf', family: 'Inter' } as const;
-const FONT_BRAND = { path: '/fonts/og-brand.ttf', family: 'ZhiMangXingBrand' } as const;
 
 /**
  * 字体二进制模块级缓存。
@@ -148,11 +154,13 @@ export async function GET(request: Request) {
     return redirectToFallback('name-not-found');
   }
 
-  const [latinFont, calligraphyFont, fallbackFont, brandFont] = await Promise.all([
+  // 只有名字里真的出现书法字体缺字时，才额外带宋体子集
+  const needsFallback = [...chineseName].some((ch) => CALLIGRAPHY_MISSING_CHARS.has(ch));
+
+  const [latinFont, calligraphyFont, fallbackFont] = await Promise.all([
     loadFont(request, FONT_LATIN.path),
     loadFont(request, FONT_CALLIGRAPHY.path),
-    loadFont(request, FONT_FALLBACK.path),
-    loadFont(request, FONT_BRAND.path),
+    needsFallback ? loadFont(request, FONT_FALLBACK.path) : Promise.resolve(null),
   ]);
 
   const fonts: Array<{ name: string; data: ArrayBuffer; weight: 400; style: 'normal' }> = [];
@@ -163,7 +171,6 @@ export async function GET(request: Request) {
   addFont(FONT_LATIN, latinFont);
   addFont(FONT_CALLIGRAPHY, calligraphyFont);
   addFont(FONT_FALLBACK, fallbackFont);
-  addFont(FONT_BRAND, brandFont);
 
   // 没有中文字体时宁可回退静态图：satori 会把所有汉字丢掉，产出一张只有背景色的废图
   if (!calligraphyFont && !fallbackFont) {
@@ -174,7 +181,8 @@ export async function GET(request: Request) {
   const latinFamily = FONT_LATIN.family;
   // 逐字回退：书法体缺字时落到宋体子集，而不是把整个名字换掉
   const nameFamily = `${FONT_CALLIGRAPHY.family}, ${FONT_FALLBACK.family}`;
-  const brandFamily = brandFont ? FONT_BRAND.family : nameFamily;
+  // 品牌角标「名」在任何子集里都有，直接复用名字字体栈
+  const brandFamily = nameFamily;
 
   try {
     const imageResponse = new ImageResponse(

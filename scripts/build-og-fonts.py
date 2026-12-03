@@ -24,10 +24,9 @@ satori（next/og 的渲染内核）只解析 TrueType / OpenType / WOFF 三种�
 
 | 文件 | 用途 | 覆盖 |
 |---|---|---|
-| og-calligraphy.ttf | 名字（书法体） | 496 个可用汉字 |
-| og-fallback.ttf | 书法缺字时的整名兜底（宋体） | 1 个汉字（洺） |
+| og-calligraphy.ttf | 名字（书法体）+ 品牌字「名」 | 493 个可用汉字 |
+| og-fallback.ttf | 书法缺字时的逐字兜底（宋体） | 1 个汉字（洺） |
 | og-latin.ttf | 品牌名 / 拼音 / 英文名 | ASCII + 拉丁扩展（含声调符号） |
-| og-brand.ttf | 品牌角标「名」的微子集 | 2 个汉字 |
 
 用法：
   python3 scripts/build-og-fonts.py
@@ -123,7 +122,6 @@ def main() -> None:
     build(FONTS / "zhi-mang-xing.subset.woff2", FONTS / "og-calligraphy.ttf", calligraphy)
     build(FONTS / "noto-serif-sc-og.woff2", FONTS / "og-fallback.ttf", fallback)
     build(FONTS / "inter-og.woff2", FONTS / "og-latin.ttf", latin)
-    build(FONTS / "zhi-mang-xing.subset.woff2", FONTS / "og-brand.ttf", [ord(c) for c in BRAND_CHARS])
 
     print(f"\n书法缺字（走宋体兜底）：{''.join(chr(u) for u in fallback) or '无'}")
     print(f"输出目录：{FONTS}")

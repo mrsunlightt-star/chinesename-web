@@ -35,6 +35,30 @@ const TIMEOUT_MS = 30_000;
 
 const results = [];
 
+/**
+ * 边缘防护判定。
+ *
+ * GitHub Actions 的机房 IP 会被 Cloudflare 的机器人防护直接 403（连首页都是），
+ * 这时 smoke 拿到的全是 403 —— 它说明的是「runner 被拦了」，不是「部署坏了」。
+ * 早先把这批 403 当失败，导致部署明明成功、CI 却全红，反而淹没真正的问题。
+ * 现在只要首页被判定为边缘拦截，就整体标记 skipped 而不是 fail。
+ */
+let edgeBlocked = false;
+
+function looksLikeEdgeBlock(status, headers, body) {
+  if (status !== 403 && status !== 503) return false;
+  const mitigated = (headers.get('cf-mitigated') || '').toLowerCase();
+  if (mitigated.includes('challenge') || mitigated.includes('block')) return true;
+  // 没有 cf-mitigated 时退一步看特征：Cloudflare 的拦截页会自带 cf-ray 与品牌文案
+  const hasCfRay = Boolean(headers.get('cf-ray'));
+  const isChallengePage =
+    body.includes('cf-error-details') ||
+    body.includes('Attention Required') ||
+    body.includes('Just a moment') ||
+    body.includes('Enable JavaScript and cookies');
+  return hasCfRay && isChallengePage;
+}
+
 function record(level, name, detail) {
   results.push({ level, name, detail });
   const icon = level === 'pass' ? '✓' : level === 'warn' ? '!' : '✗';
@@ -63,6 +87,11 @@ async function expectOk(name, path, opts = {}) {
   const { status = 200, contains = [], headers = [], init } = opts;
   try {
     const { res, body } = await fetchText(path, init);
+    if (looksLikeEdgeBlock(res.status, res.headers, body)) {
+      edgeBlocked = true;
+      record('warn', name, `HTTP ${res.status} —— 边缘拦截（cf-ray 存在），不是部署问题`);
+      return null;
+    }
     const problems = [];
     if (res.status !== status) problems.push(`状态码 ${res.status}，期望 ${status}`);
     for (const needle of contains) {
@@ -86,7 +115,12 @@ async function expectOk(name, path, opts = {}) {
 /** 只警告不算失败的检查（例如依赖外部配置的 webhook） */
 async function expectAnyStatus(name, path, allowed, init) {
   try {
-    const { res } = await fetchText(path, init);
+    const { res, body } = await fetchText(path, init);
+    if (looksLikeEdgeBlock(res.status, res.headers, body)) {
+      edgeBlocked = true;
+      record('warn', name, `HTTP ${res.status} —— 边缘拦截，跳过判定`);
+      return null;
+    }
     if (allowed.includes(res.status)) {
       record('pass', name, `HTTP ${res.status}`);
     } else {
@@ -249,6 +283,17 @@ async function main() {
   // ── 汇总 ────────────────────────────────────────────────────────
   const fails = results.filter((r) => r.level === 'fail');
   const warns = results.filter((r) => r.level === 'warn');
+
+  if (edgeBlocked) {
+    // 被拦时所有断言都不可信，不要用它判断部署成败
+    console.log(
+      `\n=== 边缘防护拦截了本机，本次 smoke 无效（${results.length} 项）===\n` +
+        'Cloudflare 对机房 IP（GitHub Actions）返回 403，无法从 CI 侧观测真实响应。\n' +
+        '请在本地/白名单出口执行 `npm run smoke` 作为发布验收。\n'
+    );
+    process.exit(0);
+  }
+
   console.log(`\n=== ${results.length} 项：${results.length - fails.length - warns.length} 通过，${warns.length} 警告，${fails.length} 失败 ===\n`);
 
   if (fails.length) {

@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { getD1Database } from '@/lib/cloudflare';
 import { supportsCalligraphy } from '@/lib/calligraphy';
 
@@ -53,12 +54,37 @@ function isSupportedFontSignature(buffer: ArrayBuffer): boolean {
   return tag === '\u0000\u0001\u0000\u0000' || tag === 'true' || tag === 'OTTO' || tag === 'wOFF';
 }
 
+/**
+ * 读取 public/ 下的字体。
+ *
+ * 优先走 Workers Assets 绑定（`env.ASSETS.fetch`）：这是本进程内的直接读取，
+ * 不发外部网络请求。线上踩过的坑是——用 `fetch(new URL(path, request.url))`
+ * 让 Worker 反向请求自己的公网域名，这类请求会被 Cloudflare 边缘的
+ * 机器人防护当成匿名子请求拦掉（本地 wrangler dev 里完全正常，所以测不出来），
+ * 结果是所有字体都加载失败、OG 图静默退化成静态兜底图。
+ */
 async function loadFont(request: Request, path: string): Promise<ArrayBuffer | null> {
   const cached = fontCache.get(path);
   if (cached) return cached;
 
   try {
-    const fontRes = await fetch(new URL(path, request.url));
+    let fontRes: Response | null = null;
+
+    try {
+      const assets = (getCloudflareContext().env as Record<string, unknown>).ASSETS as
+        | { fetch: (input: Request) => Promise<Response> }
+        | undefined;
+      if (assets && typeof assets.fetch === 'function') {
+        fontRes = await assets.fetch(new Request(new URL(path, request.url)));
+      }
+    } catch {
+      // 没有 Cloudflare 上下文（node 运行时 / 单测），回退到网络请求
+    }
+
+    if (!fontRes) {
+      fontRes = await fetch(new URL(path, request.url));
+    }
+
     if (!fontRes.ok) {
       // 部署产物里缺字体文件时最常见的原因：public/ 下文件没进 assets
       console.error(`OG font ${path} returned ${fontRes.status}`);
@@ -83,12 +109,12 @@ export async function GET(request: Request) {
   const nameId = url.searchParams.get('nameId');
 
   if (!nameId) {
-    return redirectToFallback();
+    return redirectToFallback('missing-name-id');
   }
 
   // 校验 nameId 长度，与 /api/names/[id] 保持一致，避免超长输入消耗查询/渲染资源
   if (nameId.length > 100) {
-    return redirectToFallback();
+    return redirectToFallback('name-id-too-long');
   }
 
   let chineseName: string | null = null;
@@ -119,7 +145,7 @@ export async function GET(request: Request) {
   }
 
   if (!chineseName || !pinyin) {
-    return redirectToFallback();
+    return redirectToFallback('name-not-found');
   }
 
   const useCalligraphy = supportsCalligraphy(chineseName);
@@ -157,7 +183,7 @@ export async function GET(request: Request) {
   // 没有可用字体时宁可回退静态图：satori 会把所有文字丢掉，产出一张只有背景色的废图
   if (fonts.length === 0) {
     console.error('OG aborted: no usable font could be loaded');
-    return redirectToFallback();
+    return redirectToFallback('no-usable-font');
   }
 
   const nameFamily = useCalligraphy ? FONT_CALLIGRAPHY.family : FONT_SERIF.family;
@@ -266,20 +292,25 @@ export async function GET(request: Request) {
     });
   } catch (err) {
     console.error('OG image generation failed:', err);
-    return redirectToFallback();
+    return redirectToFallback('render-error');
   }
 }
 
 /**
  * 兜底: 重定向到静态 OG 图。
  * 爬虫会跟随 302 拿到 og-card.jpg。
+ *
+ * `reason` 同时写进 `x-og-fallback` 响应头。线上排查这类"静默降级"时，
+ * 日志要翻 Workers tail 才能看到，而响应头可以直接 curl 出来 ——
+ * 这个端点此前长期 500、之后又长期静默 302，全靠猜。
  */
-function redirectToFallback(): Response {
+function redirectToFallback(reason: string): Response {
   return new Response(null, {
     status: 302,
     headers: {
       Location: '/images/og-card.jpg',
       'Cache-Control': 'public, max-age=300',
+      'x-og-fallback': reason,
     },
   });
 }

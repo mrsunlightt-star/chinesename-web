@@ -93,15 +93,36 @@ jobs:
       # /api/og 长期 500（satori 解析不了 WOFF2）、sitemap 少收一篇博客、
       # 两个 webhook 因密钥缺失静默 503、TTS 白名单未上线。
       #
-      # 这些都不会让构建失败，只有对着真实域名打一遍才能发现。
-      # 失败时 job 变红（部署本身已经完成，红色 = 需要人工介入）。
+      # Cloudflare 的机器人防护会把 GitHub Actions 的机房 IP 直接 403（连首页都是），
+      # 所以优先打 workers.dev 备用域名；拿不到时退回主域名，由 smoke 自己识别
+      # 「被边缘拦截」并跳过判定（那是 runner 被拦，不是部署坏了）。
       - name: Post-deploy smoke test
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
-          # 边缘节点刚拿到新版本，给 CDN 一点传播时间；失败重试两次
+
+          # 取账号的 workers.dev 子域，拼出本次部署的直连地址
+          WORKERS_DEV_URL=""
+          SUBDOMAIN=$(curl -sS "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | node -e "
+              let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{
+                try{console.log(JSON.parse(s).result?.subdomain||'')}catch{console.log('')}
+              })")
+          if [ -n "$SUBDOMAIN" ]; then
+            CANDIDATE="https://chinesename-web.$SUBDOMAIN.workers.dev"
+            CODE=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 20 "$CANDIDATE" || echo 000)
+            if [ "$CODE" = "200" ]; then
+              WORKERS_DEV_URL="$CANDIDATE"
+            fi
+          fi
+
+          echo "smoke 目标：${WORKERS_DEV_URL:-https://getyourchinesename.com}"
+
           for attempt in 1 2 3; do
             echo "::group::smoke attempt $attempt"
-            if node scripts/smoke.mjs; then
+            if node scripts/smoke.mjs ${WORKERS_DEV_URL:-}; then
               echo "::endgroup::"
               exit 0
             fi

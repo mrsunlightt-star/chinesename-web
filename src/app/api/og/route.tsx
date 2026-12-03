@@ -46,9 +46,21 @@ export const dynamic = 'force-dynamic';
  * 说明原因（这类静默降级以前只能翻 Workers tail 才能看到）。
  */
 
-const FONT_CALLIGRAPHY = { path: '/fonts/og-calligraphy.ttf', family: 'ZhiMangXing' } as const;
+/** 字体分片清单（由 scripts/build-og-fonts.py 生成）：码位 → 分片文件 */
+interface FontManifest {
+  chunkSize: number;
+  chunks: Array<{ file: string; codepoints: number[] }>;
+}
+
 const FONT_FALLBACK = { path: '/fonts/og-fallback.ttf', family: 'NotoSerifSC' } as const;
 const FONT_LATIN = { path: '/fonts/og-latin.ttf', family: 'Inter' } as const;
+const FONT_MANIFEST_PATH = '/fonts/og-manifest.json';
+
+/** 书法体分片在 satori 里的 family 前缀，实际用 `${prefix}-${index}` */
+const CALLIGRAPHY_FAMILY_PREFIX = 'ZhiMangXing';
+
+/** OG 图里写死的中文文案（品牌角标），需要和名字一起参与分片选择 */
+const BRAND_CHARS = ['名'];
 
 /**
  * 字体二进制模块级缓存。
@@ -56,6 +68,9 @@ const FONT_LATIN = { path: '/fonts/og-latin.ttf', family: 'Inter' } as const;
  * 字体文件内容不变，缓存安全；加载失败不写缓存。
  */
 const fontCache = new Map<string, ArrayBuffer>();
+
+/** 字体分片清单模块级缓存（同一 isolate 只解析一次） */
+let manifestCache: FontManifest | null = null;
 
 /** satori 只接受这几种字体容器签名 */
 function isSupportedFontSignature(buffer: ArrayBuffer): boolean {
@@ -65,50 +80,104 @@ function isSupportedFontSignature(buffer: ArrayBuffer): boolean {
 }
 
 /**
- * 读取 public/ 下的字体。
+ * 读取 public/ 下的静态资源。
  *
  * 优先走 Workers Assets 绑定（`env.ASSETS.fetch`）—— 进程内直读，不发外部请求。
  * 线上踩过的坑：用 `fetch(new URL(path, request.url))` 让 Worker 反向请求自己的
  * 公网域名，会被 Cloudflare 边缘的机器人防护拦掉。本地 wrangler dev 没有这层
  * 防护，所以完全测不出来，只有线上表现为「字体全加载失败 → 静默退静态图」。
  */
+async function fetchAsset(request: Request, path: string): Promise<Response | null> {
+  try {
+    const assets = (getCloudflareContext().env as Record<string, unknown>).ASSETS as
+      | { fetch: (input: Request) => Promise<Response> }
+      | undefined;
+    if (assets && typeof assets.fetch === 'function') {
+      return await assets.fetch(new Request(new URL(path, request.url)));
+    }
+  } catch {
+    // 没有 Cloudflare 上下文（node 运行时 / 单测），回退到网络请求
+  }
+  try {
+    return await fetch(new URL(path, request.url));
+  } catch (err) {
+    console.error(`OG asset fetch failed (${path}):`, err);
+    return null;
+  }
+}
+
+/** 读取字体二进制（带 isolate 内缓存 + 容器签名校验） */
 async function loadFont(request: Request, path: string): Promise<ArrayBuffer | null> {
   const cached = fontCache.get(path);
   if (cached) return cached;
 
+  const res = await fetchAsset(request, path);
+  if (!res?.ok) {
+    console.error(`OG font ${path} returned ${res?.status ?? 'no-response'}`);
+    return null;
+  }
+
+  const data = await res.arrayBuffer();
+  if (!isSupportedFontSignature(data)) {
+    // 明确区分「文件不存在」与「格式不被 satori 支持」，避免下次再误换成 WOFF2
+    console.error(`OG font ${path} is not a TTF/OTF/WOFF container (satori cannot parse it)`);
+    return null;
+  }
+  fontCache.set(path, data);
+  return data;
+}
+
+/** 读取字体分片清单 */
+async function loadManifest(request: Request): Promise<FontManifest | null> {
+  if (manifestCache) return manifestCache;
   try {
-    let fontRes: Response | null = null;
-
-    try {
-      const assets = (getCloudflareContext().env as Record<string, unknown>).ASSETS as
-        | { fetch: (input: Request) => Promise<Response> }
-        | undefined;
-      if (assets && typeof assets.fetch === 'function') {
-        fontRes = await assets.fetch(new Request(new URL(path, request.url)));
-      }
-    } catch {
-      // 没有 Cloudflare 上下文（node 运行时 / 单测），回退到网络请求
-    }
-
-    if (!fontRes) {
-      fontRes = await fetch(new URL(path, request.url));
-    }
-
-    if (!fontRes.ok) {
-      console.error(`OG font ${path} returned ${fontRes.status}`);
+    const res = await fetchAsset(request, FONT_MANIFEST_PATH);
+    if (!res?.ok) {
+      console.error(`OG manifest ${FONT_MANIFEST_PATH} returned ${res?.status ?? 'no-response'}`);
       return null;
     }
-
-    const data = await fontRes.arrayBuffer();
-    if (!isSupportedFontSignature(data)) {
-      // 明确区分「文件不存在」与「格式不被 satori 支持」，避免下次再误换成 WOFF2
-      console.error(`OG font ${path} is not a TTF/OTF/WOFF container (satori cannot parse it)`);
-      return null;
-    }
-    fontCache.set(path, data);
-    return data;
+    manifestCache = (await res.json()) as FontManifest;
+    return manifestCache;
   } catch (err) {
-    console.error(`OG font load failed (${path}):`, err);
+    console.error('OG manifest load failed:', err);
+    return null;
+  }
+}
+
+/**
+ * 选出这个名字需要加载的书法分片。
+ *
+ * satori 的内存/CPU 开销与「字体里的字形数量」成正比，与文件体积关系不大。
+ * 整包 493 字形时，冷 isolate 上的渲染会偶发撞上 Workers 的硬限额
+ * （503 / error code 1102）；只加载名字实际用到的 1–2 片就稳了。
+ */
+function pickChunks(manifest: FontManifest, chars: string[]): number[] {
+  const codepoints = new Set(chars.map((c) => c.codePointAt(0) ?? 0));
+  const picked = new Set<number>();
+  manifest.chunks.forEach((chunk, index) => {
+    if (chunk.codepoints.some((cp) => codepoints.has(cp))) picked.add(index);
+  });
+  return [...picked];
+}
+
+/**
+ * Cloudflare 的 Cache API。
+ *
+ * 光靠 `Cache-Control: s-maxage` 不会让 Worker 的响应进入边缘缓存 ——
+ * 那只是告诉下游 CDN「可以缓存」，而 Workers 响应默认不进 CDN 缓存层。
+ * 结果就是每次社交平台抓分享卡片、每个用户打开结果页的 og:image，
+ * 都在冷渲染一遍 PNG，这正是 503（1102）偶发的根源。
+ *
+ * 用 Cache API 显式存取：命中直接返回，不打 satori。
+ * 注意 key 要包含 nameId，且只在运行时存在（node 环境下没有 caches）。
+ */
+function getCache(): Cache | null {
+  try {
+    // Workers 在 globalThis.caches 上提供 CacheStorage，`default` 是它的默认桶；
+    // DOM 类型里没有这个属性，故用 unknown 收窄而不是 any 绕类型。
+    const store = (globalThis as unknown as { caches?: { default?: Cache } }).caches;
+    return store?.default ?? null;
+  } catch {
     return null;
   }
 }
@@ -154,34 +223,73 @@ export async function GET(request: Request) {
     return redirectToFallback('name-not-found');
   }
 
+  // 缓存键只含 nameId（忽略其他 query，避免 ?utm= 之类打散缓存）
+  const cache = getCache();
+  const cacheKey = new Request(`https://og-cache.local/${encodeURIComponent(nameId)}`, {
+    method: 'GET',
+  });
+
+  if (cache) {
+    try {
+      const hit = await cache.match(cacheKey);
+      if (hit) {
+        const cachedBody = await hit.arrayBuffer();
+        return new Response(cachedBody, {
+          headers: {
+            'Content-Type': 'image/png',
+            'Cache-Control':
+              'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800, stale-if-error=86400',
+            'x-og-cache': 'hit',
+          },
+        });
+      }
+    } catch (err) {
+      // 缓存读失败不影响主流程，继续渲染
+      console.warn('OG cache read failed:', err);
+    }
+  }
+
   // 只有名字里真的出现书法字体缺字时，才额外带宋体子集
   const needsFallback = [...chineseName].some((ch) => CALLIGRAPHY_MISSING_CHARS.has(ch));
 
-  const [latinFont, calligraphyFont, fallbackFont] = await Promise.all([
+  const manifest = await loadManifest(request);
+  if (!manifest) {
+    return redirectToFallback('no-font-manifest');
+  }
+
+  // 只加载名字里每个字所在的那 1–2 个分片
+  const chunkIndexes = pickChunks(manifest, [...chineseName, ...BRAND_CHARS]);
+  const [latinFont, fallbackFont, ...chunkData] = await Promise.all([
     loadFont(request, FONT_LATIN.path),
-    loadFont(request, FONT_CALLIGRAPHY.path),
     needsFallback ? loadFont(request, FONT_FALLBACK.path) : Promise.resolve(null),
+    ...chunkIndexes.map((index) => loadFont(request, `/fonts/${manifest.chunks[index].file}`)),
   ]);
 
   const fonts: Array<{ name: string; data: ArrayBuffer; weight: 400; style: 'normal' }> = [];
-  const addFont = (meta: { family: string }, data: ArrayBuffer | null) => {
-    if (data) fonts.push({ name: meta.family, data, weight: 400, style: 'normal' });
+  const addFont = (family: string, data: ArrayBuffer | null) => {
+    if (data) fonts.push({ name: family, data, weight: 400, style: 'normal' });
   };
 
-  addFont(FONT_LATIN, latinFont);
-  addFont(FONT_CALLIGRAPHY, calligraphyFont);
-  addFont(FONT_FALLBACK, fallbackFont);
+  addFont(FONT_LATIN.family, latinFont as ArrayBuffer | null);
+  // 分片各自注册为独立 family，名字节点把它们按顺序列进 font-family 栈
+  const chunkFamilies: string[] = [];
+  chunkIndexes.forEach((index, position) => {
+    const family = `${CALLIGRAPHY_FAMILY_PREFIX}-${index}`;
+    addFont(family, (chunkData[position] as ArrayBuffer | null) ?? null);
+    if (chunkData[position]) chunkFamilies.push(family);
+  });
+  addFont(FONT_FALLBACK.family, fallbackFont as ArrayBuffer | null);
 
   // 没有中文字体时宁可回退静态图：satori 会把所有汉字丢掉，产出一张只有背景色的废图
-  if (!calligraphyFont && !fallbackFont) {
+  if (chunkFamilies.length === 0 && !fallbackFont) {
     console.error('OG aborted: no Chinese font could be loaded');
     return redirectToFallback('no-cjk-font');
   }
 
   const latinFamily = FONT_LATIN.family;
-  // 逐字回退：书法体缺字时落到宋体子集，而不是把整个名字换掉
-  const nameFamily = `${FONT_CALLIGRAPHY.family}, ${FONT_FALLBACK.family}`;
-  // 品牌角标「名」在任何子集里都有，直接复用名字字体栈
+  // 逐字回退：书法分片按顺序排列，最后接宋体兜底（当前只有「洺」需要）
+  const nameFamily = [...chunkFamilies, FONT_FALLBACK.family].join(', ');
+  // 品牌角标「名」与名字共用同一套字体栈
   const brandFamily = nameFamily;
 
   try {
@@ -279,6 +387,23 @@ export async function GET(request: Request) {
     // satori 的异常发生在响应流已开始之后，那时发不出 302，只能 500/1102。
     const png = await imageResponse.arrayBuffer();
 
+    // 写回边缘缓存（失败不影响响应）
+    if (cache) {
+      try {
+        await cache.put(
+          cacheKey,
+          new Response(png, {
+            headers: {
+              'Content-Type': 'image/png',
+              'Cache-Control': 'public, max-age=604800',
+            },
+          })
+        );
+      } catch (err) {
+        console.warn('OG cache write failed:', err);
+      }
+    }
+
     return new Response(png, {
       headers: {
         'Content-Type': 'image/png',
@@ -288,6 +413,7 @@ export async function GET(request: Request) {
         // 用户不会因为后台渲染排队而看到 503。
         'Cache-Control':
           'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800, stale-if-error=86400',
+        'x-og-cache': 'miss',
       },
     });
   } catch (err) {

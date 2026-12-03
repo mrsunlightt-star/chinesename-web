@@ -24,9 +24,15 @@ satori（next/og 的渲染内核）只解析 TrueType / OpenType / WOFF 三种�
 
 | 文件 | 用途 | 覆盖 |
 |---|---|---|
-| og-calligraphy.ttf | 名字（书法体）+ 品牌字「名」 | 493 个可用汉字 |
+| og-cal-N.ttf | 名字（书法体），按字符分片 | 每片 64 个汉字 |
 | og-fallback.ttf | 书法缺字时的逐字兜底（宋体） | 1 个汉字（洺） |
 | og-latin.ttf | 品牌名 / 拼音 / 英文名 | ASCII + 拉丁扩展（含声调符号） |
+| og-manifest.json | 码位 → 分片索引 | 493 条 |
+
+**为什么要分片**：satori 会把每份字体解析成完整字形表，内存/CPU 开销与
+字形数量成正比，而与文件体积关系不大。一次只加载「这个名字真正用到的字」
+所在的分片（通常 1–2 片，各约 35KB），比整包 493 字形省一个数量级。
+线上 503（error code 1102 资源超限）就是这么消掉的。
 
 用法：
   python3 scripts/build-og-fonts.py
@@ -35,6 +41,7 @@ satori（next/og 的渲染内核）只解析 TrueType / OpenType / WOFF 三种�
 """
 from __future__ import annotations
 
+import json
 import pathlib
 import re
 import sys
@@ -108,6 +115,9 @@ def build(src: pathlib.Path, out: pathlib.Path, unicodes: list[int]) -> None:
     print(f"{out.name:22s} {out.stat().st_size / 1024:7.1f} KB  {len(loaded.getBestCmap())} 个字符")
 
 
+CHUNK_SIZE = 64
+
+
 def main() -> None:
     wanted = name_chars()
     cal_cmap = set(TTFont(FONTS / "zhi-mang-xing.subset.woff2").getBestCmap())
@@ -119,7 +129,21 @@ def main() -> None:
     latin_cmap = set(TTFont(FONTS / "inter-og.woff2").getBestCmap())
     latin = [u for a, b in LATIN_RANGES for u in range(a, b) if u in latin_cmap]
 
-    build(FONTS / "zhi-mang-xing.subset.woff2", FONTS / "og-calligraphy.ttf", calligraphy)
+    # 书法体按码位排序后切片，每片 CHUNK_SIZE 个字。
+    # 名字里的字通常落在同一片或相邻片，正常情况只需加载 1–2 片。
+    chunks = [calligraphy[i:i + CHUNK_SIZE] for i in range(0, len(calligraphy), CHUNK_SIZE)]
+    manifest = []
+    for index, chunk in enumerate(chunks):
+        file_name = f"og-cal-{index}.ttf"
+        build(FONTS / "zhi-mang-xing.subset.woff2", FONTS / file_name, chunk)
+        manifest.append({"file": file_name, "codepoints": chunk})
+
+    (FONTS / "og-manifest.json").write_text(
+        json.dumps({"chunkSize": CHUNK_SIZE, "chunks": manifest}, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    print(f"{'og-manifest.json':22s} {(FONTS / 'og-manifest.json').stat().st_size / 1024:7.1f} KB  {len(chunks)} 片")
+
     build(FONTS / "noto-serif-sc-og.woff2", FONTS / "og-fallback.ttf", fallback)
     build(FONTS / "inter-og.woff2", FONTS / "og-latin.ttf", latin)
 

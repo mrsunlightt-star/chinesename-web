@@ -36,6 +36,16 @@ const TIMEOUT_MS = 30_000;
 const results = [];
 
 /**
+ * 全局看门狗。单个请求有自己的 AbortController，但如果某个 await 卡在
+ * 更底层（DNS / TLS 握手），abort 不一定能挽回。CI 里宁可显式失败，
+ * 也不要挂到 job 超时（那样没有任何诊断信息）。
+ */
+setTimeout(() => {
+  console.error('\n[smoke] 超时：90s 内未完成，强制退出');
+  process.exit(1);
+}, 90_000).unref();
+
+/**
  * 边缘防护判定。
  *
  * GitHub Actions 的机房 IP 会被 Cloudflare 的机器人防护直接 403（连首页都是），
@@ -301,6 +311,10 @@ async function main() {
     for (const f of fails) console.log(`  ✗ ${f.name} — ${f.detail}`);
     process.exit(1);
   }
+
+  // Node 的 fetch 会保留 keep-alive 连接，事件循环不会自然退出 ——
+  // 不显式 exit 的话，CI 里这步会一直挂到 job 超时（本地表现为「跑完了但不返回」）。
+  process.exit(0);
 }
 
 main().catch((err) => {

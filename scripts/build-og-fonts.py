@@ -2,18 +2,37 @@
 """
 生成 OG 图专用字体（TTF）。
 
-为什么需要这一步：
-  satori（next/og 的渲染内核）只解析 TrueType / OpenType / WOFF 三种签名，
-  遇到 WOFF2 会直接抛 `Unsupported OpenType signature wOF2`。项目里浏览器用的
-  字体全是 WOFF2（体积小，正确），直接喂给 satori 会让 /api/og 整个 500 ——
-  且异常发生在 ImageResponse 的异步渲染阶段，路由里的 try/catch 抓不到。
+## 为什么需要这一步
 
-所以浏览器继续用 WOFF2，OG 单独准备一份 TTF 子集。子集只保留名字可能用到的
-汉字（100 姓氏 + 400 名用字 + 544 可验证姓氏 + 固定文案字），因此体积远小于全量。
+satori（next/og 的渲染内核）只解析 TrueType / OpenType / WOFF 三种签名，
+遇到 WOFF2 会直接抛 `Unsupported OpenType signature wOF2`；而项目里浏览器用的
+字体全是 WOFF2（体积小，正确）。直接喂给 satori 会让 /api/og 整个 500，
+且异常发生在 ImageResponse 的延迟渲染阶段，路由里的 try/catch 抓不到。
+
+另有两个只在 satori 上才出现的坑，一并在这里解决：
+
+1. **可变字体必须先固化字重**。Noto Serif SC 的 OG 子集带 fvar/gvar，
+   satori 解析 fvar 时崩（TypeError: reading '265'），表现为静默走 302 兜底。
+2. **体积直接决定请求成败**。Cloudflare Workers 的 CPU/内存是硬限额，
+   文字光栅化 + 字体解析都算在里面。浏览器用的书法子集有 2038 个字形
+   （含大量姓氏异体字、青铜器铭文用字），整包喂给 satori 会偶发
+   503 `error code: 1102`（资源超限）—— 本地 wrangler dev 没有这层限额，
+   所以只在线上复现。这里只保留「名字真正可能出现的字」：
+   100 姓氏 + 400 名用字 + 品牌字，共 497 个。
+
+## 输出
+
+| 文件 | 用途 | 覆盖 |
+|---|---|---|
+| og-calligraphy.ttf | 名字（书法体） | 496 个可用汉字 |
+| og-fallback.ttf | 书法缺字时的整名兜底（宋体） | 1 个汉字（洺） |
+| og-latin.ttf | 品牌名 / 拼音 / 英文名 | ASCII + 拉丁扩展（含声调符号） |
+| og-brand.ttf | 品牌角标「名」的微子集 | 2 个汉字 |
 
 用法：
   python3 scripts/build-og-fonts.py
-需要：pip install fonttools brotli
+依赖：
+  python3 -m pip install fonttools brotli
 """
 from __future__ import annotations
 
@@ -24,51 +43,53 @@ import sys
 try:
     from fontTools import subset
     from fontTools.ttLib import TTFont
+    from fontTools.varLib import instancer
 except ImportError:
     sys.exit("需要 fonttools：python3 -m pip install fonttools brotli")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "data"
-OUT = ROOT / "public" / "fonts"
+FONTS = ROOT / "public" / "fonts"
 
-# 来源：浏览器侧同名 WOFF2（只做格式转换 + 收窄子集，字形本身不变）
-SOURCES = {
-    "zhi-mang-xing.subset.woff2": "og-calligraphy.ttf",
-    "noto-serif-sc-og.woff2": "og-serif.ttf",
-    "inter-og.woff2": "og-latin.ttf",
-    # 品牌角标「名」单独做一份微子集（几 KB）：名字走宋体兜底时，
-    # 不能让品牌字跟着变宋体，也不该为这一个字再拉 531KB 的书法全子集
-    "zhi-mang-xing.subset.woff2#brand": "og-brand.ttf",
-}
+# 品牌字：OG 图里写死的中文只有这一个
+BRAND_CHARS = "名"
 
-# OG 图里写死的中文文案（品牌字「名」等）
-FIXED_CHARS = set("名字中国姓名")
+# 拉丁：ASCII + Latin-1 Supplement + 拼音声调区（ǎǐǒǔ 在 U+01CD–U+01FF）+ 常用标点
+LATIN_RANGES = [
+    (0x20, 0x7F),
+    (0xA0, 0x180),
+    (0x1CD, 0x200),
+    (0x2000, 0x2070),
+]
 
 
-def collect_chars() -> set[str]:
-    """收集 OG 需要覆盖的汉字。"""
-    chars: set[str] = set()
-    for name in ("surnames.ts", "given-names.ts", "chinese-surnames.ts"):
+def name_chars() -> set[str]:
+    """名字真正可能出现的汉字：姓氏 + 名用字 + 品牌字。"""
+    chars: set[str] = set(BRAND_CHARS)
+    for name in ("surnames.ts", "given-names.ts"):
         text = (DATA / name).read_text(encoding="utf-8")
-        chars |= set(re.findall(r"[\u3400-\u4dbf\u4e00-\u9fff]", text))
-    return chars | FIXED_CHARS
+        chars |= set(re.findall(r'"character":\s*"([\u4e00-\u9fff])"', text))
+    return chars
+
+
+def to_static_ttf(src: pathlib.Path, tmp: pathlib.Path) -> TTFont:
+    """去 WOFF2 包装并固化可变字重，返回可继续子集化的 TTFont。"""
+    font = TTFont(src)
+    font.flavor = None
+    if "fvar" in font:
+        # 轴默认值可能是 200（Noto Serif SC），统一取 400 更接近正文观感
+        axes = {a.axisTag: 400 for a in font["fvar"].axes}
+        font = instancer.instantiateVariableFont(font, axes, inplace=False)
+    font.save(tmp)
+    return TTFont(tmp)
 
 
 def build(src: pathlib.Path, out: pathlib.Path, unicodes: list[int]) -> None:
-    font = TTFont(src)
-    font.flavor = None  # 去掉 WOFF2 包装 → TTF
-
-    # 可变字体必须先固化成静态字重：
-    # satori 的 fvar 解析器在解析可变字体时会崩（TypeError: reading '265'），
-    # 表现为 /api/og 直接 302 兜底 —— 比 WOFF2 那次更隐蔽，因为不报格式错。
-    # Noto Serif SC 的 OG 子集就是可变字体（wght 200–900，默认 200）。
-    if "fvar" in font:
-        from fontTools.varLib import instancer
-
-        font = instancer.instantiateVariableFont(font, {"wght": 400}, inplace=False)
+    if not src.exists():
+        sys.exit(f"缺少源字体：{src}")
 
     tmp = out.with_suffix(".tmp.ttf")
-    font.save(tmp)
+    to_static_ttf(src, tmp)
 
     opts = subset.Options()
     opts.layout_features = ["*"]
@@ -79,36 +100,33 @@ def build(src: pathlib.Path, out: pathlib.Path, unicodes: list[int]) -> None:
 
     loaded = subset.load_font(str(tmp), opts)
     sub = subset.Subsetter(options=opts)
-    sub.populate(unicodes=unicodes)
+    # 只保留源字体真正拥有的字形，避免 fontTools 因缺字形报错
+    sub.populate(unicodes=[u for u in unicodes if u in loaded.getBestCmap()])
     sub.subset(loaded)
     subset.save_font(loaded, str(out), opts)
     tmp.unlink(missing_ok=True)
 
+    print(f"{out.name:22s} {out.stat().st_size / 1024:7.1f} KB  {len(loaded.getBestCmap())} 个字符")
+
 
 def main() -> None:
-    chars = collect_chars()
-    # 拉丁字体不需要汉字，只需要 ASCII + 拉丁扩展（拼音声调符号在 U+01CD–U+01FF）
-    latin = list(range(0x20, 0x7F)) + list(range(0xA0, 0x250)) + list(range(0x2000, 0x2070))
-    han = [ord(c) for c in sorted(chars)]
+    wanted = name_chars()
+    cal_cmap = set(TTFont(FONTS / "zhi-mang-xing.subset.woff2").getBestCmap())
 
-    for src_name, out_name in SOURCES.items():
-        src = OUT / src_name.split("#")[0]
-        if not src.exists():
-            sys.exit(f"缺少源字体：{src}")
-        if out_name == "og-brand.ttf":
-            unicodes = [ord(c) for c in "名字"]
-        elif out_name == "og-latin.ttf":
-            unicodes = latin
-        else:
-            unicodes = han
-        out = OUT / out_name
-        # 只保留源字体真正拥有的字形，避免 fontTools 因缺字形报错
-        available = set(TTFont(src).getBestCmap())
-        unicodes = [u for u in unicodes if u in available]
-        build(src, out, unicodes)
-        print(f"{out_name:24s} {out.stat().st_size / 1024:8.1f} KB  ({len(unicodes)} 个字符)")
+    # 书法体覆盖的字 vs 需要宋体兜底的字（当前只有「洺」）
+    calligraphy = sorted(ord(c) for c in wanted if ord(c) in cal_cmap)
+    fallback = sorted(ord(c) for c in wanted if ord(c) not in cal_cmap)
 
-    print(f"OG 字体已生成到 {OUT}")
+    latin_cmap = set(TTFont(FONTS / "inter-og.woff2").getBestCmap())
+    latin = [u for a, b in LATIN_RANGES for u in range(a, b) if u in latin_cmap]
+
+    build(FONTS / "zhi-mang-xing.subset.woff2", FONTS / "og-calligraphy.ttf", calligraphy)
+    build(FONTS / "noto-serif-sc-og.woff2", FONTS / "og-fallback.ttf", fallback)
+    build(FONTS / "inter-og.woff2", FONTS / "og-latin.ttf", latin)
+    build(FONTS / "zhi-mang-xing.subset.woff2", FONTS / "og-brand.ttf", [ord(c) for c in BRAND_CHARS])
+
+    print(f"\n书法缺字（走宋体兜底）：{''.join(chr(u) for u in fallback) or '无'}")
+    print(f"输出目录：{FONTS}")
 
 
 if __name__ == "__main__":

@@ -1,49 +1,53 @@
 import { ImageResponse } from 'next/og';
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { getD1Database } from '@/lib/cloudflare';
-import { supportsCalligraphy } from '@/lib/calligraphy';
 
 export const dynamic = 'force-dynamic';
 
 /**
  * 动态 OG 图端点: /api/og?nameId=xxx
  *
- * 根据名字生成 1200×630 的 PNG,用于社交平台分享时的预览图。
+ * 根据名字生成 1200×630 的 PNG，用于社交平台分享预览。
  *
- * ── 字体策略（这里踩过两次坑，改之前先读完）────────────────────────────
+ * ── 字体策略（这里连续踩过四个坑，改之前先读完）──────────────────────
  *
- * 1. **必须用 TTF，不能用 WOFF2**。
- *    浏览器侧用的是 WOFF2（体积小，正确），但 satori 的字体解析器只认
- *    TrueType(0x00010000) / OpenType('OTTO') / WOFF('wOFF') 三种签名。
- *    喂 WOFF2 会抛 `Unsupported OpenType signature wOF2`。
- *    因为 `ImageResponse` 是延迟渲染（响应体被读取时才跑 satori），这个异常
- *    发生在 HTTP 响应已经开始之后，路由里的 try/catch 根本抓不住 ——
- *    线上表现就是 `/api/og` 全线 500（error code 1101），连 302 兜底都走不到。
- *    OG 字体由 `scripts/build-og-fonts.py` 从同名 WOFF2 转出，见 `public/fonts/og-*.ttf`。
+ * 1. **必须用 TTF，不能用 WOFF2**。satori 的字体解析器只认
+ *    TrueType / OpenType / WOFF 三种签名，WOFF2 直接抛
+ *    `Unsupported OpenType signature wOF2`。浏览器继续用 WOFF2（体积小），
+ *    OG 用 `scripts/build-og-fonts.py` 转出的 TTF。
  *
- * 2. **satori 没有逐字形回退**。指定字体缺字时该字符被直接丢弃，不报错、
- *    不画豆腐块。所以每个文本节点都要显式写 fontFamily，且中文名要按
- *    `supportsCalligraphy()` 判断：书法子集缺字时整名切宋体。
+ * 2. **可变字体要固化字重**。带 fvar/gvar 的字体在 satori 里解析崩溃
+ *    （TypeError: reading '265'），症状同样是静默 302。
+ *
+ * 3. **体积直接决定请求成败**。Cloudflare Workers 有 CPU/内存硬限额，
+ *    字体解析 + 光栅化都算在里面。早期把浏览器用的完整书法子集（2038 字形）
+ *    整包喂给 satori，本地正常、线上偶发 503 `error code: 1102`（资源超限）。
+ *    现在只用「名字真正可能出现的字」的子集（约 273KB）。
+ *
+ * 4. **缺字靠 font-family 栈逐字回退，不能整名切换**。satori 没有自动字形
+ *    回退，但会按 font-family 列表逐字符找第一个拥有该字形的字体。
+ *    所以名字节点写 `ZhiMangXing, NotoSerifSC`：书法体有的字用书法，
+ *    缺的字（当前只有「洺」）自动落到 2KB 的宋体子集上。
+ *    早期实现是「整名切宋体」，一个生僻字会把整个名字的书法感打掉。
  *
  * ── 渲染时机 ────────────────────────────────────────────────────────
- * 用 `await response.arrayBuffer()` 把渲染提前到 try/catch 内部，任何渲染期
- * 异常都能落到 302 兜底。直接 return ImageResponse 等于把异常丢给响应流。
+ * `await imageResponse.arrayBuffer()` 把渲染提前到 try 内：ImageResponse 是
+ * 延迟渲染的，直接 return 等于把 satori 异常推给响应流，那时已经发不出 302。
  *
  * ── 兜底 ────────────────────────────────────────────────────────────
- * D1 不可用 / nameId 不存在 / 字体加载失败 / 渲染失败 → 302 到静态 og-card.jpg。
+ * 任何一步失败都 302 到静态 og-card.jpg，并通过 `x-og-fallback` 响应头
+ * 说明原因（这类静默降级以前只能翻 Workers tail 才能看到）。
  */
 
-/** 字体文件在 public/ 下的路径与 satori 里的 family 名 */
 const FONT_CALLIGRAPHY = { path: '/fonts/og-calligraphy.ttf', family: 'ZhiMangXing' } as const;
-const FONT_SERIF = { path: '/fonts/og-serif.ttf', family: 'NotoSerifSC' } as const;
+const FONT_FALLBACK = { path: '/fonts/og-fallback.ttf', family: 'NotoSerifSC' } as const;
 const FONT_LATIN = { path: '/fonts/og-latin.ttf', family: 'Inter' } as const;
-/** 品牌角标「名」的微子集（2.4KB），保证兜底宋体时品牌字仍是书法体 */
 const FONT_BRAND = { path: '/fonts/og-brand.ttf', family: 'ZhiMangXingBrand' } as const;
 
 /**
  * 字体二进制模块级缓存。
- * Workers isolate 在处理多个请求时会复用模块作用域，缓存后同一 isolate 内
- * 只做一次 subrequest。字体文件内容不变，缓存安全；加载失败不写缓存。
+ * Workers isolate 复用模块作用域，同一 isolate 内只做一次读取。
+ * 字体文件内容不变，缓存安全；加载失败不写缓存。
  */
 const fontCache = new Map<string, ArrayBuffer>();
 
@@ -57,11 +61,10 @@ function isSupportedFontSignature(buffer: ArrayBuffer): boolean {
 /**
  * 读取 public/ 下的字体。
  *
- * 优先走 Workers Assets 绑定（`env.ASSETS.fetch`）：这是本进程内的直接读取，
- * 不发外部网络请求。线上踩过的坑是——用 `fetch(new URL(path, request.url))`
- * 让 Worker 反向请求自己的公网域名，这类请求会被 Cloudflare 边缘的
- * 机器人防护当成匿名子请求拦掉（本地 wrangler dev 里完全正常，所以测不出来），
- * 结果是所有字体都加载失败、OG 图静默退化成静态兜底图。
+ * 优先走 Workers Assets 绑定（`env.ASSETS.fetch`）—— 进程内直读，不发外部请求。
+ * 线上踩过的坑：用 `fetch(new URL(path, request.url))` 让 Worker 反向请求自己的
+ * 公网域名，会被 Cloudflare 边缘的机器人防护拦掉。本地 wrangler dev 没有这层
+ * 防护，所以完全测不出来，只有线上表现为「字体全加载失败 → 静默退静态图」。
  */
 async function loadFont(request: Request, path: string): Promise<ArrayBuffer | null> {
   const cached = fontCache.get(path);
@@ -86,10 +89,10 @@ async function loadFont(request: Request, path: string): Promise<ArrayBuffer | n
     }
 
     if (!fontRes.ok) {
-      // 部署产物里缺字体文件时最常见的原因：public/ 下文件没进 assets
       console.error(`OG font ${path} returned ${fontRes.status}`);
       return null;
     }
+
     const data = await fontRes.arrayBuffer();
     if (!isSupportedFontSignature(data)) {
       // 明确区分「文件不存在」与「格式不被 satori 支持」，避免下次再误换成 WOFF2
@@ -112,7 +115,7 @@ export async function GET(request: Request) {
     return redirectToFallback('missing-name-id');
   }
 
-  // 校验 nameId 长度，与 /api/names/[id] 保持一致，避免超长输入消耗查询/渲染资源
+  // 与 /api/names/[id] 的长度约束保持一致
   if (nameId.length > 100) {
     return redirectToFallback('name-id-too-long');
   }
@@ -125,9 +128,7 @@ export async function GET(request: Request) {
     const db = await getD1Database();
     if (db) {
       const row = (await db
-        .prepare(
-          `SELECT chinese_name, pinyin, english_name FROM names WHERE name_id = ?`
-        )
+        .prepare(`SELECT chinese_name, pinyin, english_name FROM names WHERE name_id = ?`)
         .bind(nameId)
         .first()) as
         | { chinese_name: string; pinyin: string; english_name: string }
@@ -140,7 +141,6 @@ export async function GET(request: Request) {
       }
     }
   } catch (err) {
-    // D1 不可用时记录日志，便于运维发现配置问题
     console.error('OG D1 lookup failed:', err);
   }
 
@@ -148,46 +148,33 @@ export async function GET(request: Request) {
     return redirectToFallback('name-not-found');
   }
 
-  const useCalligraphy = supportsCalligraphy(chineseName);
-
-  // 只加载这次真正要用的字体：书法体正常时不必拉 389KB 的宋体兜底；
-  // 走宋体时书法全子集也不需要，只取 2.4KB 的品牌字微子集。
-  const [latinFont, nameFont, brandFont] = await Promise.all([
+  const [latinFont, calligraphyFont, fallbackFont, brandFont] = await Promise.all([
     loadFont(request, FONT_LATIN.path),
-    loadFont(request, (useCalligraphy ? FONT_CALLIGRAPHY : FONT_SERIF).path),
+    loadFont(request, FONT_CALLIGRAPHY.path),
+    loadFont(request, FONT_FALLBACK.path),
     loadFont(request, FONT_BRAND.path),
   ]);
 
-  const fonts: Array<{
-    name: string;
-    data: ArrayBuffer;
-    weight: 400;
-    style: 'normal';
-  }> = [];
+  const fonts: Array<{ name: string; data: ArrayBuffer; weight: 400; style: 'normal' }> = [];
+  const addFont = (meta: { family: string }, data: ArrayBuffer | null) => {
+    if (data) fonts.push({ name: meta.family, data, weight: 400, style: 'normal' });
+  };
 
-  if (latinFont) {
-    fonts.push({ name: FONT_LATIN.family, data: latinFont, weight: 400, style: 'normal' });
-  }
-  if (nameFont) {
-    fonts.push({
-      name: useCalligraphy ? FONT_CALLIGRAPHY.family : FONT_SERIF.family,
-      data: nameFont,
-      weight: 400,
-      style: 'normal',
-    });
-  }
-  if (brandFont) {
-    fonts.push({ name: FONT_BRAND.family, data: brandFont, weight: 400, style: 'normal' });
+  addFont(FONT_LATIN, latinFont);
+  addFont(FONT_CALLIGRAPHY, calligraphyFont);
+  addFont(FONT_FALLBACK, fallbackFont);
+  addFont(FONT_BRAND, brandFont);
+
+  // 没有中文字体时宁可回退静态图：satori 会把所有汉字丢掉，产出一张只有背景色的废图
+  if (!calligraphyFont && !fallbackFont) {
+    console.error('OG aborted: no Chinese font could be loaded');
+    return redirectToFallback('no-cjk-font');
   }
 
-  // 没有可用字体时宁可回退静态图：satori 会把所有文字丢掉，产出一张只有背景色的废图
-  if (fonts.length === 0) {
-    console.error('OG aborted: no usable font could be loaded');
-    return redirectToFallback('no-usable-font');
-  }
-
-  const nameFamily = useCalligraphy ? FONT_CALLIGRAPHY.family : FONT_SERIF.family;
   const latinFamily = FONT_LATIN.family;
+  // 逐字回退：书法体缺字时落到宋体子集，而不是把整个名字换掉
+  const nameFamily = `${FONT_CALLIGRAPHY.family}, ${FONT_FALLBACK.family}`;
+  const brandFamily = brandFont ? FONT_BRAND.family : nameFamily;
 
   try {
     const imageResponse = new ImageResponse(
@@ -215,9 +202,7 @@ export async function GET(request: Request) {
               letterSpacing: 2,
             }}
           >
-            <span style={{ marginRight: 12, fontFamily: brandFont ? FONT_BRAND.family : nameFamily }}>
-              名
-            </span>
+            <span style={{ marginRight: 12, fontFamily: brandFamily }}>名</span>
             <span style={{ fontFamily: latinFamily }}>ChineseName</span>
           </div>
 
@@ -279,14 +264,14 @@ export async function GET(request: Request) {
       { width: 1200, height: 630, fonts }
     );
 
-    // 关键：把渲染提前到这里。ImageResponse 是延迟渲染的，直接 return 等于把
-    // satori 的异常推给响应流 —— 那时已经发不出 302，客户端只会拿到 500/1101。
+    // 关键：把渲染提前到这里。ImageResponse 延迟渲染，直接 return 会让
+    // satori 的异常发生在响应流已开始之后，那时发不出 302，只能 500/1102。
     const png = await imageResponse.arrayBuffer();
 
     return new Response(png, {
       headers: {
         'Content-Type': 'image/png',
-        // 名字数据不变，长期缓存
+        // 名字数据不变，长期缓存（边缘 + 浏览器）
         'Cache-Control': 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400',
       },
     });
@@ -297,12 +282,10 @@ export async function GET(request: Request) {
 }
 
 /**
- * 兜底: 重定向到静态 OG 图。
- * 爬虫会跟随 302 拿到 og-card.jpg。
+ * 兜底: 重定向到静态 OG 图（爬虫会跟随 302 拿到 og-card.jpg）。
  *
- * `reason` 同时写进 `x-og-fallback` 响应头。线上排查这类"静默降级"时，
- * 日志要翻 Workers tail 才能看到，而响应头可以直接 curl 出来 ——
- * 这个端点此前长期 500、之后又长期静默 302，全靠猜。
+ * `reason` 同时写进 `x-og-fallback`。这类静默降级以前只能翻 Workers tail
+ * 才能发现，而这个端点先长期 500、之后又长期静默 302，全靠猜。
  */
 function redirectToFallback(reason: string): Response {
   return new Response(null, {

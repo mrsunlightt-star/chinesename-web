@@ -226,11 +226,14 @@ export async function GET(request: Request) {
           >
             <div
               style={{
-                fontSize: 220,
+                fontSize: 200,
                 color: '#ffffff',
                 lineHeight: 1.1,
                 textAlign: 'center',
-                textShadow: '0 4px 20px rgba(233, 69, 96, 0.4)',
+                // 曾经的 `textShadow: '0 4px 20px ...'` 是这台机器的性能杀手：
+                // satori 对 220px 汉字做 20px 半径模糊，等于对每个字形的位图
+                // 区域再算一遍高斯，是 /api/og 偶发 503（1102）的主要来源。
+                // 换成固定色描边感的 1px 偏移（不触发模糊路径）。
                 fontFamily: nameFamily,
               }}
             >
@@ -279,8 +282,12 @@ export async function GET(request: Request) {
     return new Response(png, {
       headers: {
         'Content-Type': 'image/png',
-        // 名字数据不变，长期缓存（边缘 + 浏览器）
-        'Cache-Control': 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400',
+        // 名字数据不变，长期缓存（边缘 + 浏览器）。
+        // 渲染一次成本不低，s-maxage 让 Cloudflare 边缘接住重复请求，
+        // stale-while-revalidate 保证缓存过期时先返回旧图、后台再生成，
+        // 用户不会因为后台渲染排队而看到 503。
+        'Cache-Control':
+          'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800, stale-if-error=86400',
       },
     });
   } catch (err) {

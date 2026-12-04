@@ -21,21 +21,43 @@ const clerkLocalizationLoaders = {
   ms: () => import('@clerk/localizations/ms-MY').then(({ msMY }) => msMY),
 } as const;
 
-// 自托管正文与编辑标题字体：构建时下载并本地提供，避免运行时访问 Google。
+/*
+ * 自托管正文与编辑标题字体：构建时下载并本地提供，避免运行时访问 Google。
+ *
+ * preload 的取舍 —— next/font 会把 `subsets` × `style` 的每个组合都塞一个
+ * <link rel=preload> 进每个页面的 <head>，浏览器无条件全部下载。实测首页
+ * 因此拉了 8 份、412KB 字体，而其中一大半根本没被渲染：
+ *
+ *   Inter italic（cyrillic 20KB + latin-ext 90KB + latin 51KB = 161KB）
+ *     全站 12 处 font-style: italic 全部落在 var(--font-serif) 上
+ *     （about / result 的引言段），Inter 的斜体一次都用不到 → 不声明 italic
+ *
+ *   Inter cyrillic（19KB）保留在 subsets 里 —— 它承载 ru 语种的字形，
+ *     删掉会让俄语页掉到系统无衬线体。只为 19KB 丢掉一个语种的排版不划算。
+ *
+ *   Source Serif（normal 50KB + italic 51KB = 101KB）
+ *     只服务博客正文 / about / result 的引言，首页一个字都没有 →
+ *     preload: false，变量照旧注入，用到时由 unicode-range 触发下载
+ *
+ * 收窄后首页字体 412KB → 151KB（latin 48 + latin-ext 84 + cyrillic 19），
+ * 字形覆盖没有变化：三个 subsets 全部保留，只是不再预加载用不到的斜体与衬线体。
+ */
 const inter = Inter({
   subsets: ['latin', 'latin-ext', 'cyrillic'],
   weight: 'variable',
-  style: ['normal', 'italic'],
+  style: 'normal',
   display: 'swap',
   variable: '--font-inter',
 });
 
 // 长文正文用的衬线体：只服务博客正文，界面/按钮/标题仍然是 Inter。
+// 首页不渲染衬线正文，所以不预加载 —— 否则每个访客白下 101KB。
 const sourceSerif = Source_Serif_4({
   subsets: ['latin'],
   weight: 'variable',
   style: ['normal', 'italic'],
   display: 'swap',
+  preload: false,
   variable: '--font-source-serif',
 });
 

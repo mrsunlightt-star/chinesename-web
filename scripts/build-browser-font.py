@@ -47,7 +47,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "data"
 FONTS = ROOT / "public" / "fonts"
 
-SOURCE = FONTS / "zhi-mang-xing.subset.woff2"
+# 母本放在 assets/ 而不是 public/：它是构建输入，不该被部署出去供人下载
+SOURCE = ROOT / "assets" / "fonts-source" / "zhi-mang-xing.subset.woff2"
 
 # 界面里写死的书法字：首页 hero「名字」、定价页徽记「清钱印熙」、结果页尾章「续」
 UI_CHARS = "名字续清钱印熙"

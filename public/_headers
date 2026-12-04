@@ -1,28 +1,24 @@
-# Cloudflare Workers 静态资源响应头（不会被当资源服务，由 Workers 解析后应用）
+# Cloudflare Workers 静态资源响应头
 # 文档：https://developers.cloudflare.com/workers/static-assets/headers/
 #
 # 为什么需要这个文件：Workers 对静态资源的默认响应头是
 #   Cache-Control: public, max-age=0, must-revalidate
-# 也就是「可以缓存，但每次用之前都要回源确认」。而 /fonts/*、/_next/static/*、
-# /images/* 全都是内容寻址或文件名固定、内容永不变化的资源 —— 每次访问都重新
-# 验证纯属浪费，弱网下直接表现为首屏卡顿（实测书法字体 638KB 每次重下）。
+# 「可以缓存，但用之前每次都要回源确认」。而 /fonts/*、/_next/static/* 全是
+# 内容寻址或文件名固定、内容永不变化的资源 —— 每次重新验证纯属浪费，
+# 弱网下直接表现为首屏卡顿（实测书法字体 638KB 被反复全量重下）。
 #
-# 注意（文档原文）：_headers 只作用于「静态资源响应」，
-# 不作用于 Worker 代码生成的响应（SSR 页面、/api/*）。那些在代码里设。
+# 注意：_headers 只作用于「静态资源响应」，不作用于 Worker 代码生成的响应
+# （SSR 页面、/api/*）。那些在代码里设。
+#
+# 另一个坑：同一路径命中多条规则时，Cloudflare 会把 Cache-Control **拼接**
+# 而不是覆盖 —— 实测 /fonts/zhi-mang-xing.ui.woff2 曾返回
+#   "public, max-age=31536000, immutable, public, max-age=31536000, immutable"
+# 所以这里每个路径只留一条规则，不要写「通配 + 特例」的叠加式配置。
 
-# ── 书法字体 ──────────────────────────────────────────────────────
-# 文件名固定、内容由 scripts/build-browser-font.py 生成，
-# 换字体重建时文件名不变，所以给 1 年 + immutable 是安全的：
-# 下次换字体时要同步改文件名（或加版本后缀）。
-/fonts/zhi-mang-xing.ui.woff2
-  Cache-Control: public, max-age=31536000, immutable
-
-/fonts/zhi-mang-xing.names.woff2
-  Cache-Control: public, max-age=31536000, immutable
-
-# ── 其余字体（Inter / Source Serif / Thai / Lao / OG 子集）────────
-# OG 那批（og-*.ttf）由 Worker 用 env.ASSETS.fetch 读，
-# 走的是 Worker 内部调用，不受这里影响，但仍给长缓存以防被直接请求。
+# ── 字体 ──────────────────────────────────────────────────────────
+# 文件名固定、内容由 scripts/build-browser-font.py 生成。
+# 换字体重建时文件名不变，所以下次换字体要同步改文件名（或加版本后缀），
+# 否则 immutable 会让老访客一直用旧字形。
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
@@ -36,12 +32,7 @@
 /images/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
-# favicon 与图标
-/icon.svg
-  Cache-Control: public, max-age=604800
-
-# ── SEO 装置 ──────────────────────────────────────────────────────
-# robots.txt 由 app/robots.ts 生成（走 Worker），这里只兜底静态副本。
+# ── 根目录零散文件 ────────────────────────────────────────────────
 # indexnow-key.txt 内容需长期稳定（搜索引擎据此验证站点所有权）。
 /indexnow-key.txt
   Cache-Control: public, max-age=86400

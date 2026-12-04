@@ -56,6 +56,11 @@ except ImportError:
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "data"
 FONTS = ROOT / "public" / "fonts"
+# 书法体母本（623KB / 2038 字形）只用于切 OG 图片字体，浏览器不再加载它，
+# 所以放在 assets/ 而不是 public/ —— 放 public 会被部署出去供人白下。
+SOURCE_CAL = ROOT / "assets" / "fonts-source" / "zhi-mang-xing.subset.woff2"
+SOURCE_FALLBACK = ROOT / "assets" / "fonts-source" / "noto-serif-sc-og.woff2"
+SOURCE_LATIN = ROOT / "assets" / "fonts-source" / "inter-og.woff2"
 
 # 品牌字：OG 图里写死的中文只有这一个
 BRAND_CHARS = "名"
@@ -120,13 +125,13 @@ CHUNK_SIZE = 64
 
 def main() -> None:
     wanted = name_chars()
-    cal_cmap = set(TTFont(FONTS / "zhi-mang-xing.subset.woff2").getBestCmap())
+    cal_cmap = set(TTFont(SOURCE_CAL).getBestCmap())
 
     # 书法体覆盖的字 vs 需要宋体兜底的字（当前只有「洺」）
     calligraphy = sorted(ord(c) for c in wanted if ord(c) in cal_cmap)
     fallback = sorted(ord(c) for c in wanted if ord(c) not in cal_cmap)
 
-    latin_cmap = set(TTFont(FONTS / "inter-og.woff2").getBestCmap())
+    latin_cmap = set(TTFont(SOURCE_LATIN).getBestCmap())
     latin = [u for a, b in LATIN_RANGES for u in range(a, b) if u in latin_cmap]
 
     # 书法体按码位排序后切片，每片 CHUNK_SIZE 个字。
@@ -135,7 +140,7 @@ def main() -> None:
     manifest = []
     for index, chunk in enumerate(chunks):
         file_name = f"og-cal-{index}.ttf"
-        build(FONTS / "zhi-mang-xing.subset.woff2", FONTS / file_name, chunk)
+        build(SOURCE_CAL, FONTS / file_name, chunk)
         manifest.append({"file": file_name, "codepoints": chunk})
 
     (FONTS / "og-manifest.json").write_text(
@@ -144,8 +149,8 @@ def main() -> None:
     )
     print(f"{'og-manifest.json':22s} {(FONTS / 'og-manifest.json').stat().st_size / 1024:7.1f} KB  {len(chunks)} 片")
 
-    build(FONTS / "noto-serif-sc-og.woff2", FONTS / "og-fallback.ttf", fallback)
-    build(FONTS / "inter-og.woff2", FONTS / "og-latin.ttf", latin)
+    build(SOURCE_FALLBACK, FONTS / "og-fallback.ttf", fallback)
+    build(SOURCE_LATIN, FONTS / "og-latin.ttf", latin)
 
     print(f"\n书法缺字（走宋体兜底）：{''.join(chr(u) for u in fallback) or '无'}")
     print(f"输出目录：{FONTS}")

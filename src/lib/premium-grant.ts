@@ -6,7 +6,7 @@
  */
 import { getD1Database } from '@/lib/cloudflare';
 import { getClerkSecretKey, getClerkUserEmail, updateClerkUserMetadata } from '@/lib/clerk';
-import { getPayPalAccessToken, getPayPalConfig } from '@/lib/paypal';
+import { getPayPalAccessToken, getPayPalConfig, isValidPayPalOrderId } from '@/lib/paypal';
 import { PRICING, tierForPayment, premiumUntilForTier, type PremiumTier } from '@/lib/pricing';
 
 // 定价与套餐时长的唯一来源在 @/lib/pricing；
@@ -141,8 +141,9 @@ export interface CapturedOrderSummary {
  * custom_id 为合法 Clerk userId。任一不通过返回 null(不授予权益)。
  */
 export async function fetchCapturedOrderSummary(orderId: string): Promise<CapturedOrderSummary | null> {
-  // 宽松于 capture 路由的严格格式(17 位),但仍只允许大写字母数字,防路径注入
-  if (!/^ORDER_[A-Z0-9]{10,30}$/.test(orderId)) return null;
+  // 与 capture 路由共用同一套格式校验：LIVE 的订单 ID 是 17 位大写字母数字
+  // （无 `ORDER_` 前缀），早期只认 `ORDER_` 会让 webhook 补偿路径静默丢弃真实订单。
+  if (!isValidPayPalOrderId(orderId)) return null;
 
   const { clientId, clientSecret, apiUrl } = getPayPalConfig();
   if (!clientId || !clientSecret) return null;

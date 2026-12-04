@@ -1,177 +1,184 @@
 "use client";
 
+/**
+ * PayPal 支付按钮（经典 JS SDK 实现）。
+ *
+ * 为什么从 v6 (`/web-sdk/v6/core`) 换回经典 SDK (`/sdk/js`)：
+ *
+ * v6 的 `createInstance()` 内部会先创建一个隐藏的 pixel iframe
+ * （`/web-sdk/v6.x.x/pixel?clientId=...`）并与它做 postMessage 握手，
+ * 拿不到回信就抛 `No ack for postMessage: pixelReady`。而这个 URL 恰好命中
+ * uBlock Origin Lite / AdGuard 等拦截器内置的 EasyPrivacy 规则
+ * `{"urlFilter":"/pixel?clientid="}`（easyprivacy.json id=9170），
+ * iframe 直接被 `ERR_BLOCKED_BY_CLIENT` 拦掉 —— 于是整个 payment session
+ * 创建失败，按钮区整块变成一行红字，装了广告拦截器的访客完全无法付款。
+ *
+ * v6 的重试策略是 10 次 × 2s，意味着最坏要空等 20 秒才报错。实测数据：
+ *   - 干净 Chrome：createInstance + findEligibleMethods ≈ 3.3s 成功
+ *   - 带 uBO 的 Chrome：17.5s 后抛 pixelReady
+ *   - 经典 SDK 在同一个带 uBO 的 Chrome 里：Buttons 正常渲染出 iframe，可用
+ *
+ * 经典 SDK 的 Buttons 弹窗本身就带「用借记卡/信用卡付款（guest checkout）」，
+ * 因此不会丢支付方式；CardFields（页面内直填卡号）在账户开通
+ * Advanced Credit and Debit Card Payments 时仍然可用，未开通则自动隐藏。
+ */
+
 import { useEffect, useRef, useState } from 'react';
+import { useLocale } from 'next-intl';
 import { getErrorMessage } from '@/lib/errors';
 
-// 扩展 Window 类型以支持 PayPal SDK v6
+// ---- 经典 PayPal JS SDK 的最小类型声明（只声明实际用到的部分）----
+
+interface ButtonsRenderResult {
+  render: (target: string | HTMLElement) => Promise<void>;
+  close?: () => void;
+  isEligible?: () => boolean;
+}
+
+interface ButtonsOptions {
+  style?: {
+    layout?: 'vertical' | 'horizontal';
+    color?: 'gold' | 'blue' | 'silver' | 'white' | 'black';
+    shape?: 'rect' | 'pill';
+    label?: 'paypal' | 'checkout' | 'buynow' | 'pay';
+    height?: number;
+    tagline?: boolean;
+  };
+  createOrder: () => Promise<string>;
+  onApprove: (data: { orderID: string }) => Promise<void>;
+  onCancel?: (data: Record<string, unknown>) => void;
+  onError?: (err: unknown) => void;
+}
+
+interface CardFieldComponent {
+  render: (target: string | HTMLElement) => Promise<void>;
+}
+
+/**
+ * CardFields 的 style 是嵌套结构（CSS 选择器 → 属性表），
+ * 与 SDK 真实形状一致；写成 Record<string, string> 会误报类型错误。
+ */
+interface CardFieldStyleOptions {
+  placeholder?: string;
+  style?: Record<string, string | Record<string, string>>;
+}
+
+interface CardFieldsInstance {
+  isEligible: () => boolean;
+  NumberField: (options?: CardFieldStyleOptions) => CardFieldComponent;
+  ExpiryField: (options?: CardFieldStyleOptions) => CardFieldComponent;
+  CVVField: (options?: CardFieldStyleOptions) => CardFieldComponent;
+  submit: (options?: { billingAddress?: { postalCode?: string; countryCode?: string } }) => Promise<void>;
+}
+
+interface PayPalClassicSDK {
+  Buttons: (options: ButtonsOptions) => ButtonsRenderResult;
+  CardFields?: (options: {
+    createOrder: () => Promise<string>;
+    onApprove: (data: { orderID: string }) => Promise<void>;
+    onError?: (err: unknown) => void;
+  }) => CardFieldsInstance;
+}
+
 declare global {
   interface Window {
-    paypal?: {
-      createInstance: (options: {
-        clientId: string;
-        components?: string[];
-        pageType?: string;
-        locale?: string;
-      }) => Promise<PayPalSDKInstance>;
-    };
+    paypal?: PayPalClassicSDK;
   }
 }
 
-// PayPal SDK v6 实例类型
-interface PayPalSDKInstance {
-  findEligibleMethods: () => Promise<{
-    isEligible: (method: string) => boolean;
-    getDetails?: (method: string) => PayPalMethodDetails;
-  }>;
-  createPayPalOneTimePaymentSession: (options: PaymentSessionOptions) => PaymentSession;
-  // v6 SDK: 卡字段会话方法名是 createCardFieldsOneTimePaymentSession（无参数）
-  createCardFieldsOneTimePaymentSession: () => CardFieldsOneTimePaymentSession;
+// ---- SDK 加载（模块级单例，pricing 页有两个按钮实例）----
+
+let sdkLoadPromise: Promise<PayPalClassicSDK> | null = null;
+
+function currentClientId(): string {
+  return (process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || '').replace(/[^a-zA-Z0-9.\-_+=]/g, '');
 }
 
-/** PayPal 支付方式详情（findEligibleMethods 返回的最小结构） */
-interface PayPalMethodDetails {
-  name?: string;
-  type?: string;
-}
-
-// PayPal 钱包支付会话
-interface PaymentSessionOptions {
-  onApprove: (data: { orderId: string }) => Promise<void> | void;
-  onCancel?: (data: { orderId?: string }) => void;
-  onError?: (error: unknown) => void;
-}
-
-interface PaymentSession {
-  start: (
-    options: { presentationMode: string },
-    orderPromise: Promise<{ orderId: string }>
-  ) => Promise<void>;
-}
-
-// 卡字段一次性支付会话（v6 SDK Card Fields）
-interface CardFieldsOneTimePaymentSession {
-  // v6 SDK: createCardFieldsComponent 返回 DOM 元素（不是 Web Component 标签）
-  createCardFieldsComponent: (options: {
-    type: 'number' | 'expiry' | 'cvv';
-    placeholder?: string;
-  }) => HTMLElement;
-  // v6 SDK: submit 接收 orderId 字符串 + billingAddress，返回 { data, state }
-  // state: 'succeeded' | 'canceled' | 'failed'
-  submit: (
-    orderId: string,
-    options?: {
-      billingAddress?: {
-        postalCode?: string;
-        countryCode?: string;
-      };
-    }
-  ) => Promise<{ data: PayPalCardSubmitData; state: 'succeeded' | 'canceled' | 'failed' }>;
-}
-
-/** 卡字段 submit 返回的数据（仅声明代码实际访问的字段） */
-interface PayPalCardSubmitData {
-  orderId?: string;
-  message?: string;
-}
-
-// 模块级共享：确保 SDK 脚本只加载一次，SDK 实例只创建一次
-let scriptLoadPromise: Promise<void> | null = null;
-let instancePromise: Promise<PayPalSDKInstance> | null = null;
-// 缓存 findEligibleMethods 结果:pricing 页面有 2 个 PayPalV6Button 实例,
-// 避免重复调用 PayPal 后端查可用支付方式(节省 100-300ms)
-let eligibleMethodsPromise: Promise<{ isEligible: (method: string) => boolean }> | null = null;
-
-/**
- * 根据配置的 client id 判断当前是 sandbox 还是 live 环境
- * PayPal sandbox client id 较长（通常 80 字符，以 "A" 开头）；
- * live client id 较短（约 20 字符，以 "A" 开头）。
- */
 function isSandboxClient(): boolean {
-  const raw = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || '';
-  // 显式标记优先
   if (process.env.NEXT_PUBLIC_PAYPAL_ENV === 'sandbox') return true;
   if (process.env.NEXT_PUBLIC_PAYPAL_ENV === 'live') return false;
-  // 兜底：由于 PayPal v6 Live Client ID 长度也是 80 字符，默认使用 live，如果包含 sandbox 关键字或明确配置才为 sandbox
-  return raw.toLowerCase().includes('sandbox') || raw.toLowerCase().includes('sb-');
+  const raw = (process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || '').toLowerCase();
+  return raw.includes('sandbox') || raw.includes('sb-');
 }
 
 /**
- * 加载 PayPal v6 SDK 脚本
- * 根据环境自动切换端点：
- *   - sandbox: https://www.sandbox.paypal.com/web-sdk/v6/core
- *   - live:    https://www.paypal.com/web-sdk/v6/core
+ * 本站 locale → PayPal `locale` 参数。
+ *
+ * 不传这个参数时，SDK 按**浏览器**语言出文案：德语页面上出现过中文
+ * 「借记卡或信用卡」按钮（浏览器 zh，页面 de），非常突兀。
+ * PayPal 只认固定的一批 locale 值（BCP-47 的 `xx_YY` 形式），不认的直接
+ * 落到 en_US —— 老挝语、马来语都没有官方值。
  */
-function loadPayPalScript(): Promise<void> {
-  if (scriptLoadPromise) return scriptLoadPromise;
-  if (typeof window !== 'undefined' && window.paypal) return Promise.resolve();
+const PAYPAL_LOCALES: Record<string, string> = {
+  en: 'en_US',
+  es: 'es_ES',
+  'pt-BR': 'pt_BR',
+  de: 'de_DE',
+  fr: 'fr_FR',
+  ru: 'ru_RU',
+  ko: 'ko_KR',
+  ja: 'ja_JP',
+  th: 'th_TH',
+  lo: 'en_US',
+  ms: 'en_US',
+};
 
-  scriptLoadPromise = new Promise((resolve, reject) => {
+/**
+ * 拼经典 SDK 的加载 URL。
+ * client-id 必须 encodeURIComponent：PayPal 的 client id 是 base64 字符集，
+ * 含 `+` 时若不编码会被 query 解析成空格，导致 400。
+ */
+function buildSdkUrl(clientId: string, locale: string): string {
+  const host = isSandboxClient() ? 'https://www.sandbox.paypal.com' : 'https://www.paypal.com';
+  const params = new URLSearchParams({
+    'client-id': clientId,
+    currency: 'USD',
+    intent: 'capture',
+    components: 'buttons,card-fields',
+    // 让弹窗里显式提供「用借记卡或信用卡付款」入口（guest checkout，无需 PayPal 账户）
+    'enable-funding': 'card',
+    locale: PAYPAL_LOCALES[locale] ?? 'en_US',
+  });
+  return `${host}/sdk/js?${params.toString()}`;
+}
+
+function loadClassicSdk(locale: string): Promise<PayPalClassicSDK> {
+  if (sdkLoadPromise) return sdkLoadPromise;
+  if (typeof window !== 'undefined' && window.paypal?.Buttons) {
+    sdkLoadPromise = Promise.resolve(window.paypal);
+    return sdkLoadPromise;
+  }
+
+  const clientId = currentClientId();
+  if (!clientId) {
+    return Promise.reject(new Error('PayPal 未配置'));
+  }
+
+  sdkLoadPromise = new Promise<PayPalClassicSDK>((resolve, reject) => {
     const script = document.createElement('script');
-    const host = isSandboxClient()
-      ? 'https://www.sandbox.paypal.com'
-      : 'https://www.paypal.com';
-    script.src = `${host}/web-sdk/v6/core`;
+    script.src = buildSdkUrl(clientId, locale);
     script.async = true;
-    // fetchpriority 提示浏览器以高优先级加载 PayPal SDK(默认 async 脚本优先级低)
-    // 加速 pricing 页面 PayPal 按钮出现时间
     (script as HTMLScriptElement & { fetchpriority?: string }).fetchpriority = 'high';
-    script.onload = () => resolve();
+    script.onload = () => {
+      if (window.paypal?.Buttons) resolve(window.paypal);
+      else {
+        sdkLoadPromise = null;
+        reject(new Error('PayPal SDK 已加载但未初始化'));
+      }
+    };
     script.onerror = () => {
-      scriptLoadPromise = null; // 失败时重置，允许重试
+      sdkLoadPromise = null;
       reject(new Error('Failed to load PayPal SDK'));
     };
     document.head.appendChild(script);
   });
 
-  return scriptLoadPromise;
+  return sdkLoadPromise;
 }
 
-/**
- * 获取可用支付方式(模块级缓存)。
- * pricing 页面会渲染 2 个 PayPalV6Button 实例(Day Pass + Monthly Premium),
- * findEligibleMethods 是对 PayPal 后端的网络调用,缓存后只发一次请求。
- */
-function getEligibleMethods(sdk: PayPalSDKInstance): Promise<{ isEligible: (method: string) => boolean }> {
-  if (!eligibleMethodsPromise) {
-    eligibleMethodsPromise = sdk.findEligibleMethods().catch((err) => {
-      // 失败时重置缓存,允许下次重试
-      eligibleMethodsPromise = null;
-      throw err;
-    });
-  }
-  return eligibleMethodsPromise;
-}
+// ---- 组件 ----
 
-/**
- * 获取 PayPal SDK 实例（单例模式）
- * 同时加载 paypal-payments 和 card-fields 两个组件
- */
-function getPayPalInstance(): Promise<PayPalSDKInstance> {
-  if (instancePromise) return instancePromise;
-
-  instancePromise = loadPayPalScript().then(() => {
-    if (!window.paypal) throw new Error('PayPal SDK not available');
-
-    const rawClientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || '';
-    // 防御性清洗：只保留合规的 Base64 字符
-    const clientId = rawClientId.replace(/[^a-zA-Z0-9.\-_+=]/g, '');
-    if (!clientId) throw new Error('PayPal Client ID not configured');
-
-    return window.paypal.createInstance({
-      clientId,
-      components: ['paypal-payments', 'card-fields'],
-      pageType: 'checkout',
-    });
-  }).catch((err) => {
-    instancePromise = null;
-    throw err;
-  });
-
-  return instancePromise;
-}
-
-// 组件 Props 定义
-interface PayPalV6ButtonProps {
+interface PayPalButtonProps {
   /** 套餐类型：day_pass（一天通行证 $1.99）或 monthly_premium（月度会员 $4.99） */
   tier: 'day_pass' | 'monthly_premium';
   /** PayPal 按钮颜色，默认 gold */
@@ -182,30 +189,24 @@ interface PayPalV6ButtonProps {
   onError: (message: string) => void;
 }
 
-/**
- * PayPal SDK v6 支付按钮组件
- *
- * 支持：
- * 1. PayPal 钱包按钮（默认显示）
- * 2. 信用卡/借记卡直付（点击 "or pay with card" 展开）
- *
- * 卡支付通过 PayPal v6 SDK Card Fields 实现：
- * - 卡号/有效期/CVV 由 PayPal iframe 托管，PCI 合规由 PayPal 承担
- * - 商家服务器永远不接触卡号
- * - billing postal code 由用户输入（用于 AVS 地址验证）
- */
+const TIER_PRICE: Record<PayPalButtonProps['tier'], string> = {
+  day_pass: '$1.99',
+  monthly_premium: '$4.99',
+};
+
 export default function PayPalV6Button({
   tier,
   color = 'gold',
   onSuccess,
   onError,
-}: PayPalV6ButtonProps) {
-  const paypalButtonContainerRef = useRef<HTMLDivElement>(null);
+}: PayPalButtonProps) {
+  // PayPal SDK 的文案语言跟页面 locale，而不是跟浏览器语言
+  const locale = useLocale();
+  const buttonsContainerRef = useRef<HTMLDivElement>(null);
   const cardNumberRef = useRef<HTMLDivElement>(null);
   const cardExpiryRef = useRef<HTMLDivElement>(null);
   const cardCvvRef = useRef<HTMLDivElement>(null);
-  const cardFieldsSessionRef = useRef<CardFieldsOneTimePaymentSession | null>(null);
-  const cardFieldsRenderedRef = useRef(false);
+  const cardFieldsRef = useRef<CardFieldsInstance | null>(null);
 
   const [isLoading, setIsLoading] = useState(true);
   const [initError, setInitError] = useState<string | null>(null);
@@ -216,167 +217,182 @@ export default function PayPalV6Button({
   const [postalCode, setPostalCode] = useState('');
 
   const initializedRef = useRef(false);
+  const cardFieldsRenderedRef = useRef(false);
 
-  // 使用 ref 存储最新的回调，避免闭包陈旧问题
+  // 回调存 ref，避免把 onSuccess/onError 放进 effect 依赖导致重复初始化
   const callbacksRef = useRef({ onSuccess, onError });
   useEffect(() => {
     callbacksRef.current = { onSuccess, onError };
   }, [onSuccess, onError]);
 
+  /** 用后端创建的订单 ID 发起捕获，成功后通知父组件 */
+  const captureOrder = async (orderId: string) => {
+    try {
+      const res = await fetch('/api/paypal/capture', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId }),
+      });
+      if (!res.ok) {
+        const text = await res.text();
+        let errMsg = 'Payment capture failed';
+        try {
+          const parsed = JSON.parse(text) as { error?: string };
+          errMsg = parsed.error || errMsg;
+        } catch { /* 非 JSON 响应，用默认文案 */ }
+        throw new Error(errMsg);
+      }
+      const result = (await res.json()) as { success: boolean };
+      if (result.success) callbacksRef.current.onSuccess();
+    } catch (err) {
+      callbacksRef.current.onError(getErrorMessage(err) || 'Capture failed');
+    }
+  };
+
+  /** 让后端按其 PRICING 表创建订单（金额永远不由前端决定） */
+  const createOrder = async (): Promise<string> => {
+    const res = await fetch('/api/paypal/create', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tier }),
+    });
+    if (!res.ok) {
+      const text = await res.text();
+      let errMsg = 'Failed to create order';
+      try {
+        const parsed = JSON.parse(text) as { error?: string };
+        errMsg = parsed.error || errMsg;
+      } catch { /* 非 JSON 响应，用默认文案 */ }
+      throw new Error(errMsg);
+    }
+    const data = (await res.json()) as { id: string };
+    return data.id;
+  };
+
+  // 初始化：渲染 PayPal 钱包按钮，并探测 CardFields 可用性
   useEffect(() => {
-    // 防止重复初始化（React StrictMode 下）
     if (initializedRef.current) return;
     initializedRef.current = true;
 
-    async function initPayPal() {
+    let cancelled = false;
+
+    async function init() {
       try {
-        const sdk = await getPayPalInstance();
-        // 模块级缓存 findEligibleMethods 结果,避免 2 个按钮实例重复调用
-        const methods = await getEligibleMethods(sdk);
+        const sdk = await loadClassicSdk(locale);
+        if (cancelled) return;
 
-        // 检查 PayPal 钱包是否可用
-        const paypalEligible = methods.isEligible('paypal');
+        const container = buttonsContainerRef.current;
+        if (!container) return;
+        container.innerHTML = '';
 
-        // v6 SDK: 卡字段的 eligibility key 是 'advanced_cards'（不是 'card'）
-        const isCardEligible = methods.isEligible('advanced_cards');
-        setCardSupported(isCardEligible);
+        const buttons = sdk.Buttons({
+          style: {
+            layout: 'vertical',
+            color,
+            shape: 'rect',
+            label: 'paypal',
+            height: 45,
+            tagline: false,
+          },
+          createOrder,
+          onApprove: async (data) => {
+            await captureOrder(data.orderID);
+          },
+          onCancel: () => { /* 用户关闭弹窗，不算失败 */ },
+          onError: (err) => {
+            console.error('PayPal buttons error:', err);
+            callbacksRef.current.onError(
+              getErrorMessage(err) || 'PayPal 支付出错，请重试'
+            );
+          },
+        });
 
-        // PayPal 钱包按钮渲染
-        if (paypalEligible) {
-          const paymentSession = sdk.createPayPalOneTimePaymentSession({
-            async onApprove(data) {
-              try {
-                const res = await fetch('/api/paypal/capture', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ orderId: data.orderId }),
-                });
+        await buttons.render(container);
+        if (cancelled) return;
 
-                if (!res.ok) {
-                  const text = await res.text();
-                  let errMsg = 'Payment capture failed';
-                  try {
-                    const parsed = JSON.parse(text);
-                    errMsg = parsed.error || errMsg;
-                  } catch { /* 忽略 */ }
-                  throw new Error(errMsg);
-                }
-
-                const result = await res.json() as { success: boolean };
-                if (result.success) {
-                  callbacksRef.current.onSuccess();
-                }
-              } catch (err) {
-                callbacksRef.current.onError(getErrorMessage(err) || 'Capture failed');
-              }
-            },
-            onCancel() { /* 用户取消 */ },
-            onError(error) {
-              callbacksRef.current.onError('PayPal payment error occurred');
-              console.error('PayPal payment error:', error);
-            },
-          });
-
-          if (paypalButtonContainerRef.current) {
-            const btn = document.createElement('paypal-button');
-            btn.setAttribute('color', color);
-            paypalButtonContainerRef.current.appendChild(btn);
-
-            btn.addEventListener('click', async () => {
-              try {
-                const orderPromise = fetch('/api/paypal/create', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ tier }),
-                }).then(async (res) => {
-                  if (!res.ok) {
-                    const text = await res.text();
-                    let errMsg = 'Failed to create order';
-                    try {
-                      const parsed = JSON.parse(text);
-                      errMsg = parsed.error || errMsg;
-                    } catch { /* 忽略 */ }
-                    throw new Error(errMsg);
-                  }
-                  const data = await res.json() as { id: string };
-                  return { orderId: data.id };
-                });
-
-                await paymentSession.start(
-                  { presentationMode: 'auto' },
-                  orderPromise,
-                );
-              } catch (error) {
-                console.error('PayPal payment start error:', error);
-                callbacksRef.current.onError(getErrorMessage(error) || 'Failed to start payment');
-              }
+        // CardFields 只在账户开通 Advanced Credit and Debit Card Payments 时可用
+        if (sdk.CardFields) {
+          try {
+            const cardFields = sdk.CardFields({
+              createOrder,
+              onApprove: async (data) => {
+                await captureOrder(data.orderID);
+              },
+              onError: (err) => {
+                setCardSubmitting(false);
+                setCardError(getErrorMessage(err) || '卡支付失败');
+              },
             });
+            if (cardFields.isEligible()) {
+              cardFieldsRef.current = cardFields;
+              setCardSupported(true);
+            }
+          } catch (cardErr) {
+            // 探测失败不影响钱包按钮可用性
+            console.warn('CardFields not available:', cardErr);
           }
-        }
-
-        // 初始化卡字段会话（v6 SDK: createCardFieldsOneTimePaymentSession 无参数）
-        if (isCardEligible) {
-          cardFieldsSessionRef.current = sdk.createCardFieldsOneTimePaymentSession();
         }
 
         setIsLoading(false);
       } catch (err) {
+        if (cancelled) return;
         console.error('PayPal SDK initialization error:', err);
-        setInitError(getErrorMessage(err) || 'Failed to initialize PayPal');
+        setInitError(getErrorMessage(err) || 'PayPal 加载失败');
         setIsLoading(false);
       }
     }
 
-    initPayPal();
+    init();
+
+    // 卸载前把 PayPal 注入的 DOM 清掉（ref 在 cleanup 时可能已变化，先取快照）
+    const buttonsNode = buttonsContainerRef.current;
+    const numberNode = cardNumberRef.current;
+    const expiryNode = cardExpiryRef.current;
+    const cvvNode = cardCvvRef.current;
 
     return () => {
-      if (paypalButtonContainerRef.current) {
-        paypalButtonContainerRef.current.innerHTML = '';
-      }
-      if (cardNumberRef.current) cardNumberRef.current.innerHTML = '';
-      if (cardExpiryRef.current) cardExpiryRef.current.innerHTML = '';
-      if (cardCvvRef.current) cardCvvRef.current.innerHTML = '';
+      cancelled = true;
+      if (buttonsNode) buttonsNode.innerHTML = '';
+      if (numberNode) numberNode.innerHTML = '';
+      if (expiryNode) expiryNode.innerHTML = '';
+      if (cvvNode) cvvNode.innerHTML = '';
       cardFieldsRenderedRef.current = false;
     };
-  }, [tier, color]);
+    // createOrder/captureOrder 每次 render 都是新函数，但它们只读 tier 与 ref，
+    // 由下方 [tier] 依赖覆盖；此处刻意不列全以免重建按钮。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tier, color, locale]);
 
-  // 用户展开卡表单时，创建并挂载三个卡字段组件
+  // 展开卡表单时才把三个 PayPal iframe 字段挂上去
   useEffect(() => {
     if (!showCardForm || !cardSupported) return;
-    if (cardFieldsRenderedRef.current) return; // 已渲染过
-
-    const session = cardFieldsSessionRef.current;
-    if (!session) return;
-
+    if (cardFieldsRenderedRef.current) return;
+    const cardFields = cardFieldsRef.current;
+    if (!cardFields) return;
     cardFieldsRenderedRef.current = true;
 
-    // v6 SDK: createCardFieldsComponent 返回 DOM 元素（不是 Web Component 标签）
-    const numberField = session.createCardFieldsComponent({
-      type: 'number',
-      placeholder: 'Card number',
-    });
-    const expiryField = session.createCardFieldsComponent({
-      type: 'expiry',
-      placeholder: 'MM/YY',
-    });
-    const cvvField = session.createCardFieldsComponent({
-      type: 'cvv',
-      placeholder: 'CVV',
-    });
+    const style = {
+      input: { 'font-size': '16px', 'font-family': 'inherit' },
+      '.invalid': { color: '#D32F2F' },
+    };
 
-    if (cardNumberRef.current) cardNumberRef.current.appendChild(numberField);
-    if (cardExpiryRef.current) cardExpiryRef.current.appendChild(expiryField);
-    if (cardCvvRef.current) cardCvvRef.current.appendChild(cvvField);
+    cardFields.NumberField({ placeholder: 'Card number', style }).render(cardNumberRef.current as HTMLElement).catch((e) => {
+      console.error('Failed to render card number field:', e);
+    });
+    cardFields.ExpiryField({ placeholder: 'MM/YY', style }).render(cardExpiryRef.current as HTMLElement).catch((e) => {
+      console.error('Failed to render expiry field:', e);
+    });
+    cardFields.CVVField({ placeholder: 'CVV', style }).render(cardCvvRef.current as HTMLElement).catch((e) => {
+      console.error('Failed to render cvv field:', e);
+    });
   }, [showCardForm, cardSupported]);
 
-  // 提交卡支付
   const handleCardSubmit = async () => {
-    const session = cardFieldsSessionRef.current;
-    if (!session) {
+    const cardFields = cardFieldsRef.current;
+    if (!cardFields) {
       setCardError('Card payment not initialized');
       return;
     }
-
     if (!postalCode.trim()) {
       setCardError('Please enter your billing ZIP / postal code');
       return;
@@ -384,108 +400,45 @@ export default function PayPalV6Button({
 
     setCardSubmitting(true);
     setCardError(null);
-
     try {
-      // 1. 创建订单
-      const createRes = await fetch('/api/paypal/create', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tier }),
-      });
-
-      if (!createRes.ok) {
-        const text = await createRes.text();
-        let errMsg = 'Failed to create order';
-        try {
-          const parsed = JSON.parse(text);
-          errMsg = parsed.error || errMsg;
-        } catch { /* 忽略 */ }
-        throw new Error(errMsg);
-      }
-
-      const orderData = await createRes.json() as { id: string };
-
-      // 2. 调用 cardFieldsInstance.submit(orderId, { billingAddress })
-      //    返回 { data, state }，state: 'succeeded' | 'canceled' | 'failed'
-      const { data, state } = await session.submit(orderData.id, {
-        billingAddress: {
-          postalCode: postalCode.trim(),
-        },
-      });
-
-      // 3. 根据 state 处理结果
-      switch (state) {
-        case 'succeeded':
-          // 成功后调用 capture 完成扣款
-          try {
-            const captureRes = await fetch('/api/paypal/capture', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ orderId: orderData.id }),
-            });
-
-            if (!captureRes.ok) {
-              const text = await captureRes.text();
-              let errMsg = 'Card payment capture failed';
-              try {
-                const parsed = JSON.parse(text);
-                errMsg = parsed.error || errMsg;
-              } catch { /* 忽略 */ }
-              throw new Error(errMsg);
-            }
-
-            const result = await captureRes.json() as { success: boolean };
-            if (result.success) {
-              callbacksRef.current.onSuccess();
-            }
-          } catch (err) {
-            setCardSubmitting(false);
-            setCardError(getErrorMessage(err) || 'Card capture failed');
-          }
-          break;
-
-        case 'canceled':
-          // 用户取消 3DS 验证或关闭弹窗
-          setCardSubmitting(false);
-          setCardError('Payment was canceled. Please try again.');
-          break;
-
-        case 'failed':
-          // 验证或处理失败
-          setCardSubmitting(false);
-          setCardError(data?.message || 'Card payment failed. Please check your card details.');
-          break;
-
-        default:
-          setCardSubmitting(false);
-          setCardError('Unexpected payment state. Please try again.');
-      }
-    } catch (error) {
+      // 经典 CardFields 的 submit 会内部调用 createOrder → onApprove
+      await cardFields.submit({ billingAddress: { postalCode: postalCode.trim() } });
       setCardSubmitting(false);
-      setCardError(getErrorMessage(error) || 'Card payment failed');
+    } catch (err) {
+      setCardSubmitting(false);
+      setCardError(getErrorMessage(err) || '卡支付失败，请检查卡信息');
     }
   };
 
-  // 初始化错误时显示错误信息
+  // 初始化失败：给出可操作提示，而不是把原始 SDK 错误甩给用户
   if (initError) {
     return (
       <div style={{
         width: '100%',
-        padding: '12px',
-        textAlign: 'center',
-        color: 'var(--element-fire, #D32F2F)',
+        padding: '14px 16px',
+        color: 'var(--text-primary)',
         fontSize: 'var(--text-sm)',
-        background: 'rgba(244,67,54,0.06)',
-        borderRadius: '4px',
+        background: 'rgba(0,0,0,0.03)',
+        border: '1px solid var(--border-color)',
+        borderRadius: '6px',
+        lineHeight: 1.6,
       }}>
-        ⚠️ {initError}
+        <div style={{ fontWeight: 600, marginBottom: '6px' }}>
+          PayPal 暂时无法加载
+        </div>
+        <div style={{ color: 'var(--text-secondary)' }}>
+          如果浏览器装了广告拦截类扩展（如 uBlock Origin、AdGuard），请把本站加入白名单，
+          或换用无痕窗口后重试。
+        </div>
+        <div style={{ color: 'var(--text-secondary)', marginTop: '6px', fontSize: 'var(--text-xs)' }}>
+          {initError}
+        </div>
       </div>
     );
   }
 
   return (
     <div style={{ width: '100%' }}>
-      {/* 加载状态 */}
       {isLoading && (
         <div style={{
           height: '45px',
@@ -501,13 +454,13 @@ export default function PayPalV6Button({
         </div>
       )}
 
-      {/* PayPal 钱包按钮 */}
+      {/* PayPal 钱包按钮由 SDK 渲染到这里 */}
       <div
-        ref={paypalButtonContainerRef}
+        ref={buttonsContainerRef}
         style={{ display: isLoading ? 'none' : 'block', minHeight: '45px' }}
       />
 
-      {/* "or pay with card" 切换链接 */}
+      {/* 页面内直填卡号（CardFields 可用时才出现） */}
       {!isLoading && cardSupported && (
         <>
           <div style={{
@@ -529,7 +482,7 @@ export default function PayPalV6Button({
 
           <button
             type="button"
-            onClick={() => setShowCardForm(s => !s)}
+            onClick={() => setShowCardForm((s) => !s)}
             style={{
               width: '100%',
               padding: '12px 16px',
@@ -547,10 +500,8 @@ export default function PayPalV6Button({
             {showCardForm ? '− Hide card form' : '💳 Pay with credit/debit card'}
           </button>
 
-          {/* 卡输入表单 */}
           {showCardForm && (
             <div style={{ marginTop: '16px' }}>
-              {/* 卡号 */}
               <div style={{ marginBottom: '12px' }}>
                 <label style={{
                   display: 'block',
@@ -564,7 +515,6 @@ export default function PayPalV6Button({
                 <div ref={cardNumberRef} style={{ width: '100%', minHeight: '44px' }} />
               </div>
 
-              {/* 有效期 + CVV 并排 */}
               <div style={{
                 display: 'grid',
                 gridTemplateColumns: '1fr 1fr',
@@ -597,7 +547,6 @@ export default function PayPalV6Button({
                 </div>
               </div>
 
-              {/* Billing ZIP / Postal code（AVS 地址验证） */}
               <div style={{ marginBottom: '12px' }}>
                 <label style={{
                   display: 'block',
@@ -630,7 +579,6 @@ export default function PayPalV6Button({
                 />
               </div>
 
-              {/* 错误提示 */}
               {cardError && (
                 <div style={{
                   padding: '10px 12px',
@@ -644,7 +592,6 @@ export default function PayPalV6Button({
                 </div>
               )}
 
-              {/* 提交按钮 */}
               <button
                 type="button"
                 onClick={handleCardSubmit}
@@ -663,10 +610,9 @@ export default function PayPalV6Button({
                   opacity: cardSubmitting ? 0.7 : 1,
                 }}
               >
-                {cardSubmitting ? '⏳ Processing...' : `Pay $${tier === 'day_pass' ? '1.99' : '4.99'}`}
+                {cardSubmitting ? '⏳ Processing...' : `Pay ${TIER_PRICE[tier]}`}
               </button>
 
-              {/* PayPal 合规提示（必需） */}
               <p style={{
                 marginTop: '12px',
                 fontSize: 'var(--text-xs)',

@@ -20,6 +20,21 @@ export function getPayPalConfig(): PayPalConfig {
 }
 
 /**
+ * 校验 PayPal 订单 ID 格式。
+ *
+ * 历史坑：早期代码按 `/^ORDER_[A-Z0-9]{17}$/` 校验，但 PayPal Orders v2
+ * 在 LIVE 环境下真实返回的是 17 位大写字母数字（如 `3GG254305T330884W`），
+ * 没有 `ORDER_` 前缀 —— 那只是旧版 / v6 SDK 文档示例里的形态。
+ * 结果 capture 在第一步就 400，真实付款只能靠 webhook 补偿兜底。
+ *
+ * 现在两种形态都接受，同时仍然只允许大写字母数字（可带 ORDER_ 前缀），
+ * 保证路径拼接时不可能出现 `../` 之类的注入。
+ */
+export function isValidPayPalOrderId(orderId: string): boolean {
+  return /^(ORDER_)?[A-Z0-9]{10,30}$/.test(orderId);
+}
+
+/**
  * 获取 PayPal Oauth2 访问 Token。
  */
 export async function getPayPalAccessToken(

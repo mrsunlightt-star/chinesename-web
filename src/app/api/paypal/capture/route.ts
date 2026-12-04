@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getPayPalConfig, getPayPalAccessToken } from '@/lib/paypal';
+import { getPayPalConfig, getPayPalAccessToken, isValidPayPalOrderId } from '@/lib/paypal';
 import { checkPayPalRateLimit } from '@/lib/rate-limit';
 import { grantPremiumForOrder, tierForPayment } from '@/lib/premium-grant';
 
@@ -26,9 +26,10 @@ export async function POST(request: Request) {
     if (!orderId) {
       return NextResponse.json({ error: 'Missing PayPal order ID' }, { status: 400 });
     }
-    // 校验 orderId 格式(PayPal 订单 ID 格式为 ORDER_ + 17 位大写字母数字)
-    // 防止路径注入(如 orderId 含 ../ 改变 API URL 路径)
-    if (!/^ORDER_[A-Z0-9]{17}$/.test(orderId)) {
+    // 校验 orderId 格式：PayPal Orders v2 在 LIVE 返回 17 位大写字母数字
+    // （`3GG254305T330884W`），旧版/v6 文档示例才带 `ORDER_` 前缀，两种都接受。
+    // 只允许大写字母数字（可带前缀）仍然足以防止路径注入（如 `../` 改写 API 路径）。
+    if (!isValidPayPalOrderId(orderId)) {
       return NextResponse.json({ error: 'Invalid order ID format' }, { status: 400 });
     }
 

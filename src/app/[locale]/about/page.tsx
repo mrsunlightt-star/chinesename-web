@@ -1,8 +1,23 @@
-import { useTranslations } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-export default function AboutPage() {
-  const t = useTranslations('about');
-  const tResult = useTranslations('result');
+/**
+ * About 页原本是同步 Server Component + `useTranslations`。
+ *
+ * `useTranslations` 在服务端渲染时要从请求头 x-next-intl-locale 里取 locale，
+ * 一碰 headers 就 opt-in 动态渲染 —— 即使 layout 已经 generateStaticParams，
+ * 这一页仍然被标成 ƒ (Dynamic)，全站 11 个语种里它一个 HTML 都预渲染不出来。
+ * 改成 getTranslations({ locale }) 后 locale 由构建期传参决定，
+ * 页面变成 ● (SSG)，与 blog / pricing 等页面一致。
+ */
+export default async function AboutPage({
+  params
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'about' });
+  const tResult = await getTranslations({ locale, namespace: 'result' });
 
   // Helper to dynamically match subheadings localized values
   const isSubheading = (paragraph: string, sectionKey: string) => {

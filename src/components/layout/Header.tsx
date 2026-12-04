@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslations, useLocale } from 'next-intl';
@@ -166,7 +166,14 @@ export default function Header() {
 
         <div className={styles.actions} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <div className={styles.desktopOnly}>
-            <LanguageSwitcher />
+            {/* LanguageSwitcher 用 useSearchParams 保留切换语言时的查询串。
+                useSearchParams 会 opt-in 到 client-side bailout，没有 Suspense
+                边界时 Next 拒绝把整棵树静态化（构建直接报
+                "useSearchParams() should be wrapped in a suspense boundary"）。
+                Header 在所有页面的 layout 里，不包的话 11 个语种一个都生成不出来。 */}
+            <Suspense fallback={<div style={{ width: 132, height: 36 }} />}>
+              <LanguageSwitcher />
+            </Suspense>
           </div>
 
           {isLoaded && (
@@ -332,7 +339,9 @@ export default function Header() {
 
           {/* 移动端语言切换与登录入口都收进汉堡菜单，避免 Header 横向溢出 */}
           <div style={{ padding: '8px 24px' }}>
-            <LanguageSwitcher />
+            <Suspense fallback={<div style={{ height: 36 }} />}>
+              <LanguageSwitcher />
+            </Suspense>
           </div>
 
           {isLoaded && !isSignedIn && (

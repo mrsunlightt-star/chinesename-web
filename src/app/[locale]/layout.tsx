@@ -2,8 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Source_Serif_4 } from 'next/font/google';
 import Script from 'next/script';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import { ClerkProvider } from '@clerk/nextjs';
+import { routing } from '../../i18n/routing';
 import Header from '../../components/layout/Header';
 import Footer from '../../components/layout/Footer';
 import '../globals.css';
@@ -83,6 +84,9 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  // 与 LocaleLayout 同理：generateMetadata 也读 next-intl，不设的话构建期
+  // 收集 metadata 时又会退回 headers() 路径。
+  setRequestLocale(locale);
 
   // 各国语言本地化 Meta 数据配置表
   const metaTranslations: Record<string, { title: string; description: string }> = {
@@ -179,6 +183,23 @@ export async function generateMetadata({
   };
 }
 
+/**
+ * 11 个语种在构建期全部预渲染。
+ *
+ * 不写这个函数时，`next build` 把 /[locale] 及其所有子页面都标成 ƒ (Dynamic)：
+ * 构建产物里没有任何 HTML，每个访客的每次访问都要在 Worker 里完整跑一遍
+ * React SSR（首页产出 220KB HTML）。Cloudflare 免费版每请求 CPU 预算只有
+ * 10ms，实测首页一半请求直接 503 `error code: 1102` —— 这就是「官网转圈
+ * 20 秒才打开」的真因：浏览器在 503 上反复重试。
+ *
+ * next-intl 的 getTranslations/getMessages 内部读 headers() 取 x-next-intl-locale，
+ * 一读就 opt-in 动态渲染。setRequestLocale 把 locale 写进 React cache，
+ * 让这些 API 走缓存值、不再碰 headers，从而允许整棵树静态化。
+ */
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
 export default async function LocaleLayout({
   children,
   params
@@ -187,6 +208,9 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  // 必须在任何 next-intl 数据 API 之前调用，否则 getMessages 会退回读 headers()，
+  // 整个 layout + page 重新变成动态渲染。
+  setRequestLocale(locale);
   const messages = await getMessages();
   const loadClerkLocalization =
     clerkLocalizationLoaders[locale as keyof typeof clerkLocalizationLoaders];

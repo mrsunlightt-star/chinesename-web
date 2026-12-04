@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { routing } from '@/i18n/routing';
 import styles from './page.module.css';
-import { isValidBlogSlug } from '@/lib/blog';
+import { BLOG_SLUGS, isValidBlogSlug } from '@/lib/blog';
 
 /**
  * Blog 文章详情页。
@@ -48,6 +48,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
 
   if (!isValidBlogSlug(slug)) {
     return {};
@@ -199,6 +200,19 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
     }
     return part;
   });
+}
+
+/**
+ * 11 语种 × 全部文章 slug 在构建期预渲染。
+ *
+ * slug 清单来自 @/lib/blog 的 BLOG_SLUGS（唯一事实来源，与 sitemap 共用），
+ * 新增文章只改 messages/en.json，路由/sitemap/预渲染三处同时生效。
+ * 不写这个函数时这一页一直是 ƒ (Dynamic)，每次访问都要在 Worker 里跑 SSR。
+ */
+export function generateStaticParams() {
+  return routing.locales.flatMap((locale) =>
+    BLOG_SLUGS.map((slug) => ({ locale, slug }))
+  );
 }
 
 export default async function BlogPostPage({

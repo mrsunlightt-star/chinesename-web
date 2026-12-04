@@ -40,18 +40,24 @@ jobs:
           NEXT_PUBLIC_ASSET_BASE_URL: https://img.getyourchinesename.com
         run: npm run build:worker
 
-      - name: Deploy to Cloudflare Workers
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy --minify
+      # 必须走 opennextjs-cloudflare 的 deploy 命令，不能用裸 wrangler deploy。
+      #
+      # 原因：Next 在构建期把 192 个预渲染页面（11 语种）写进 .open-next/cache/，
+      # 运行时 Worker 要靠 incrementalCache 从 R2 读回来。灌数据这一步只发生在
+      # `opennextjs-cloudflare deploy` 里（deploy.js 先调 populateCache 再调
+      # wrangler deploy）。之前这里用的 cloudflare/wrangler-action + `deploy`
+      # 直接跳过 populate —— 缓存桶永远是空的，每个请求退回完整 SSR，
+      # CPU 撞穿 Workers 上限，边缘吐 `error code: 1102`（就是那个转 20 秒）。
+      - name: Deploy to Cloudflare Workers (OpenNext, populates R2 cache)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
           PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
           # PAYPAL_API_URL: 已在 wrangler.toml [vars] 配置生产 live 端点（https://api-m.paypal.com）
+        run: |
+          set -euo pipefail
+          npx opennextjs-cloudflare deploy --minify
 
       # 只上传"运行时真的需要"的机密。
       # 之前只推了 CLERK_SECRET_KEY / PAYPAL_CLIENT_SECRET，

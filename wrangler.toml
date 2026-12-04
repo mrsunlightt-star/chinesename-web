@@ -17,6 +17,20 @@ binding = "DB"
 database_name = "chinesename_db"
 database_id = "814c23e0-12e1-480e-927e-df9ae40672a4"
 
+# ── Next.js 预渲染产物缓存（OpenNext 增量缓存）────────────────────────
+# 构建期 Next 产出 192 个页面（11 语种）的预渲染结果，运行时靠这个 bucket 读取。
+# 没有它，每个请求都会退回完整 SSR，CPU 撞穿 Workers 上限 → 边缘 1102（用户侧
+# 表现为白屏转圈十几秒）。绑定名 NEXT_INC_CACHE_R2_BUCKET 是 OpenNext 的硬约定，
+# 不能改。配套：open-next.config.ts 的 incrementalCache，以及 CI 必须用
+# `opennextjs-cloudflare deploy`（裸 wrangler deploy 不会灌数据）。
+#
+# 与 chinesename-assets 分开建桶：那个桶放的是姓氏/画像图片，走
+# img.getyourchinesename.com 公开域名；缓存桶只给 Worker 内部读写，混用会
+# 让 240MB 的缓存对象暴露在公开域名下。
+[[r2_buckets]]
+binding = "NEXT_INC_CACHE_R2_BUCKET"
+bucket_name = "chinesename-next-cache"
+
 [vars]
 # PayPal API 端点（生产环境）
 PAYPAL_API_URL = "https://api-m.paypal.com"

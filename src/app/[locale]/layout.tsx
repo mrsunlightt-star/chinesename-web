@@ -186,10 +186,13 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={`${inter.variable} ${sourceSerif.variable}`} suppressHydrationWarning>
       <head>
-        {/* 书法字体用于首屏“名字”大字，提前预加载避免字体切换造成布局跳动 */}
+        {/* 书法字体只预加载 3.2KB 的 UI 分片。
+            之前 preload 的是 623KB 全量子集 —— 每个页面的 <head> 都下它，
+            首屏首次绘制被推到 3.1s。名字用的 274KB 分片不预加载：
+            只有结果页真的渲染书法大字时，字体栈才会去取它。 */}
         <link
           rel="preload"
-          href="/fonts/zhi-mang-xing.subset.woff2"
+          href="/fonts/zhi-mang-xing.ui.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"

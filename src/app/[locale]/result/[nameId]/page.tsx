@@ -280,7 +280,8 @@ export default function ResultPage() {
 
   const handleDownloadCard = async () => {
     // 确保字体已加载
-    const fontStyles = ['68px "Zhi Mang Xing Local"', '20px "Inter"', '13px "Inter"'];
+    // 字体栈拆分后按栈顺序逐一 load：名字落在 Names 分片，UI 分片只覆盖固定文案
+    const fontStyles = ['68px "Zhi Mang Xing UI"', '68px "Zhi Mang Xing Names"', '20px "Inter"', '13px "Inter"'];
     await Promise.allSettled(fontStyles.map(f => document.fonts.load(f)));
     await document.fonts.ready;
 
@@ -467,7 +468,7 @@ export default function ResultPage() {
     // 绘制书法名字
     // 含书法字体无法覆盖的字符时整名降级宋体（与卷轴策略一致，避免混排割裂）
     ctx.font = supportsCalligraphy(data.fullName)
-      ? '68px "Zhi Mang Xing Local", "STKaiti", serif'
+      ? '68px "Zhi Mang Xing UI", "Zhi Mang Xing Names", "STKaiti", serif'
       : '68px "Songti SC", "STSong", "SimSun", serif';
     ctx.fillStyle = '#1c1c1c';
     ctx.textBaseline = 'top';

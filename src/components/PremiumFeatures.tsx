@@ -442,7 +442,8 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
     // Canvas 不会等待 CSS 字体加载，必须显式等待，否则下载图会回退到宋体
     await Promise.allSettled([
       // 书法缺失字时壁纸名字降级宋体（系统字体无需显式 load），仅书法路径需要 load
-      document.fonts.load(useCalligraphy ? "170px 'Zhi Mang Xing Local'" : "170px 'Songti SC'"),
+      // 字体栈拆分后要按栈顺序 load：壁纸渲染的是真名，落在 Names 分片
+      document.fonts.load(useCalligraphy ? "170px 'Zhi Mang Xing UI'" : "170px 'Songti SC'", [...data.fullName].join('')),
       document.fonts.load("bold 44px Inter"),
     ]);
     await document.fonts.ready;
@@ -477,7 +478,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.font = useCalligraphy
-        ? "170px 'Zhi Mang Xing Local', 'STKaiti', serif"
+        ? "170px 'Zhi Mang Xing UI', 'Zhi Mang Xing Names', 'STKaiti', serif"
         : "170px 'Songti SC', 'STSong', 'SimSun', serif";
 
       const chars = [...data.fullName];
@@ -641,14 +642,16 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
   // Download the personal seal as a standalone SVG file
   const handleDownloadSeal = () => {
     // 独立 SVG 不会继承页面字体，嵌入 @font-face 让下载后的印章仍使用行书
-    const fontUrl = `${window.location.origin}/fonts/zhi-mang-xing.subset.woff2`;
+    const base = window.location.origin;
+    const uiFontUrl = `${base}/fonts/zhi-mang-xing.ui.woff2`;
+    const namesFontUrl = `${base}/fonts/zhi-mang-xing.names.woff2`;
     // 含书法字体缺失字时整印降级宋体，避免印章内行书/楷体混排
     const sealFontStack = useCalligraphy
-      ? "'Zhi Mang Xing Local', 'STKaiti', serif"
+      ? "'Zhi Mang Xing UI', 'Zhi Mang Xing Names', 'STKaiti', serif"
       : "'Songti SC', 'STSong', 'SimSun', serif";
     const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
   <defs>
-    <style>@font-face{font-family:'Zhi Mang Xing Local';src:url('${fontUrl}') format('woff2');font-weight:400;font-style:normal;}</style>
+    <style>@font-face{font-family:'Zhi Mang Xing UI';src:url('${uiFontUrl}') format('woff2');font-weight:400;font-style:normal;}@font-face{font-family:'Zhi Mang Xing Names';src:url('${namesFontUrl}') format('woff2');font-weight:400;font-style:normal;}</style>
   </defs>
   <!-- Outer border -->
   <rect x="7.5" y="7.5" width="165" height="165" fill="#FAF9F6" stroke="#D32F2F" stroke-width="12" />
@@ -908,7 +911,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                 flexDirection: 'column',
                 alignItems: 'center',
                 color: WALLPAPERS[selectedWallpaper].fontColor,
-                fontFamily: "'Zhi Mang Xing Local', 'STKaiti', 'Songti SC', serif",
+                fontFamily: "'Zhi Mang Xing UI', 'Zhi Mang Xing Names', 'STKaiti', 'Songti SC', serif",
                 fontSize: 'var(--text-5xl)',
                 lineHeight: 1.2,
                 letterSpacing: '4px',

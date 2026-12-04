@@ -1,6 +1,30 @@
+/*
+ * 书法字体拆成两份，靠字体栈做「按需下载」。
+ *
+ * 原始子集是 623KB / 2038 字形（含姓氏异体字与青铜器铭文用字），而
+ * layout 曾在每个页面的 <head> 里无条件 preload 它 —— 首页其实只渲染
+ * 「名字」两个字，却要下 623KB，和 23 个 JS chunk、9 个 CSS 抢带宽，
+ * 实测首次绘制被推到 3.1s。
+ *
+ * 现在按用途拆开，写入 `--font-calligraphy` 栈的**先后顺序**决定下载：
+ * 浏览器只在前一份字体缺该字时才去取下一份，缺什么下什么。
+ *   - UI 分片   7 个字（名字续清钱印熙），3.2KB —— 首页/定价页只下这一份
+ *   - Names 分片 882 个字（100 姓氏 + 400 名用字 + 539 可验证姓氏），274KB
+ *                —— 只有结果页渲染真名时才取
+ *
+ * 由 `scripts/build-browser-font.py` 生成，不要手改 src。
+ */
 @font-face {
-  font-family: 'Zhi Mang Xing Local';
-  src: url('/fonts/zhi-mang-xing.subset.woff2') format('woff2');
+  font-family: 'Zhi Mang Xing UI';
+  src: url('/fonts/zhi-mang-xing.ui.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Zhi Mang Xing Names';
+  src: url('/fonts/zhi-mang-xing.names.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -95,7 +119,9 @@
 
   /* Typography */
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans Thai', 'Noto Sans Lao', sans-serif;
-  --font-calligraphy: 'Zhi Mang Xing Local', 'Zhi Mang Xing', 'STKaiti', 'Kaiti SC', cursive;
+  /* 顺序即下载顺序：UI 分片命中就不取 Names 分片。最后兜到系统楷体。
+     （系统楷体没有拉丁字形，所以拉丁字符一律交给前面的 Inter） */
+  --font-calligraphy: 'Zhi Mang Xing UI', 'Zhi Mang Xing Names', 'STKaiti', 'Kaiti SC', cursive;
   /* 中西混排的展示字体栈：拉丁字符交给 Inter，汉字落到系统楷体。
      系统楷体没有拉丁字形，若把它排在首位，英文标题会一路掉到 serif(Times)。 */
   --font-kaiti-ui: var(--font-inter), 'Kaiti SC', 'STKaiti', 'KaiTi', 'Noto Serif CJK SC', serif;

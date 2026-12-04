@@ -47,10 +47,19 @@ export default function LanguageSwitcher() {
   }, [open]);
 
   function switchTo(nextLocale: string) {
-    // 剥离当前语言前缀。如果是默认语言 en 则 pathname 直接是无前缀的
+    // 已经是当前语言：什么都不用做
+    if (nextLocale === locale) {
+      setOpen(false);
+      return;
+    }
+
+    // 剥离当前语言前缀。如果是默认语言 en 则 pathname 直接是无前缀的。
+    // 必须用锚定正则：`/es` 这类短代码用普通 replace 会把 `/es/blog/...`
+    // 之外的同名前缀路径（例如以后出现的 `/essay`）也啃掉一段。
     let pathWithoutLocale = pathname;
     if (locale !== 'en') {
-      pathWithoutLocale = pathname.replace(`/${locale}`, '') || '/';
+      pathWithoutLocale =
+        pathname.replace(new RegExp(`^/${locale}(?=/|$)`), '') || '/';
     }
 
     // 保证首字符是 /

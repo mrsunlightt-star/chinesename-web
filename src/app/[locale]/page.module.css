@@ -24,7 +24,11 @@
      用 clamp 约束位移：写死 -38vh 时，德语/泰语等更长的文案会把 hero 撑高，
      图片就会错位（这里只是视觉层，不加约束不会遮住文字，但会露出接缝）。 */
   margin-top: clamp(-360px, -34dvh, -160px);
-  background-image: url('/images/hero/forbidden-city-great-wall-band.webp');
+  /* 2048×972 的原图 289KB，但这一层是 opacity 0.55 的装饰底图，
+     上下还被 mask 渐隐掉，肉眼根本分辨不出 2048 与 1440 的差别。
+     按容器宽度给两档：1440 档 79KB、1024 档 38KB，省下 210KB。
+     （CSS background-image 不能用 srcset，只能靠 media query 分支） */
+  background-image: url('/images/hero/forbidden-city-great-wall-band-1024.webp');
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
@@ -50,6 +54,12 @@
     transparent 100%
   );
   pointer-events: none;
+}
+
+@media (min-width: 700px) {
+  .landscapeBand {
+    background-image: url('/images/hero/forbidden-city-great-wall-band-1440.webp');
+  }
 }
 
 @media (prefers-color-scheme: dark) {

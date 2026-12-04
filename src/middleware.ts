@@ -69,7 +69,32 @@ export default async function middleware(request: NextRequest) {
   }
 
 
-  return intlMiddleware(request);
+  // ── 语言只由 URL 决定，再加一道硬保险 ──────────────────────────────
+  // routing.ts 里已经关掉 localeDetection/localeCookie，理论上 `/` 恒为英语。
+  // 但仍有两条残留路径可能把访客带到外语版本：
+  //
+  // 1. 访客浏览器里**在 localeCookie:false 之前**被写入的 NEXT_LOCALE=de。
+  //    虽然现在没人读它，但只要将来有人（或某个依赖库）重新读回 cookie，
+  //    旧 cookie 就会立刻复活。这里直接把该 cookie 从请求里删掉。
+  // 2. 中间件产出的重定向（`/en` → `/`、`/en/about` → `/about`、`/DE` → `/de`）
+  //    本身不带 Cache-Control，一旦被中间层（CDN / 企业代理 / 浏览器）按
+  //    「可缓存重定向」处理，就会在别的语种请求上复用 —— 表现就是
+  //    「打开首页却是德语」。重定向是纯函数，允许缓存是对的，但必须声明
+  //    Vary: Accept-Language 才能安全共享；否则一律禁止缓存。
+  // 旧 cookie 直接删掉：NextRequest.cookies 是 RequestCookies，delete 会
+  // 同步改写底层 cookie 头，比手工切字符串更可靠（也保留其余 cookie）。
+  if (request.cookies.has('NEXT_LOCALE')) {
+    request.cookies.delete('NEXT_LOCALE');
+  }
+
+  const response = intlMiddleware(request);
+
+  if (response.status >= 300 && response.status < 400) {
+    response.headers.set('Cache-Control', 'no-store');
+    response.headers.append('Vary', 'Accept-Language');
+  }
+
+  return response;
 }
 
 export const config = {

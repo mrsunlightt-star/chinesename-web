@@ -88,6 +88,23 @@ export async function generateMetadata({
   // 收集 metadata 时又会退回 headers() 路径。
   setRequestLocale(locale);
 
+  // Open Graph 的 locale 字段要求 BCP-47 的「language_TERRITORY」写法
+  // （下划线，不是连字符）。11 个语种里只有英语、西班牙语有官方 OG 值，
+  // 其余按 PayPal/Clerk 一样用最接近的地区变体。
+  const OG_LOCALES: Record<string, string> = {
+    en: 'en_US',
+    es: 'es_ES',
+    'pt-BR': 'pt_BR',
+    de: 'de_DE',
+    fr: 'fr_FR',
+    ru: 'ru_RU',
+    ko: 'ko_KR',
+    ja: 'ja_JP',
+    lo: 'lo_LA',
+    th: 'th_TH',
+    ms: 'ms_MY'
+  };
+
   // 各国语言本地化 Meta 数据配置表
   const metaTranslations: Record<string, { title: string; description: string }> = {
     en: {
@@ -146,6 +163,10 @@ export async function generateMetadata({
     alternates: {
       canonical: locale === 'en' ? baseUrl : `${baseUrl}/${locale}`,
       languages: {
+        // x-default 必须显式声明为英语根路径。缺了它，搜索引擎与社交抓取器
+        // 只能按 hreflang 列表顺序（en 在前还好，但顺序不保证）或按 IP
+        // 地理猜测「默认版本」——德语区访客被搜到 /de 的概率就此上升。
+        "x-default": baseUrl,
         en: baseUrl,
         de: `${baseUrl}/de`,
         fr: `${baseUrl}/fr`,
@@ -164,6 +185,12 @@ export async function generateMetadata({
       description: currentMeta.description,
       url: locale === 'en' ? baseUrl : `${baseUrl}/${locale}`,
       siteName: 'ChineseName',
+      // og:locale 同样必须显式声明：缺省时 Telegram / Slack / WhatsApp 的
+      // 链接预览会去抓 <html lang> 或干脆按抓取节点所在地猜语言。
+      locale: OG_LOCALES[locale] ?? OG_LOCALES.en,
+      alternateLocale: routing.locales
+        .filter((l) => l !== locale)
+        .map((l) => OG_LOCALES[l] ?? l),
       images: [
         {
           url: '/images/og-card.jpg',

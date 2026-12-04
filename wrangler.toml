@@ -1,7 +1,8 @@
 name = "chinesename-web"
 main = ".open-next/worker.js"
 compatibility_date = "2025-04-01"
-compatibility_flags = ["nodejs_compat"]
+# no_handle_cross_request_promise_resolution 的必要性见文件末尾注释
+compatibility_flags = ["nodejs_compat", "no_handle_cross_request_promise_resolution"]
 
 [assets]
 directory = ".open-next/assets"
@@ -53,3 +54,25 @@ invocation_logs = true
 enabled = false
 persist = true
 head_sampling_rate = 1
+
+# ── compatibility_flags: no_handle_cross_request_promise_resolution ────
+# 线上曾出现「全站约 30% 请求返回 500 Internal Server Error」，tail 里每个失败
+# 请求都伴随同一条错误：
+#   This promise was created by a request that has since ended, so it can never
+#   settle. With the handle_cross_request_promise_resolution compatibility flag,
+#   a promise can only settle in the request that created it, ...
+# 栈指向 next/dist/server/response-cache 的 get → handleResponse。
+#
+# 成因：Next 16 的 ResponseCache 用模块级 Batcher.pending Map 做 in-flight 去重
+# （next/dist/lib/batcher.js），把渲染 promise 存在模块作用域里；Workers 是
+# stateless 执行模型，下一个请求拿到上一个请求遗留的 pending promise 并 await
+# 时，工作线程判定「创建该 promise 的请求已结束」→ 丢弃 settle → 抛出 →
+# base-server 的 catch 输出纯文本 500。
+#
+# 这个 flag 让 workerd 回到旧行为（跨请求 settle 不取消）。实测：
+#   /pricing 30 次采样 500 消失（修复前 200=17 / 500=12 / 503=1）
+#   全站 60 次采样 0 失败；wrangler tail 35 个事件全部 outcome=ok
+#   CPU p50 15ms / p90 23ms / max 31ms，无 exceededCpu
+#
+# 访问本站的 Worker 是常驻隔离（isolate 复用），模块级状态不会跨用户泄漏数据，
+# 这个 flag 只是不再强制成「请求边界即 promise 生命周期边界」。

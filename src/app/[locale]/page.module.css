@@ -25,10 +25,11 @@
      图片就会错位（这里只是视觉层，不加约束不会遮住文字，但会露出接缝）。 */
   margin-top: clamp(-360px, -34dvh, -160px);
   /* 2048×972 的原图 289KB，但这一层是 opacity 0.55 的装饰底图，
-     上下还被 mask 渐隐掉，肉眼根本分辨不出 2048 与 1440 的差别。
-     按容器宽度给两档：1440 档 79KB、1024 档 38KB，省下 210KB。
-     （CSS background-image 不能用 srcset，只能靠 media query 分支） */
-  background-image: url('/images/hero/forbidden-city-great-wall-band-1024.webp');
+     上下还被 mask 渐隐掉，肉眼分辨不出 2048 与 1440 的差别。
+     默认用 1440 档（79KB）—— 这张图在 ≤992px 是 display:none，
+     所以 993px 起是它唯一可见的区间，1440 覆盖绝大多数桌面宽度。
+     超宽屏（≥1600px）才回落到原图，避免 1.3 倍以上放大发虚。 */
+  background-image: url('/images/hero/forbidden-city-great-wall-band-1440.webp');
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
@@ -56,9 +57,9 @@
   pointer-events: none;
 }
 
-@media (min-width: 700px) {
+@media (min-width: 1600px) {
   .landscapeBand {
-    background-image: url('/images/hero/forbidden-city-great-wall-band-1440.webp');
+    background-image: url('/images/hero/forbidden-city-great-wall-band.webp');
   }
 }
 

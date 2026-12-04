@@ -130,18 +130,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* 完整故宫/长城画面：保持 2048×972 比例，避免二次缩放造成接缝。
           图在 CSS 里，浏览器要等 CSS 解析完才发现它 —— 实测 LCP 卡在这张图上
           （3236ms，下载完成 2946ms）。加 preload 让它和 CSS 并行。
-          media 与 page.module.css 里的两条规则一一对应，只下一张。 */}
-      <link
-        rel="preload"
-        as="image"
-        href="/images/hero/forbidden-city-great-wall-band-1024.webp"
-        media="(max-width: 699px)"
-      />
+          media 必须与 CSS 一致：这张图在 ≤992px 是 display:none（移动端紧凑布局），
+          只在 ≥993px 才算 1440 档的可见元素；窄屏 preload 全量是无意义的下载。 */}
       <link
         rel="preload"
         as="image"
         href="/images/hero/forbidden-city-great-wall-band-1440.webp"
-        media="(min-width: 700px)"
+        media="(min-width: 993px)"
       />
       <section className={styles.landscapeBand} aria-hidden="true" />
     </>

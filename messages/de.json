@@ -445,6 +445,18 @@
       "customNamingTitle": "Premium-Optionen zur Namensanpassung",
       "customNamingDesc1": "Schalten Sie erweiterte Steuerelemente frei, um einen perfekt abgestimmten chinesischen Namen zu entwerfen.",
       "customNamingDesc2": "Premium-Mitglieder können ihren chinesischen Namen anpassen, indem sie ihr genaues Geburtsdatum für die Tierkreiszeichen-Kompatibilität angeben, das bevorzugte Yin-Yang-Verhältnis anpassen und ein bestimmtes Element der Fünf Elemente (Metall, Holz, Wasser, Feuer, Erde) auswählen."
+    },
+    "paypal": {
+      "fallbackTitle": "Zahlungsbuttons konnten nicht geladen werden",
+      "fallbackDesc": "Ein Werbeblocker, eine Datenschutz-Erweiterung oder eine Netzwerkregel blockiert das PayPal-Skript. Sie können trotzdem bezahlen – wir leiten Sie direkt zur sicheren Zahlungsseite von PayPal weiter.",
+      "fallbackCta": "Weiter zu PayPal",
+      "fallbackRedirecting": "PayPal wird geöffnet…",
+      "fallbackError": "Zahlung konnte nicht gestartet werden. Bitte erneut versuchen.",
+      "slowHint": "PayPal wird geöffnet…",
+      "errorSignin": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an – falls bereits abgebucht wurde, wird die Mitgliedschaft nach Zahlungsbestätigung automatisch aktiviert.",
+      "errorWrongAccount": "Diese Bestellung gehört zu einem anderen Konto. Melden Sie sich mit dem Konto an, mit dem Sie bezahlt haben – die Mitgliedschaft wird diesem Konto automatisch gutgeschrieben.",
+      "errorNotApproved": "PayPal hat diese Zahlung noch nicht genehmigt. Schließen Sie die Zahlung bei PayPal ab oder starten Sie einen neuen Checkout.",
+      "errorFailed": "Die Zahlung konnte nicht abgeschlossen werden. Es wurde nichts abgebucht – bitte erneut versuchen."
     }
   },
   "about": {

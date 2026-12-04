@@ -445,6 +445,18 @@
       "customNamingTitle": "Premium Customized Naming Options",
       "customNamingDesc1": "Unlock advanced configuration controls to design a Chinese name uniquely aligned with your identity.",
       "customNamingDesc2": "Premium members can customize their Chinese names by specifying their exact birth date for zodiac compatibility, adjusting preferred Yin-Yang balance ratios, and selecting a specific Five Elements bias (Metal, Wood, Water, Fire, Earth) to align with their personal profile."
+    },
+    "paypal": {
+      "fallbackTitle": "Payment buttons could not load",
+      "fallbackDesc": "An ad blocker, privacy extension, or network rule is blocking PayPal's script. You can still pay — we'll take you straight to PayPal's secure checkout page.",
+      "fallbackCta": "Continue to PayPal",
+      "fallbackRedirecting": "Opening PayPal…",
+      "fallbackError": "Could not start checkout. Please try again.",
+      "slowHint": "Opening PayPal…",
+      "errorSignin": "Your session had expired. Please sign in again — if you were already charged, your membership activates automatically once the payment is confirmed.",
+      "errorWrongAccount": "This order belongs to a different account. Sign in with the account you used to pay — the membership will be granted to that account automatically.",
+      "errorNotApproved": "PayPal has not approved this payment yet. Please complete the payment on PayPal, or start a new checkout.",
+      "errorFailed": "The payment could not be completed. You have not been charged — please try again."
     }
   },
   "about": {

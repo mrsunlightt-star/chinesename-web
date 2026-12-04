@@ -445,6 +445,18 @@
       "customNamingTitle": "Opciones avanzadas de nombres personalizados",
       "customNamingDesc1": "Desbloquee controles de configuración avanzada para diseñar un nombre chino alineado con su identidad.",
       "customNamingDesc2": "Los miembros premium pueden personalizar sus nombres chinos especificando su fecha exacta de nacimiento para la compatibilidad del zodiaco, ajustando las proporciones preferidas de Yin-Yang y seleccionando un elemento específico de los Cinco Elementos (Metal, Madera, Agua, Fuego, Tierra)."
+    },
+    "paypal": {
+      "fallbackTitle": "No se pudieron cargar los botones de pago",
+      "fallbackDesc": "Un bloqueador de anuncios, una extensión de privacidad o una regla de red está bloqueando el script de PayPal. Aún puedes pagar: te llevaremos directamente a la página de pago segura de PayPal.",
+      "fallbackCta": "Continuar a PayPal",
+      "fallbackRedirecting": "Abriendo PayPal…",
+      "fallbackError": "No se pudo iniciar el pago. Inténtalo de nuevo.",
+      "slowHint": "Abriendo PayPal…",
+      "errorSignin": "Tu sesión había caducado. Vuelve a iniciar sesión: si ya se te cobró, la membresía se activará automáticamente al confirmarse el pago.",
+      "errorWrongAccount": "Este pedido pertenece a otra cuenta. Inicia sesión con la cuenta que usaste para pagar; la membresía se otorgará a esa cuenta automáticamente.",
+      "errorNotApproved": "PayPal aún no ha aprobado este pago. Completa el pago en PayPal o inicia una nueva compra.",
+      "errorFailed": "No se pudo completar el pago. No se te ha cobrado: inténtalo de nuevo."
     }
   },
   "about": {

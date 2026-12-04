@@ -445,6 +445,18 @@
       "customNamingTitle": "Pilihan Penyesuaian Nama Premium",
       "customNamingDesc1": "Buka kunci kawalan konfigurasi lanjutan untuk mereka bentuk nama Cina yang sejajar dengan identiti anda.",
       "customNamingDesc2": "Ahli premium boleh menyesuaikan nama Cina mereka dengan menyatakan tarikh lahir yang tepat untuk keserasian zodiak, melaraskan nisbah keseimbangan Yin-Yang pilihan, dan memilih kecenderungan Lima Elemen tertentu (Logam, Kayu, Air, Api, Tanah)."
+    },
+    "paypal": {
+      "fallbackTitle": "Butang pembayaran tidak dapat dimuatkan",
+      "fallbackDesc": "Penyekat iklan, sambungan privasi atau peraturan rangkaian menyekat skrip PayPal. Anda masih boleh membayar — kami akan membawa anda terus ke halaman pembayaran selamat PayPal.",
+      "fallbackCta": "Teruskan ke PayPal",
+      "fallbackRedirecting": "Membuka PayPal…",
+      "fallbackError": "Tidak dapat memulakan pembayaran. Sila cuba lagi.",
+      "slowHint": "Membuka PayPal…",
+      "errorSignin": "Sesi anda telah tamat. Sila log masuk semula — jika anda telah dicaj, keahlian akan diaktifkan secara automatik sebaik pembayaran disahkan.",
+      "errorWrongAccount": "Pesanan ini milik akaun lain. Sila log masuk dengan akaun yang anda gunakan untuk membayar — keahlian akan diberikan kepada akaun itu secara automatik.",
+      "errorNotApproved": "PayPal belum meluluskan pembayaran ini. Selesaikan pembayaran di PayPal atau mulakan pembayaran baharu.",
+      "errorFailed": "Pembayaran tidak dapat diselesaikan. Anda tidak dicaj — sila cuba lagi."
     }
   },
   "about": {

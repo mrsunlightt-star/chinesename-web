@@ -33,6 +33,7 @@ const loginToBuyLabels: Record<string, string> = {
 export default function PricingPage() {
   const t = useTranslations('pricing');
   const tCommon = useTranslations('common');
+  const tPay = useTranslations('pricing.paypal');
   const locale = useLocale();
   const { user, isLoaded, isSignedIn } = useUser();
   const { openSignIn } = useClerk();
@@ -57,6 +58,55 @@ export default function PricingPage() {
       paymentSuccessRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }, [paymentSuccess]);
+
+  // ── 直跳式收银台的回跳结果 ──────────────────────────────────────
+  // PayPal 审批完会把浏览器 302 回 /api/paypal/return，那个端点捕获订单
+  // 后 303 到本页并带 ?paypal=success|cancelled|error|signin&reason=...
+  // 这里把 query 转成页内提示，然后把参数从地址栏抹掉（避免用户刷新
+  // 时重复看到「支付成功」）。
+  //
+  // 这里刻意在 effect 里 setState：这些值只存在于浏览器地址栏
+  // （window.location.search），服务端渲染读不到。用 useState 惰性初始化
+  // 会让客户端首次渲染与服务端 HTML 不一致（hydration 报错），唯一无风险的
+  // 做法就是挂载后读一次再 setState。整段只在 URL 带 ?paypal= 时执行，
+  // 不会产生规则担心的级联渲染。
+  useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    const state = sp.get('paypal');
+    if (!state) return;
+
+    if (state === 'success') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setPaymentSuccess(true);
+      const timer = setTimeout(() => {
+        window.location.href = `/${locale}/generate`;
+      }, 2000);
+      const url = new URL(window.location.href);
+      url.searchParams.delete('paypal');
+      window.history.replaceState({}, '', url.toString());
+      return () => clearTimeout(timer);
+    }
+
+    if (state === 'cancelled') {
+      setPaymentError(null);
+    } else if (state === 'signin') {
+      setPaymentError(tPay('errorSignin'));
+    } else if (state === 'error') {
+      const reason = sp.get('reason');
+      setPaymentError(
+        reason === 'wrong_account'
+          ? tPay('errorWrongAccount')
+          : reason === 'not_approved'
+            ? tPay('errorNotApproved')
+            : tPay('errorFailed')
+      );
+    }
+
+    const url = new URL(window.location.href);
+    url.searchParams.delete('paypal');
+    url.searchParams.delete('reason');
+    window.history.replaceState({}, '', url.toString());
+  }, [locale, tPay]);
 
   // 与 generate / result 页保持一致：只有 isPremium 且未过期才算在期内。
   // 旧实现只看 isPremium 布尔值，会员到期后这里仍显示 "Already Active"。

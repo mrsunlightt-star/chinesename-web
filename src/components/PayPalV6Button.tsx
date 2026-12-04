@@ -24,7 +24,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { getErrorMessage } from '@/lib/errors';
 
 // ---- 经典 PayPal JS SDK 的最小类型声明（只声明实际用到的部分）----
@@ -202,6 +202,8 @@ export default function PayPalV6Button({
 }: PayPalButtonProps) {
   // PayPal SDK 的文案语言跟页面 locale，而不是跟浏览器语言
   const locale = useLocale();
+  const tPay = useTranslations('pricing.paypal');
+  const tCommon = useTranslations('common');
   const buttonsContainerRef = useRef<HTMLDivElement>(null);
   const cardNumberRef = useRef<HTMLDivElement>(null);
   const cardExpiryRef = useRef<HTMLDivElement>(null);
@@ -215,6 +217,9 @@ export default function PayPalV6Button({
   const [cardSubmitting, setCardSubmitting] = useState(false);
   const [cardError, setCardError] = useState<string | null>(null);
   const [postalCode, setPostalCode] = useState('');
+  // 直跳式收银台（SDK 被拦截时的兜底）的状态
+  const [directPending, setDirectPending] = useState(false);
+  const [directError, setDirectError] = useState<string | null>(null);
 
   const initializedRef = useRef(false);
   const cardFieldsRenderedRef = useRef(false);
@@ -276,6 +281,19 @@ export default function PayPalV6Button({
 
     let cancelled = false;
 
+    // 静默失败看门狗：有些拦截器（uBO 的「拦截大型媒体」、企业 SSL 检查
+    // 替换证书、Brave Shields）不会让 script.onerror 触发，SDK 脚本能加载、
+    // 但注入的按钮 iframe 被拦成空元素 —— 页面既不报错也永远空白。
+    // 这种情况无法靠 catch 发现，只能看容器里到底有没有东西。
+    const watchdog = setTimeout(() => {
+      if (cancelled) return;
+      const node = buttonsContainerRef.current;
+      if (node && node.childElementCount === 0) {
+        setInitError(tPay('fallbackTitle'));
+        setIsLoading(false);
+      }
+    }, 8000);
+
     async function init() {
       try {
         const sdk = await loadClassicSdk(locale);
@@ -333,11 +351,13 @@ export default function PayPalV6Button({
           }
         }
 
+        clearTimeout(watchdog);
         setIsLoading(false);
       } catch (err) {
         if (cancelled) return;
+        clearTimeout(watchdog);
         console.error('PayPal SDK initialization error:', err);
-        setInitError(getErrorMessage(err) || 'PayPal 加载失败');
+        setInitError(getErrorMessage(err) || 'PayPal failed to load');
         setIsLoading(false);
       }
     }
@@ -352,6 +372,7 @@ export default function PayPalV6Button({
 
     return () => {
       cancelled = true;
+      clearTimeout(watchdog);
       if (buttonsNode) buttonsNode.innerHTML = '';
       if (numberNode) numberNode.innerHTML = '';
       if (expiryNode) expiryNode.innerHTML = '';
@@ -410,29 +431,120 @@ export default function PayPalV6Button({
     }
   };
 
-  // 初始化失败：给出可操作提示，而不是把原始 SDK 错误甩给用户
+  /**
+   * 直跳式收银台 —— 完全不碰 PayPal 的 JS。
+   *
+   * 服务端建单拿到 approveUrl 后，用 location.assign 做一次顶层导航：
+   * 整条链路对浏览器来说只有一次同源 POST + 一次跳去 paypal.com 的
+   * 页面导航，没有任何脚本、iframe 或跨域 XHR，广告拦截器无从下手。
+   *
+   * 代价是支付体验从「页内弹窗」降级成「整页跳转」，所以只在 SDK 走不通时用。
+   */
+  const startDirectCheckout = async () => {
+    if (directPending) return;
+    setDirectPending(true);
+    setDirectError(null);
+    try {
+      const res = await fetch('/api/paypal/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tier, locale }),
+      });
+      if (!res.ok) {
+        const text = await res.text();
+        let msg = tPay('fallbackError');
+        try {
+          const parsed = JSON.parse(text) as { error?: string };
+          msg = parsed.error || msg;
+        } catch { /* 非 JSON 响应 */ }
+        throw new Error(msg);
+      }
+      const data = (await res.json()) as { approveUrl: string };
+      // 用 assign 而不是 open：避免被弹窗拦截器二次拦截，
+      // 也让浏览器的「返回」能回到定价页。
+      window.location.assign(data.approveUrl);
+    } catch (err) {
+      setDirectPending(false);
+      setDirectError(getErrorMessage(err) || tPay('fallbackError'));
+    }
+  };
+
+  // SDK 初始化失败（广告拦截器、网络规则、企业代理……）：
+  // 不把原始错误甩给访客，也不留一个死掉的按钮区 —— 直接换成
+  // 「跳转 PayPal」的可用入口。这是转化率兜底，不是错误提示。
   if (initError) {
     return (
-      <div style={{
-        width: '100%',
-        padding: '14px 16px',
-        color: 'var(--text-primary)',
-        fontSize: 'var(--text-sm)',
-        background: 'rgba(0,0,0,0.03)',
-        border: '1px solid var(--border-color)',
-        borderRadius: '6px',
-        lineHeight: 1.6,
-      }}>
-        <div style={{ fontWeight: 600, marginBottom: '6px' }}>
-          PayPal 暂时无法加载
+      <div style={{ width: '100%' }}>
+        <div style={{
+          width: '100%',
+          padding: '14px 16px',
+          color: 'var(--text-primary)',
+          fontSize: 'var(--text-sm)',
+          background: 'rgba(0,0,0,0.03)',
+          border: '1px solid var(--border-color)',
+          borderRadius: '6px',
+          lineHeight: 1.6,
+        }}>
+          <div style={{ fontWeight: 600, marginBottom: '6px' }}>
+            {tPay('fallbackTitle')}
+          </div>
+          <div style={{ color: 'var(--text-secondary)' }}>
+            {tPay('fallbackDesc')}
+          </div>
         </div>
-        <div style={{ color: 'var(--text-secondary)' }}>
-          如果浏览器装了广告拦截类扩展（如 uBlock Origin、AdGuard），请把本站加入白名单，
-          或换用无痕窗口后重试。
-        </div>
-        <div style={{ color: 'var(--text-secondary)', marginTop: '6px', fontSize: 'var(--text-xs)' }}>
-          {initError}
-        </div>
+
+        <button
+          type="button"
+          onClick={startDirectCheckout}
+          disabled={directPending}
+          style={{
+            width: '100%',
+            minHeight: '45px',
+            marginTop: '12px',
+            padding: '0 20px',
+            background: '#ffc439',
+            color: '#003087',
+            border: 'none',
+            borderRadius: '4px',
+            cursor: directPending ? 'default' : 'pointer',
+            opacity: directPending ? 0.7 : 1,
+            fontSize: 'var(--text-base)',
+            fontWeight: 700,
+            letterSpacing: '0.01em',
+          }}
+        >
+          {directPending ? tPay('fallbackRedirecting') : `${tPay('fallbackCta')} · ${TIER_PRICE[tier]}`}
+        </button>
+
+        {directError && (
+          <div style={{
+            marginTop: '8px',
+            fontSize: 'var(--text-xs)',
+            color: 'var(--element-fire)',
+            lineHeight: 1.5,
+          }}>
+            {directError}
+          </div>
+        )}
+
+        {/* 原始错误收进 <details>：需要排障的人能拿到，普通访客看不到 */}
+        <details style={{ marginTop: '8px' }}>
+          <summary style={{
+            cursor: 'pointer',
+            fontSize: 'var(--text-xs)',
+            color: 'var(--text-secondary)',
+          }}>
+            {initError}
+          </summary>
+          <div style={{
+            marginTop: '4px',
+            fontSize: 'var(--text-xs)',
+            color: 'var(--text-secondary)',
+            lineHeight: 1.5,
+          }}>
+            {tPay('fallbackDesc')}
+          </div>
+        </details>
       </div>
     );
   }
@@ -450,7 +562,7 @@ export default function PayPalV6Button({
           color: 'var(--text-secondary)',
           fontSize: 'var(--text-sm)',
         }}>
-          ⏳ Loading PayPal...
+          ⏳ {tCommon('loading')}
         </div>
       )}
 
@@ -459,6 +571,41 @@ export default function PayPalV6Button({
         ref={buttonsContainerRef}
         style={{ display: isLoading ? 'none' : 'block', minHeight: '45px' }}
       />
+
+      {/* 按钮渲染成功但点了没反应（弹窗被弹窗拦截器拦掉、iframe 内容空白）
+          时的第二入口。低调放在按钮下方，不干扰主路径。 */}
+      {!isLoading && (
+        <div style={{ marginTop: '8px', textAlign: 'center' }}>
+          {directError && (
+            <div style={{
+              fontSize: 'var(--text-xs)',
+              color: 'var(--element-fire)',
+              marginBottom: '4px',
+              lineHeight: 1.5,
+            }}>
+              {directError}
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={startDirectCheckout}
+            disabled={directPending}
+            style={{
+              background: 'none',
+              border: 'none',
+              padding: '4px 8px',
+              cursor: directPending ? 'default' : 'pointer',
+              fontSize: 'var(--text-xs)',
+              color: 'var(--text-secondary)',
+              textDecoration: 'underline',
+              textUnderlineOffset: '3px',
+              opacity: directPending ? 0.6 : 1,
+            }}
+          >
+            {directPending ? tPay('fallbackRedirecting') : tPay('fallbackCta')}
+          </button>
+        </div>
+      )}
 
       {/* 页面内直填卡号（CardFields 可用时才出现） */}
       {!isLoading && cardSupported && (

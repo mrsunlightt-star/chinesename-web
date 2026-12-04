@@ -445,6 +445,18 @@
       "customNamingTitle": "Options avancées de personnalisation de noms",
       "customNamingDesc1": "Débloquez des commandes de configuration avancées pour concevoir un nom chinois parfaitement aligné avec votre identité.",
       "customNamingDesc2": "Les membres premium peuvent personnaliser leur nom chinois en spécifiant leur date de naissance exacte pour la compatibilité du zodiaque, en ajustant les ratios d'équilibre Yin-Yang préférés et en sélectionnant un élément spécifique des Cinq Éléments (Métal, Bois, Eau, Feu, Terre)."
+    },
+    "paypal": {
+      "fallbackTitle": "Les boutons de paiement n'ont pas pu se charger",
+      "fallbackDesc": "Un bloqueur de publicités, une extension de confidentialité ou une règle réseau bloque le script PayPal. Vous pouvez tout de même payer : nous vous redirigeons directement vers la page de paiement sécurisée de PayPal.",
+      "fallbackCta": "Continuer vers PayPal",
+      "fallbackRedirecting": "Ouverture de PayPal…",
+      "fallbackError": "Impossible de démarrer le paiement. Veuillez réessayer.",
+      "slowHint": "Ouverture de PayPal…",
+      "errorSignin": "Votre session a expiré. Reconnectez-vous — si vous avez déjà été débité, l'abonnement s'active automatiquement dès la confirmation du paiement.",
+      "errorWrongAccount": "Cette commande appartient à un autre compte. Connectez-vous avec le compte utilisé pour payer — l'abonnement sera attribué automatiquement à ce compte.",
+      "errorNotApproved": "PayPal n'a pas encore approuvé ce paiement. Finalisez le paiement sur PayPal ou lancez un nouveau checkout.",
+      "errorFailed": "Le paiement n'a pas pu aboutir. Vous n'avez pas été débité — veuillez réessayer."
     }
   },
   "about": {

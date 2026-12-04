@@ -25,6 +25,14 @@ export default async function middleware(request: NextRequest) {
       return NextResponse.next();
     }
 
+    // 直跳式收银台的返回端点由 PayPal 以**顶层导航**回跳至此。
+    // 若在这里按默认逻辑返 401 JSON，访客会看到一屏 `{"error":"Unauthorized"}`，
+    // 既看不懂也回不到站外。该端点自己用 verifySessionUserId 验签，
+    // 失败时 302 回定价页并带可读的 `?paypal=signin` 提示。
+    if (pathname.startsWith('/api/paypal/return')) {
+      return NextResponse.next();
+    }
+
     // 在 middleware 中用 @clerk/backend 的 verifyToken 真实验签(基于 jose),
     // 再把可信 userId 注入下游请求头(x-clerk-user-id)。
     // (@clerk/nextjs 的 auth() 在 Cloudflare Workers 下会因 fs 依赖崩溃)

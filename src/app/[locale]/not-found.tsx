@@ -2,6 +2,7 @@
 
 import { useTranslations, useLocale } from 'next-intl';
 import Link from 'next/link';
+import { localePath } from '@/lib/seo';
 
 export default function NotFound() {
   const t = useTranslations('common');
@@ -53,7 +54,7 @@ export default function NotFound() {
         </p>
         <div className="stroke-divider" style={{ margin: '32px auto' }} />
         <Link
-          href={`/${locale}`}
+          href={localePath(locale, '') || '/'}
           style={{
             display: 'inline-flex',
             alignItems: 'center',

@@ -1,4 +1,23 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'about' });
+
+  return pageMetadata({
+    locale,
+    path: '/about',
+    title: t('title'),
+    description: t('subtitle'),
+  });
+}
 
 /**
  * About 页原本是同步 Server Component + `useTranslations`。

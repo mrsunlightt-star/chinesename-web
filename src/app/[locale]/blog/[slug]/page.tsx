@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { routing } from '@/i18n/routing';
 import styles from './page.module.css';
 import { BLOG_SLUGS, isValidBlogSlug } from '@/lib/blog';
+import { routing } from '@/i18n/routing';
+import { pageMetadata, localePath } from '@/lib/seo';
 
 /**
  * Blog 文章详情页。
@@ -78,51 +79,20 @@ export async function generateMetadata({
 
   if (!post) return {};
 
-  const route = `/blog/${slug}`;
-
-  // 完整 hreflang alternates: 11 语言 + x-default(指向英文版)
-  const languages: Record<string, string> = {
-    'x-default': `${SITE_URL}/en${route}`,
-  };
-  for (const l of routing.locales) {
-    languages[l] = `${SITE_URL}/${l}${route}`;
-  }
-
-  // OG 图: 有配图用文章配图,无配图用站点默认 OG 图
-  const ogImage = post.image || '/images/og-card.jpg';
-  const ogImageAlt = post.imageAlt || post.title;
-
-  return {
+  // canonical / hreflang 交给 pageMetadata 统一生成：
+  // 旧实现拼的是 `${SITE_URL}/${locale}${route}`，英语版本因此写成
+  // `/en/blog/...`，而 localePrefix: 'as-needed' 会把该 URL 302 到
+  // `/blog/...` —— canonical 指向一个重定向地址，Google 会忽略这条信号。
+  return pageMetadata({
+    locale,
+    path: `/blog/${slug}`,
     title: post.title,
     description: post.excerpt,
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: 'article',
-      url: `${SITE_URL}/${locale}${route}`,
-      publishedTime: post.date,
-      authors: ['ChineseName'],
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: ogImageAlt,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: post.title,
-      description: post.excerpt,
-      images: [ogImage],
-    },
-    alternates: {
-      // canonical 基于当前 locale,避免 Google 把所有语言版本当作英文版副本
-      canonical: `${SITE_URL}/${locale}${route}`,
-      languages,
-    },
-  };
+    type: 'article',
+    image: post.image,
+    imageAlt: post.imageAlt,
+    publishedTime: post.date,
+  });
 }
 
 /**
@@ -146,7 +116,8 @@ async function buildBlogPostingJsonLd(
       image?: string;
     };
 
-    const url = `${SITE_URL}/${locale}/blog/${slug}`;
+    // 英语版本不能带 /en 前缀（会被中间件 302 到无前缀地址）
+    const url = `${SITE_URL}${localePath(locale, `/blog/${slug}`)}`;
 
     const blogPosting = {
       '@context': 'https://schema.org',
@@ -270,7 +241,7 @@ export default async function BlogPostPage({
     >
       {/* 返回链接 */}
       <Link
-        href={`/${locale}/blog`}
+        href={localePath(locale, '/blog')}
         style={{
           display: 'inline-block',
           marginBottom: '32px',
@@ -415,7 +386,7 @@ export default async function BlogPostPage({
           {t('cta.description')}
         </p>
         <Link
-          href={`/${locale}/generate?new=true`}
+          href={`${localePath(locale, '/generate')}?new=true`}
           style={{
             display: 'inline-block',
             padding: '12px 28px',

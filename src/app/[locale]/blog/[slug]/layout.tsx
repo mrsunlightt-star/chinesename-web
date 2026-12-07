@@ -1,76 +1,12 @@
-import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
-
 /**
- * Blog 文章详情页的 server-side metadata。
+ * 只做透传的 layout。
  *
- * 从 messages.blog.posts.{slug} 读取 title/description,生成 SEO meta。
- * 由于文章内容从 i18n 加载,每个语言版本都有独立的 metadata 和 hreflang。
+ * 历史上这里也有一份 generateMetadata（与 page.tsx 里的那份几乎逐字重复），
+ * 两份并存时很容易改一处漏一处，而且都拼错了英语版本的 canonical
+ * （`/en/blog/...` 会被中间件 302 到 `/blog/...`）。
+ * 现在 metadata 统一由 page.tsx 的 generateMetadata + @/lib/seo 生成。
  */
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string; slug: string }>;
-}): Promise<Metadata> {
-  const { locale, slug } = await params;
-  const t = await getTranslations({ locale, namespace: 'blog' });
-
-  let title: string;
-  let description: string;
-
-  try {
-    // slug 含连字符,必须用 t.raw() 整体读取
-    const postData = t.raw(`posts.${slug}`) as
-      | { title?: string; excerpt?: string }
-      | undefined;
-    if (postData && postData.title && postData.excerpt) {
-      title = postData.title;
-      description = postData.excerpt;
-    } else {
-      title = t('title');
-      description = t('subtitle');
-    }
-  } catch {
-    // slug 不存在时回退到 Blog 首页 metadata
-    title = t('title');
-    description = t('subtitle');
-  }
-
-  const siteUrl = 'https://getyourchinesename.com';
-  const route = `/blog/${slug}`;
-
-  // hreflang alternates
-  const locales = ['en', 'es', 'pt-BR', 'de', 'fr', 'ru', 'ko', 'ja', 'lo', 'th', 'ms'];
-  const languages: Record<string, string> = {
-    'x-default': `${siteUrl}/en${route}`,
-  };
-  for (const l of locales) {
-    languages[l] = `${siteUrl}/${l}${route}`;
-  }
-
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      type: 'article',
-      url: `${siteUrl}/${locale}${route}`,
-      images: [{ url: '/images/og-card.jpg', width: 1200, height: 630, alt: title }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-    },
-    alternates: {
-      canonical: `${siteUrl}/${locale}${route}`,
-      languages,
-    },
-  };
-}
-
-export default async function BlogPostLayout({
+export default function BlogPostLayout({
   children,
 }: {
   children: React.ReactNode;

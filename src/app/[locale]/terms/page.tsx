@@ -3,6 +3,7 @@
 
 import { useLocale } from 'next-intl';
 import Link from 'next/link';
+import { localePath } from '@/lib/seo';
 
 export default function TermsPage() {
   const locale = useLocale();
@@ -11,7 +12,7 @@ export default function TermsPage() {
   return (
     <div className="container" style={{ padding: '60px 24px', maxWidth: '720px' }}>
       <div style={{ marginBottom: '40px' }}>
-        <Link href={`/${locale}`} style={{ fontSize: 'var(--text-sm)', color: 'var(--primary-color)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
+        <Link href={localePath(locale, '') || '/'} style={{ fontSize: 'var(--text-sm)', color: 'var(--primary-color)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
           ← {isEn ? 'Back to Home' : '返回首页'}
         </Link>
         <h1 style={{ fontSize: 'var(--text-page-title)', color: 'var(--text-primary)', marginTop: '16px', marginBottom: '8px', fontWeight: 700 }}>

@@ -3,6 +3,7 @@
 import { useLocale } from 'next-intl';
 import Link from 'next/link';
 import ProtectedEmail, { EMAIL_LOCAL_SUPPORT, EMAIL_LOCAL_PRIVACY } from '@/components/ProtectedEmail';
+import { localePath } from '@/lib/seo';
 
 export default function PrivacyPage() {
   const locale = useLocale();
@@ -11,7 +12,7 @@ export default function PrivacyPage() {
   return (
     <div className="container" style={{ padding: '60px 24px', maxWidth: '720px' }}>
       <div style={{ marginBottom: '40px' }}>
-        <Link href={`/${locale}`} style={{ fontSize: 'var(--text-sm)', color: 'var(--primary-color)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
+        <Link href={localePath(locale, '') || '/'} style={{ fontSize: 'var(--text-sm)', color: 'var(--primary-color)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
           ← {isEn ? 'Back to Home' : '返回首页'}
         </Link>
         <h1 style={{ fontSize: 'var(--text-page-title)', color: 'var(--text-primary)', marginTop: '16px', marginBottom: '8px', fontWeight: 700 }}>
@@ -42,6 +43,21 @@ export default function PrivacyPage() {
                 <li><strong>Account & Payment Data:</strong> If you upgrade to a Premium plan, transactions are processed securely via PayPal. We do NOT store or see your credit card credentials.</li>
                 <li><strong>Technical Data:</strong> Your IP address, browser type, and operating system collected for security and traffic analytics.</li>
               </ul>
+            </section>
+
+            <section>
+              <h2>
+                1a. Public Name Pages
+              </h2>
+              <p>
+                Every name you generate gets its own page so you can share it with friends and family. Those pages are <strong>public</strong>: anyone with the link can open them, and we list them in our sitemap so search engines may index them.
+              </p>
+              <p>
+                A public name page shows only the generated Chinese name, its pinyin, and the cultural analysis. Your <strong>birth date is never published</strong> — it is stored separately and returned only to the signed-in owner of the record. Your email address, IP address and payment details are never included.
+              </p>
+              <p>
+                Signed-in users can delete any name they own from its result page (&ldquo;Delete this name&rdquo;); deletion removes the public page, the stored birth date, and any favorites pointing at it. Deleting your account removes all of your name pages.
+              </p>
             </section>
 
             <section>
@@ -106,6 +122,21 @@ export default function PrivacyPage() {
                 <li><strong>账户与支付信息：</strong> 当您选择升级为 Premium 会员时，交易由 PayPal 付款通道处理，我们绝不会接触或存储您的信用卡敏感数据。</li>
                 <li><strong>技术数据：</strong> 为了保障网站安全和统计服务器流量，我们会记录您的 IP 地址、浏览器类型及操作系统。</li>
               </ul>
+            </section>
+
+            <section>
+              <h2>
+                一之二、 公开的名字页面
+              </h2>
+              <p>
+                您生成的每个名字都有一个独立页面，方便分享给亲友。这些页面是<strong>公开</strong>的：任何拿到链接的人都能打开，我们也会把它们列入 sitemap 供搜索引擎收录。
+              </p>
+              <p>
+                公开页面只展示生成的中文名、拼音与文化解析。您的<strong>出生日期永远不会公开</strong>——它单独存放，且只返回给该记录的登录归属者。邮箱、IP 与支付信息同样不会出现在页面上。
+              </p>
+              <p>
+                登录用户可以在结果页随时删除自己名下的名字（“删除此名字”）：公开页面、存放的生日、以及指向它的收藏会一并清除。注销账号会删除您全部的名字页面。
+              </p>
             </section>
 
             <section>

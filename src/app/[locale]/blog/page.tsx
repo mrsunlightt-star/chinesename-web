@@ -1,12 +1,30 @@
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { localePath, pageMetadata } from '@/lib/seo';
 import styles from './page.module.css';
 
-export const metadata = {
-  title: 'Blog — ChineseName',
-  description:
-    'Articles about Chinese naming culture, calligraphy, Five Elements (Wu Xing), and the meaning behind Chinese names.',
-};
+/**
+ * 之前是 `export const metadata = { title: 'Blog — ChineseName', ... }`：
+ * 硬编码英文，11 个语种共用一份标题，而且没有 alternates —— 列表页的
+ * canonical 因此继承根 layout 的「语言首页」。现在按语种从 messages 取。
+ */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'blog' });
+
+  return pageMetadata({
+    locale,
+    path: '/blog',
+    title: t('title'),
+    description: t('subtitle'),
+  });
+}
 
 /**
  * Blog 列表页。
@@ -86,7 +104,7 @@ export default async function BlogIndexPage({
         {posts.map((post) => (
           <article key={post.slug} className={styles.postCard}>
             <Link
-              href={`/${locale}/blog/${post.slug}`}
+              href={localePath(locale, `/blog/${post.slug}`)}
               className={styles.postLink}
             >
               <div className={styles.postMeta}>
@@ -124,7 +142,7 @@ export default async function BlogIndexPage({
           {t('cta.description')}
         </p>
         <Link
-          href={`/${locale}/generate?new=true`}
+          href={`${localePath(locale, '/generate')}?new=true`}
           className="btn btn-primary"
           style={{
             display: 'inline-block',

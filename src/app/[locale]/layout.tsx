@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { ClerkProvider } from '@clerk/nextjs';
 import { routing } from '../../i18n/routing';
+import { SITE_URL, OG_LOCALES, localePath } from '../../lib/seo';
 import Header from '../../components/layout/Header';
 import Footer from '../../components/layout/Footer';
 import '../globals.css';
@@ -82,28 +83,11 @@ export async function generateMetadata({
   params
 }: {
   params: Promise<{ locale: string }>;
-}) {
+}): Promise<Metadata> {
   const { locale } = await params;
   // 与 LocaleLayout 同理：generateMetadata 也读 next-intl，不设的话构建期
   // 收集 metadata 时又会退回 headers() 路径。
   setRequestLocale(locale);
-
-  // Open Graph 的 locale 字段要求 BCP-47 的「language_TERRITORY」写法
-  // （下划线，不是连字符）。11 个语种里只有英语、西班牙语有官方 OG 值，
-  // 其余按 PayPal/Clerk 一样用最接近的地区变体。
-  const OG_LOCALES: Record<string, string> = {
-    en: 'en_US',
-    es: 'es_ES',
-    'pt-BR': 'pt_BR',
-    de: 'de_DE',
-    fr: 'fr_FR',
-    ru: 'ru_RU',
-    ko: 'ko_KR',
-    ja: 'ja_JP',
-    lo: 'lo_LA',
-    th: 'th_TH',
-    ms: 'ms_MY'
-  };
 
   // 各国语言本地化 Meta 数据配置表
   const metaTranslations: Record<string, { title: string; description: string }> = {
@@ -154,36 +138,28 @@ export async function generateMetadata({
   };
 
   const currentMeta = metaTranslations[locale] || metaTranslations.en;
-  const baseUrl = "https://getyourchinesename.com";
 
+  /*
+   * 这里**只给缺省值**，不写 alternates / openGraph.url。
+   *
+   * 原因：Next 的 metadata 按字段整体覆盖（不是深合并）。如果在 layout 里写
+   * `alternates`，所有没有自己声明 alternates 的子页面都会继承这份「语言首页」
+   * 的 canonical —— pricing / generate / about / privacy / terms / blog 曾因此
+   * 全部声明自己「正本是首页」，11 语种 × 6 页面被当作重复内容。
+   *
+   * 每个路由现在都调用 `pageMetadata()`（src/lib/seo.ts）给全五件套。
+   * 这里保留 title 模板与 og:locale 缺省值，避免子页面漏写时无兜底。
+   */
   return {
-    metadataBase: new URL(baseUrl),
-    title: currentMeta.title,
-    description: currentMeta.description,
-    alternates: {
-      canonical: locale === 'en' ? baseUrl : `${baseUrl}/${locale}`,
-      languages: {
-        // x-default 必须显式声明为英语根路径。缺了它，搜索引擎与社交抓取器
-        // 只能按 hreflang 列表顺序（en 在前还好，但顺序不保证）或按 IP
-        // 地理猜测「默认版本」——德语区访客被搜到 /de 的概率就此上升。
-        "x-default": baseUrl,
-        en: baseUrl,
-        de: `${baseUrl}/de`,
-        fr: `${baseUrl}/fr`,
-        es: `${baseUrl}/es`,
-        "pt-BR": `${baseUrl}/pt-BR`,
-        ko: `${baseUrl}/ko`,
-        ru: `${baseUrl}/ru`,
-        ja: `${baseUrl}/ja`,
-        lo: `${baseUrl}/lo`,
-        th: `${baseUrl}/th`,
-        ms: `${baseUrl}/ms`
-      }
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: currentMeta.title,
+      template: '%s | ChineseName',
     },
+    description: currentMeta.description,
     openGraph: {
       title: currentMeta.title,
       description: currentMeta.description,
-      url: locale === 'en' ? baseUrl : `${baseUrl}/${locale}`,
       siteName: 'ChineseName',
       // og:locale 同样必须显式声明：缺省时 Telegram / Slack / WhatsApp 的
       // 链接预览会去抓 <html lang> 或干脆按抓取节点所在地猜语言。
@@ -252,8 +228,10 @@ export default async function LocaleLayout({
   // 这里在 ClerkProvider 上动态覆盖环境变量,确保所有 openSignIn/openSignUp 调用
   // 都跳转到正确的本地化路由(如 /en/sign-in)
   // 关键修复：当 locale 为 en 时,无前缀,对应 /sign-in
-  const clerkSignInUrl = locale === 'en' ? '/sign-in' : `/${locale}/sign-in`;
-  const clerkSignUpUrl = locale === 'en' ? '/sign-up' : `/${locale}/sign-up`;
+  const clerkSignInUrl = localePath(locale, '/sign-in');
+  const clerkSignUpUrl = localePath(locale, '/sign-up');
+  // 登录后的落地页同理：英语站是 `/`，写成 `/en` 会多吃一次中间件 302
+  const homeUrl = localePath(locale, '') || '/';
 
 
   return (
@@ -287,8 +265,8 @@ export default async function LocaleLayout({
         <ClerkProvider
           signInUrl={clerkSignInUrl}
           signUpUrl={clerkSignUpUrl}
-          signInFallbackRedirectUrl={`/${locale}`}
-          signUpFallbackRedirectUrl={`/${locale}`}
+          signInFallbackRedirectUrl={homeUrl}
+          signUpFallbackRedirectUrl={homeUrl}
           localization={clerkLocalization}
         >
           <NextIntlClientProvider messages={messages}>

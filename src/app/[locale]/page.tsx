@@ -1,7 +1,39 @@
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Button } from '../../components/ui/Button';
+import { localePath, pageMetadata } from '../../lib/seo';
 import styles from './page.module.css';
+
+/*
+ * 首页也需要自己的 alternates：根 layout 已经不写 canonical 了（写了会被所有
+ * 子页面继承成「首页是正本」）。这里给的是「首页是首页的正本」。
+ *
+ * 必须先 setRequestLocale：generateMetadata 里的 getTranslations 不设 locale
+ * 会退回读 headers()，整棵树从 ● SSG 变 ƒ Dynamic —— Cloudflare 免费版
+ * 10ms CPU 预算下会直接 1102。
+ */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'home' });
+  const meta = await getTranslations({ locale, namespace: 'common' });
+
+  return {
+    ...pageMetadata({
+      locale,
+      path: '',
+      title: `${meta('siteName')} — ${t('hero.title')}`,
+      description: t('hero.subtitle'),
+    }),
+    // 首页标题不需要站点名后缀（否则变成 "ChineseName — … | ChineseName"）
+    title: { absolute: `${meta('siteName')} — ${t('hero.title')}` },
+  };
+}
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -25,7 +57,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               "name": "ChineseName",
               "operatingSystem": "All",
               "applicationCategory": "EducationalApplication",
-              "url": `${siteUrl}/${locale}`,
+              // 英语站不带 /en 前缀，JSON-LD 的 url 也不能写成 /en（会指向 302）
+              "url": `${siteUrl}${localePath(locale, '')}`,
               "offers": {
                 "@type": "Offer",
                 "price": "0.00",
@@ -75,10 +108,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 {t('hero.tagline')}
               </p>
               <div className={styles.ctaGroup + ' animate-fade-in'} style={{ animationDelay: '0.2s' }}>
-                <Link href={`/${locale}/generate?new=true`}>
+                <Link href={`${localePath(locale, '/generate')}?new=true`}>
                   <Button size="lg">{t('hero.cta')}</Button>
                 </Link>
-                <Link href={`/${locale}/about`}>
+                <Link href={localePath(locale, '/about')}>
                   <Button variant="outline" size="lg">{tCommon('learnMore')}</Button>
                 </Link>
               </div>

@@ -321,7 +321,9 @@
       "sealDesc1Title": "Sila ambil perhatian",
       "sealDesc4": "Ini adalah tempat di mana maharaja dan menteri-menteri dinasti terakhir China menguruskan hal ehwal negara. Maharaja menyemak memorial di sini, manakala mohor diraja disimpan di Dewan Perpaduan. Titah rasmi dicop dengan mohor diraja oleh pegawai yang ditugaskan khas sebelum dihantar ke seluruh negara.",
       "sealEyebrow": "Cop Identiti",
-      "tabsLabel": "Bahagian ciri premium"
+      "tabsLabel": "Bahagian ciri premium",
+      "downloadError": "Muat turun gagal. Sila cuba lagi.",
+      "downloadIOSHint": "Imej dibuka dalam tab baharu — tekan lama dan pilih \"Simpan Imej\"."
     },
     "surnameImportance": "Dalam budaya Cina, nama keluarga membawa keturunan sejarah yang mendalam dan warisan nenek moyang. Tidak seperti dalam kebanyakan tradisi penamaan Barat di mana nama diberi didahulukan, nama Cina meletakkan nama keluarga (nama keluarga) dahulu. Ini mewakili rasa hormat yang mendalam terhadap keturunan dan asal-usul seseorang, menunjukkan bahawa individu sentiasa menjadi cabang daripada salasilah keluarga mereka. Di bawah ialah asal usul sejarah dan kepentingan budaya nama keluarga khusus anda:",
     "familyNameLabel": "Nama keluarga (姓)",
@@ -346,7 +348,12 @@
       "airy": "Ringan",
       "gentle": "Lembut",
       "nature": "Alam"
-    }
+    },
+    "deleteName": "Padam nama ini",
+    "deleteConfirm": "Padam halaman nama ini secara kekal? Halaman awam, tarikh lahir yang disimpan dan sebarang kegemaran yang merujuk kepadanya akan dipadam. Tindakan ini tidak boleh dibatalkan.",
+    "deleteSuccess": "Nama dipadam.",
+    "deleteFailed": "Tidak dapat memadam nama ini. Sila cuba lagi.",
+    "yinyangApprox": "Aksara yang tersedia tidak dapat memenuhi pilihan Yin-Yang anda dengan tepat — ini kombinasi yang paling hampir."
   },
   "pricing": {
     "title": "Pilih Pelan Anda",

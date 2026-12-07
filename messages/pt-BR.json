@@ -321,7 +321,9 @@
       "sealDesc1Title": "Nota",
       "sealDesc4": "Este foi o local onde imperadores e ministros da última dinastia da China tratavam dos assuntos de Estado. Os imperadores revisavam aqui os memoriais, enquanto os selos imperiais eram guardados no Salão da União. Os éditos oficiais eram carimbados com os selos imperiais por funcionários especialmente designados antes de serem enviados por todo o país.",
       "sealEyebrow": "Selo de identidade",
-      "tabsLabel": "Seções de recursos premium"
+      "tabsLabel": "Seções de recursos premium",
+      "downloadError": "Falha no download. Tente novamente.",
+      "downloadIOSHint": "A imagem abriu em outra aba — toque e segure para escolher \"Salvar imagem\"."
     },
     "surnameImportance": "Na cultura chinesa, o sobrenome carrega uma profunda linhagem histórica e herança ancestral. Ao contrário de muitas tradições ocidentais onde o primeiro nome vem primeiro, um nome chinês coloca o nome da família (sobrenome) primeiro. Isso representa um profundo respeito pela linhagem e pelas origens, mostrando que um indivíduo é sempre um ramo de sua árvore genealógica. Abaixo está a origem histórica e o significado cultural do seu sobrenome específico:",
     "familyNameLabel": "Sobrenome (姓)",
@@ -346,7 +348,12 @@
       "airy": "Aéreo",
       "gentle": "Suave",
       "nature": "Natureza"
-    }
+    },
+    "deleteName": "Excluir este nome",
+    "deleteConfirm": "Excluir permanentemente esta página do nome? A página pública, a data de nascimento armazenada e os favoritos que apontam para ela serão removidos. Esta ação não pode ser desfeita.",
+    "deleteSuccess": "Nome excluído.",
+    "deleteFailed": "Não foi possível excluir este nome. Tente novamente.",
+    "yinyangApprox": "Os caracteres disponíveis não permitem atender exatamente à sua preferência Yin-Yang; esta é a combinação mais próxima."
   },
   "pricing": {
     "title": "Escolha seu plano",

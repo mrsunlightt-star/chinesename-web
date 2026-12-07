@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { GeneratedName } from '../lib/name-generator';
 import { SURNAMES } from '../data/surnames';
@@ -15,6 +15,21 @@ export function NameAnalysis({ data, t }: NameAnalysisProps) {
   const givenNameTr = tAll.raw('givenNames') as Record<string, { meaning: string }>;
 
   const [playingText, setPlayingText] = useState<string | null>(null);
+
+  // 每次发音都 new Audio()，上一个实例没有任何引用——切到别页或重新点读时
+  // 它会继续播完，两个读音叠在一起。用一个 ref 持有当前实例，播放前先停。
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    return () => {
+      const audio = audioRef.current;
+      if (audio) {
+        audio.pause();
+        audio.src = '';
+        audioRef.current = null;
+      }
+    };
+  }, []);
 
   const speak = (text: string, pinyin?: string) => {
     if (playingText) return;
@@ -56,20 +71,27 @@ export function NameAnalysis({ data, t }: NameAnalysisProps) {
       }
     }
 
+    // 先停上一个，再起新的
+    audioRef.current?.pause();
+
     setPlayingText(speechText);
     const audioUrl = `/api/tts?text=${encodeURIComponent(speechText)}`;
     const audio = new Audio(audioUrl);
-    
+    audioRef.current = audio;
+
     audio.onended = () => {
+      if (audioRef.current === audio) audioRef.current = null;
       setPlayingText(null);
     };
-    
+
     audio.onerror = () => {
+      if (audioRef.current === audio) audioRef.current = null;
       setPlayingText(null);
     };
-    
+
     audio.play().catch(e => {
       console.error('Audio play failed:', e);
+      if (audioRef.current === audio) audioRef.current = null;
       setPlayingText(null);
     });
   };

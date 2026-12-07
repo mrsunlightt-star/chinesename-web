@@ -19,19 +19,40 @@ export interface RateLimitResult {
  * 从请求头中提取客户端 IP 标识(仅用于限流 key)。
  * Cloudflare 注入 CF-Connecting-IP,不可被客户端伪造;
  * 本地开发回退到 X-Forwarded-For / X-Real-IP。
+ *
+ * 生产环境取不到 CF-Connecting-IP 时返回**空串**,而不是 `'unknown'`:
+ * 那会把所有异常请求塞进同一个计数桶,一个客户端打满后其他所有人都被拒;
+ * 反过来看也很糟——桶本身被当成「同一个 IP」,限流形同虚设。
+ * 调用方必须把空串当拒绝处理(见 `isValidIpKey`),与本文件的 fail-closed 一致。
  */
 export function getClientIp(request: Request): string {
   const headers = request.headers;
   if (process.env.NODE_ENV === 'production') {
-    return headers.get('CF-Connecting-IP') || 'unknown';
+    const ip = headers.get('CF-Connecting-IP');
+    if (!ip) {
+      console.error('Missing CF-Connecting-IP header in production; denying request');
+      return '';
+    }
+    return ip;
   }
+  // 开发环境没有 Cloudflare 头，全部退化成同一个 key 也无所谓（只有自己一个人用），
+  // 但不能返回空串，否则本地 next dev 一点「生成」就被限流拦下。
   return (
     headers.get('CF-Connecting-IP') ||
     headers.get('X-Forwarded-For')?.split(',')[0].trim() ||
     headers.get('X-Real-IP') ||
-    'unknown'
+    'local-dev'
   );
 }
+
+/** IP 标识是否可用作限流 key（空串 = 取不到真实来源，拒绝） */
+export function isValidIpKey(ip: string): boolean {
+  return ip.length > 0;
+}
+
+/** 清理概率与保留天数（与 TTS 表同一套策略：Workers 无定时任务，只能概率清理） */
+const GENERATION_CLEANUP_PROBABILITY = 0.01;
+const GENERATION_RETENTION_DAYS = 2;
 
 /**
  * generation_limits 表通用计数限流。
@@ -63,6 +84,43 @@ export async function checkGenerationRateLimit(
       )
       .bind(key, windowKey)
       .first<{ count: number }>();
+
+    // 低概率清理过期窗口行。
+    //
+    // 这张表同时承载两种**格式不同**的 date_key：
+    //   - 日期维度的 `YYYY-MM-DD`（生成 / 收藏）
+    //   - 10 分钟桶的十进制时间戳串（PayPal，checkPayPalRateLimit）
+    //
+    // 所以不能只写 `date_key < ?` 比较字符串：'29698210' 与 '2026-12-05'
+    // 首字符都是 '2'，第二位 '9' > '0'——数字串按字典序**永远大于**日期串，
+    // 一条都删不掉（旧注释把方向写反了，结果就是 `paypal:*` 每分钟为用户
+    // 新增一行、永不回收）。必须按格式分开判：
+    //   GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' → 按日期比较
+    //   纯数字（NOT GLOB '*[^0-9]*'）                      → 按整数比较
+    if (Math.random() < GENERATION_CLEANUP_PROBABILITY) {
+      const dateCutoff = new Date(
+        Date.now() - GENERATION_RETENTION_DAYS * 24 * 60 * 60 * 1000
+      )
+        .toISOString()
+        .slice(0, 10);
+      const windowCutoff = Math.floor(
+        (Date.now() - GENERATION_RETENTION_DAYS * 24 * 60 * 60 * 1000) / (10 * 60 * 1000)
+      );
+      try {
+        await db
+          .prepare(
+            `DELETE FROM generation_limits
+              WHERE (date_key GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+                     AND date_key < ?)
+                 OR (date_key NOT GLOB '*[^0-9]*'
+                     AND CAST(date_key AS INTEGER) < ?)`
+          )
+          .bind(dateCutoff, windowCutoff)
+          .run();
+      } catch (cleanupErr) {
+        console.warn('generation_limits cleanup failed (non-fatal):', cleanupErr);
+      }
+    }
 
     // RETURNING 缺失时按「已超限」处理，保持 fail-closed
     const count = row?.count ?? limit + 1;

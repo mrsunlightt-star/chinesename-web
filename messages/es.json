@@ -321,7 +321,9 @@
       "sealDesc1Title": "Nota",
       "sealDesc4": "Este fue el lugar donde los emperadores y ministros de la última dinastía de China gestionaban los asuntos de Estado. Los emperadores revisaban aquí los memoriales, mientras que los sellos imperiales se guardaban en el Salón de la Unión. Los edictos oficiales eran sellados con los sellos imperiales por funcionarios especialmente designados antes de ser enviados por todo el país.",
       "sealEyebrow": "Sello de identidad",
-      "tabsLabel": "Secciones de funciones premium"
+      "tabsLabel": "Secciones de funciones premium",
+      "downloadError": "La descarga falló. Inténtalo de nuevo.",
+      "downloadIOSHint": "La imagen se abrió en otra pestaña: mantén pulsado y elige «Guardar imagen»."
     },
     "surnameImportance": "En la cultura china, el apellido lleva consigo un profundo linaje histórico y herencia ancestral. A diferencia de las tradiciones occidentales de nomenclatura donde el nombre de pila se coloca primero, un nombre chino coloca el apellido primero. Esto representa un profundo respeto por el linaje y los orígenes, mostrando que un individuo es siempre una rama de su árbol genealógico. A continuación se presenta el origen histórico y el significado cultural de su apellido específico:",
     "familyNameLabel": "Apellido (姓)",
@@ -346,7 +348,12 @@
       "airy": "Etéreo",
       "gentle": "Dulce",
       "nature": "Naturaleza"
-    }
+    },
+    "deleteName": "Eliminar este nombre",
+    "deleteConfirm": "¿Eliminar definitivamente esta página del nombre? Se borrarán la página pública, la fecha de nacimiento guardada y los favoritos que apunten a ella. Esta acción no se puede deshacer.",
+    "deleteSuccess": "Nombre eliminado.",
+    "deleteFailed": "No se pudo eliminar este nombre. Inténtalo de nuevo.",
+    "yinyangApprox": "Los caracteres disponibles no permiten cumplir exactamente tu preferencia Yin-Yang; esta es la combinación más cercana."
   },
   "pricing": {
     "title": "Elija su plan",

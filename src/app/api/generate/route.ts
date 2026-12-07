@@ -2,10 +2,14 @@ import { NextResponse } from 'next/server';
 import { generateNames, normalizeCount, NameInput } from '../../../lib/name-generator';
 import { getD1Database } from '@/lib/cloudflare';
 import { notifyIndexNow } from '@/lib/indexnow';
-import { verifySessionUserId, verifyUserIsPremium } from '@/lib/clerk';
-import { checkGenerationRateLimit, getClientIp } from '@/lib/rate-limit';
+import { verifySessionUserId } from '@/lib/clerk';
+import { verifyUserIsPremium } from '@/lib/premium-status';
+import { checkGenerationRateLimit, getClientIp, isValidIpKey } from '@/lib/rate-limit';
 import { rejectCrossOrigin } from '@/lib/request-guard';
 import { CHINESE_SURNAMES } from '@/data/chinese-surnames';
+import { SURNAME_PINYIN } from '@/data/surname-pinyin';
+import { SURNAMES } from '@/data/surnames';
+import { getPinyinWithTone } from '@/lib/pinyin';
 
 // 非会员每日可免费生成的次数上限
 const FREE_DAILY_LIMIT = 1;
@@ -15,6 +19,11 @@ const VALID_CATEGORIES = new Set([
   'wisdom', 'courage', 'beauty', 'nature', 'fortune',
   'strength', 'harmony', 'elegance', 'virtue', 'art',
 ]);
+
+/** 允许的名字风格白名单（与 GIVEN_NAME_CHARS[].nameStyles 的取值一致） */
+const VALID_NAME_STYLES = [
+  'classic', 'grand', 'elegant', 'modern', 'airy', 'gentle', 'nature',
+] as const;
 
 /** 英文名最大长度（DB 存储 + OG 图渲染都受此约束） */
 const MAX_ENGLISH_NAME_LENGTH = 100;
@@ -66,6 +75,17 @@ function sanitizeInput(raw: unknown): NameInput {
       ? body.yinyangPreference
       : undefined;
 
+  // 名字风格：白名单 + 最多 3 个。不校验的话任意字符串数组会直接进入
+  // 候选池筛选循环（每个字都要跑一次 includes），是可被放大的免费 CPU 消耗。
+  const nameStyles = Array.isArray(body.nameStyles)
+    ? body.nameStyles
+        .filter(
+          (s): s is (typeof VALID_NAME_STYLES)[number] =>
+            typeof s === 'string' && (VALID_NAME_STYLES as readonly string[]).includes(s)
+        )
+        .slice(0, 3)
+    : undefined;
+
   return {
     englishName,
     gender,
@@ -74,6 +94,7 @@ function sanitizeInput(raw: unknown): NameInput {
     birthDate,
     wuxingPreference,
     yinyangPreference,
+    nameStyles: nameStyles && nameStyles.length > 0 ? nameStyles : undefined,
     isPremium: body.isPremium === true,
     // 原始姓氏先透传，待会员身份确认后再做白名单校验（非会员请求会被 403 拒绝）
     customSurname: typeof body.customSurname === 'string' ? body.customSurname.trim() : undefined,
@@ -99,6 +120,11 @@ async function checkAndIncrementRateLimit(
   }
 
   const ip = getClientIp(request);
+  // 登录用户按 userId 计数，不依赖 IP；匿名用户取不到 IP 时不能退化成共享桶，
+  // 直接拒绝（与 rate-limit.ts 的 fail-closed 契约一致）。
+  if (!userId && !isValidIpKey(ip)) {
+    return { allowed: false, count: 0, limit: FREE_DAILY_LIMIT };
+  }
   const rateLimitKey = userId ? `user:${userId}` : `ip:${ip}`;
   const dateKey = new Date().toISOString().slice(0, 10); // YYYY-MM-DD (UTC)
 
@@ -159,6 +185,14 @@ export async function POST(request: Request) {
     // 非会员强制只出 1 个名字，否则 count=5 能拿走 5 个名字却只扣 1 次配额。
     if (!isPremium) {
       body.count = 1;
+
+      // 高级筛选同理：前端只在会员时才把这几项放进请求体，但 body 完全由
+      // 客户端控制，手写一个 isPremium:true 之外的请求就能白嫖——真正的
+      // 门禁必须在服务端确认会员身份之后把这些字段抹掉。
+      delete body.birthDate;
+      delete body.wuxingPreference;
+      delete body.yinyangPreference;
+      delete body.nameStyles;
     }
 
     // 服务端验证 customSurname: 仅会员可用,必须是单个有效中国姓氏汉字
@@ -183,6 +217,22 @@ export async function POST(request: Request) {
           { status: 400 }
         );
       }
+
+      // 姓氏读音未知时直接拒绝：名生成器会把拼音留空，结果页就会出现一个
+      // 没有罗马字的名字。SURNAME_PINYIN 覆盖了 469 个姓氏中的全部 310 个
+      // 扩展姓氏，余下 100 个详情姓氏走 SURNAMES / PINYIN_MAP，因此这条
+      // 现在不会触发；保留它只为不再产出坏数据。
+      if (
+        !Object.prototype.hasOwnProperty.call(SURNAME_PINYIN, trimmedSurname) &&
+        getPinyinWithTone(trimmedSurname) === trimmedSurname &&
+        !SURNAMES.some((s) => s.character === trimmedSurname)
+      ) {
+        return NextResponse.json(
+          { success: false, error: 'surname_not_supported' },
+          { status: 400 }
+        );
+      }
+
       body.customSurname = trimmedSurname;
     } else {
       delete body.customSurname;

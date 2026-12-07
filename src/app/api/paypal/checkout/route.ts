@@ -83,8 +83,10 @@ export async function POST(request: Request) {
       headers: {
         Authorization: `Bearer ${accessToken}`,
         'Content-Type': 'application/json',
-        // 幂等键：用户连点两次「跳转付款」不会建出两张订单
-        'PayPal-Request-Id': `checkout-${userId.slice(-12)}-${Date.now()}`,
+        // 幂等键：同一用户 + 同一档位 + 同一分钟内的重复请求复用同一张订单。
+        // 不能带 Date.now()——那会让每次请求的键都不同，等于没有幂等
+        // （注释写了「连点两次不会建两张单」，实现却正好相反）。
+        'PayPal-Request-Id': `checkout-${userId}-${payload.tier}-${Math.floor(Date.now() / 60_000)}`,
       },
       body: JSON.stringify({
         intent: 'CAPTURE',

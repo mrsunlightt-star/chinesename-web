@@ -321,7 +321,9 @@
       "sealDesc1Title": "Bitte beachten",
       "sealDesc4": "Dies war der Ort, an dem Kaiser und Minister der letzten Dynastie Chinas Staatsgeschäfte erledigten. Die Kaiser prüften hier die Memoriale, während die kaiserlichen Siegel in der Halle der Vereinigung aufbewahrt wurden. Offizielle Erlasse wurden von eigens beauftragten Beamten mit den kaiserlichen Siegeln gestempelt, bevor sie ins ganze Land verschickt wurden.",
       "sealEyebrow": "Siegel der Identität",
-      "tabsLabel": "Bereiche der Premium-Funktionen"
+      "tabsLabel": "Bereiche der Premium-Funktionen",
+      "downloadError": "Download fehlgeschlagen. Bitte versuchen Sie es erneut.",
+      "downloadIOSHint": "Bild in neuem Tab geöffnet — lange drücken und „Bild sichern“ wählen."
     },
     "surnameImportance": "In der chinesischen Kultur trägt der Nachname eine tiefe historische Abstammung und das Erbe der Vorfahren. Im Gegensatz zu vielen westlichen Namenstraditionen, bei denen der Vorname an erster Stelle steht, steht bei einem chinesischen Namen der Familienname (Nachname) an erster Stelle. Dies repräsentiert einen tiefen Respekt vor der Abstammung und Herkunft und zeigt, dass ein Individuum immer ein Zweig seines Stammbaums ist. Nachfolgend finden Sie den historischen Ursprung und die kulturelle Bedeutung Ihres spezifischen Nachnamens:",
     "familyNameLabel": "Nachname (姓)",
@@ -346,7 +348,12 @@
       "airy": "Luftig",
       "gentle": "Sanft",
       "nature": "Natur"
-    }
+    },
+    "deleteName": "Diesen Namen löschen",
+    "deleteConfirm": "Diese Namensseite endgültig löschen? Die öffentliche Seite, das gespeicherte Geburtsdatum und alle Favoriten, die darauf verweisen, werden entfernt. Das kann nicht rückgängig gemacht werden.",
+    "deleteSuccess": "Name gelöscht.",
+    "deleteFailed": "Der Name konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.",
+    "yinyangApprox": "Die verfügbaren Schriftzeichen konnten Ihre Yin-Yang-Vorgabe nicht exakt erfüllen — dies ist die nächste Kombination."
   },
   "pricing": {
     "title": "Wählen Sie Ihren Tarif",

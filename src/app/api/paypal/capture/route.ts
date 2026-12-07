@@ -18,17 +18,13 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    // 速率限制:宽松(20次/10分钟),允许 metadata 失败后的幂等重试
-    const allowed = await checkPayPalRateLimit(userId, 'capture');
-    if (!allowed) {
-      return NextResponse.json(
-        { error: 'Too many requests. Please try again later.' },
-        { status: 429 }
-      );
+    // 2. 先解析请求体：畸形 JSON 必须返回 400，且不能消耗限流配额
+    let orderId: string | undefined;
+    try {
+      ({ orderId } = (await request.json()) as { orderId?: string });
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
     }
-
-    // 2. 解析请求体中的 orderId
-    const { orderId } = (await request.json()) as { orderId: string };
     if (!orderId) {
       return NextResponse.json({ error: 'Missing PayPal order ID' }, { status: 400 });
     }
@@ -37,6 +33,16 @@ export async function POST(request: Request) {
     // 只允许大写字母数字（可带前缀）仍然足以防止路径注入（如 `../` 改写 API 路径）。
     if (!isValidPayPalOrderId(orderId)) {
       return NextResponse.json({ error: 'Invalid order ID format' }, { status: 400 });
+    }
+
+    // 速率限制:宽松(20次/10分钟),允许 metadata 失败后的幂等重试
+    // 放在入参校验之后：畸形请求不占用配额，也不因 request.json() 抛错变成 500
+    const allowed = await checkPayPalRateLimit(userId, 'capture');
+    if (!allowed) {
+      return NextResponse.json(
+        { error: 'Too many requests. Please try again later.' },
+        { status: 429 }
+      );
     }
 
     const outcome = await captureOrderAndGrant(orderId, userId);
@@ -50,6 +56,7 @@ export async function POST(request: Request) {
         success: true,
         tier: outcome.tier,
         premiumUntil: outcome.premiumUntil,
+        metadataSynced: outcome.metadataSynced,
         message: 'Order already processed (idempotent)',
       });
     }
@@ -58,6 +65,7 @@ export async function POST(request: Request) {
       success: true,
       tier: outcome.tier,
       premiumUntil: outcome.premiumUntil,
+      metadataSynced: outcome.metadataSynced,
     });
   } catch (error) {
     console.error('Error in /api/paypal/capture:', error);

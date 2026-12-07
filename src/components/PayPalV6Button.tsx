@@ -25,6 +25,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { PRICING, formatUsd } from '@/lib/pricing';
 import { getErrorMessage } from '@/lib/errors';
 
 // ---- 经典 PayPal JS SDK 的最小类型声明（只声明实际用到的部分）----
@@ -86,9 +87,16 @@ declare global {
   }
 }
 
-// ---- SDK 加载（模块级单例，pricing 页有两个按钮实例）----
+// ---- SDK 加载（模块级缓存，pricing 页有两个按钮实例）----
 
-let sdkLoadPromise: Promise<PayPalClassicSDK> | null = null;
+/**
+ * 按 locale 缓存 SDK 加载 Promise。
+ *
+ * 之前是单例（`let sdkLoadPromise`）：首个实例的 locale 会永久锁死 SDK 的
+ * 界面文案语言，另一个语种的按钮沿用上一个语言。按 locale 分桶后，
+ * 同一页面首次加载的是哪个 locale 都不影响后续切换。
+ */
+const sdkLoadPromises = new Map<string, Promise<PayPalClassicSDK>>();
 
 function currentClientId(): string {
   return (process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || '').replace(/[^a-zA-Z0-9.\-_+=]/g, '');
@@ -143,10 +151,15 @@ function buildSdkUrl(clientId: string, locale: string): string {
 }
 
 function loadClassicSdk(locale: string): Promise<PayPalClassicSDK> {
-  if (sdkLoadPromise) return sdkLoadPromise;
+  const cached = sdkLoadPromises.get(locale);
+  if (cached) return cached;
+
+  // 页面里已经有 SDK 时直接用：PayPal 的脚本会把 window.paypal 设为全局，
+  // 此时再插一个 locale 不同的 script 也只会命中同一份全局对象。
   if (typeof window !== 'undefined' && window.paypal?.Buttons) {
-    sdkLoadPromise = Promise.resolve(window.paypal);
-    return sdkLoadPromise;
+    const resolved = Promise.resolve(window.paypal);
+    sdkLoadPromises.set(locale, resolved);
+    return resolved;
   }
 
   const clientId = currentClientId();
@@ -154,7 +167,7 @@ function loadClassicSdk(locale: string): Promise<PayPalClassicSDK> {
     return Promise.reject(new Error('PayPal 未配置'));
   }
 
-  sdkLoadPromise = new Promise<PayPalClassicSDK>((resolve, reject) => {
+  const promise = new Promise<PayPalClassicSDK>((resolve, reject) => {
     const script = document.createElement('script');
     script.src = buildSdkUrl(clientId, locale);
     script.async = true;
@@ -162,18 +175,19 @@ function loadClassicSdk(locale: string): Promise<PayPalClassicSDK> {
     script.onload = () => {
       if (window.paypal?.Buttons) resolve(window.paypal);
       else {
-        sdkLoadPromise = null;
+        sdkLoadPromises.delete(locale);
         reject(new Error('PayPal SDK 已加载但未初始化'));
       }
     };
     script.onerror = () => {
-      sdkLoadPromise = null;
+      sdkLoadPromises.delete(locale);
       reject(new Error('Failed to load PayPal SDK'));
     };
     document.head.appendChild(script);
   });
 
-  return sdkLoadPromise;
+  sdkLoadPromises.set(locale, promise);
+  return promise;
 }
 
 // ---- 组件 ----
@@ -189,10 +203,8 @@ interface PayPalButtonProps {
   onError: (message: string) => void;
 }
 
-const TIER_PRICE: Record<PayPalButtonProps['tier'], string> = {
-  day_pass: '$1.99',
-  monthly_premium: '$4.99',
-};
+// 价格不再在这里硬编码：唯一的定价来源是 @/lib/pricing，
+// 展示时用 formatUsd(PRICING[tier].amountCents, locale) 本地化。
 
 export default function PayPalV6Button({
   tier,
@@ -223,6 +235,11 @@ export default function PayPalV6Button({
 
   const initializedRef = useRef(false);
   const cardFieldsRenderedRef = useRef(false);
+  // 同步锁：state 是异步的，双击时两次 handler 读到的是同一个旧值
+  const directLockRef = useRef(false);
+  const capturingRef = useRef(false);
+  // 看门狗需要知道「现在是否仍在加载」，用 ref 镜像避免闭包读到旧 state
+  const isLoadingRef = useRef(true);
 
   // 回调存 ref，避免把 onSuccess/onError 放进 effect 依赖导致重复初始化
   const callbacksRef = useRef({ onSuccess, onError });
@@ -230,27 +247,50 @@ export default function PayPalV6Button({
     callbacksRef.current = { onSuccess, onError };
   }, [onSuccess, onError]);
 
-  /** 用后端创建的订单 ID 发起捕获，成功后通知父组件 */
-  const captureOrder = async (orderId: string) => {
+  /**
+   * 用后端创建的订单 ID 发起捕获，成功后通知父组件。
+   *
+   * metadataSynced=false 表示 D1 已开通会员、只是 Clerk 缓存没写上。此时
+   * 重试同一个 orderId 会走 capture 的幂等分支（订单已 COMPLETED 也接受），
+   * 顺带把 metadata 补上——不重试的话用户付了钱但界面仍是免费。
+   */
+  const captureOrder = async (orderId: string): Promise<void> => {
+    // 钱包弹窗与卡片表单可能同时触发 onApprove；重复 capture 会打两次接口
+    if (capturingRef.current) return;
+    capturingRef.current = true;
     try {
-      const res = await fetch('/api/paypal/capture', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ orderId }),
-      });
-      if (!res.ok) {
-        const text = await res.text();
-        let errMsg = 'Payment capture failed';
-        try {
-          const parsed = JSON.parse(text) as { error?: string };
-          errMsg = parsed.error || errMsg;
-        } catch { /* 非 JSON 响应，用默认文案 */ }
-        throw new Error(errMsg);
+      // 最多 3 次：后两次专门用来在 metadataSynced=false 时补写 Clerk 缓存
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const res = await fetch('/api/paypal/capture', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderId }),
+        });
+        if (!res.ok) {
+          const text = await res.text();
+          let errMsg = 'Payment capture failed';
+          try {
+            const parsed = JSON.parse(text) as { error?: string };
+            errMsg = parsed.error || errMsg;
+          } catch { /* 非 JSON 响应，用默认文案 */ }
+          throw new Error(errMsg);
+        }
+        const result = (await res.json()) as {
+          success: boolean;
+          metadataSynced?: boolean;
+        };
+
+        if (result.success && result.metadataSynced === false && attempt < 2) {
+          await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+          continue;
+        }
+        if (result.success) callbacksRef.current.onSuccess();
+        return;
       }
-      const result = (await res.json()) as { success: boolean };
-      if (result.success) callbacksRef.current.onSuccess();
     } catch (err) {
       callbacksRef.current.onError(getErrorMessage(err) || 'Capture failed');
+    } finally {
+      capturingRef.current = false;
     }
   };
 
@@ -286,11 +326,13 @@ export default function PayPalV6Button({
     // 但注入的按钮 iframe 被拦成空元素 —— 页面既不报错也永远空白。
     // 这种情况无法靠 catch 发现，只能看容器里到底有没有东西。
     const watchdog = setTimeout(() => {
-      if (cancelled) return;
+      // SDK 已经渲染完成只是慢了一点点时，不能把可用按钮换成兜底面板
+      if (cancelled || !isLoadingRef.current) return;
       const node = buttonsContainerRef.current;
       if (node && node.childElementCount === 0) {
         setInitError(tPay('fallbackTitle'));
         setIsLoading(false);
+        isLoadingRef.current = false;
       }
     }, 8000);
 
@@ -352,13 +394,18 @@ export default function PayPalV6Button({
         }
 
         clearTimeout(watchdog);
+        // 渲染成功要清掉看门狗可能已经写入的 initError：否则 if (initError)
+        // 分支会永久把可用按钮换成兜底面板（组件已 return，按钮容器不在文档里）
+        setInitError(null);
         setIsLoading(false);
+        isLoadingRef.current = false;
       } catch (err) {
         if (cancelled) return;
         clearTimeout(watchdog);
         console.error('PayPal SDK initialization error:', err);
         setInitError(getErrorMessage(err) || 'PayPal failed to load');
         setIsLoading(false);
+        isLoadingRef.current = false;
       }
     }
 
@@ -441,7 +488,10 @@ export default function PayPalV6Button({
    * 代价是支付体验从「页内弹窗」降级成「整页跳转」，所以只在 SDK 走不通时用。
    */
   const startDirectCheckout = async () => {
-    if (directPending) return;
+    // directPending 是 state：同一帧内连点两次读到的都是旧值 false。
+    // 用 ref 做同步锁，否则会发出两个建单请求（服务端幂等键兜底，但没必要）。
+    if (directLockRef.current) return;
+    directLockRef.current = true;
     setDirectPending(true);
     setDirectError(null);
     try {
@@ -464,6 +514,7 @@ export default function PayPalV6Button({
       // 也让浏览器的「返回」能回到定价页。
       window.location.assign(data.approveUrl);
     } catch (err) {
+      directLockRef.current = false;
       setDirectPending(false);
       setDirectError(getErrorMessage(err) || tPay('fallbackError'));
     }
@@ -513,7 +564,9 @@ export default function PayPalV6Button({
             letterSpacing: '0.01em',
           }}
         >
-          {directPending ? tPay('fallbackRedirecting') : `${tPay('fallbackCta')} · ${TIER_PRICE[tier]}`}
+          {directPending
+            ? tPay('fallbackRedirecting')
+            : `${tPay('fallbackCta')} · ${formatUsd(PRICING[tier].amountCents, locale)}`}
         </button>
 
         {directError && (
@@ -757,7 +810,9 @@ export default function PayPalV6Button({
                   opacity: cardSubmitting ? 0.7 : 1,
                 }}
               >
-                {cardSubmitting ? '⏳ Processing...' : `Pay ${TIER_PRICE[tier]}`}
+                {cardSubmitting
+                  ? '⏳ Processing...'
+                  : `Pay ${formatUsd(PRICING[tier].amountCents, locale)}`}
               </button>
 
               <p style={{

@@ -3,6 +3,7 @@ import { GivenNameChar, GIVEN_NAME_CHARS } from '../data/given-names';
 import { HistoricalFigure, HISTORICAL_FIGURES } from '../data/historical-figures';
 import { getFullPinyin, getPinyinWithTone } from './pinyin';
 import { CHINESE_SURNAMES } from '../data/chinese-surnames';
+import { SURNAME_PINYIN } from '../data/surname-pinyin';
 
 export interface NameInput {
   englishName?: string;
@@ -30,6 +31,8 @@ export interface GeneratedName {
   culturalNote: string;
   historicalFigures?: HistoricalFigure[];
   birthDate?: string;
+  /** 阴阳偏好是否被精确满足；false 表示给出的是最接近的一组 */
+  yinyangSatisfied?: boolean;
 }
 
 /** 单次请求最多生成的名字数（服务端与客户端共用的硬上限） */
@@ -68,11 +71,75 @@ function createNameId(): string {
 function calculateYangPercentage(fullName: string): number {
   const charCodes = [...fullName].map(c => c.charCodeAt(0));
   const strokeSum = charCodes.reduce((acc, code) => acc + (code % 12 + 3), 0);
-  
+
   let yangPercentage = 40 + (strokeSum % 5) * 10;
   if (yangPercentage > 70) yangPercentage = 70;
   if (yangPercentage < 30) yangPercentage = 30;
   return yangPercentage;
+}
+
+/** 名字最接近的目标阳数比（只用于挑选时打分的「靶心」） */
+function yinyangTarget(preference: NameInput['yinyangPreference']): number | null {
+  if (!preference || preference === 'none') return null;
+  if (preference === 'balanced') return 50;
+  return preference === 'yang' ? 70 : 30;
+}
+
+/**
+ * 按阴阳偏好挑选名字用字。
+ *
+ * 旧实现是「抽一组 → 算比例 → 不满足就整组重抽，最多 15 次」，问题有两个：
+ *
+ * 1. `calculateYangPercentage` 的取值范围是 40/50/60/70 五档（30–70 步长 10），
+ *    所以 `balanced`（必须恰好 50）的命中率只有 1/5，15 次全落空的概率约 3.5%；
+ *    落到 15 次时给用户的是**最后一组**——一个和偏好完全无关的名字，而且
+ *    界面上没有任何提示。
+ * 2. 重抽是纯随机撞运气，抽多少次都不会比第一次更有依据。
+ *
+ * 现在改成「候选池里挑最接近的」：最多采样 24 组，遇到完全命中立刻返回；
+ * 否则返回差值最小的一组，并让调用方把 `yinyangSatisfied: false` 透出到结果页，
+ * 由 UI 说明「已尽量接近」，而不是静默给出一个相反的名字。
+ */
+function pickGivenName(
+  pool: GivenNameChar[],
+  surname: Surname,
+  preference: NameInput['yinyangPreference']
+): { givenName: GivenNameChar[]; fullName: string; yangPercentage: number; satisfied: boolean } {
+  const target = yinyangTarget(preference);
+  const SAMPLES = 24;
+  let best: { givenName: GivenNameChar[]; fullName: string; yangPercentage: number } | null = null;
+  let bestDiff = Infinity;
+
+  for (let attempt = 0; attempt < SAMPLES; attempt++) {
+    const len = Math.random() > 0.15 ? 2 : 1;
+    const givenName = Array.from(
+      { length: len },
+      () => pool[Math.floor(Math.random() * pool.length)]
+    );
+    const fullName = surname.character + givenName.map((c) => c.character).join('');
+    const yangPercentage = calculateYangPercentage(fullName);
+
+    if (target === null) {
+      return { givenName, fullName, yangPercentage, satisfied: true };
+    }
+
+    const diff = Math.abs(yangPercentage - target);
+    if (diff === 0) {
+      return { givenName, fullName, yangPercentage, satisfied: true };
+    }
+    if (diff < bestDiff) {
+      best = { givenName, fullName, yangPercentage };
+      bestDiff = diff;
+    }
+  }
+
+  // best 一定非空：target 非空时循环至少跑一次，且第一次就会写 best
+  const fallback = best ?? {
+    givenName: [pool[0]],
+    fullName: surname.character + pool[0].character,
+    yangPercentage: 50,
+  };
+  return { ...fallback, satisfied: target === null };
 }
 
 export function generateNames(input: NameInput): GeneratedName[] {
@@ -133,12 +200,21 @@ export function generateNames(input: NameInput): GeneratedName[] {
       if (detailed) {
         surname = detailed;
       } else {
-        // 扩展姓氏: 构造简化对象(拼音首字母大写,与 100 个姓氏格式一致)
-        const rawPinyin = getPinyinWithTone(input.customSurname);
-        const capitalizedPinyin = rawPinyin.charAt(0).toUpperCase() + rawPinyin.slice(1);
+        // 扩展姓氏: 构造简化对象。
+        //
+        // 拼音优先取姓氏专用表 SURNAME_PINYIN，其次才是通用 PINYIN_MAP——
+        // 后者存的是常用读音，与姓氏读音冲突的字不少（单 dān/Shàn、
+        // 解 jiě/Xiè、仇 chóu/Qiú、查 chá/Zhā、区 qū/Ōu…）。
+        // 两边都查不到时留空串，由 getFullPinyin 决定降级方式，**绝不写入汉字**
+        // （旧实现会把「方」当拼音拼进结果：「方 Mínghuá」）。
+        const toned =
+          SURNAME_PINYIN[input.customSurname] ??
+          (getPinyinWithTone(input.customSurname) !== input.customSurname
+            ? getPinyinWithTone(input.customSurname)
+            : '');
         surname = {
           character: input.customSurname,
-          pinyin: capitalizedPinyin !== input.customSurname ? capitalizedPinyin : '',
+          pinyin: toned,
           meaning: '',
           origin: '',
         };
@@ -149,38 +225,10 @@ export function generateNames(input: NameInput): GeneratedName[] {
       surname = SURNAMES[surnameIndex];
     }
     
-    // 2. Pick given name characters (apply retry loop for Yin-Yang balance if preferred)
-    let givenName: GivenNameChar[] = [];
-    let fullName = '';
-    let yangPercentage = 50;
-    let matchesYinyang = false;
-    let attempts = 0;
+    // 2. Pick given name characters — 阴阳偏好用「最接近」而不是「撞到为止」
+    const picked = pickGivenName(possibleChars, surname, input.yinyangPreference);
+    const { givenName, fullName, satisfied: yinyangSatisfied } = picked;
 
-    while (!matchesYinyang && attempts < 15) {
-      givenName = [];
-      const givenNameLen = Math.random() > 0.15 ? 2 : 1;
-      
-      for (let j = 0; j < givenNameLen; j++) {
-        const charIndex = Math.floor(Math.random() * possibleChars.length);
-        givenName.push(possibleChars[charIndex]);
-      }
-      
-      fullName = surname.character + givenName.map(c => c.character).join('');
-      yangPercentage = calculateYangPercentage(fullName);
-      
-      if (!input.yinyangPreference || input.yinyangPreference === 'none') {
-        matchesYinyang = true;
-      } else if (input.yinyangPreference === 'balanced') {
-        matchesYinyang = (yangPercentage === 50);
-      } else if (input.yinyangPreference === 'yang') {
-        matchesYinyang = (yangPercentage > 50);
-      } else if (input.yinyangPreference === 'yin') {
-        matchesYinyang = (yangPercentage < 50);
-      }
-      
-      attempts++;
-    }
-    
     const pinyin = getFullPinyin(fullName, surname.pinyin);
     
     // 3. 构造连贯通顺、富有诗意与贴切寄托的名字总体寓意祝词
@@ -221,6 +269,10 @@ export function generateNames(input: NameInput): GeneratedName[] {
       culturalNote,
       historicalFigures: relatedFigures.length > 0 ? relatedFigures : undefined,
       birthDate: input.birthDate,
+      // 只在用户明确要求了偏好、并且没被精确满足时才置 false
+      ...(input.yinyangPreference && input.yinyangPreference !== 'none' && !yinyangSatisfied
+        ? { yinyangSatisfied: false }
+        : {}),
     });
   }
   

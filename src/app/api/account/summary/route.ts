@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getD1Database } from '@/lib/cloudflare';
-import { verifyUserIsPremium } from '@/lib/clerk';
+import { verifyUserIsPremium } from '@/lib/premium-status';
 
 // 与 generate 路由的免费额度保持一致
 const FREE_DAILY_LIMIT = 1;

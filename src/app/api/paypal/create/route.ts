@@ -51,6 +51,8 @@ export async function POST(request: Request) {
       headers: {
         Authorization: `Bearer ${accessToken}`,
         'Content-Type': 'application/json',
+        // 与 checkout 同款幂等键：PayPal 会把同一分钟内的重复建单折叠成一张
+        'PayPal-Request-Id': `create-${userId}-${payload.tier}-${Math.floor(Date.now() / 60_000)}`,
       },
       body: JSON.stringify({
         intent: 'CAPTURE',

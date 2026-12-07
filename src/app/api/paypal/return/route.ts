@@ -57,12 +57,10 @@ export async function GET(request: Request) {
     return NextResponse.redirect(pricingUrl(origin, locale, 'paypal=error&reason=invalid_order'), 303);
   }
 
-  // 用户在 PayPal 页点了「取消」时 PayPal 会带 token 但 status 为空，
-  // 这种情况下不该捕获（也捕获不了，订单状态仍是 CREATED）。
-  const cancelled = url.searchParams.get('paypal') === 'cancelled';
-  if (cancelled) {
-    return NextResponse.redirect(pricingUrl(origin, locale, 'paypal=cancelled'), 303);
-  }
+  // 注意：这里**没有**「用户取消」分支。PayPal 的取消走的是
+  // checkout/route.ts 里的 cancel_url，浏览器直接落到
+  // `/[locale]/pricing?paypal=cancelled`，不会经过本端点。
+  // （旧代码在这里判断 `?paypal=cancelled`，是个永远不成立的死分支。）
 
   const userId = await verifySessionUserId(request);
   if (!userId) {

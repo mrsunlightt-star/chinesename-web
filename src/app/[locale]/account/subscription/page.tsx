@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { useUser } from '@clerk/nextjs';
 import PayPalV6Button from '@/components/PayPalV6Button';
+import { PRICING, formatUsd } from '@/lib/pricing';
+import { localePath } from '@/lib/seo';
 
 interface OrderItem {
   id: string;
@@ -23,27 +25,37 @@ export default function SubscriptionPage() {
   const [renewSuccess, setRenewSuccess] = useState(false);
   const [paymentError, setPaymentError] = useState<string | null>(null);
 
+  const fetchOrders = useCallback(async (): Promise<OrderItem[]> => {
+    const res = await fetch('/api/orders');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json() as { items: OrderItem[] };
+    return json.items ?? [];
+  }, []);
+
   const loadOrders = useCallback(async () => {
     try {
-      const res = await fetch('/api/orders');
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json() as { items: OrderItem[] };
-      setOrders(json.items ?? []);
+      setOrders(await fetchOrders());
     } catch {
       setOrders([]);
     }
-  }, []);
+  }, [fetchOrders]);
 
+  // 挂载时只拉一次。之前这里还有一段几乎逐字相同的内联 fetch，两个请求
+  // 同时打 /api/orders（各自 UPDATE 一遍订单状态），首屏多一次往返。
+  // setState 放在 .then 里而不是 effect 体内，避免挂载阶段同步再触发一轮渲染。
   useEffect(() => {
-    fetch('/api/orders')
-      .then(res => (res.ok ? res.json() : null))
-      .then(json => {
-        setOrders((json as { items: OrderItem[] } | null)?.items ?? []);
+    let cancelled = false;
+    fetchOrders()
+      .then((list) => {
+        if (!cancelled) setOrders(list);
       })
       .catch(() => {
-        setOrders([]);
+        if (!cancelled) setOrders([]);
       });
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [fetchOrders]);
 
   const premiumUntil = user?.publicMetadata?.premiumUntil as number | undefined;
   const [nowSec] = useState(() => Math.floor(Date.now() / 1000));
@@ -62,7 +74,7 @@ export default function SubscriptionPage() {
     month: 'long',
     day: 'numeric',
   });
-  const pricingHref = locale === 'en' ? '/pricing' : `/${locale}/pricing`;
+  const pricingHref = localePath(locale, '/pricing');
 
   const remainingDays = premiumUntil ? Math.max(0, Math.ceil((premiumUntil - nowSec) / 86400)) : 0;
   const remainingText =
@@ -111,7 +123,8 @@ export default function SubscriptionPage() {
         boxShadow: '0 1px 2px rgba(0,0,0,0.04)',
         marginBottom: '40px',
       }}>
-        {isLoaded && isPremium && premiumUntil ? (
+        {/* 永久会员没有 premiumUntil，旧条件把这类用户直接漏到「免费版」卡片 */}
+        {isLoaded && isPremium ? (
           <>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
               <span style={{
@@ -129,12 +142,20 @@ export default function SubscriptionPage() {
                 ★ {t('subscription.statusActive')}
               </span>
             </div>
-            <p style={{ margin: '0 0 6px 0', fontSize: 'var(--text-lg)', color: 'var(--text-primary)' }}>
-              {t('subscription.expires', { date: dateFormatter.format(new Date(premiumUntil * 1000)) })}
-            </p>
-            <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 'var(--text-base)' }}>
-              {remainingText} · {t('subscription.unlimited')}
-            </p>
+            {premiumUntil ? (
+              <>
+                <p style={{ margin: '0 0 6px 0', fontSize: 'var(--text-lg)', color: 'var(--text-primary)' }}>
+                  {t('subscription.expires', { date: dateFormatter.format(new Date(premiumUntil * 1000)) })}
+                </p>
+                <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 'var(--text-base)' }}>
+                  {remainingText} · {t('subscription.unlimited')}
+                </p>
+              </>
+            ) : (
+              <p style={{ margin: 0, fontSize: 'var(--text-lg)', color: 'var(--text-primary)' }}>
+                {t('subscription.unlimited')}
+              </p>
+            )}
           </>
         ) : isLoaded ? (
           <>
@@ -182,7 +203,7 @@ export default function SubscriptionPage() {
           }}>
             <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
               <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{t('subscription.dayPass')}</span>
-              <span style={{ fontSize: 'var(--text-2xl)', fontWeight: 800, color: 'var(--primary-color)', fontVariantNumeric: 'tabular-nums' }}>$1.99</span>
+              <span style={{ fontSize: 'var(--text-2xl)', fontWeight: 800, color: 'var(--primary-color)', fontVariantNumeric: 'tabular-nums' }}>{formatUsd(PRICING.day_pass.amountCents, locale)}</span>
             </div>
             <PayPalV6Button
               tier="day_pass"
@@ -202,7 +223,7 @@ export default function SubscriptionPage() {
           }}>
             <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
               <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{t('subscription.monthly')}</span>
-              <span style={{ fontSize: 'var(--text-2xl)', fontWeight: 800, color: 'var(--primary-color)', fontVariantNumeric: 'tabular-nums' }}>$4.99</span>
+              <span style={{ fontSize: 'var(--text-2xl)', fontWeight: 800, color: 'var(--primary-color)', fontVariantNumeric: 'tabular-nums' }}>{formatUsd(PRICING.monthly_premium.amountCents, locale)}</span>
             </div>
             <PayPalV6Button
               tier="monthly_premium"

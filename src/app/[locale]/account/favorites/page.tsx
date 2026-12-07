@@ -21,35 +21,43 @@ export default function FavoritesPage() {
   const [loadError, setLoadError] = useState(false);
   const [removingId, setRemovingId] = useState<string | null>(null);
 
+  const fetchFavorites = useCallback(async (): Promise<FavoriteItem[]> => {
+    const res = await fetch('/api/favorites');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json() as { items: FavoriteItem[] };
+    return json.items ?? [];
+  }, []);
+
   const load = useCallback(async () => {
     setLoadError(false);
     try {
-      const res = await fetch('/api/favorites');
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json() as { items: FavoriteItem[] };
-      setItems(json.items ?? []);
+      setItems(await fetchFavorites());
     } catch {
       setLoadError(true);
       setItems([]);
     }
-  }, []);
+  }, [fetchFavorites]);
 
+  // 只拉一次：这里原本另有一段内联 fetch，与 load() 同时打 /api/favorites，
+  // 首屏白白多一次往返，且两个响应谁后到谁覆盖。
+  //
+  // 不在 effect 里直接调 load()：load 会**同步**先 setLoadError(false)，
+  // 在挂载阶段等于额外触发一轮渲染；触发点放进 .then 回调里就没有这个问题。
   useEffect(() => {
-    fetch('/api/favorites')
-      .then(res => (res.ok ? res.json() : null))
-      .then(json => {
-        if (json) {
-          setItems((json as { items: FavoriteItem[] }).items ?? []);
-        } else {
-          setItems([]);
-          setLoadError(true);
-        }
+    let cancelled = false;
+    fetchFavorites()
+      .then((list) => {
+        if (!cancelled) setItems(list);
       })
       .catch(() => {
-        setItems([]);
+        if (cancelled) return;
         setLoadError(true);
+        setItems([]);
       });
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [fetchFavorites]);
 
   const removeFavorite = async (nameId: string) => {
     setRemovingId(nameId);

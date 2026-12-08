@@ -436,15 +436,42 @@ PAYPAL_SANDBOX_CLIENT_SECRET=...
 它自动查状态、捕获、写入本地库、然后把结果一条条打出来。**不需要启动 dev server，
 不需要 ngrok，不碰生产库。**
 
-### 脚本跑了什么（31 项断言）
+### 脚本跑了什么（32 / 35 项断言）
 
-自检（表结构、定价）；换 token；建单；等批准；**用别人的 userId 去捕获同一张订单，
-必须在扣款前被拒（403）且 PayPal 侧仍是 APPROVED**；正主捕获后本地库写入
-`orders.amount_cents=199` / `users.is_premium=1` / `premium_until≈now+24h`；
+自检（表结构、定价、env 映射）；换 token；建单；等批准；**用别人的 userId 去捕获
+同一张订单，必须在扣款前被拒（403）且 PayPal 侧仍是 APPROVED**；正主捕获后本地库
+写入 `orders.amount_cents=199` / `users.is_premium=1` / `premium_until≈now+24h`；
 同一订单重复捕获走幂等分支、不重复记账、不叠有效期。
+
+mock 模式 32 项（不联网），真实沙箱多出 3 项 env 映射断言，共 35 项。
 
 第 4 步那条是最值钱的：它对应「拿到别人的 orderId 就能触发扣款」这个资金损失风险，
 而且验证时机刻意放在真实扣款之前。
+
+`--order=<订单号>` 可以复用一张**已经批准/已扣款**的订单，跳过建单和人工点确认。
+上一次跑挂在半路、订单已 APPROVED 但不想再点一遍时用它。
+
+### 真跑一次沙箱，抓到了什么（2026-12-08）
+
+第一次真跑，第 4 步通过、第 5 步报 `Post-capture ownership mismatch: custom_id=undefined`，
+用户侧会看到「订单不属于当前账号」。但钱**已经扣了**（订单当时已 COMPLETED）。
+
+根因：`POST /v2/checkout/orders/{id}/capture` 的响应体**不保证**回显
+`purchase_units[0].custom_id`。实测沙箱返回里没有这个字段，而
+`captureOrderAndGrant` 的「捕获后归属校验」正是读它 —— 于是每一笔**首次**付款
+都会在扣款之后被判成归属不符。只有用户手动重试，走 `COMPLETED` 分支（GET 响应
+完整）才成功。
+
+这是一个 mock 永远测不出来的 bug：假端点会把订单原样回显，恰好把缺失字段补上了。
+所以现在 mock 也刻意复刻了「捕获响应不含 custom_id」，并用变异测试确认它守得住
+（把修复退回旧写法，mock 模式立刻红 2 项）。
+
+修复：捕获后重新 `GET` 一次订单，以 GET 结果为唯一事实来源；GET 失败返回 5xx 而
+不是 403（403 会把用户指向「账号不对」这条错路），重试时订单已 COMPLETED，
+走恢复分支成功授权，webhook 也有兜底。见 `src/lib/paypal-capture.ts` 第二步。
+
+**教训**：`--mock-paypal` 全绿不等于链路通。mock 只会复刻你以为的语义，
+真实 API 的响应形状要拿一笔真订单逐字段核对。
 
 ### 硬闸门
 

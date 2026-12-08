@@ -49,6 +49,10 @@ const KEEP_DB = argv.includes('--keep-db');
 // captureOrderAndGrant 的完整链路（归属校验 → 金额校验 → 捕获 → 发放 → 幂等）
 // 跑一遍。验的是本项目自己的代码；真实 PayPal 往返只有真跑才行。
 const MOCK_PAYPAL = argv.includes('--mock-paypal');
+// --order=<orderId>：复用一张**已经批准过**的订单，跳过建单与人工点确认。
+// 用途：上一次跑在后面的步骤失败（比如凭据没传进去），订单已经 APPROVED
+// 但还没扣款，此时不想再去 PayPal 点一遍。
+const REUSE_ORDER_ID = (argv.find((a) => a.startsWith('--order=')) || '').slice('--order='.length);
 
 // ───────────────────────── 断言与报告 ─────────────────────────
 let pass = 0;
@@ -294,7 +298,13 @@ async function loadProduction() {
   installHooks();
   const capture = await import(`file://${join(ROOT, 'src/lib/paypal-capture.ts')}`);
   const pricing = await import(`file://${join(ROOT, 'src/lib/pricing.ts')}`);
-  return { captureOrderAndGrant: capture.captureOrderAndGrant, PRICING: pricing.PRICING };
+  const paypal = await import(`file://${join(ROOT, 'src/lib/paypal.ts')}`);
+  return {
+    captureOrderAndGrant: capture.captureOrderAndGrant,
+    PRICING: pricing.PRICING,
+    // 只用来断言「生产代码看到的环境变量和本脚本一致」，不参与业务流程
+    getPayPalConfig: paypal.getPayPalConfig,
+  };
 }
 
 // ───────────────────────── PayPal 小工具（只用于「造订单」和「看状态」）─────────────────────────
@@ -496,7 +506,16 @@ async function startMockPayPal() {
             },
           ],
         };
-        return json(res, 201, order);
+        // 刻意复刻真实 PayPal 沙箱的行为：POST /capture 的响应体**不**回显
+        // purchase_units[0].custom_id（2026-12-08 用 order 0G562808GK1240406
+        // 实测）。不这么写，mock 会替生产代码把 bug 藏起来 ——
+        // 这正是「捕获后归属校验」漏到线上的原因。
+        const captureEcho = {
+          id: order.id,
+          status: order.status,
+          purchase_units: [{ payments: unit.payments }],
+        };
+        return json(res, 201, captureEcho);
       }
     }
 
@@ -532,10 +551,23 @@ async function main() {
       clientId: 'mock-client-id',
       clientSecret: 'mock-client-secret',
     };
-    process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID = config.clientId;
-    process.env.PAYPAL_CLIENT_SECRET = config.clientSecret;
-    process.env.PAYPAL_API_URL = config.apiUrl;
   }
+
+  /**
+   * 把配置写进 process.env —— **两种模式都必须做**。
+   *
+   * 被测的生产代码走 getEnv() → process.env，它只认 NEXT_PUBLIC_PAYPAL_CLIENT_ID
+   * 与 PAYPAL_CLIENT_SECRET 这两个名字；本脚本的 .env 文件用的是
+   * PAYPAL_SANDBOX_* 前缀（刻意的：避免和 .env.local 里的 live 值混淆）。
+   * 不在这一步做映射，生产代码就永远读到空串，返回
+   * 「PayPal Credentials missing」。
+   *
+   * 曾经的 bug：这段只在 --mock-paypal 分支里，于是 CI（用 mock）全绿、
+   * 本地真跑全红。别把它再挪回分支里面。
+   */
+  process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID = config.clientId;
+  process.env.PAYPAL_CLIENT_SECRET = config.clientSecret;
+  process.env.PAYPAL_API_URL = config.apiUrl;
 
   console.log('=== PayPal 沙箱端到端验证 ===');
   if (MOCK_PAYPAL) {
@@ -573,10 +605,21 @@ async function main() {
     '本地库的 names_private 表存在'
   );
 
-  const { captureOrderAndGrant, PRICING } = await loadProduction();
+  const { captureOrderAndGrant, PRICING, getPayPalConfig } = await loadProduction();
   ok(typeof captureOrderAndGrant === 'function', '成功加载真实的 paypal-capture.ts');
   eq(PRICING.day_pass.amountCents, 199, '定价表 day_pass = 199 分');
   eq(PRICING.monthly_premium.amountCents, 499, '定价表 monthly_premium = 499 分');
+
+  // 这一条专门守着那个曾经让本地真跑全红的 bug：本脚本读的是
+  // PAYPAL_SANDBOX_*，被测生产代码读的是 NEXT_PUBLIC_PAYPAL_CLIENT_ID /
+  // PAYPAL_CLIENT_SECRET。中间的映射一旦挪进 --mock-paypal 分支，
+  // 这里立刻红，而不是等到第 5 步才发现。
+  if (!MOCK_PAYPAL && !CHECK_ONLY) {
+    const seen = getPayPalConfig();
+    eq(seen.clientId, config.clientId, '生产代码能读到 client id（env 映射生效）');
+    eq(seen.clientSecret, config.clientSecret, '生产代码能读到 client secret');
+    eq(seen.apiUrl, config.apiUrl, '生产代码能读到沙箱端点');
+  }
 
   if (CHECK_ONLY) {
     section('结果');
@@ -597,24 +640,41 @@ async function main() {
   const token = await getAccessToken(config);
   ok(typeof token === 'string' && token.length > 10, `拿到 access token（${mask(token)}）`);
 
-  // ── 2. 建单 ──
-  section(
-    MOCK_PAYPAL ? '2. 建一张 day_pass 订单（本机假 PayPal）' : '2. 建一张 day_pass 订单（真实请求）'
-  );
+  // ── 2. 建单（或用 --order= 复用已批准的订单）──
   const tier = 'day_pass';
   const pricing = PRICING[tier];
-  const order = await createOrder(config, token, {
-    tier,
-    customId: USER_RIGHT,
-    amount: pricing.amount,
-    currency: pricing.currency,
-    description: pricing.description,
-  });
-  ok(/^[A-Z0-9]{10,30}$/.test(order.id), `订单已创建：${order.id}`, `实际 id：${order.id}`);
-  eq(order.status, 'CREATED', '订单初始状态 = CREATED');
+  let order;
+
+  if (REUSE_ORDER_ID) {
+    section(`2. 复用已有订单 ${REUSE_ORDER_ID}（跳过建单）`);
+    order = await getOrder(config, token, REUSE_ORDER_ID);
+    ok(true, `订单存在，当前状态 ${order.status}`);
+    const customId = order.purchase_units?.[0]?.custom_id;
+    eq(customId, USER_RIGHT, `订单归属确实是 ${USER_RIGHT}`, `实际 ${customId}`);
+    ok(
+      order.status === 'APPROVED' || order.status === 'COMPLETED',
+      '订单处于可处理状态（APPROVED / COMPLETED）',
+      `实际 ${order.status}`
+    );
+  } else {
+    section(
+      MOCK_PAYPAL ? '2. 建一张 day_pass 订单（本机假 PayPal）' : '2. 建一张 day_pass 订单（真实请求）'
+    );
+    order = await createOrder(config, token, {
+      tier,
+      customId: USER_RIGHT,
+      amount: pricing.amount,
+      currency: pricing.currency,
+      description: pricing.description,
+    });
+    ok(/^[A-Z0-9]{10,30}$/.test(order.id), `订单已创建：${order.id}`, `实际 id：${order.id}`);
+    eq(order.status, 'CREATED', '订单初始状态 = CREATED');
+  }
 
   // ── 3. 批准 ──
-  if (MOCK_PAYPAL) {
+  if (order.status === 'APPROVED' || order.status === 'COMPLETED') {
+    section('3. 订单已批准过，跳过人工确认');
+  } else if (MOCK_PAYPAL) {
     section('3. 模拟买家在收银台点「确认付款」');
     const res = await realFetch(`${config.apiUrl}/mock-checkout?token=${order.id}`);
     ok(res.ok, '假收银台接受了这次点击');
@@ -646,8 +706,15 @@ async function main() {
     0,
     '本地 orders 表没有写入（被拒的请求不留账）'
   );
+  // 只有「进来时还没扣款」的订单才谈得上「没被提前扣款」。
+  // --order= 复用的订单可能本来就是 COMPLETED（上一次跑扣过了），此时
+  // 这条断言不适用，硬写 APPROVED 会假红。
   const stillApproved = await getOrder(config, token, order.id);
-  eq(stillApproved.status, 'APPROVED', 'PayPal 侧订单仍是 APPROVED（没有被提前扣款）');
+  if (approved.status === 'APPROVED') {
+    eq(stillApproved.status, 'APPROVED', 'PayPal 侧订单仍是 APPROVED（没有被提前扣款）');
+  } else {
+    eq(stillApproved.status, 'COMPLETED', '订单本来就是 COMPLETED，重复捕获没有产生新扣款');
+  }
 
   // ── 5. 正主捕获 + 发放 ──
   section(
@@ -696,13 +763,17 @@ async function main() {
     1,
     '订单没有重复插入（仍是 1 行）'
   );
-  const until2 = sqlite.prepare('SELECT premium_until FROM users WHERE id = ?').get(USER_RIGHT)
-    .premium_until;
-  ok(
-    Math.abs(until2 - (before + 86400)) <= 120,
-    '有效期没有被叠加第二次',
-    `实际 ${until2}`
-  );
+  // 前面若已经失败（比如凭据没传进去），users 表是空的，这里不能直接解引用——
+  // 否则脚本会在最后一步崩掉，把真正的失败原因淹在堆栈里。
+  const userAfter = sqlite.prepare('SELECT premium_until FROM users WHERE id = ?').get(USER_RIGHT);
+  ok(userAfter, 'users 表里有这一行');
+  if (userAfter) {
+    ok(
+      Math.abs(userAfter.premium_until - (before + 86400)) <= 120,
+      '有效期没有被叠加第二次',
+      `实际 ${userAfter.premium_until}`
+    );
+  }
 
   // ── 汇总 ──
   console.log(

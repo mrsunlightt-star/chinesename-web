@@ -122,7 +122,37 @@ export async function captureOrderAndGrant(
       return { ok: false, status: 500, error: 'Payment processing failed. Please try again.' };
     }
 
-    orderData = (await captureResponse.json()) as OrderShape;
+    // POST /capture 的响应体**不保证**回显 purchase_units[0].custom_id。
+    // 沙箱实测（2026-12-08，order 0G562808GK1240406）：捕获成功、钱已扣，
+    // 但响应里 custom_id 是 undefined，只回 {id, status, payments}。
+    // 用它做归属校验会把刚付完款的用户判成 403 wrong_account ——
+    // 用户看到「账号不对」，其实钱已经扣了；只有手动重试才进得去
+    // 下面的 COMPLETED 分支（GET 的响应是完整的）。
+    //
+    // 所以捕获后**重新 GET 一次**，以 GET 结果为唯一事实来源。
+    const canonicalResponse = await fetch(`${apiUrl}/v2/checkout/orders/${orderId}`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+    });
+
+    if (!canonicalResponse.ok) {
+      // 钱已经扣了、却读不到订单。绝不能返回 403（那会把用户指向
+      // 「账号不对」这条错路），也不能在这里直接授权（绕过了归属校验）。
+      // 返回 5xx：调用方重试时订单已是 COMPLETED，会走上面的分支成功授权；
+      // 即使不重试，webhook 的补偿路径也拿得到完整订单。
+      const errBody = await canonicalResponse.text();
+      console.error('Post-capture order re-read failed:', errBody);
+      return {
+        ok: false,
+        status: 500,
+        error: 'Payment received but could not be confirmed. Please refresh in a moment.',
+      };
+    }
+
+    orderData = (await canonicalResponse.json()) as OrderShape;
   } else {
     return {
       ok: false,

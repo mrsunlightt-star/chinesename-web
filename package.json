@@ -11,6 +11,7 @@
     "check:i18n": "node scripts/check-i18n-keys.mjs",
     "smoke": "node scripts/smoke.mjs",
     "test:payment": "node scripts/test-premium-grant.mjs",
+    "test:payment:sandbox": "node scripts/sandbox-payment-e2e.mjs",
     "build:og-fonts": "python3 scripts/build-og-fonts.py"
   },
   "dependencies": {

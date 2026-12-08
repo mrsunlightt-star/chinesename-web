@@ -53,6 +53,16 @@ jobs:
       - name: Payment grant integration (quality gate)
         run: npm run test:payment
 
+      # 上面那道门验的是「发放」这一层的 SQL；这一道验的是它上面的
+      # 「捕获」层：归属校验（别人的 orderId 不能触发扣款）、金额校验、
+      # 捕获时机、幂等重放。被加载的同样是真实的 src/lib/paypal-capture.ts。
+      #
+      # 用 --mock-paypal：本机起一个假的 Orders v2 端点，不联网、不需要任何
+      # secret。真实的 PayPal 往返只有本地配了 sandbox 凭据才跑
+      # （npm run test:payment:sandbox 不带参数），不放进 CI。
+      - name: Payment capture integration (quality gate)
+        run: npm run test:payment:sandbox -- --mock-paypal
+
       - name: Build (OpenNext for Cloudflare)
         env:
           NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}

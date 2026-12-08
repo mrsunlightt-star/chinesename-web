@@ -1,7 +1,22 @@
 name: Deploy to Cloudflare Workers
 
+# push main = 直接改生产。这里没有 staging、没有 canary、没有自动回滚，
+# 所以「推之前能不能先验一遍」是这套 CI 最缺的一环：
+#
+#   push main         → lint / tsc / i18n / build:worker / deploy / secrets / smoke
+#   pull_request      → lint / tsc / i18n / build:worker（到构建为止，不碰生产）
+#
+# 加 pull_request 之后，一个有风险的改动可以先推分支、在 PR 上跑完整套
+# OpenNext 构建（这一步能抓到只有打包期才暴露的问题，比如 workerd 绑定、
+# 服务端模块被拖进 edge runtime），合进 main 才真正部署。
+#
+# 注意：`opennextjs-cloudflare build` 会读取 secrets，fork 来的 PR 拿不到
+# secrets（GitHub 不给 fork 传 secret），那类 PR 会在这里失败。这是刻意的——
+# 与其让它「构建成功但产物是错的」，不如让它显式失败。
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
 
 jobs:
@@ -27,6 +42,10 @@ jobs:
       - name: Type check (quality gate)
         run: npx tsc --noEmit
 
+      # 缺翻译键不会让构建失败，只会在线上渲染出原始 key，所以单列一道门
+      - name: i18n key parity (quality gate)
+        run: npm run check:i18n
+
       - name: Build (OpenNext for Cloudflare)
         env:
           NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
@@ -49,6 +68,8 @@ jobs:
       # 直接跳过 populate —— 缓存桶永远是空的，每个请求退回完整 SSR，
       # CPU 撞穿 Workers 上限，边缘吐 `error code: 1102`（就是那个转 20 秒）。
       - name: Deploy to Cloudflare Workers (OpenNext, populates R2 cache)
+        # 只有 push main 才碰生产。pull_request 上到此为止，产物只用于验证。
+        if: github.event_name == 'push'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -67,6 +88,7 @@ jobs:
       # 用 env 传值而不是把 ${{ secrets.X }} 直接插进 shell 字符串：
       # 后者在密钥含引号/换行时会破坏命令（甚至注入）。
       - name: Upload Worker Secrets to Cloudflare
+        if: github.event_name == 'push'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -94,8 +116,8 @@ jobs:
           put_secret CLERK_WEBHOOK_SECRET "$CLERK_WEBHOOK_SECRET"
 
       # ── 部署后 smoke ────────────────────────────────────────────────
-      # 这个项目 push main 就直接改生产：没有 staging、没有 canary、没有自动回滚，
-      # CI 里只有 lint + tsc 两道门。构建通过但运行时报错的例子真实发生过：
+      # 这个项目 push main 就直接改生产：没有 staging、没有 canary、没有自动回滚。
+      # 静态门（lint / tsc / i18n / 构建）全部通过、运行期仍然出错的例子真实发生过：
       # /api/og 长期 500（satori 解析不了 WOFF2）、sitemap 少收一篇博客、
       # 两个 webhook 因密钥缺失静默 503、TTS 白名单未上线。
       #
@@ -103,6 +125,7 @@ jobs:
       # 所以优先打 workers.dev 备用域名；拿不到时退回主域名，由 smoke 自己识别
       # 「被边缘拦截」并跳过判定（那是 runner 被拦，不是部署坏了）。
       - name: Post-deploy smoke test
+        if: github.event_name == 'push'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

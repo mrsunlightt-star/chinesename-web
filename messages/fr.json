@@ -321,7 +321,9 @@
       "sealDesc1Title": "Remarque",
       "sealDesc4": "C'était le lieu où les empereurs et les ministres de la dernière dynastie de Chine traitaient les affaires de l'État. Les empereurs y examinaient les mémoires, tandis que les sceaux impériaux étaient conservés dans la Salle de l'Union. Les édits officiels étaient estampillés des sceaux impériaux par des fonctionnaires spécialement désignés avant d'être expédiés dans tout le pays.",
       "sealEyebrow": "Sceau d’identité",
-      "tabsLabel": "Sections des fonctions premium"
+      "tabsLabel": "Sections des fonctions premium",
+      "downloadError": "Le téléchargement a échoué. Veuillez réessayer.",
+      "downloadIOSHint": "L'image s'est ouverte dans un nouvel onglet — appuyez longuement et choisissez « Enregistrer l'image »."
     },
     "surnameImportance": "Dans la culture chinoise, le nom de famille est porteur d'une lignée historique profonde et d'un héritage ancestral. Contrairement à de nombreuses traditions de dénomination occidentales où le prénom vient en premier, un nom chinois place le nom de famille en premier. Cela représente un profond respect pour sa lignée et ses origines, montrant qu'un individu est toujours une branche de son arbre généalogique. Vous trouverez ci-dessous l'origine historique et la signification culturelle de votre nom de famille spécifique :",
     "familyNameLabel": "Nom de famille (姓)",
@@ -346,7 +348,12 @@
       "airy": "Aérien",
       "gentle": "Doux",
       "nature": "Nature"
-    }
+    },
+    "deleteName": "Supprimer ce nom",
+    "deleteConfirm": "Supprimer définitivement cette page de nom ? La page publique, la date de naissance enregistrée et les favoris qui y renvoient seront supprimés. Cette action est irréversible.",
+    "deleteSuccess": "Nom supprimé.",
+    "deleteFailed": "Impossible de supprimer ce nom. Veuillez réessayer.",
+    "yinyangApprox": "Les caractères disponibles ne permettent pas de respecter exactement votre préférence Yin-Yang ; voici la combinaison la plus proche."
   },
   "pricing": {
     "title": "Choisissez votre forfait",

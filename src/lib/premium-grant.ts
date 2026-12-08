@@ -19,6 +19,11 @@ export interface GrantResult {
   alreadyProcessed: boolean;
   tier: PremiumTier;
   premiumUntil: number;
+  /**
+   * Clerk Public Metadata 是否已同步。false 表示 D1 已是会员、
+   * 只是前端读的缓存没写上；调用方可以重试同一个订单来补写。
+   */
+  metadataSynced: boolean;
 }
 
 /**
@@ -27,11 +32,11 @@ export interface GrantResult {
  * 幂等语义:
  * - orders 表以 PayPal orderId 为主键,重复处理时走恢复路径:
  *   检查 D1 权益是否完整,补跑缺失步骤(崩溃中断自愈)
- * - 恢复路径中 Clerk metadata 失败不 throw(D1 已是会员,由调用方兜底);
- *   首次路径中 metadata 失败 throw,触发调用方重试(capture 前端重试 /
- *   webhook 返回 500 让 PayPal 重新投递)
+ * - 两条路径中 Clerk metadata 失败都**不 throw**:D1 才是会员的权威记录,
+ *   metadata 只是给前端读的缓存。写缓存失败不能让用户「付了钱没会员」;
+ *   返回 metadataSynced=false 由调用方重试补写,verifyUserIsPremium 也会回查 D1。
  *
- * @throws D1 不可用或首次授予流程中任一步失败时抛出
+ * @throws D1 不可用或订单/用户表写入失败时抛出(这些是真正的授权失败)
  */
 export async function grantPremiumForOrder(
   orderId: string,
@@ -92,17 +97,24 @@ export async function grantPremiumForOrder(
 
       // 补跑 Clerk metadata(可能之前也失败了);恢复路径不 throw,
       // D1 已是会员,返回成功让 PayPal 停止重试,用户异常时可人工修复
+      let metadataSynced = true;
       try {
         await updateClerkUserMetadata(userId, clerkSecretKey, {
           isPremium: true,
           premiumUntil: premiumUntil,
         });
       } catch (metadataErr) {
+        metadataSynced = false;
         console.error('Clerk metadata update failed during idempotent recovery:', metadataErr);
       }
 
       // 已处理订单返回数据库中的真实到期时间(而非重新计算)
-      return { alreadyProcessed: true, tier, premiumUntil: userRow?.premium_until ?? premiumUntil };
+      return {
+        alreadyProcessed: true,
+        tier,
+        premiumUntil: userRow?.premium_until ?? premiumUntil,
+        metadataSynced,
+      };
     }
     throw err;
   }
@@ -119,13 +131,21 @@ export async function grantPremiumForOrder(
     .bind(userId, email, premiumUntil, premiumUntil)
     .run();
 
-  // 同步 Clerk Public Metadata;失败时 throw 触发调用方重试
-  await updateClerkUserMetadata(userId, clerkSecretKey, {
-    isPremium: true,
-    premiumUntil: premiumUntil,
-  });
+  // 同步 Clerk Public Metadata。D1 已写入,这里是缓存同步:
+  // 失败只记告警并返回 metadataSynced=false,不能 throw —— 否则用户看到 500
+  // 反复重试,而重试如果被订单状态挡住就变成「付了钱没会员」。
+  let metadataSynced = true;
+  try {
+    await updateClerkUserMetadata(userId, clerkSecretKey, {
+      isPremium: true,
+      premiumUntil: premiumUntil,
+    });
+  } catch (err) {
+    metadataSynced = false;
+    console.error('Clerk metadata update failed after D1 grant (non-fatal):', err);
+  }
 
-  return { alreadyProcessed: false, tier, premiumUntil };
+  return { alreadyProcessed: false, tier, premiumUntil, metadataSynced };
 }
 
 export interface CapturedOrderSummary {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getD1Database } from '@/lib/cloudflare';
-import { routing } from '@/i18n/routing';
+import { SITE_URL, languageAlternates, localePath } from '@/lib/seo';
 
 /**
  * Result 页面的 server-side metadata。
@@ -30,7 +30,6 @@ export async function generateMetadata({
   let description = 'Discover the cultural meaning and beauty of a Chinese name.';
   let fullName: string | null = null;
   let pinyin: string | null = null;
-  let englishName: string | null = null;
   let createdAt: number | null = null;
   /** 记录是否存在。不存在时必须让搜索引擎不要收录这个 URL（见下方 robots） */
   let recordExists = false;
@@ -56,7 +55,6 @@ export async function generateMetadata({
         recordExists = true;
         fullName = row.chinese_name;
         pinyin = row.pinyin;
-        englishName = row.english_name;
         createdAt = row.created_at;
         title = `${row.chinese_name} (${row.pinyin}) — Your Chinese Name`;
         description = `Discover the meaning, pronunciation, and cultural significance of the Chinese name ${row.chinese_name} (${row.pinyin}).`;
@@ -74,16 +72,10 @@ export async function generateMetadata({
   // 但爬虫不会把它当有效页收录。（Next 对流式 notFound 也是同样处理）
   const isMissing = !recordExists;
 
-  const siteUrl = 'https://getyourchinesename.com';
+  const siteUrl = SITE_URL;
   const route = `/result/${nameId}`;
-
-  // 完整 hreflang alternates: 11 语言 + x-default(指向英文版)
-  const languages: Record<string, string> = {
-    'x-default': `${siteUrl}${route}`,
-  };
-  for (const l of routing.locales) {
-    languages[l] = l === 'en' ? `${siteUrl}${route}` : `${siteUrl}/${l}${route}`;
-  }
+  // 与 sitemap / 其他页面共用同一份构造，避免 x-default 与 en 落到不同 URL
+  const languages = languageAlternates(route);
 
   return {
     title,
@@ -97,7 +89,7 @@ export async function generateMetadata({
       title,
       description,
       type: 'article',
-      url: locale === 'en' ? `${siteUrl}${route}` : `${siteUrl}/${locale}${route}`,
+      url: `${siteUrl}${localePath(locale, route)}`,
       ...(fullName && pinyin
         ? {
             // 动态 OG 图: 基于名字实时生成,展示书法风格中文名 + 拼音
@@ -129,8 +121,8 @@ export async function generateMetadata({
           }),
     },
     alternates: {
-      // 关键修复: canonical 基于当前 locale,如果是 en 则无前缀
-      canonical: locale === 'en' ? `${siteUrl}${route}` : `${siteUrl}/${locale}${route}`,
+      // canonical 基于当前 locale；英语不带 /en 前缀（否则会被中间件 302）
+      canonical: `${siteUrl}${localePath(locale, route)}`,
       languages,
     },
     // 名字数据不变,可长缓存,但仍允许重新验证以更新 metadata
@@ -166,8 +158,8 @@ async function buildArticleJsonLd(locale: string, nameId: string): Promise<strin
 
     if (!row) return null;
 
-    const siteUrl = 'https://getyourchinesename.com';
-    const url = locale === 'en' ? `${siteUrl}/result/${nameId}` : `${siteUrl}/${locale}/result/${nameId}`;
+    const siteUrl = SITE_URL;
+    const url = `${siteUrl}${localePath(locale, `/result/${nameId}`)}`;
     const publishDate = new Date(row.created_at * 1000).toISOString();
 
     const article = {

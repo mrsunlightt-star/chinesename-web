@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { checkTtsRateLimit, getClientIp } from '@/lib/rate-limit';
+import { checkTtsRateLimit, getClientIp, isValidIpKey } from '@/lib/rate-limit';
 
 // TTS 文本长度上限:中文名通常 2-4 字,允许最长 50 字符(覆盖姓名+短语)
 const MAX_TEXT_LENGTH = 50;
@@ -31,9 +31,11 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  // IP 限流(每 IP 每分钟 20 次,D1 fail-closed)
+  // IP 限流(每 IP 每小时 120 次,D1 fail-closed)——窗口与计数见
+  // rate-limit.ts 的 checkTtsRateLimit / TTS_HOURLY_LIMIT
   const ip = getClientIp(req);
-  const allowed = await checkTtsRateLimit(ip);
+  // 取不到来源 IP 就不放行：否则所有此类请求挤进同一个计数桶。
+  const allowed = isValidIpKey(ip) ? await checkTtsRateLimit(ip) : false;
   if (!allowed) {
     return NextResponse.json(
       { error: 'Too many requests. Please try again later.' },

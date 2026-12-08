@@ -653,24 +653,27 @@ export function getFullPinyin(name: string, surnamePinyin?: string): string {
 
   const chars = [...name];
 
-  // 优先使用传入的姓氏拼音，否则根据第一个字查询拼音库
-  const resolvedSurnamePinyin = surnamePinyin || getPinyinWithTone(chars[0]);
-  // 姓氏首字母大写
+  // 优先使用传入的姓氏拼音，其次查表，最后留空。
+  //
+  // 这里**不能**退回 `getPinyinWithTone(chars[0])`：那个函数的契约是「查不到
+  // 就原样返回汉字」，落到这里就是把汉字当拼音拼进结果（「方 Mínghuá」）。
+  // 姓氏拼音为空时宁可只输出名字部分，也不输出一个坏字符串。
+  const resolvedSurnamePinyin = surnamePinyin || PINYIN_MAP[chars[0]] || '';
   const capitalizedSurname =
     resolvedSurnamePinyin.charAt(0).toUpperCase() + resolvedSurnamePinyin.slice(1);
 
-  if (chars.length === 1) {
-    return capitalizedSurname;
-  }
-
-  // 名字部分拼接（名字中各字拼音直接相连）
-  const givenParts = chars.slice(1).map((ch) => getPinyinWithTone(ch));
-  // 名字首字母大写
+  // 名字部分拼接（名字中各字拼音直接相连）；同样跳过查不到的字
+  const givenParts = chars.slice(1).map((ch) => PINYIN_MAP[ch] ?? '');
+  const firstMappedIndex = givenParts.findIndex((p) => p !== '');
   const givenPinyin =
-    givenParts[0].charAt(0).toUpperCase() +
-    givenParts[0].slice(1) +
-    givenParts.slice(1).join('');
+    firstMappedIndex === -1
+      ? ''
+      : givenParts[firstMappedIndex].charAt(0).toUpperCase() +
+        givenParts[firstMappedIndex].slice(1) +
+        givenParts.slice(firstMappedIndex + 1).join('');
 
+  if (!capitalizedSurname) return givenPinyin;
+  if (!givenPinyin) return capitalizedSurname;
   return `${capitalizedSurname} ${givenPinyin}`;
 }
 

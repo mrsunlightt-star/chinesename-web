@@ -8,6 +8,7 @@
     "build:worker": "opennextjs-cloudflare build",
     "start": "next start",
     "lint": "eslint",
+    "check:i18n": "node scripts/check-i18n-keys.mjs",
     "smoke": "node scripts/smoke.mjs",
     "build:og-fonts": "python3 scripts/build-og-fonts.py"
   },

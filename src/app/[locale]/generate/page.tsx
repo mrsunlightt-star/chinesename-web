@@ -8,9 +8,12 @@ import { useUser } from '@clerk/nextjs';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { CHINESE_SURNAMES } from '@/data/chinese-surnames';
+import { SURNAME_PINYIN } from '@/data/surname-pinyin';
+import { SURNAMES } from '@/data/surnames';
 import { getPinyinWithTone } from '@/lib/pinyin';
 import { PRICING, formatUsd } from '@/lib/pricing';
 import { getErrorMessage } from '@/lib/errors';
+import { localePath } from '@/lib/seo';
 import styles from './page.module.css';
 
 const CATEGORIES = [
@@ -31,6 +34,9 @@ const GENDER_OPTIONS: Array<{ key: GenderKey }> = [
 const WUXING_OPTIONS: WuxingKey[] = ['none', 'metal', 'wood', 'water', 'fire', 'earth'];
 
 const YINYANG_OPTIONS: YinyangKey[] = ['none', 'balanced', 'yang', 'yin'];
+
+/** 与 GIVEN_NAME_CHARS[].nameStyles 及 messages.result.nameStyles 的键一一对应 */
+const NAME_STYLE_OPTIONS = ['classic', 'grand', 'elegant', 'modern', 'airy', 'gentle', 'nature'] as const;
 
 const CATEGORY_COLORS: Record<string, string> = {
   wisdom: '#3b82f6', // Blue
@@ -87,7 +93,7 @@ export default function GeneratePage() {
       if (latestNameId) {
         const hasData = sessionStorage.getItem(`name_${latestNameId}`);
         if (hasData) {
-          const targetPath = locale === 'en' ? `/result/${latestNameId}` : `/${locale}/result/${latestNameId}`;
+          const targetPath = localePath(locale, `/result/${latestNameId}`);
           router.replace(targetPath);
         }
       }
@@ -145,6 +151,10 @@ export default function GeneratePage() {
 
   const [wuxingPreference, setWuxingPreference] = useState<'none' | 'wood' | 'fire' | 'earth' | 'metal' | 'water'>('none');
   const [yinyangPreference, setYinyangPreference] = useState<'none' | 'yin' | 'yang' | 'balanced'>('none');
+  // 名字风格（多选，任一匹配即可）。数据侧 GIVEN_NAME_CHARS 每字都带 nameStyles，
+  // 文案侧 messages.result.nameStyles 7 个标签在 11 个语种里都已翻译好，
+  // 但这条链路一直没有接上——选了也没有请求字段。
+  const [nameStyles, setNameStyles] = useState<string[]>([]);
   // 自定义姓氏状态
   const [customSurname, setCustomSurname] = useState('');
   const [surnameStatus, setSurnameStatus] = useState<'empty' | 'valid' | 'invalid'>('empty');
@@ -187,6 +197,15 @@ export default function GeneratePage() {
     );
   };
 
+  // 风格多选：最多 3 个（与 wt 分类一致，避免把候选池筛到空集）
+  const toggleNameStyle = (style: string) => {
+    setNameStyles((prev) =>
+      prev.includes(style)
+        ? prev.filter((s) => s !== style)
+        : [...prev, style].slice(0, 3)
+    );
+  };
+
   // 自定义姓氏: 客户端实时验证
   const handleSurnameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value.trim();
@@ -202,11 +221,22 @@ export default function GeneratePage() {
       setSurnamePinyin('');
       return;
     }
-    // 有效姓氏: 查拼音用于预览(首字母大写,与 100 个详细姓氏格式一致)
-    const rawPinyin = getPinyinWithTone(value);
-    const capitalized = rawPinyin.charAt(0).toUpperCase() + rawPinyin.slice(1);
+    // 姓氏读音：先查姓氏专用表，其次详情姓氏自带读音，最后才查通用表。
+    // 顺序不能反——通用表给的是常用读音（解 jiě / 查 chá / 区 qū），
+    // 直接拿来当姓氏拼音会得到一眼就错的罗马字。
+    const detailed = SURNAMES.find((s) => s.character === value);
+    const rawPinyin =
+      SURNAME_PINYIN[value] ??
+      detailed?.pinyin ??
+      getPinyinWithTone(value);
+    // 仍查不到（理论上不会发生）：判为不支持，而不是显示 ✓ 让用户以为通过了
+    if (!rawPinyin || rawPinyin === value) {
+      setSurnameStatus('invalid');
+      setSurnamePinyin('');
+      return;
+    }
     setSurnameStatus('valid');
-    setSurnamePinyin(capitalized !== value ? capitalized : '');
+    setSurnamePinyin(rawPinyin);
   };
 
   /**
@@ -246,6 +276,7 @@ export default function GeneratePage() {
           birthDate: isPremiumUser ? birthDate : undefined,
           wuxingPreference: isPremiumUser && wuxingPreference !== 'none' ? wuxingPreference : undefined,
           yinyangPreference: isPremiumUser && yinyangPreference !== 'none' ? yinyangPreference : undefined,
+          nameStyles: isPremiumUser && nameStyles.length > 0 ? nameStyles : undefined,
           customSurname: isPremiumUser && surnameStatus === 'valid' ? customSurname.trim() : undefined,
           isPremium: isPremiumUser,
         })
@@ -276,7 +307,7 @@ export default function GeneratePage() {
           localStorage.setItem('last_gen_date', todayStr);
         }
 
-        const targetPath = locale === 'en' ? `/result/${generatedNameId}` : `/${locale}/result/${generatedNameId}`;
+        const targetPath = localePath(locale, `/result/${generatedNameId}`);
         router.push(targetPath);
       } else {
         throw new Error(data.error || 'Failed to generate');
@@ -411,7 +442,7 @@ export default function GeneratePage() {
                   <button
                     type="button"
                     className={styles.premiumLock}
-                    onClick={() => router.push(`/${locale}/pricing`)}
+                    onClick={() => router.push(localePath(locale, '/pricing'))}
                   >
                     <span className={styles.premiumLockIcon} aria-hidden="true">🔒</span>
                     <span className={styles.premiumLockTitle}>
@@ -540,6 +571,28 @@ export default function GeneratePage() {
                             {elem === 'none' 
                               ? t('form.wuxingPrefOptions.none') 
                               : tResult(`elements.${elem}`) || elem}
+                          </span>
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* 2.5 Name Style (multi-select) */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    <span className={styles.premiumFieldLabel}>
+                      {tResult('nameStyleLabel')}
+                    </span>
+                    <div className={styles.radioGroup} style={{ flexWrap: 'wrap', gap: '12px' }}>
+                      {NAME_STYLE_OPTIONS.map((style) => (
+                        <Badge
+                          key={style}
+                          variant="default"
+                          selected={nameStyles.includes(style)}
+                          activeColor="#8b5cf6"
+                          onClick={isPremiumUser ? () => toggleNameStyle(style) : undefined}
+                        >
+                          <span style={{ fontSize: 'var(--text-sm)' }}>
+                            {tResult(`nameStyles.${style}` as `nameStyles.${typeof style}`) || style}
                           </span>
                         </Badge>
                       ))}

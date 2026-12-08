@@ -102,19 +102,12 @@ export async function POST(request: Request) {
   }
 
   try {
-    const existing = await db
-      .prepare(`SELECT 1 AS x FROM favorites WHERE user_id = ? AND name_id = ?`)
-      .bind(userId, nameId)
-      .first();
-
-    if (existing) {
-      await db
-        .prepare(`DELETE FROM favorites WHERE user_id = ? AND name_id = ?`)
-        .bind(userId, nameId)
-        .run();
-      return NextResponse.json({ favorited: false });
-    }
-
+    // 收藏 = 切换。旧实现是「先 SELECT 看有没有，再 INSERT」，两个并发请求
+    // （双击、或 React 严格模式下重复挂载）会同时读到「没有」，第二条
+    // INSERT 撞 (user_id, name_id) 主键 → 500，而用户看到的是「点了没反应」。
+    //
+    // 现在先尝试插入并让主键自己裁决：changes > 0 说明这次真的插进去了，
+    // 0 说明本来就有（或并发的另一条抢先插了）→ 按切换语义改为取消收藏。
     const nameRow = await db
       .prepare(`SELECT 1 AS x FROM names WHERE name_id = ?`)
       .bind(nameId)
@@ -123,11 +116,23 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Name not found' }, { status: 404 });
     }
 
-    await db
-      .prepare(`INSERT INTO favorites (user_id, name_id) VALUES (?, ?)`)
+    const inserted = await db
+      .prepare(
+        `INSERT INTO favorites (user_id, name_id) VALUES (?, ?)
+         ON CONFLICT(user_id, name_id) DO NOTHING`
+      )
       .bind(userId, nameId)
       .run();
-    return NextResponse.json({ favorited: true });
+
+    if ((inserted.meta?.changes ?? 0) > 0) {
+      return NextResponse.json({ favorited: true });
+    }
+
+    await db
+      .prepare(`DELETE FROM favorites WHERE user_id = ? AND name_id = ?`)
+      .bind(userId, nameId)
+      .run();
+    return NextResponse.json({ favorited: false });
   } catch (err) {
     console.error('Favorites POST failed:', err);
     return NextResponse.json({ error: 'Failed to update favorite' }, { status: 500 });

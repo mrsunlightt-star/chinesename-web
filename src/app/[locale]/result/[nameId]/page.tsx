@@ -4,7 +4,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { GeneratedName } from '@/lib/name-generator';
 import { CalligraphyDisplay } from '@/components/CalligraphyDisplay';
 import { supportsCalligraphy } from '@/lib/calligraphy';
@@ -13,6 +13,7 @@ import { HistoricalFigure } from '@/components/HistoricalFigure';
 import { Button } from '@/components/ui/Button';
 import { PremiumFeatures } from '@/components/PremiumFeatures';
 import { ChapterEnd } from '@/components/ChapterEnd';
+import { localePath } from '@/lib/seo';
 import { useUser } from '@clerk/nextjs';
 import { SURNAMES } from '@/data/surnames';
 import type { Surname } from '@/data/surnames';
@@ -134,10 +135,17 @@ export default function ResultPage() {
   const locale = useLocale();
   
   const { user, isLoaded } = useUser();
+  const router = useRouter();
   const [data, setData] = useState<GeneratedName | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [loadError, setLoadError] = useState<boolean>(false);
   const [isPremium, setIsPremium] = useState<boolean>(false);
+  // 服务端在 /api/names/[id] 里算出「当前登录者是不是这条记录的归属者」。
+  // 之前一律把 isOwner={true} 传给 PremiumFeatures，等于告诉一个打开别人
+  // 分享链接的访客「这是你的名字」，下载/印章入口因此对所有人生效。
+  const [isOwner, setIsOwner] = useState<boolean>(false);
+  const [isDeleting, setIsDeleting] = useState<boolean>(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const [copied, setCopied] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   // C3 修复: 跟踪当前 Audio 实例,名字切换时暂停上一个音频
@@ -188,6 +196,7 @@ export default function ResultPage() {
         const json = await res.json();
         if (!cancelled && json.success && json.data) {
           setData(json.data as GeneratedName);
+          setIsOwner(json.isOwner === true);
           // 同步写回 sessionStorage,后续刷新走快路径
           try {
             sessionStorage.setItem(`name_${nameId}`, JSON.stringify(json.data));
@@ -207,6 +216,36 @@ export default function ResultPage() {
     loadName();
     return () => { cancelled = true; };
   }, [nameId]);
+
+  /**
+   * 删除这条名字记录（仅归属者可见入口）。
+   *
+   * 三处都要清：页面跳走（否则离开后按后退键还能看到已删内容）、
+   * sessionStorage 缓存（否则刷新会命中本地副本，误以为没删掉）、
+   * 以及服务端 DELETE 的三张表。
+   */
+  const handleDeleteName = async () => {
+    if (!window.confirm(t('deleteConfirm'))) return;
+    setIsDeleting(true);
+    setDeleteError(null);
+    try {
+      const res = await fetch(`/api/names/${encodeURIComponent(nameId)}`, {
+        method: 'DELETE',
+      });
+      if (res.status !== 204 && !res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      try {
+        sessionStorage.removeItem(`name_${nameId}`);
+      } catch {
+        // sessionStorage 不可用时忽略
+      }
+      router.push(localePath(locale, '') || '/');
+    } catch {
+      setDeleteError(t('deleteFailed'));
+      setIsDeleting(false);
+    }
+  };
 
   useEffect(() => {
     if (isLoaded && user) {
@@ -241,7 +280,7 @@ export default function ResultPage() {
         <p style={{ fontSize: 'var(--text-lg)', color: 'var(--text-secondary)' }}>
           {t('notFoundOrExpired')}
         </p>
-        <Link href={`/${locale}/generate`} className={styles.primaryLinkButton}>
+        <Link href={localePath(locale, '/generate')} className={styles.primaryLinkButton}>
           {t('regenerate')}
         </Link>
       </div>
@@ -249,13 +288,15 @@ export default function ResultPage() {
   }
 
   // Get Pinyin list directly from the data elements for 100% correct, separate display
+  // 姓氏拼音可能为空（数据未收录的冷僻姓氏 + 老记录），不能渲染成一个
+  // 空白 capsule。滤掉空串后剩下名部分的音节，版式不会崩。
   const pinyinList = [
     data.surname.pinyin,
     ...data.givenName.map(char => {
       const p = char.pinyin.toLowerCase();
       return p.charAt(0).toUpperCase() + p.slice(1);
     })
-  ];
+  ].filter((s): s is string => Boolean(s));
 
   const handleCopyLink = () => {
     if (typeof window !== 'undefined') {
@@ -565,8 +606,13 @@ export default function ResultPage() {
       const a = document.createElement('a');
       a.href = url;
       a.download = `${data.fullName}_card.png`;
+      // 必须挂到 DOM 上再点：Firefox 里游离的 <a> 不会触发下载。
+      // revoke 也要延后——同步撤销会让 Safari 拿到一个已失效的 blob URL，
+      // 文件落盘为空。60 秒后回收足够覆盖慢速磁盘写入。
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(url);
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
     }, 'image/png');
   };
 
@@ -937,16 +983,61 @@ export default function ResultPage() {
 
       {/* 会员功能模块 — 会员看完整内容,非会员看「章回收尾」
           免费内容以说书人式收尾 + 一行红字续篇链接,真实会员数据不渲染 */}
+      {/* 阴阳偏好没被精确满足时，卡片上方给一句说明——否则用户看到
+          「要 50% 平衡」得到的却是 40%，只会以为算法错了。 */}
+      {data.yinyangSatisfied === false && (
+        <p
+          style={{
+            margin: '24px auto 0',
+            maxWidth: '640px',
+            textAlign: 'center',
+            color: 'var(--text-secondary)',
+            fontSize: 'var(--text-sm)',
+          }}
+        >
+          {t('yinyangApprox')}
+        </p>
+      )}
+
       {isPremium ? (
-        <PremiumFeatures data={data} t={t} isOwner={true} />
+        <PremiumFeatures data={data} t={t} isOwner={isOwner} />
       ) : (
         <ChapterEnd data={data} />
+      )}
+
+      {/* 删除入口：只给归属者。服务端 DELETE 独立鉴权，这里只负责不把
+          一个必然 403 的按钮摆给访客看。 */}
+      {isOwner && (
+        <div style={{ textAlign: 'center', marginTop: '24px' }}>
+          <button
+            type="button"
+            onClick={handleDeleteName}
+            disabled={isDeleting}
+            style={{
+              background: 'none',
+              border: 'none',
+              padding: '4px 8px',
+              color: 'var(--text-secondary)',
+              fontSize: 'var(--text-sm)',
+              textDecoration: 'underline',
+              cursor: isDeleting ? 'default' : 'pointer',
+              opacity: isDeleting ? 0.6 : 1,
+            }}
+          >
+            {t('deleteName')}
+          </button>
+          {deleteError && (
+            <p role="alert" style={{ margin: '8px 0 0 0', color: 'var(--element-fire)', fontSize: 'var(--text-sm)' }}>
+              {deleteError}
+            </p>
+          )}
+        </div>
       )}
 
       {/* Generate Another 按钮 — 统一放在 PremiumFeatures 模块下方
           会员和非会员都用红色大按钮,视觉一致,且位于页面最底部作为结束 CTA */}
       <div style={{ textAlign: 'center', marginTop: '40px', paddingBottom: '32px' }}>
-        <Link href={locale === 'en' ? '/generate?new=true' : `/${locale}/generate?new=true`}>
+        <Link href={`${localePath(locale, '/generate')}?new=true`}>
           <Button size="lg">{t('generateAnother')}</Button>
         </Link>
       </div>

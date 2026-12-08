@@ -140,6 +140,39 @@ const ZODIAC_KEYS = [
   "horse", "goat", "monkey", "rooster", "dog", "pig"
 ];
 
+/**
+ * 取某个公历日期所属的**农历年**（生肖按农历年而不是公历年切换）。
+ *
+ * 旧实现是 `(year - 1900) % 12`——直接用公历年。于是 2000-01-15 出生的人
+ * 被判成龙，而 2000 年春节在 2 月 5 日，那天还是兔年。1–2 月出生的人
+ * 整整错一个生肖，而生日正是这个页面唯一的输入。
+ *
+ * 用 `Intl` 的中国历拿到 relatedYear（农历年号），这是 TC39 规范里定义的
+ * 历法，现代浏览器/Node 全支持。拿不到时回退到「2 月 4 日」这个近似的
+ * 春节分界——比直接按公历年好得多，且不会抛错。
+ */
+function getLunarYear(date: Date): number {
+  try {
+    const parts = new Intl.DateTimeFormat('en-u-ca-chinese', {
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).formatToParts(date);
+    // 'relatedYear' 属于运行时返回、但 TS 的 Intl 类型未收录的 part 类型
+    // （中国历、希伯来历用 relatedYear 而非 year 表示年号），所以这里绕过字面量收窄。
+    const related = parts.find((p) => (p.type as string) === 'relatedYear');
+    if (related) {
+      const year = parseInt(related.value, 10);
+      if (!Number.isNaN(year)) return year;
+    }
+  } catch {
+    // 运行时没有中国历数据，走下面的近似
+  }
+  // 近似：春节几乎总在 1 月 21 日 – 2 月 20 日之间，取 2 月 4 日作为分界
+  const y = date.getUTCFullYear();
+  const boundary = Date.UTC(y, 1, 4);
+  return date.getTime() < boundary ? y - 1 : y;
+}
+
 // Build the 2x2 seal character grid.
 // 2-char names become "之 姓 / 印 名"; 3-char names become "名3 姓 / 印 名2".
 function buildSealChars(fullName: string): string[] {
@@ -593,7 +626,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
       try {
         drawWallpaperBackground(ctx, W, H, wp.bg);
         drawForeground();
-      } catch (e) {
+      } catch {
         finishWithError(t('premium.downloadError') || 'Download failed. Please try again.');
       }
     } else {
@@ -628,7 +661,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
           }
 
           drawForeground();
-        } catch (e) {
+        } catch {
           finishWithError(t('premium.downloadError') || 'Download failed. Please try again.');
         }
       };
@@ -1414,8 +1447,16 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
         {activeTab === 'zodiac' && (() => {
           const calculateZodiac = () => {
             const yearNum = parseInt(birthYear, 10);
+            const monthNum = parseInt(birthMonth, 10);
+            const dayNum = parseInt(birthDay, 10);
             if (isNaN(yearNum) || yearNum < 1900) return;
-            const index = (yearNum - 1900) % 12;
+            if (isNaN(monthNum) || isNaN(dayNum)) return;
+
+            // 用完整日期算农历年：生肖在春节切换，不是 1 月 1 日
+            const lunarYear = getLunarYear(
+              new Date(Date.UTC(yearNum, monthNum - 1, dayNum))
+            );
+            const index = (lunarYear - 1900) % 12;
             const idx = index >= 0 ? index : index + 12;
             const key = ZODIAC_KEYS[idx];
             const chineseNames = ["鼠", "牛", "虎", "兔", "龙", "蛇", "马", "羊", "猴", "鸡", "狗", "猪"];

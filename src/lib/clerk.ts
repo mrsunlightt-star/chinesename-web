@@ -106,48 +106,6 @@ export async function verifySessionUserId(request: Request): Promise<string | nu
 }
 
 /**
- * 验签并查询用户会员状态(会调用 Clerk REST API)。
- * 用于必须服务端确认会员身份的付费功能,防止伪造会员标志绕过限流。
- */
-export async function verifyUserIsPremium(
-  request: Request
-): Promise<{ isPremium: boolean; userId: string | null }> {
-  const userId = await verifySessionUserId(request);
-  if (!userId) return { isPremium: false, userId: null };
-
-  try {
-    const userRes = await fetch(`https://api.clerk.com/v1/users/${userId}`, {
-      headers: {
-        Authorization: `Bearer ${getClerkSecretKey()}`,
-        'Content-Type': 'application/json',
-      },
-    });
-
-    if (!userRes.ok) {
-      console.error('Clerk user fetch failed:', await userRes.text());
-      return { isPremium: false, userId };
-    }
-
-    const user = await userRes.json() as {
-      public_metadata?: {
-        isPremium?: boolean;
-        premiumUntil?: number;
-      };
-    };
-
-    const premiumUntil = user.public_metadata?.premiumUntil;
-    const nowSec = Math.floor(Date.now() / 1000);
-    const premiumActive =
-      user.public_metadata?.isPremium === true && (!premiumUntil || nowSec < premiumUntil);
-
-    return { isPremium: premiumActive, userId };
-  } catch (err) {
-    console.error('Failed to verify premium status:', err);
-    return { isPremium: false, userId: null };
-  }
-}
-
-/**
  * 获取 Clerk 用户邮箱。
  * 获取失败时返回占位符邮箱,避免写入空字符串影响对账。
  */

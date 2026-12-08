@@ -5,10 +5,14 @@ import { Button } from '@/components/ui/Button';
 import { useUser, useClerk } from '@clerk/nextjs';
 import PayPalV6Button from '@/components/PayPalV6Button';
 import { PRICING, formatUsd } from '@/lib/pricing';
+import { localePath } from '@/lib/seo';
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 
 // 本地化“已激活”状态文本
+//
+// 这两个表是历史遗留（其余文案都在 messages/*.json 里）。补齐 ja/lo/th/ms
+// 之前，这 4 个语种的用户看到的是英文——页面主体却是本语言，割裂感明显。
 const alreadyActiveLabels: Record<string, string> = {
   en: "Already Active",
   de: "Bereits Aktiv",
@@ -16,7 +20,11 @@ const alreadyActiveLabels: Record<string, string> = {
   es: "Ya Activo",
   "pt-BR": "Já Ativo",
   ko: "이미 활성화됨",
-  ru: "Уже активно"
+  ru: "Уже активно",
+  ja: "有効期限中",
+  lo: "ເປີດໃຊ້ຢູ່ແລ້ວ",
+  th: "เปิดใช้งานอยู่",
+  ms: "Sudah Aktif"
 };
 
 // 本地化“登录并购买”状态文本
@@ -27,13 +35,18 @@ const loginToBuyLabels: Record<string, string> = {
   es: "Iniciar sesión para comprar",
   "pt-BR": "Entrar para Comprar",
   ko: "로그인하여 구매",
-  ru: "Войдите, чтобы купить"
+  ru: "Войдите, чтобы купить",
+  ja: "ログインして購入",
+  lo: "ເຂົ້າສູ່ລະບົບເພື່ອຊື້",
+  th: "เข้าสู่ระบบเพื่อซื้อ",
+  ms: "Log Masuk untuk Beli"
 };
 
 export default function PricingPage() {
   const t = useTranslations('pricing');
   const tCommon = useTranslations('common');
   const tPay = useTranslations('pricing.paypal');
+  const tSub = useTranslations('account.subscription');
   const locale = useLocale();
   const { user, isLoaded, isSignedIn } = useUser();
   const { openSignIn } = useClerk();
@@ -79,7 +92,7 @@ export default function PricingPage() {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setPaymentSuccess(true);
       const timer = setTimeout(() => {
-        window.location.href = `/${locale}/generate`;
+        window.location.href = localePath(locale, '/generate');
       }, 2000);
       const url = new URL(window.location.href);
       url.searchParams.delete('paypal');
@@ -199,7 +212,7 @@ export default function PricingPage() {
               </ul>
             </div>
             
-            <Link href={`/${locale}/generate`} style={{ width: '100%', marginTop: '24px' }}>
+            <Link href={localePath(locale, '/generate')} style={{ width: '100%', marginTop: '24px' }}>
               <Button variant="outline" size="lg" style={{ width: '100%', borderRadius: '0' }}>
                 {t('free.cta')}
               </Button>
@@ -261,22 +274,35 @@ export default function PricingPage() {
                 <Button variant="primary" size="lg" style={{ width: '100%', borderRadius: '0' }} onClick={() => openSignIn({ fallbackRedirectUrl: window.location.href })}>
                   {loginToBuyText}
                 </Button>
-              ) : isPremium ? (
-                <Button variant="primary" size="lg" style={{ width: '100%', borderRadius: '0' }} disabled>
-                  ✓ {alreadyActiveText}
-                </Button>
               ) : (
-                <PayPalV6Button
-                  tier="day_pass"
-                  color="gold"
-                  onSuccess={() => {
-                    setPaymentSuccess(true);
-                    setTimeout(() => {
-                      window.location.href = `/${locale}/generate`;
-                    }, 2000);
-                  }}
-                  onError={(msg) => setPaymentError(msg)}
-                />
+                <>
+                  {/* 会员不再被整体禁用：日卡叠加到「30 天卡剩余天数之上」
+                      本来就是 premiumUntilForTier 支持的语义（同档累加、
+                      跨档取长），前端把按钮锁死等于让想续费/换档的老用户无路可走。 */}
+                  {isPremium && (
+                    <p
+                      style={{
+                        textAlign: 'center',
+                        fontSize: 'var(--text-xs)',
+                        color: 'var(--text-secondary)',
+                        margin: '0 0 4px 0',
+                      }}
+                    >
+                      ✓ {alreadyActiveText} · {tSub('renewHint')}
+                    </p>
+                  )}
+                  <PayPalV6Button
+                    tier="day_pass"
+                    color="gold"
+                    onSuccess={() => {
+                      setPaymentSuccess(true);
+                      setTimeout(() => {
+                        window.location.href = localePath(locale, '/generate');
+                      }, 2000);
+                    }}
+                    onError={(msg) => setPaymentError(msg)}
+                  />
+                </>
               )}
               <p style={{ textAlign: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>
                 {t('preview.oneTimePayment')}
@@ -339,22 +365,32 @@ export default function PricingPage() {
                 <Button variant="outline" size="lg" style={{ width: '100%', borderColor: 'var(--text-primary)', color: 'var(--text-primary)', borderRadius: '0' }} onClick={() => openSignIn({ fallbackRedirectUrl: window.location.href })}>
                   {loginToBuyText}
                 </Button>
-              ) : isPremium ? (
-                <Button variant="outline" size="lg" style={{ width: '100%', borderColor: 'var(--text-primary)', color: 'var(--text-primary)', borderRadius: '0' }} disabled>
-                  ✓ {alreadyActiveText}
-                </Button>
               ) : (
-                <PayPalV6Button
-                  tier="monthly_premium"
-                  color="blue"
-                  onSuccess={() => {
-                    setPaymentSuccess(true);
-                    setTimeout(() => {
-                      window.location.href = `/${locale}/generate`;
-                    }, 2000);
-                  }}
-                  onError={(msg) => setPaymentError(msg)}
-                />
+                <>
+                  {isPremium && (
+                    <p
+                      style={{
+                        textAlign: 'center',
+                        fontSize: 'var(--text-xs)',
+                        color: 'var(--text-secondary)',
+                        margin: '0 0 4px 0',
+                      }}
+                    >
+                      ✓ {alreadyActiveText} · {tSub('renewHint')}
+                    </p>
+                  )}
+                  <PayPalV6Button
+                    tier="monthly_premium"
+                    color="blue"
+                    onSuccess={() => {
+                      setPaymentSuccess(true);
+                      setTimeout(() => {
+                        window.location.href = localePath(locale, '/generate');
+                      }, 2000);
+                    }}
+                    onError={(msg) => setPaymentError(msg)}
+                  />
+                </>
               )}
               <p style={{ textAlign: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>
                 {t('preview.termsOfService')}

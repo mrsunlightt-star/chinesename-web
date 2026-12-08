@@ -321,7 +321,9 @@
       "sealDesc1Title": "Please Note",
       "sealDesc4": "This was the venue where emperors and ministers of China's last dynasty handled state affairs. The emperors reviewed memorials here, while the imperial seals were kept in the Hall of Union. Official edicts were stamped with the imperial seals by specially-assigned officials before being dispatched across the country.",
       "sealEyebrow": "Seal of Identity",
-      "tabsLabel": "Premium features sections"
+      "tabsLabel": "Premium features sections",
+      "downloadError": "Download failed. Please try again.",
+      "downloadIOSHint": "Image opened in a new tab — long press and choose \"Save Image\"."
     },
     "surnameImportance": "In Chinese culture, the surname carries a profound historical lineage and ancestral heritage. Unlike in many Western naming traditions where the given name comes first, a Chinese name places the family name (surname) first.\n\nThis represents a deep respect for one's lineage and origins, showing that an individual is always a branch of their family tree. Below is the historical origin and cultural significance of your specific surname:",
     "familyNameLabel": "Family Name (姓)",
@@ -346,7 +348,12 @@
       "airy": "Airy",
       "gentle": "Gentle",
       "nature": "Nature"
-    }
+    },
+    "deleteName": "Delete this name",
+    "deleteConfirm": "Delete this name page permanently? The public page, the stored birth date, and any favorites pointing to it will be removed. This cannot be undone.",
+    "deleteSuccess": "Name deleted.",
+    "deleteFailed": "Could not delete this name. Please try again.",
+    "yinyangApprox": "The available characters could not match your Yin-Yang preference exactly — this is the closest combination."
   },
   "pricing": {
     "title": "Choose Your Plan",

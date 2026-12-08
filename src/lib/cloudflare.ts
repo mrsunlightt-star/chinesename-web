@@ -11,10 +11,24 @@
 
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 
+/**
+ * D1 写操作的返回值。
+ *
+ * `meta.changes` 是「这条语句实际改了几行」，唯一能区分
+ * `INSERT ... ON CONFLICT DO NOTHING` 是插入成功还是被主键挡下的信号。
+ */
+export interface D1RunResult {
+  meta?: {
+    changes?: number;
+    last_row_id?: number;
+    duration?: number;
+  };
+}
+
 /** D1 prepared statement 的最小结构类型(链式调用返回自身) */
 interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
-  run(): Promise<unknown>;
+  run(): Promise<D1RunResult>;
   first<T = unknown>(): Promise<T | null>;
   all<T = unknown>(): Promise<{ results: T[] }>;
 }

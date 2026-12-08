@@ -24,6 +24,26 @@ export interface CaptureSuccess {
   tier: PremiumTier;
   premiumUntil: number;
   alreadyProcessed: boolean;
+  /**
+   * Clerk Public Metadata 是否已同步。false 时 D1 已是会员，
+   * 调用方可以重试同一个 orderId（订单已是 COMPLETED，会走幂等分支补写）。
+   */
+  metadataSynced: boolean;
+}
+
+interface CaptureInfo {
+  id: string;
+  status: string;
+  amount: { value: string; currency_code: string };
+}
+
+interface OrderShape {
+  status: string;
+  purchase_units: Array<{
+    custom_id?: string;
+    amount?: { value: string; currency_code: string };
+    payments?: { captures?: CaptureInfo[] };
+  }>;
 }
 
 export interface CaptureFailure {
@@ -62,22 +82,9 @@ export async function captureOrderAndGrant(
     return { ok: false, status: 400, error: 'Order not found or invalid.' };
   }
 
-  const orderCheckData = (await orderCheckResponse.json()) as {
-    status: string;
-    purchase_units: Array<{
-      custom_id?: string;
-      amount?: { value: string; currency_code: string };
-    }>;
-  };
+  const orderCheckData = (await orderCheckResponse.json()) as OrderShape;
 
-  if (orderCheckData.status !== 'APPROVED') {
-    return {
-      ok: false,
-      status: 400,
-      error: `Order status is ${orderCheckData.status}, cannot capture.`,
-    };
-  }
-
+  // ── 归属校验必须发生在任何扣款/授权动作之前 ──────────────────────
   const orderCustomId = orderCheckData.purchase_units[0]?.custom_id;
   if (!orderCustomId || orderCustomId !== userId) {
     console.error(`Order ownership mismatch: order custom_id=${orderCustomId}, userId=${userId}`);
@@ -86,56 +93,60 @@ export async function captureOrderAndGrant(
 
   const preAmountValue = orderCheckData.purchase_units[0]?.amount?.value || '';
   const preCurrency = orderCheckData.purchase_units[0]?.amount?.currency_code || '';
-  const preTier = tierForPayment(preAmountValue, preCurrency);
-  if (!preTier) {
+  if (!tierForPayment(preAmountValue, preCurrency)) {
     return { ok: false, status: 400, error: 'Invalid payment amount' };
   }
 
-  // ── 第二步：发起捕获 ────────────────────────────────────────────
-  const captureResponse = await fetch(`${apiUrl}/v2/checkout/orders/${orderId}/capture`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      'Content-Type': 'application/json',
-    },
-  });
+  // ── 第二步：捕获，或复用上一轮已完成的捕获 ──────────────────────
+  //
+  // APPROVED  → 还没扣款，正常发起 capture
+  // COMPLETED → PayPal 侧已扣款，上一轮只是后续步骤（写 D1 / 写 Clerk）失败。
+  //             直接复用订单里的 capture 记录进入幂等授权；若这里返回 400，
+  //             用户的重试永远到不了 premium-grant 的恢复分支 —— 付了钱没会员。
+  // 其它状态  → CREATED / VOIDED / PAYER_ACTION_REQUIRED，确实不能处理
+  let orderData: OrderShape;
+  if (orderCheckData.status === 'COMPLETED') {
+    orderData = orderCheckData;
+  } else if (orderCheckData.status === 'APPROVED') {
+    const captureResponse = await fetch(`${apiUrl}/v2/checkout/orders/${orderId}/capture`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+    });
 
-  if (!captureResponse.ok) {
-    const errBody = await captureResponse.text();
-    console.error('PayPal order capture failed:', errBody);
-    return { ok: false, status: 500, error: 'Payment processing failed. Please try again.' };
-  }
+    if (!captureResponse.ok) {
+      const errBody = await captureResponse.text();
+      console.error('PayPal order capture failed:', errBody);
+      return { ok: false, status: 500, error: 'Payment processing failed. Please try again.' };
+    }
 
-  const captureData = (await captureResponse.json()) as {
-    status: string;
-    purchase_units: Array<{
-      custom_id?: string;
-      payments?: {
-        captures?: Array<{
-          id: string;
-          status: string;
-          amount: { value: string; currency_code: string };
-        }>;
-      };
-    }>;
-  };
-
-  if (captureData.status !== 'COMPLETED') {
+    orderData = (await captureResponse.json()) as OrderShape;
+  } else {
     return {
       ok: false,
       status: 400,
-      error: `Payment status is ${captureData.status}, not COMPLETED`,
+      error: `Order status is ${orderCheckData.status}, cannot capture.`,
+    };
+  }
+
+  if (orderData.status !== 'COMPLETED') {
+    return {
+      ok: false,
+      status: 400,
+      error: `Payment status is ${orderData.status}, not COMPLETED`,
     };
   }
 
   // ── 第三步：捕获后再校验一次归属（纵深防御）─────────────────────
-  const captureCustomId = captureData.purchase_units[0]?.custom_id;
+  const captureCustomId = orderData.purchase_units[0]?.custom_id;
   if (!captureCustomId || captureCustomId !== userId) {
     console.error(`Post-capture ownership mismatch: custom_id=${captureCustomId}, userId=${userId}`);
     return { ok: false, status: 403, error: 'Order does not belong to this user' };
   }
 
-  const capture = captureData.purchase_units[0]?.payments?.captures?.[0];
+  const capture = orderData.purchase_units[0]?.payments?.captures?.[0];
   if (!capture) {
     return { ok: false, status: 400, error: 'No capture payment found' };
   }
@@ -170,5 +181,6 @@ export async function captureOrderAndGrant(
     tier: grant.tier,
     premiumUntil: grant.premiumUntil,
     alreadyProcessed: grant.alreadyProcessed,
+    metadataSynced: grant.metadataSynced,
   };
 }

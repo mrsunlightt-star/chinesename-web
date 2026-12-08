@@ -3,6 +3,9 @@ import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { getD1Database } from '@/lib/cloudflare';
 import { CALLIGRAPHY_MISSING_CHARS } from '@/lib/calligraphy';
 
+/** 与 /api/names/[id] 完全一致的 name_id 白名单（16 位十六进制或老 base64 派生串） */
+const NAME_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+
 export const dynamic = 'force-dynamic';
 
 /**
@@ -190,9 +193,11 @@ export async function GET(request: Request) {
     return redirectToFallback('missing-name-id');
   }
 
-  // 与 /api/names/[id] 的长度约束保持一致
-  if (nameId.length > 100) {
-    return redirectToFallback('name-id-too-long');
+  // 与 /api/names/[id] 使用同一条格式约束（16 位十六进制，或老记录的
+  // base64 派生串）。之前只截了长度，任意 100 字符以内的字符串都会走到
+  // D1 查询，等于给 OG 图端点留了一个无成本的存在性探测接口。
+  if (!NAME_ID_RE.test(nameId)) {
+    return redirectToFallback('bad-name-id');
   }
 
   let chineseName: string | null = null;

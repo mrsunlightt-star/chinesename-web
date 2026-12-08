@@ -10,6 +10,7 @@
     "lint": "eslint",
     "check:i18n": "node scripts/check-i18n-keys.mjs",
     "smoke": "node scripts/smoke.mjs",
+    "test:payment": "node scripts/test-premium-grant.mjs",
     "build:og-fonts": "python3 scripts/build-og-fonts.py"
   },
   "dependencies": {

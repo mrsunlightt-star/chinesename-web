@@ -46,6 +46,13 @@ jobs:
       - name: i18n key parity (quality gate)
         run: npm run check:i18n
 
+      # 支付发放链路：把真实的 premium-grant.ts 打到 node:sqlite 上的
+      # schema.sql 副本里跑，验证「订单写入 + 会员置位 + 幂等重入 + 续费叠加」。
+      # 这道门存在的理由：历史上付款曾经 100% 失败，而所有静态检查都是绿的
+      # （缺的是 orders.amount_cents 列）。不需要任何 secret，纯本地执行。
+      - name: Payment grant integration (quality gate)
+        run: npm run test:payment
+
       - name: Build (OpenNext for Cloudflare)
         env:
           NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}

@@ -473,6 +473,13 @@ mock 模式 32 项（不联网），真实沙箱多出 3 项 env 映射断言，
 **教训**：`--mock-paypal` 全绿不等于链路通。mock 只会复刻你以为的语义，
 真实 API 的响应形状要拿一笔真订单逐字段核对。
 
+**修复后复验（同一轮，全新订单 4657534542246533P）**：订单从 APPROVED 开始，
+走「首次扣款」那条路径，35/35 全过。PayPal 侧
+`status=COMPLETED`、`capture 17E733474K748120S` 金额 `1.99 USD`；
+本地 `orders` 一行（`amount_cents=199`、`status=COMPLETED`）、
+`users` 一行（`is_premium=1`、`premium_until` = 当下 + 24h）。
+即「点了付款就当场开通」，不再需要用户手动重试。
+
 ### 硬闸门
 
 脚本里 `assertSandboxOnly()` 会在任何网络请求之前检查端点：只要

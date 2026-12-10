@@ -384,8 +384,13 @@
         "Téléchargez le rapport détaillé sur le Yin-Yang et les Cinq Éléments au format PDF haute fidélité",
         "Saisie de nom de famille personnalisé — générez des noms partageant le nom de famille de votre famille"
       ],
-      "cta": "Obtenir le pass de 30 jours",
-      "badge": "Idéal pour les utilisateurs intensifs"
+      "cta": "Choisir le pass 30 jours",
+      "badge": "Idéal pour les utilisateurs intensifs",
+      "highlights": [
+        "Tout le Day Pass, pendant 30 jours",
+        "Les 100+ histoires de noms de famille",
+        "Les mêmes exports premium, plus longtemps"
+      ]
     },
     "faq": {
       "title": "FAQ Tarifs & Facturation",
@@ -421,8 +426,14 @@
         "Téléchargez le rapport détaillé sur le Yin-Yang et les Cinq Éléments au format PDF haute fidélité",
         "Saisie de nom de famille personnalisé — générez des noms partageant le nom de famille de votre famille"
       ],
-      "cta": "Acheter le Passe",
-      "badge": "Populaire pour les noms rapides"
+      "cta": "Choisir le Day Pass",
+      "badge": "Populaire pour les noms rapides",
+      "highlights": [
+        "Noms illimités pendant 24 heures",
+        "Options date de naissance, zodiaque et Cinq Éléments",
+        "Fonds d'écran, sceaux et animation des traits",
+        "Rapport PDF Yin-Yang et Wu Xing"
+      ]
     },
     "preview": {
       "title": "✨ Aperçu des avantages Premium",
@@ -464,6 +475,16 @@
       "errorWrongAccount": "Cette commande appartient à un autre compte. Connectez-vous avec le compte utilisé pour payer — l'abonnement sera attribué automatiquement à ce compte.",
       "errorNotApproved": "PayPal n'a pas encore approuvé ce paiement. Finalisez le paiement sur PayPal ou lancez un nouveau checkout.",
       "errorFailed": "Le paiement n'a pas pu aboutir. Vous n'avez pas été débité — veuillez réessayer."
+    },
+    "checkout": {
+      "title": "Finaliser l'achat",
+      "payment": "Paiement",
+      "compare": "Comparer toutes les fonctionnalités",
+      "hideCompare": "Masquer la comparaison",
+      "close": "Fermer",
+      "clerkTimeoutTitle": "Impossible de charger la connexion",
+      "clerkTimeout": "Vérifiez votre connexion (ou votre bloqueur de publicités), puis rechargez la page pour continuer.",
+      "retry": "Recharger la page"
     }
   },
   "about": {

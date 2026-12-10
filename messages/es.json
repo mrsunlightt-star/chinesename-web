@@ -384,8 +384,13 @@
         "Descarga el informe detallado de Yin-Yang y Cinco Elementos como PDF de alta fidelidad",
         "Entrada de apellido personalizado — genera nombres que comparten el apellido de tu familia"
       ],
-      "cta": "Obtener pase de 30 días",
-      "badge": "Ideal para usuarios avanzados"
+      "cta": "Elegir pase de 30 días",
+      "badge": "Ideal para usuarios avanzados",
+      "highlights": [
+        "Todo lo del Day Pass, durante 30 días",
+        "Las más de 100 historias de apellidos",
+        "Las mismas exportaciones premium, más tiempo"
+      ]
     },
     "faq": {
       "title": "Preguntas frecuentes sobre precios y facturación",
@@ -421,8 +426,14 @@
         "Descarga el informe detallado de Yin-Yang y Cinco Elementos como PDF de alta fidelidad",
         "Entrada de apellido personalizado — genera nombres que comparten el apellido de tu familia"
       ],
-      "cta": "Comprar Pase",
-      "badge": "Popular para nombres rápidos"
+      "cta": "Elegir Day Pass",
+      "badge": "Popular para nombres rápidos",
+      "highlights": [
+        "Nombres ilimitados durante 24 horas",
+        "Opciones de fecha de nacimiento, zodíaco y Cinco Elementos",
+        "Fondos de pantalla, sellos y animación de trazos",
+        "Informe PDF de Yin-Yang y Wu Xing"
+      ]
     },
     "preview": {
       "title": "✨ Vista previa de los beneficios Premium",
@@ -464,6 +475,16 @@
       "errorWrongAccount": "Este pedido pertenece a otra cuenta. Inicia sesión con la cuenta que usaste para pagar; la membresía se otorgará a esa cuenta automáticamente.",
       "errorNotApproved": "PayPal aún no ha aprobado este pago. Completa el pago en PayPal o inicia una nueva compra.",
       "errorFailed": "No se pudo completar el pago. No se te ha cobrado: inténtalo de nuevo."
+    },
+    "checkout": {
+      "title": "Finalizar compra",
+      "payment": "Pago",
+      "compare": "Comparar todas las funciones",
+      "hideCompare": "Ocultar comparación",
+      "close": "Cerrar",
+      "clerkTimeoutTitle": "No se pudo cargar el inicio de sesión",
+      "clerkTimeout": "Comprueba tu conexión (o el bloqueador de anuncios) y recarga la página para continuar.",
+      "retry": "Recargar página"
     }
   },
   "about": {

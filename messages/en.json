@@ -383,8 +383,14 @@
         "Download in-depth Yin-Yang & Wu Xing report as high-fidelity PDF",
         "Custom surname input — generate names sharing your family's surname"
       ],
-      "cta": "Buy Day Pass",
-      "badge": "Popular for Quick Names"
+      "cta": "Choose Day Pass",
+      "badge": "Popular for Quick Names",
+      "highlights": [
+        "Unlimited names for 24 hours",
+        "Birth date, zodiac & Five Elements options",
+        "Wallpapers, seal stamps & stroke animation",
+        "Yin-Yang & Wu Xing PDF report"
+      ]
     },
     "premium": {
       "name": "30-Day Pass",
@@ -400,8 +406,13 @@
         "Download in-depth Yin-Yang & Wu Xing report as high-fidelity PDF",
         "Custom surname input — generate names sharing your family's surname"
       ],
-      "cta": "Get 30-Day Pass",
-      "badge": "Best for Power Users"
+      "cta": "Choose 30-Day Pass",
+      "badge": "Best for Power Users",
+      "highlights": [
+        "Everything in Day Pass, for 30 days",
+        "All 100+ surname origin stories",
+        "Same premium exports, longer access"
+      ]
     },
     "faq": {
       "title": "Pricing & Billing FAQ",
@@ -464,6 +475,16 @@
       "errorWrongAccount": "This order belongs to a different account. Sign in with the account you used to pay — the membership will be granted to that account automatically.",
       "errorNotApproved": "PayPal has not approved this payment yet. Please complete the payment on PayPal, or start a new checkout.",
       "errorFailed": "The payment could not be completed. You have not been charged — please try again."
+    },
+    "checkout": {
+      "title": "Checkout",
+      "payment": "Payment",
+      "compare": "Compare all features",
+      "hideCompare": "Hide comparison",
+      "close": "Close checkout",
+      "clerkTimeoutTitle": "Sign-in could not load",
+      "clerkTimeout": "Check your connection (or ad blocker), then reload the page to continue.",
+      "retry": "Reload page"
     }
   },
   "about": {

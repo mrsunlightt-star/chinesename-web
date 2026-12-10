@@ -384,8 +384,13 @@
         "Baixe o relatório detalhado de Yin-Yang e Cinco Elementos como PDF de alta fidelidade",
         "Entrada de sobrenome personalizado — gere nomes compartilhando o sobrenome da sua família"
       ],
-      "cta": "Comprar passe de 30 dias",
-      "badge": "Ideal para usuários frequentes"
+      "cta": "Escolher passe de 30 dias",
+      "badge": "Ideal para usuários frequentes",
+      "highlights": [
+        "Tudo do Day Pass, por 30 dias",
+        "Todas as mais de 100 histórias de sobrenomes",
+        "Os mesmos extras premium, por mais tempo"
+      ]
     },
     "faq": {
       "title": "Perguntas frequentes sobre preços e cobrança",
@@ -421,8 +426,14 @@
         "Baixe o relatório detalhado de Yin-Yang e Cinco Elementos como PDF de alta fidelidade",
         "Entrada de sobrenome personalizado — gere nomes compartilhando o sobrenome da sua família"
       ],
-      "cta": "Comprar Passe",
-      "badge": "Popular para nomes rápidos"
+      "cta": "Escolher Day Pass",
+      "badge": "Popular para nomes rápidos",
+      "highlights": [
+        "Nomes ilimitados por 24 horas",
+        "Opções de data de nascimento, zodíaco e Cinco Elementos",
+        "Papéis de parede, selos e animação dos traços",
+        "Relatório em PDF de Yin-Yang e Wu Xing"
+      ]
     },
     "preview": {
       "title": "✨ Visualização dos Benefícios Premium",
@@ -464,6 +475,16 @@
       "errorWrongAccount": "Este pedido pertence a outra conta. Entre com a conta que você usou para pagar — a assinatura será concedida a essa conta automaticamente.",
       "errorNotApproved": "O PayPal ainda não aprovou este pagamento. Conclua o pagamento no PayPal ou inicie uma nova compra.",
       "errorFailed": "Não foi possível concluir o pagamento. Você não foi cobrado — tente novamente."
+    },
+    "checkout": {
+      "title": "Finalizar compra",
+      "payment": "Pagamento",
+      "compare": "Comparar todos os recursos",
+      "hideCompare": "Ocultar comparação",
+      "close": "Fechar",
+      "clerkTimeoutTitle": "Não foi possível carregar o login",
+      "clerkTimeout": "Verifique sua conexão (ou bloqueador de anúncios) e recarregue a página para continuar.",
+      "retry": "Recarregar página"
     }
   },
   "about": {

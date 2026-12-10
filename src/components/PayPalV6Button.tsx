@@ -425,6 +425,10 @@ export default function PayPalV6Button({
       if (expiryNode) expiryNode.innerHTML = '';
       if (cvvNode) cvvNode.innerHTML = '';
       cardFieldsRenderedRef.current = false;
+      // StrictMode 在开发环境会「挂载 → 卸载 → 再挂载」跑两遍 effect；
+      // 切换套餐时 tier 变化也会触发同一组 cleanup + setup。
+      // 不重置这个标记，第二次 setup 会直接 return，按钮就永远停在 Loading。
+      initializedRef.current = false;
     };
     // createOrder/captureOrder 每次 render 都是新函数，但它们只读 tier 与 ref，
     // 由下方 [tier] 依赖覆盖；此处刻意不列全以免重建按钮。

@@ -383,8 +383,14 @@
         "Muat turun laporan terperinci Yin-Yang & Lima Elemen sebagai PDF berkualiti tinggi",
         "Input nama keluarga tersuai — jana nama yang berkongsi nama keluarga keluarga anda"
       ],
-      "cta": "Beli Pas Hari",
-      "badge": "Popular untuk Nama Cepat"
+      "cta": "Pilih Pas Hari",
+      "badge": "Popular untuk Nama Cepat",
+      "highlights": [
+        "Nama tanpa had selama 24 jam",
+        "Pilihan tarikh lahir, zodiak & Lima Unsur",
+        "Wallpaper, cop mohor & animasi urutan strok",
+        "Laporan PDF Yin-Yang & Wu Xing"
+      ]
     },
     "premium": {
       "name": "Pas 30 Hari",
@@ -400,8 +406,13 @@
         "Muat turun laporan terperinci Yin-Yang & Lima Elemen sebagai PDF berkualiti tinggi",
         "Input nama keluarga tersuai — jana nama yang berkongsi nama keluarga keluarga anda"
       ],
-      "cta": "Dapatkan Pas 30 Hari",
-      "badge": "Terbaik untuk Pengguna Tegar"
+      "cta": "Pilih Pas 30 Hari",
+      "badge": "Terbaik untuk Pengguna Tegar",
+      "highlights": [
+        "Semua dalam Pas Hari, selama 30 hari",
+        "Semua 100+ kisah nama keluarga",
+        "Eksport premium sama, lebih lama"
+      ]
     },
     "faq": {
       "title": "Soalan Lazim Harga & Pengebilan",
@@ -464,6 +475,16 @@
       "errorWrongAccount": "Pesanan ini milik akaun lain. Sila log masuk dengan akaun yang anda gunakan untuk membayar — keahlian akan diberikan kepada akaun itu secara automatik.",
       "errorNotApproved": "PayPal belum meluluskan pembayaran ini. Selesaikan pembayaran di PayPal atau mulakan pembayaran baharu.",
       "errorFailed": "Pembayaran tidak dapat diselesaikan. Anda tidak dicaj — sila cuba lagi."
+    },
+    "checkout": {
+      "title": "Pembayaran",
+      "payment": "Bayaran",
+      "compare": "Bandingkan semua ciri",
+      "hideCompare": "Sembunyikan perbandingan",
+      "close": "Tutup",
+      "clerkTimeoutTitle": "Log masuk tidak dapat dimuatkan",
+      "clerkTimeout": "Semak sambungan (atau penyekat iklan) anda, kemudian muat semula halaman.",
+      "retry": "Muat semula"
     }
   },
   "about": {

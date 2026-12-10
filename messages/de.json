@@ -384,8 +384,13 @@
         "Laden Sie den ausführlichen Yin-Yang- und Fünf-Elemente-Bericht als hochauflösendes PDF herunter",
         "Benutzerdefinierte Nachnameneingabe — generieren Sie Namen, die den Nachnamen Ihrer Familie teilen"
       ],
-      "cta": "30-Tage-Pass holen",
-      "badge": "Bestens für Power-User"
+      "cta": "30-Tage-Pass wählen",
+      "badge": "Bestens für Power-User",
+      "highlights": [
+        "Alles aus dem Day Pass, 30 Tage lang",
+        "Alle 100+ Nachnamen-Geschichten",
+        "Dieselben Premium-Exporte, länger verfügbar"
+      ]
     },
     "faq": {
       "title": "Häufig gestellte Fragen zu Preisen und Abrechnung",
@@ -421,8 +426,14 @@
         "Laden Sie den ausführlichen Yin-Yang- und Fünf-Elemente-Bericht als hochauflösendes PDF herunter",
         "Benutzerdefinierte Nachnameneingabe — generieren Sie Namen, die den Nachnamen Ihrer Familie teilen"
       ],
-      "cta": "Tagespass kaufen",
-      "badge": "Beliebt für schnelle Namen"
+      "cta": "Day Pass wählen",
+      "badge": "Beliebt für schnelle Namen",
+      "highlights": [
+        "Unbegrenzte Namen für 24 Stunden",
+        "Geburtsdatum, Sternzeichen & Fünf-Elemente-Optionen",
+        "Wallpapers, Siegelstempel & Strichanimation",
+        "Yin-Yang- & Wu-Xing-PDF-Bericht"
+      ]
     },
     "preview": {
       "title": "✨ Vorschau auf Premium-Vorteile",
@@ -464,6 +475,16 @@
       "errorWrongAccount": "Diese Bestellung gehört zu einem anderen Konto. Melden Sie sich mit dem Konto an, mit dem Sie bezahlt haben – die Mitgliedschaft wird diesem Konto automatisch gutgeschrieben.",
       "errorNotApproved": "PayPal hat diese Zahlung noch nicht genehmigt. Schließen Sie die Zahlung bei PayPal ab oder starten Sie einen neuen Checkout.",
       "errorFailed": "Die Zahlung konnte nicht abgeschlossen werden. Es wurde nichts abgebucht – bitte erneut versuchen."
+    },
+    "checkout": {
+      "title": "Kasse",
+      "payment": "Zahlung",
+      "compare": "Alle Funktionen vergleichen",
+      "hideCompare": "Vergleich ausblenden",
+      "close": "Kasse schließen",
+      "clerkTimeoutTitle": "Anmeldung konnte nicht geladen werden",
+      "clerkTimeout": "Prüfe deine Verbindung (oder den Werbeblocker) und lade die Seite neu, um fortzufahren.",
+      "retry": "Seite neu laden"
     }
   },
   "about": {

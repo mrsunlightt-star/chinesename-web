@@ -55,6 +55,12 @@ export default function PricingPage() {
   const [paymentError, setPaymentError] = useState<string | null>(null);
   const [paymentSuccess, setPaymentSuccess] = useState<boolean>(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  // 结账区：卡片只负责选套餐，付款搬到通栏面板里，卡表单不再挤在 280px 的列内。
+  const [selectedTier, setSelectedTier] = useState<'day_pass' | 'monthly_premium' | null>(null);
+  const [showComparison, setShowComparison] = useState(false);
+  // Clerk 脚本被拦截/网络不可达时 isLoaded 永远为 false，需要一个超时兜底
+  const [clerkTimedOut, setClerkTimedOut] = useState(false);
+  const checkoutRef = useRef<HTMLDivElement>(null);
 
   const paymentErrorRef = useRef<HTMLDivElement>(null);
   const paymentSuccessRef = useRef<HTMLDivElement>(null);
@@ -72,6 +78,22 @@ export default function PricingPage() {
       paymentSuccessRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }, [paymentSuccess]);
+
+  // 选中套餐后把结账面板滚进视野；用 rAF 等面板真正挂载后再滚。
+  useEffect(() => {
+    if (!selectedTier) return;
+    const id = window.requestAnimationFrame(() => {
+      checkoutRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [selectedTier]);
+
+  // 只在开始支付、需要登录态时才计时，避免整页常驻一个 8 秒定时器
+  useEffect(() => {
+    if (!selectedTier || isLoaded) return;
+    const id = window.setTimeout(() => setClerkTimedOut(true), 8000);
+    return () => window.clearTimeout(id);
+  }, [selectedTier, isLoaded]);
 
   // ── 直跳式收银台的回跳结果 ──────────────────────────────────────
   // PayPal 审批完会把浏览器 302 回 /api/paypal/return，那个端点捕获订单
@@ -143,6 +165,26 @@ export default function PricingPage() {
   const isPremium =
     (metadataPremium && (!premiumUntil || mountedAt < premiumUntil)) || serverPremium;
 
+  const selectedPlan = selectedTier === 'day_pass'
+    ? {
+        tier: 'day_pass' as const,
+        name: t('dayPass.name'),
+        price: formatUsd(PRICING.day_pass.amountCents, locale),
+        period: t('dayPass.period'),
+        features: t.raw('dayPass.features') as string[],
+        color: 'gold' as const,
+      }
+    : selectedTier === 'monthly_premium'
+      ? {
+          tier: 'monthly_premium' as const,
+          name: t('premium.name'),
+          price: formatUsd(PRICING.monthly_premium.amountCents, locale),
+          period: t('premium.period'),
+          features: t.raw('premium.features') as string[],
+          color: 'blue' as const,
+        }
+      : null;
+
 
   const alreadyActiveText = alreadyActiveLabels[locale] || alreadyActiveLabels.en;
   const loginToBuyText = loginToBuyLabels[locale] || loginToBuyLabels.en;
@@ -189,40 +231,41 @@ export default function PricingPage() {
           </div>
         )}
 
-        <div style={{ 
-          display: 'grid', 
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
-          gap: '40px',
+        {/* ── 套餐卡片 ──────────────────────────────────────────────
+            卡片只保留 3–4 条卖点，完整权益放到结账区和「Compare all features」。
+            高度从 ~880px 压到 ~400px，三张卡不再被最长的清单撑开。 */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gap: '28px',
           alignItems: 'stretch',
           padding: '8px'
         }}>
           {/* Free Tier */}
-          <div className="editorial-frame" style={{ 
-            padding: '36px 28px', 
-            display: 'flex', 
-            flexDirection: 'column', 
-            justifyContent: 'space-between', 
-            background: '#FAF9F6', 
-            height: '100%' 
+          <div className="editorial-frame" style={{
+            padding: '30px 26px 26px',
+            display: 'flex',
+            flexDirection: 'column',
+            background: '#FAF9F6',
+            height: '100%'
           }}>
-            <div>
-              <h2 style={{ fontSize: 'var(--text-2xl)', marginBottom: '12px', fontFamily: 'var(--font-kaiti-ui)' }}>{t('free.name')}</h2>
-              <div style={{ marginBottom: '24px' }}>
-                <span style={{ fontSize: 'var(--text-4xl)', fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{formatUsd(0, locale)}</span>
-                <span style={{ color: 'var(--text-secondary)' }}> / {t('free.period')}</span>
-              </div>
-              
-              <ul style={{ listStyle: 'none', marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '14px', padding: 0 }}>
-                {t.raw('free.features').map((feature: string, i: number) => (
-                  <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'baseline', fontSize: 'var(--text-base)' }}>
-                    <span aria-hidden="true" style={{ color: 'var(--element-wood)', flex: 'none', width: '0.9em' }}>✓</span>
-                    <span style={{ color: 'var(--text-primary)' }}>{feature}</span>
-                  </li>
-                ))}
-              </ul>
+            <h2 style={{ fontSize: 'var(--text-2xl)', marginBottom: '10px', fontFamily: 'var(--font-kaiti-ui)' }}>{t('free.name')}</h2>
+            <div style={{ marginBottom: '22px' }}>
+              <span style={{ fontSize: 'var(--text-4xl)', fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{formatUsd(0, locale)}</span>
+              <span style={{ color: 'var(--text-secondary)' }}> / {t('free.period')}</span>
             </div>
-            
-            <Link href={localePath(locale, '/generate')} style={{ width: '100%', marginTop: '24px' }}>
+
+            <ul style={{ listStyle: 'none', marginBottom: '24px', display: 'flex', flexDirection: 'column', gap: '11px', padding: 0 }}>
+              {t.raw('free.features').map((feature: string, i: number) => (
+                <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'baseline', fontSize: 'var(--text-sm)', lineHeight: 1.5 }}>
+                  <span aria-hidden="true" style={{ color: 'var(--element-wood)', flex: 'none', width: '0.9em' }}>✓</span>
+                  <span style={{ color: 'var(--text-primary)' }}>{feature}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div style={{ flex: 1 }} />
+            <Link href={localePath(locale, '/generate')} style={{ width: '100%' }}>
               <Button variant="outline" size="lg" style={{ width: '100%', borderRadius: '0' }}>
                 {t('free.cta')}
               </Button>
@@ -230,25 +273,25 @@ export default function PricingPage() {
           </div>
 
           {/* 24-Hour Day Pass Tier */}
-          <div className="editorial-frame" style={{ 
-            padding: '36px 28px', 
-            display: 'flex', 
-            flexDirection: 'column', 
-            justifyContent: 'space-between', 
-            border: '2px solid var(--primary-color)', 
-            position: 'relative', 
-            background: '#FAF9F6', 
-            height: '100%' 
+          <div className="editorial-frame" style={{
+            padding: '30px 26px 26px',
+            display: 'flex',
+            flexDirection: 'column',
+            border: '2px solid var(--primary-color)',
+            position: 'relative',
+            background: '#FAF9F6',
+            height: '100%',
+            boxShadow: selectedTier === 'day_pass' ? '0 0 0 4px rgba(211,47,47,0.10)' : 'none',
+            transition: 'box-shadow 0.2s ease'
           }}>
-            <div style={{ 
-              position: 'absolute', 
-              top: '-14px', 
-              left: '50%', 
+            <div style={{
+              position: 'absolute',
+              top: '-14px',
+              left: '50%',
               transform: 'translateX(-50%)',
               background: 'var(--primary-color)',
               color: 'var(--text-on-primary)',
               padding: '2px 14px',
-              borderRadius: '0',
               fontSize: 'var(--text-xs)',
               fontWeight: 600,
               whiteSpace: 'nowrap',
@@ -257,89 +300,56 @@ export default function PricingPage() {
             }}>
               {t('dayPass.badge')}
             </div>
-            
-            <div>
-              <h2 style={{ fontSize: 'var(--text-2xl)', marginBottom: '12px', color: 'var(--primary-color)', fontFamily: 'var(--font-kaiti-ui)' }}>{t('dayPass.name')}</h2>
-              <div style={{ marginBottom: '24px' }}>
-                <span style={{ fontSize: 'var(--text-4xl)', fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{formatUsd(PRICING.day_pass.amountCents, locale)}</span>
-                <span style={{ color: 'var(--text-secondary)' }}> / {t('dayPass.period')}</span>
-              </div>
-              
-              <ul style={{ listStyle: 'none', marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '14px', padding: 0 }}>
-                {t.raw('dayPass.features').map((feature: string, i: number) => (
-                  <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'baseline', fontSize: 'var(--text-base)' }}>
-                    <span aria-hidden="true" style={{ color: 'var(--primary-color)', flex: 'none', width: '0.9em' }}>✓</span>
-                    <span style={{ color: 'var(--text-primary)' }}>{feature}</span>
-                  </li>
-                ))}
-              </ul>
+
+            <h2 style={{ fontSize: 'var(--text-2xl)', marginBottom: '10px', color: 'var(--primary-color)', fontFamily: 'var(--font-kaiti-ui)' }}>{t('dayPass.name')}</h2>
+            <div style={{ marginBottom: '22px' }}>
+              <span style={{ fontSize: 'var(--text-4xl)', fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{formatUsd(PRICING.day_pass.amountCents, locale)}</span>
+              <span style={{ color: 'var(--text-secondary)' }}> / {t('dayPass.period')}</span>
             </div>
-            
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '24px' }}>
-              {!isLoaded ? (
-                <Button variant="primary" size="lg" style={{ width: '100%', borderRadius: '0' }} isLoading={true}>
-                  {tCommon('loading')}
-                </Button>
-              ) : !isSignedIn ? (
-                <Button variant="primary" size="lg" style={{ width: '100%', borderRadius: '0' }} onClick={() => openSignIn({ fallbackRedirectUrl: window.location.href })}>
-                  {loginToBuyText}
-                </Button>
-              ) : (
-                <>
-                  {/* 会员不再被整体禁用：日卡叠加到「30 天卡剩余天数之上」
-                      本来就是 premiumUntilForTier 支持的语义（同档累加、
-                      跨档取长），前端把按钮锁死等于让想续费/换档的老用户无路可走。 */}
-                  {isPremium && (
-                    <p
-                      style={{
-                        textAlign: 'center',
-                        fontSize: 'var(--text-xs)',
-                        color: 'var(--text-secondary)',
-                        margin: '0 0 4px 0',
-                      }}
-                    >
-                      ✓ {alreadyActiveText} · {tSub('renewHint')}
-                    </p>
-                  )}
-                  <PayPalV6Button
-                    tier="day_pass"
-                    color="gold"
-                    onSuccess={() => {
-                      setPaymentSuccess(true);
-                      setTimeout(() => {
-                        window.location.href = localePath(locale, '/generate');
-                      }, 2000);
-                    }}
-                    onError={(msg) => setPaymentError(msg)}
-                  />
-                </>
-              )}
-              <p style={{ textAlign: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>
-                {t('preview.oneTimePayment')}
-              </p>
-            </div>
+
+            <ul style={{ listStyle: 'none', marginBottom: '24px', display: 'flex', flexDirection: 'column', gap: '11px', padding: 0 }}>
+              {(t.raw('dayPass.highlights') as string[]).map((feature, i) => (
+                <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'baseline', fontSize: 'var(--text-sm)', lineHeight: 1.5 }}>
+                  <span aria-hidden="true" style={{ color: 'var(--primary-color)', flex: 'none', width: '0.9em' }}>✓</span>
+                  <span style={{ color: 'var(--text-primary)' }}>{feature}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div style={{ flex: 1 }} />
+            <Button
+              variant="primary"
+              size="lg"
+              style={{ width: '100%', borderRadius: '0' }}
+              onClick={() => setSelectedTier('day_pass')}
+            >
+              {`${t('dayPass.cta')} · ${formatUsd(PRICING.day_pass.amountCents, locale)}`}
+            </Button>
+            <p style={{ textAlign: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', margin: '10px 0 0 0' }}>
+              {t('preview.oneTimePayment')}
+            </p>
           </div>
 
-          {/* Monthly Premium Tier */}
-          <div className="editorial-frame" style={{ 
-            padding: '36px 28px', 
-            display: 'flex', 
-            flexDirection: 'column', 
-            justifyContent: 'space-between', 
-            border: '1px solid var(--border-color)', 
-            position: 'relative', 
-            background: '#FAF9F6', 
-            height: '100%' 
+          {/* 30-Day Pass Tier */}
+          <div className="editorial-frame" style={{
+            padding: '30px 26px 26px',
+            display: 'flex',
+            flexDirection: 'column',
+            border: '1px solid var(--border-color)',
+            position: 'relative',
+            background: '#FAF9F6',
+            height: '100%',
+            boxShadow: selectedTier === 'monthly_premium' ? '0 0 0 4px rgba(63,58,53,0.08)' : 'none',
+            transition: 'box-shadow 0.2s ease'
           }}>
-            <div style={{ 
-              position: 'absolute', 
-              top: '-14px', 
-              left: '50%', 
+            <div style={{
+              position: 'absolute',
+              top: '-14px',
+              left: '50%',
               transform: 'translateX(-50%)',
               background: 'var(--text-primary)',
               color: 'var(--surface-color)',
               padding: '2px 14px',
-              borderRadius: '0',
               fontSize: 'var(--text-xs)',
               fontWeight: 600,
               whiteSpace: 'nowrap',
@@ -348,50 +358,213 @@ export default function PricingPage() {
             }}>
               {t('premium.badge')}
             </div>
-            
-            <div>
-              <h2 style={{ fontSize: 'var(--text-2xl)', marginBottom: '12px', color: 'var(--text-primary)', fontFamily: 'var(--font-kaiti-ui)' }}>{t('premium.name')}</h2>
-              <div style={{ marginBottom: '24px' }}>
-                <span style={{ fontSize: 'var(--text-4xl)', fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{formatUsd(PRICING.monthly_premium.amountCents, locale)}</span>
-                <span style={{ color: 'var(--text-secondary)' }}> / {t('premium.period')}</span>
+
+            <h2 style={{ fontSize: 'var(--text-2xl)', marginBottom: '10px', color: 'var(--text-primary)', fontFamily: 'var(--font-kaiti-ui)' }}>{t('premium.name')}</h2>
+            <div style={{ marginBottom: '22px' }}>
+              <span style={{ fontSize: 'var(--text-4xl)', fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{formatUsd(PRICING.monthly_premium.amountCents, locale)}</span>
+              <span style={{ color: 'var(--text-secondary)' }}> / {t('premium.period')}</span>
+            </div>
+
+            <ul style={{ listStyle: 'none', marginBottom: '24px', display: 'flex', flexDirection: 'column', gap: '11px', padding: 0 }}>
+              {(t.raw('premium.highlights') as string[]).map((feature, i) => (
+                <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'baseline', fontSize: 'var(--text-sm)', lineHeight: 1.5 }}>
+                  <span aria-hidden="true" style={{ color: 'var(--text-primary)', flex: 'none', width: '0.9em' }}>✓</span>
+                  <span style={{ color: 'var(--text-primary)' }}>{feature}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div style={{ flex: 1 }} />
+            <Button
+              variant="outline"
+              size="lg"
+              style={{ width: '100%', borderRadius: '0', borderColor: 'var(--text-primary)', color: 'var(--text-primary)' }}
+              onClick={() => setSelectedTier('monthly_premium')}
+            >
+              {`${t('premium.cta')} · ${formatUsd(PRICING.monthly_premium.amountCents, locale)}`}
+            </Button>
+            <p style={{ textAlign: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', margin: '10px 0 0 0' }}>
+              {t('preview.termsOfService')}
+            </p>
+          </div>
+        </div>
+
+        {/* 完整功能对比：默认收起，避免三列长清单把页面拉长 */}
+        <div style={{ textAlign: 'center', marginTop: '24px' }}>
+          <button
+            type="button"
+            onClick={() => setShowComparison((v) => !v)}
+            aria-expanded={showComparison}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              background: 'none',
+              border: 'none',
+              padding: '4px 8px',
+              cursor: 'pointer',
+              fontSize: 'var(--text-sm)',
+              color: 'var(--text-secondary)',
+              textDecoration: 'underline',
+              textUnderlineOffset: '4px',
+            }}
+          >
+            {showComparison ? t('checkout.hideCompare') : t('checkout.compare')}
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              aria-hidden="true"
+              style={{
+                transform: showComparison ? 'rotate(180deg)' : 'rotate(0deg)',
+                transition: 'transform 0.2s ease',
+              }}
+            >
+              <path
+                d="M2.5 4.5 6 8 9.5 4.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        {showComparison && (
+          <div className="pricing-compare">
+            {[
+              { name: t('free.name'), price: formatUsd(0, locale), period: t('free.period'), features: t.raw('free.features') as string[], accent: 'var(--element-wood)' },
+              { name: t('dayPass.name'), price: formatUsd(PRICING.day_pass.amountCents, locale), period: t('dayPass.period'), features: t.raw('dayPass.features') as string[], accent: 'var(--primary-color)' },
+              { name: t('premium.name'), price: formatUsd(PRICING.monthly_premium.amountCents, locale), period: t('premium.period'), features: t.raw('premium.features') as string[], accent: 'var(--text-primary)' },
+            ].map((col) => (
+              <div key={col.name}>
+                <h3 style={{ fontSize: 'var(--text-lg)', fontFamily: 'var(--font-kaiti-ui)', margin: '0 0 4px 0', color: col.accent }}>{col.name}</h3>
+                <p style={{ margin: '0 0 14px 0', fontSize: 'var(--text-base)', fontWeight: 700 }}>
+                  {col.price}<span style={{ fontWeight: 400, color: 'var(--text-secondary)' }}> / {col.period}</span>
+                </p>
+                <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '9px' }}>
+                  {col.features.map((f, i) => (
+                    <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'baseline', fontSize: 'var(--text-sm)', lineHeight: 1.5 }}>
+                      <span aria-hidden="true" style={{ color: col.accent, flex: 'none', width: '0.9em' }}>✓</span>
+                      <span style={{ color: 'var(--text-primary)' }}>{f}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              
-              <ul style={{ listStyle: 'none', marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '14px', padding: 0 }}>
-                {t.raw('premium.features').map((feature: string, i: number) => (
-                  <li key={i} style={{ display: 'flex', gap: '8px', alignItems: 'baseline', fontSize: 'var(--text-base)' }}>
-                    <span aria-hidden="true" style={{ color: 'var(--text-primary)', flex: 'none', width: '0.9em' }}>✓</span>
-                    <span style={{ color: 'var(--text-primary)' }}>{feature}</span>
+            ))}
+          </div>
+        )}
+
+        {/* ── 结账面板 ──────────────────────────────────────────────
+            通栏布局：左侧订单摘要，右侧 460px 付款列。卡号/有效期/CVV/ZIP
+            终于有正常宽度；移动端自动上下堆叠。
+            面板保持挂载直到关闭，PayPal SDK 不会因为布局切换重新初始化。 */}
+        {selectedPlan && (
+          <section ref={checkoutRef} className="pricing-checkout" style={{ marginTop: '40px' }}>
+            <div className="pricing-checkout-summary">
+              <p style={{ margin: '0 0 10px 0', fontSize: 'var(--text-xs)', letterSpacing: '0.12em', color: 'var(--text-secondary)' }}>
+                {t('checkout.title').toUpperCase()}
+              </p>
+              <h3 style={{ margin: '0 0 6px 0', fontSize: 'var(--text-3xl)', fontFamily: 'var(--font-kaiti-ui)', color: selectedPlan.tier === 'day_pass' ? 'var(--primary-color)' : 'var(--text-primary)' }}>
+                {selectedPlan.name}
+              </h3>
+              <p style={{ margin: '14px 0 2px 0', fontSize: 'var(--text-3xl)', fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>
+                {selectedPlan.price}
+                <span style={{ fontSize: 'var(--text-base)', fontWeight: 400, color: 'var(--text-secondary)' }}> USD · / {selectedPlan.period}</span>
+              </p>
+              <p style={{ margin: '0 0 20px 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
+                {t('preview.oneTimePayment')}
+              </p>
+              <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                {selectedPlan.features.map((f, i) => (
+                  <li key={i} style={{ display: 'flex', gap: '9px', alignItems: 'baseline', fontSize: 'var(--text-sm)', lineHeight: 1.55 }}>
+                    <span aria-hidden="true" style={{ color: selectedPlan.tier === 'day_pass' ? 'var(--primary-color)' : 'var(--text-primary)', flex: 'none', width: '0.9em' }}>✓</span>
+                    <span style={{ color: 'var(--text-primary)' }}>{f}</span>
                   </li>
                 ))}
               </ul>
             </div>
-            
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '24px' }}>
+
+            <div className="pricing-checkout-pay">
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+                <h4 style={{ margin: 0, fontSize: 'var(--text-xs)', letterSpacing: '0.12em', color: 'var(--text-secondary)', fontWeight: 600, textTransform: 'uppercase' }}>
+                  {t('checkout.payment')}
+                </h4>
+                <button
+                  type="button"
+                  aria-label={t('checkout.close')}
+                  onClick={() => setSelectedTier(null)}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    cursor: 'pointer',
+                    fontSize: '22px',
+                    lineHeight: 1,
+                    color: 'var(--text-secondary)',
+                    padding: '0 4px',
+                  }}
+                >
+                  ×
+                </button>
+              </div>
+
               {!isLoaded ? (
-                <Button variant="outline" size="lg" style={{ width: '100%', borderRadius: '0' }} isLoading={true}>
-                  {tCommon('loading')}
-                </Button>
+                clerkTimedOut ? (
+                  <div style={{
+                    border: '1px solid var(--border-color)',
+                    background: 'rgba(0,0,0,0.03)',
+                    padding: '16px',
+                    fontSize: 'var(--text-sm)',
+                    lineHeight: 1.6,
+                    color: 'var(--text-secondary)',
+                  }}>
+                    <div style={{ color: 'var(--text-primary)', fontWeight: 600, marginBottom: '6px' }}>
+                      {t('checkout.clerkTimeoutTitle')}
+                    </div>
+                    <div>{t('checkout.clerkTimeout')}</div>
+                    <button
+                      type="button"
+                      onClick={() => window.location.reload()}
+                      style={{
+                        marginTop: '12px',
+                        padding: '10px 16px',
+                        border: '1px solid var(--text-primary)',
+                        background: 'transparent',
+                        color: 'var(--text-primary)',
+                        fontSize: 'var(--text-sm)',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {t('checkout.retry')}
+                    </button>
+                  </div>
+                ) : (
+                  <Button variant="primary" size="lg" style={{ width: '100%', borderRadius: '0' }} isLoading={true}>
+                    {tCommon('loading')}
+                  </Button>
+                )
               ) : !isSignedIn ? (
-                <Button variant="outline" size="lg" style={{ width: '100%', borderColor: 'var(--text-primary)', color: 'var(--text-primary)', borderRadius: '0' }} onClick={() => openSignIn({ fallbackRedirectUrl: window.location.href })}>
+                <Button
+                  variant="primary"
+                  size="lg"
+                  style={{ width: '100%', borderRadius: '0' }}
+                  onClick={() => openSignIn({ fallbackRedirectUrl: window.location.href })}
+                >
                   {loginToBuyText}
                 </Button>
               ) : (
                 <>
                   {isPremium && (
-                    <p
-                      style={{
-                        textAlign: 'center',
-                        fontSize: 'var(--text-xs)',
-                        color: 'var(--text-secondary)',
-                        margin: '0 0 4px 0',
-                      }}
-                    >
+                    <p style={{ textAlign: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', margin: '0 0 10px 0' }}>
                       ✓ {alreadyActiveText} · {tSub('renewHint')}
                     </p>
                   )}
                   <PayPalV6Button
-                    tier="monthly_premium"
-                    color="blue"
+                    tier={selectedPlan.tier}
+                    color={selectedPlan.color}
                     onSuccess={() => {
                       setPaymentSuccess(true);
                       setTimeout(() => {
@@ -400,14 +573,14 @@ export default function PricingPage() {
                     }}
                     onError={(msg) => setPaymentError(msg)}
                   />
+                  <p style={{ textAlign: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', margin: '10px 0 0 0' }}>
+                    {t('preview.oneTimePayment')}
+                  </p>
                 </>
               )}
-              <p style={{ textAlign: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>
-                {t('preview.termsOfService')}
-              </p>
             </div>
-          </div>
-        </div>
+          </section>
+        )}
 
         {/* Premium Features Preview Showcase Section */}
         <div style={{ marginTop: '80px', textAlign: 'center' }}>

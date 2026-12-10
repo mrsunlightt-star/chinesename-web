@@ -818,3 +818,53 @@ h1.editorial-title {
   color: var(--primary-color);
   background: rgba(211,47,47,0.05);
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Pricing：紧凑套餐卡 + 页内结账面板
+   付款区从 280px 的卡片列里搬出来，卡表单获得 460px 的完整宽度。
+   ───────────────────────────────────────────────────────────── */
+.pricing-checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 460px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+  scroll-margin-top: 96px;
+}
+
+.pricing-checkout-summary {
+  padding: 32px;
+  background: #FAF9F6;
+  border-right: 1px solid var(--border-color);
+}
+
+.pricing-checkout-pay {
+  padding: 32px;
+}
+
+.pricing-compare {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 24px;
+  padding: 28px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+}
+
+@media (max-width: 900px) {
+  .pricing-checkout {
+    grid-template-columns: 1fr;
+  }
+  .pricing-checkout-summary {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .pricing-checkout-pay {
+    padding: 24px;
+  }
+  .pricing-compare {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 22px;
+  }
+}

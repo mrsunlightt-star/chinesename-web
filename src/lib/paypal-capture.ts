@@ -1,6 +1,6 @@
 import { getPayPalConfig, getPayPalAccessToken } from '@/lib/paypal';
 import { grantPremiumForOrder, tierForPayment } from '@/lib/premium-grant';
-import type { PremiumTier } from '@/lib/pricing';
+import { amountToCents, type PremiumTier } from '@/lib/pricing';
 
 /**
  * 捕获 PayPal 订单并授予会员权益 —— 唯一实现。
@@ -22,7 +22,8 @@ import type { PremiumTier } from '@/lib/pricing';
 export interface CaptureSuccess {
   ok: true;
   tier: PremiumTier;
-  premiumUntil: number;
+  /** 秒级到期时间；null 表示永久有效 */
+  premiumUntil: number | null;
   alreadyProcessed: boolean;
   /**
    * Clerk Public Metadata 是否已同步。false 时 D1 已是会员，
@@ -74,6 +75,7 @@ export async function captureOrderAndGrant(
       Authorization: `Bearer ${accessToken}`,
       'Content-Type': 'application/json',
     },
+    signal: AbortSignal.timeout(10_000),
   });
 
   if (!orderCheckResponse.ok) {
@@ -93,7 +95,8 @@ export async function captureOrderAndGrant(
 
   const preAmountValue = orderCheckData.purchase_units[0]?.amount?.value || '';
   const preCurrency = orderCheckData.purchase_units[0]?.amount?.currency_code || '';
-  if (!tierForPayment(preAmountValue, preCurrency)) {
+  const preAmountCents = amountToCents(preAmountValue);
+  if (preAmountCents === null || !tierForPayment(preAmountValue, preCurrency)) {
     return { ok: false, status: 400, error: 'Invalid payment amount' };
   }
 
@@ -114,6 +117,7 @@ export async function captureOrderAndGrant(
         Authorization: `Bearer ${accessToken}`,
         'Content-Type': 'application/json',
       },
+      signal: AbortSignal.timeout(15_000),
     });
 
     if (!captureResponse.ok) {
@@ -136,6 +140,7 @@ export async function captureOrderAndGrant(
         Authorization: `Bearer ${accessToken}`,
         'Content-Type': 'application/json',
       },
+      signal: AbortSignal.timeout(10_000),
     });
 
     if (!canonicalResponse.ok) {
@@ -193,8 +198,17 @@ export async function captureOrderAndGrant(
   }
 
   const amountValue = capture.amount.value;
-  if (amountValue !== preAmountValue) {
-    console.error(`Amount mismatch: order=${preAmountValue}, captured=${amountValue}`);
+  const capturedCents = amountToCents(amountValue);
+  // 按整数分比较，而不是按字符串：PayPal 可能返回 "1.99" / "1.990"。
+  // 同时校验币种，避免跨币种的同数值被误认为一致。
+  if (
+    capturedCents === null ||
+    capturedCents !== preAmountCents ||
+    capture.amount.currency_code !== preCurrency
+  ) {
+    console.error(
+      `Amount mismatch: order=${preAmountValue} ${preCurrency}, captured=${amountValue} ${capture.amount.currency_code}`
+    );
     return { ok: false, status: 400, error: 'Invalid payment amount' };
   }
 

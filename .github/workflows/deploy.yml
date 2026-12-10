@@ -71,6 +71,9 @@ jobs:
           NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL: /
           NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL: /
           NEXT_PUBLIC_PAYPAL_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_PAYPAL_CLIENT_ID }}
+          # wrangler.toml 的 [vars] 是运行时变量，不会在 next build 时自动内联。
+          # 构建期显式固定 live，避免客户端 SDK 按 client id 猜成 sandbox。
+          NEXT_PUBLIC_PAYPAL_ENV: live
           NEXT_PUBLIC_CF_ANALYTICS_TOKEN: ${{ secrets.NEXT_PUBLIC_CF_ANALYTICS_TOKEN }}
           # R2 静态资产（surnames/figures 图片）走自定义域名直连，生产构建时内联
           NEXT_PUBLIC_ASSET_BASE_URL: https://img.getyourchinesename.com

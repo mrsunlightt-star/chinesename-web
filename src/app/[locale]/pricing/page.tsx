@@ -6,6 +6,7 @@ import { useUser, useClerk } from '@clerk/nextjs';
 import PayPalV6Button from '@/components/PayPalV6Button';
 import { PRICING, formatUsd } from '@/lib/pricing';
 import { localePath } from '@/lib/seo';
+import { useAuthoritativePremium } from '@/lib/use-authoritative-premium';
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 
@@ -130,8 +131,17 @@ export default function PricingPage() {
   const premiumUntil = user?.publicMetadata?.premiumUntil as number | undefined;
   const [mountedAt] = useState(() => Math.floor(Date.now() / 1000));
 
+  // metadata 落后于 D1 时（capture 后 Clerk 写失败）向服务端确认一次，
+  // 避免付费用户看到“未激活”又重复购买。
+  const { serverPremium } = useAuthoritativePremium({
+    isLoaded,
+    userId: user?.id,
+    metadataPremium,
+    metadataUntil: premiumUntil,
+  });
+
   const isPremium =
-    metadataPremium && (!premiumUntil || mountedAt < premiumUntil);
+    (metadataPremium && (!premiumUntil || mountedAt < premiumUntil)) || serverPremium;
 
 
   const alreadyActiveText = alreadyActiveLabels[locale] || alreadyActiveLabels.en;

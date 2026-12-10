@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/Button';
 import { PremiumFeatures } from '@/components/PremiumFeatures';
 import { ChapterEnd } from '@/components/ChapterEnd';
 import { localePath } from '@/lib/seo';
+import { useAuthoritativePremium } from '@/lib/use-authoritative-premium';
 import { useUser } from '@clerk/nextjs';
 import { SURNAMES } from '@/data/surnames';
 import type { Surname } from '@/data/surnames';
@@ -135,6 +136,14 @@ export default function ResultPage() {
   const locale = useLocale();
   
   const { user, isLoaded } = useUser();
+  const metadataPremium = user?.publicMetadata?.isPremium === true;
+  const metadataUntil = user?.publicMetadata?.premiumUntil as number | undefined;
+  const { serverPremium } = useAuthoritativePremium({
+    isLoaded,
+    userId: user?.id,
+    metadataPremium,
+    metadataUntil,
+  });
   const router = useRouter();
   const [data, setData] = useState<GeneratedName | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -251,10 +260,14 @@ export default function ResultPage() {
     if (isLoaded && user) {
       const premiumUntil = user.publicMetadata?.premiumUntil as number | undefined;
       const nowSec = Math.floor(Date.now() / 1000);
-      const isPremiumUser = user.publicMetadata?.isPremium === true && (!premiumUntil || nowSec < premiumUntil);
-      setIsPremium(isPremiumUser);
+      const metadataActive =
+        user.publicMetadata?.isPremium === true &&
+        (!premiumUntil || nowSec < premiumUntil);
+      setIsPremium(metadataActive || serverPremium);
+    } else if (isLoaded) {
+      setIsPremium(false);
     }
-  }, [user, isLoaded]);
+  }, [user, isLoaded, serverPremium]);
 
   if (isLoading) {
     // 骨架屏：按真实版式给出占位（书法大字 + 拼音条 + 正文段落），

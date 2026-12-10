@@ -69,13 +69,29 @@ export function isPremiumTier(value: unknown): value is PremiumTier {
 }
 
 /**
+ * 把 PayPal 返回的金额字符串转成整数分。
+ *
+ * 不能直接做字符串相等：PayPal 对同一个 USD 金额可能返回 "1.99" / "1.990"
+ * 等不同写法，字符串比较会让「钱已扣、金额校验失败」变成永久 400。
+ * 统一转成整数分后，与 PRICING[tier].amountCents 比较，才是账务语义。
+ */
+export function amountToCents(value: unknown): number | null {
+  if (typeof value !== 'string' && typeof value !== 'number') return null;
+  const n = Number(String(value).trim());
+  if (!Number.isFinite(n) || n < 0) return null;
+  return Math.round(n * 100);
+}
+
+/**
  * 校验金额与币种，返回对应套餐；非法返回 null。
  * 只比对 PRICING 中的常量，不接受任何来自客户端的金额。
  */
 export function tierForPayment(amountValue: string, currency: string): PremiumTier | null {
   if (currency !== 'USD') return null;
+  const cents = amountToCents(amountValue);
+  if (cents === null) return null;
   for (const tier of PREMIUM_TIERS) {
-    if (PRICING[tier].amount === amountValue) return tier;
+    if (PRICING[tier].amountCents === cents) return tier;
   }
   return null;
 }

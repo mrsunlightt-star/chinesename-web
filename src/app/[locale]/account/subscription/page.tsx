@@ -7,6 +7,7 @@ import { useUser } from '@clerk/nextjs';
 import PayPalV6Button from '@/components/PayPalV6Button';
 import { PRICING, formatUsd } from '@/lib/pricing';
 import { localePath } from '@/lib/seo';
+import { useAuthoritativePremium } from '@/lib/use-authoritative-premium';
 
 interface OrderItem {
   id: string;
@@ -58,14 +59,38 @@ export default function SubscriptionPage() {
   }, [fetchOrders]);
 
   const premiumUntil = user?.publicMetadata?.premiumUntil as number | undefined;
+  const metadataPremium = user?.publicMetadata?.isPremium === true;
   const [nowSec] = useState(() => Math.floor(Date.now() / 1000));
-  const isPremium =
-    isLoaded && user?.publicMetadata?.isPremium === true && (!premiumUntil || nowSec < premiumUntil);
+  const [premiumRefreshKey, setPremiumRefreshKey] = useState(0);
+  const { serverPremium, serverPremiumUntil } = useAuthoritativePremium({
+    isLoaded,
+    userId: user?.id,
+    metadataPremium,
+    metadataUntil: premiumUntil,
+    refreshKey: premiumRefreshKey,
+  });
+  const metadataActive =
+    isLoaded && metadataPremium && (!premiumUntil || nowSec < premiumUntil);
+  const isPremium = metadataActive || serverPremium;
+  // metadata 落后/过期时用服务端返回的真实到期时间展示，避免把限时会员
+  // 显示成“永久”，也避免继续显示 metadata 里的旧到期日。
+  const effectivePremiumUntil =
+    serverPremium && !metadataActive
+      ? (serverPremiumUntil ?? undefined)
+      : (premiumUntil ?? serverPremiumUntil ?? undefined);
 
   const handlePaymentSuccess = async () => {
     setRenewSuccess(true);
     setPaymentError(null);
-    await user?.reload();
+    try {
+      await user?.reload();
+    } catch (err) {
+      // metadata 刷新失败不影响下面的 D1 确认
+      console.warn('Clerk user reload after payment failed:', err);
+    }
+    // metadata 可能因 Clerk 抖动还没刷新；强制向 D1 确认一次，
+    // 避免订阅页在付款成功后仍显示 Free。
+    setPremiumRefreshKey((k) => k + 1);
     loadOrders();
   };
 
@@ -76,7 +101,7 @@ export default function SubscriptionPage() {
   });
   const pricingHref = localePath(locale, '/pricing');
 
-  const remainingDays = premiumUntil ? Math.max(0, Math.ceil((premiumUntil - nowSec) / 86400)) : 0;
+  const remainingDays = effectivePremiumUntil ? Math.max(0, Math.ceil((effectivePremiumUntil - nowSec) / 86400)) : 0;
   const remainingText =
     remainingDays > 0
       ? t('subscription.daysRemaining', { count: remainingDays })
@@ -142,10 +167,10 @@ export default function SubscriptionPage() {
                 ★ {t('subscription.statusActive')}
               </span>
             </div>
-            {premiumUntil ? (
+            {effectivePremiumUntil ? (
               <>
                 <p style={{ margin: '0 0 6px 0', fontSize: 'var(--text-lg)', color: 'var(--text-primary)' }}>
-                  {t('subscription.expires', { date: dateFormatter.format(new Date(premiumUntil * 1000)) })}
+                  {t('subscription.expires', { date: dateFormatter.format(new Date(effectivePremiumUntil * 1000)) })}
                 </p>
                 <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 'var(--text-base)' }}>
                   {remainingText} · {t('subscription.unlimited')}

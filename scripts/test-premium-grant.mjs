@@ -146,6 +146,7 @@ function freshDb({ drift = false } = {}) {
 
 // ───────────────────────── Clerk / 网络 mock ─────────────────────────
 let metadataShouldFail = false;
+let emailShouldThrow = false;
 
 globalThis.fetch = async (input, init = {}) => {
   const url = String(input);
@@ -154,6 +155,10 @@ globalThis.fetch = async (input, init = {}) => {
       return new Response('boom', { status: 500 });
     }
     return new Response('{}', { status: 200, headers: { 'content-type': 'application/json' } });
+  }
+  if (emailShouldThrow) {
+    // 模拟 DNS / 连接重置：fetch 本身 reject，而不是返回非 2xx
+    throw new TypeError('network down');
   }
   if (url.includes('api.clerk.com')) {
     return new Response(
@@ -216,7 +221,7 @@ function orderRows(sqlite) {
 }
 
 async function main() {
-  const { grantPremiumForOrder } = await loadPremiumGrant();
+  const { grantPremiumForOrder, revokePremiumForRefund, tierForPayment } = await loadPremiumGrant();
 
   // ── 1. 回归：坏掉的生产结构上必然失败（证明它测的是真问题）──
   section('1. 回归：缺失 amount_cents / names_private 时（生产修复前的状态）');
@@ -290,21 +295,25 @@ async function main() {
   section('4. 未到期续费：新订单应在剩余有效期上顺延');
   {
     const s = freshDb();
+    const t0 = Math.floor(Date.now() / 1000);
     await grantPremiumForOrder('ORDER7XK9QW2LM4NPZ8R', USER, 'day_pass');
     const afterDay = userRow(s).premium_until;
     await grantPremiumForOrder('ORDERAAAA1111BBBB2', USER, 'monthly_premium');
     const afterMonth = userRow(s).premium_until;
 
     eq(orderRows(s).length, 2, '两笔订单都在');
-    eq(
-      orderRows(s)[1].amount_cents,
-      499,
+    ok(
+      orderRows(s).some((o) => o.amount_cents === 499),
       'monthly_premium 的 amount_cents = 499'
     );
     eq(
       afterMonth - afterDay,
       30 * DAY,
       '新到期时间 = 原到期 + 30 天（不吞掉剩余天数）'
+    );
+    ok(
+      Math.abs(afterMonth - (t0 + 31 * DAY)) <= 5,
+      '两笔不同订单应累加为 24h + 30d（不是覆盖成其中一笔）'
     );
     s.close();
   }
@@ -418,6 +427,94 @@ async function main() {
       );
       s.close();
     }
+  }
+
+  // ── 9. Clerk 邮箱接口网络异常 ──
+  section('9. Clerk 邮箱接口网络异常：发放不能被阻断');
+  {
+    const s = freshDb();
+    emailShouldThrow = true;
+    let threw = null;
+    let res = null;
+    try {
+      res = await grantPremiumForOrder('ORDERKKKK5555LLLL6', USER, 'day_pass');
+    } catch (err) {
+      threw = err;
+    }
+    emailShouldThrow = false;
+
+    ok(!threw, '没有抛错（邮箱只是对账字段）', threw ? String(threw) : '');
+    eq(res && res.metadataSynced, true, 'metadata 仍同步成功');
+
+    const u = userRow(s);
+    ok(u, 'users 表仍写入 1 行');
+    if (u) {
+      eq(u.is_premium, 1, 'D1 仍是会员');
+      eq(u.email, `unknown-${USER}@no-email.local`, '邮箱降级为占位符');
+    }
+    s.close();
+  }
+
+  // ── 10. 订单存在但用户行缺失 ──
+  section('10. 恢复：订单存在但用户行缺失时，按订单创建时间重建');
+  {
+    const s = freshDb();
+    const oldCreatedAt = Math.floor(Date.now() / 1000) - 10 * DAY;
+    s.prepare(
+      `INSERT INTO orders (id, user_id, amount, amount_cents, currency, status, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+    ).run('ORDERMMMM6666NNNN7', USER, 1.99, 199, 'USD', 'COMPLETED', oldCreatedAt, oldCreatedAt);
+
+    const res = await grantPremiumForOrder('ORDERMMMM6666NNNN7', USER, 'day_pass');
+    eq(res.alreadyProcessed, true, '走幂等恢复分支');
+
+    const u = userRow(s);
+    ok(u, '用户行被重建');
+    if (u) {
+      eq(u.is_premium, 1, '重建后是会员');
+      ok(
+        Math.abs(u.premium_until - (oldCreatedAt + DAY)) <= 5,
+        '到期时间 = 订单创建时间 + 24h，而不是 now + 24h',
+        `实际 ${u.premium_until}`
+      );
+    }
+    s.close();
+  }
+
+  // ── 11. 金额格式 ──
+  section('11. 金额按整数分比较，不依赖 PayPal 的字符串写法');
+  {
+    eq(tierForPayment('1.99', 'USD'), 'day_pass', '1.99 → day_pass');
+    eq(tierForPayment('1.990', 'USD'), 'day_pass', '1.990 → day_pass');
+    eq(tierForPayment('4.990', 'USD'), 'monthly_premium', '4.990 → monthly_premium');
+    eq(tierForPayment('1.9', 'USD'), null, '1.90 不是 1.99');
+    eq(tierForPayment('1.99', 'EUR'), null, '币种必须是 USD');
+  }
+
+  // ── 12. 退款撤销 ──
+  section('12. 全额退款：扣回时长、撤销会员，重复退款幂等');
+  {
+    const s = freshDb();
+    const orderId = 'ORDERPPPP7777QQQQ8';
+    await grantPremiumForOrder(orderId, USER, 'day_pass');
+    const refund = await revokePremiumForRefund(orderId, 199);
+    eq(refund.ok, true, '退款处理成功');
+    eq(refund.reason, 'refunded', 'reason = refunded');
+    eq(orderRows(s)[0].status, 'REFUNDED', '订单标记 REFUNDED');
+
+    const u = userRow(s);
+    ok(u && u.is_premium === 0, '会员被撤销');
+    if (u) {
+      ok(
+        Math.abs(u.premium_until - Math.floor(Date.now() / 1000)) <= 5,
+        '到期时间夹到当下',
+        `实际 ${u.premium_until}`
+      );
+    }
+
+    const again = await revokePremiumForRefund(orderId, 199);
+    eq(again.reason, 'already_refunded', '重复退款幂等');
+    s.close();
   }
 
   // ── 汇总 ──

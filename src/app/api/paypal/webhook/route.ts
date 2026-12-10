@@ -1,7 +1,13 @@
 import { NextResponse } from 'next/server';
 import { getEnv } from '@/lib/env';
 import { getPayPalAccessToken, getPayPalConfig } from '@/lib/paypal';
-import { fetchCapturedOrderSummary, grantPremiumForOrder } from '@/lib/premium-grant';
+import { amountToCents } from '@/lib/pricing';
+import {
+  fetchCapturedOrderSummary,
+  grantPremiumForOrder,
+  revokePremiumForRefund,
+  RetryablePayPalError,
+} from '@/lib/premium-grant';
 
 /**
  * PayPal Webhook 端点 —— 支付完成后的补偿路径。
@@ -23,6 +29,10 @@ interface PayPalWebhookEvent {
   event_type: string;
   resource?: {
     id?: string;
+    amount?: {
+      value?: string;
+      currency_code?: string;
+    };
     supplementary_data?: {
       related_ids?: {
         order_id?: string;
@@ -58,6 +68,7 @@ async function verifyWebhookSignature(
       webhook_id: webhookId,
       webhook_event: event,
     }),
+    signal: AbortSignal.timeout(10_000),
   });
 
   if (!res.ok) {
@@ -105,6 +116,50 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Verification failed' }, { status: 500 });
   }
 
+  // ── 退款 / 撤销：收回对应订单的会员时长 ──────────────────────────
+  // 不处理的话，用户付 $4.99 买 30 天、在 PayPal 退款后仍能继续用会员，
+  // 属于明确的收入泄漏。
+  if (
+    event.event_type === 'PAYMENT.CAPTURE.REFUNDED' ||
+    event.event_type === 'PAYMENT.CAPTURE.REVERSED'
+  ) {
+    const refundOrderId = event.resource?.supplementary_data?.related_ids?.order_id;
+    if (!refundOrderId) {
+      console.warn(`Refund event ${event.id} has no order_id; skipped`);
+      return NextResponse.json({ received: true });
+    }
+
+    try {
+      // 全额退款才撤权益；部分退款只记录（revokePremiumForRefund 内部判断）
+      const refundCents = amountToCents(event.resource?.amount?.value);
+      const refund = await revokePremiumForRefund(refundOrderId, refundCents);
+      console.log(
+        `Webhook refund processed: order=${refundOrderId} event=${event.event_type} reason=${refund.reason} premiumUntil=${refund.premiumUntil ?? 'null'}`
+      );
+
+      if (
+        !refund.ok &&
+        (refund.reason === 'db_unavailable' || refund.reason === 'order_not_found')
+      ) {
+        // 退款事件可能比同步 capture / COMPLETED 事件先到：订单行还没写入。
+        // 返回 500 让 PayPal 重投，等 grant 落库后再撤销；否则退款会被永久丢掉。
+        return NextResponse.json({ error: 'Processing failed' }, { status: 500 });
+      }
+
+      if (refund.ok && refund.metadataSynced === false) {
+        // D1 已撤销，但 Clerk 缓存没写上。重投会走 already_refunded 分支
+        // 再补一次 metadata，避免用户界面继续显示会员。
+        return NextResponse.json({ error: 'Metadata sync failed' }, { status: 500 });
+      }
+
+      return NextResponse.json({ received: true });
+    } catch (err) {
+      console.error(`Webhook refund processing failed for order ${refundOrderId}:`, err);
+      // D1 瞬时故障：让 PayPal 重投，撤销必须最终生效
+      return NextResponse.json({ error: 'Processing failed' }, { status: 500 });
+    }
+  }
+
   // 只处理捕获完成事件,其余事件确认收到即可(让 PayPal 停止重试)
   if (event.event_type !== 'PAYMENT.CAPTURE.COMPLETED') {
     return NextResponse.json({ received: true });
@@ -120,7 +175,7 @@ export async function POST(request: Request) {
     // 从 PayPal 拉取订单做完整校验(状态/金额/币种/归属),不信任 webhook 载荷
     const summary = await fetchCapturedOrderSummary(orderId);
     if (!summary) {
-      // 订单不存在或校验不通过:确认收到避免无限重试,日志留痕供人工对账
+      // 订单不存在或永久校验不通过:确认收到避免无限重试,日志留痕供人工对账
       console.warn(`Webhook order validation failed for ${orderId} (event ${event.id})`);
       return NextResponse.json({ received: true });
     }
@@ -131,7 +186,13 @@ export async function POST(request: Request) {
     );
     return NextResponse.json({ received: true });
   } catch (err) {
-    console.error(`Webhook premium grant failed for order ${orderId}:`, err);
+    if (err instanceof RetryablePayPalError) {
+      // 订单尚未 COMPLETED / PayPal 5xx：必须 500，让 PayPal 按退避策略重投。
+      // 返回 200 会把这次补偿永久丢掉。
+      console.warn(`Webhook retryable failure for order ${orderId}:`, err.message);
+    } else {
+      console.error(`Webhook premium grant failed for order ${orderId}:`, err);
+    }
     // 授权未完成,返回 500 让 PayPal 重新投递(权益授予必须最终成功)
     return NextResponse.json({ error: 'Processing failed' }, { status: 500 });
   }

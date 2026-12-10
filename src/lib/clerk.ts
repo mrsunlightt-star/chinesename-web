@@ -110,28 +110,38 @@ export async function verifySessionUserId(request: Request): Promise<string | nu
  * 获取失败时返回占位符邮箱,避免写入空字符串影响对账。
  */
 export async function getClerkUserEmail(userId: string, secretKey: string): Promise<string> {
-  const res = await fetch(`https://api.clerk.com/v1/users/${userId}`, {
-    headers: {
-      Authorization: `Bearer ${secretKey}`,
-      'Content-Type': 'application/json',
-    },
-  });
+  const placeholder = `unknown-${userId}@no-email.local`;
 
-  if (!res.ok) {
-    console.error('Clerk user fetch failed:', await res.text());
-    return `unknown-${userId}@no-email.local`;
+  // 邮箱只用于对账，不能阻断 D1 发放。Clerk 网络异常（DNS/连接重置/超时）
+  // 以前会让整笔 grant 抛错，用户付了钱却拿不到会员——这里统一降级。
+  try {
+    const res = await fetch(`https://api.clerk.com/v1/users/${userId}`, {
+      headers: {
+        Authorization: `Bearer ${secretKey}`,
+        'Content-Type': 'application/json',
+      },
+      signal: AbortSignal.timeout(5_000),
+    });
+
+    if (!res.ok) {
+      console.error('Clerk user fetch failed:', await res.text());
+      return placeholder;
+    }
+
+    const user = await res.json() as {
+      email_addresses?: Array<{ email_address: string }>;
+    };
+    return user.email_addresses?.[0]?.email_address || placeholder;
+  } catch (err) {
+    console.warn('Clerk user fetch threw; using placeholder email:', err);
+    return placeholder;
   }
-
-  const user = await res.json() as {
-    email_addresses?: Array<{ email_address: string }>;
-  };
-  return user.email_addresses?.[0]?.email_address || `unknown-${userId}@no-email.local`;
 }
 
 /**
  * 更新用户 Public Metadata。
- * 失败时 throw 而非静默吞错,由调用方决定重试语义
- * (capture 路由依赖 throw 触发前端重试,进入幂等路径补跑)。
+ * 失败时 throw，由调用方决定重试语义：premium-grant 会捕获并返回
+ * metadataSynced=false，前端重试同一个 orderId 时走幂等分支补写。
  */
 export async function updateClerkUserMetadata(
   userId: string,
@@ -145,6 +155,7 @@ export async function updateClerkUserMetadata(
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({ public_metadata: publicMetadata }),
+    signal: AbortSignal.timeout(8_000),
   });
 
   if (!res.ok) {

@@ -523,88 +523,92 @@ export default function PayPalV6Button({
   // SDK 初始化失败（广告拦截器、网络规则、企业代理……）：
   // 不把原始错误甩给访客，也不留一个死掉的按钮区 —— 直接换成
   // 「跳转 PayPal」的可用入口。这是转化率兜底，不是错误提示。
-  if (initError) {
-    return (
-      <div style={{ width: '100%' }}>
-        <div style={{
-          width: '100%',
-          padding: '14px 16px',
-          color: 'var(--text-primary)',
-          fontSize: 'var(--text-sm)',
-          background: 'rgba(0,0,0,0.03)',
-          border: '1px solid var(--border-color)',
-          borderRadius: '6px',
-          lineHeight: 1.6,
-        }}>
-          <div style={{ fontWeight: 600, marginBottom: '6px' }}>
-            {tPay('fallbackTitle')}
-          </div>
-          <div style={{ color: 'var(--text-secondary)' }}>
-            {tPay('fallbackDesc')}
-          </div>
+  //
+  // 注意：这里只生成一个附加面板，**不能**提前 return 把主树卸载掉。
+  // 看门狗 8 秒触发时，SDK 可能还在加载；如果主容器被卸载，SDK 晚到后
+  // buttonsContainerRef.current 会是 null，setInitError(null) 永远走不到，
+  // 用户会被永久留在兜底面板上（或渲染进一个已脱离文档的节点）。
+  const fallbackPanel = initError ? (
+    <div style={{ width: '100%' }}>
+      <div style={{
+        width: '100%',
+        padding: '14px 16px',
+        color: 'var(--text-primary)',
+        fontSize: 'var(--text-sm)',
+        background: 'rgba(0,0,0,0.03)',
+        border: '1px solid var(--border-color)',
+        borderRadius: '6px',
+        lineHeight: 1.6,
+      }}>
+        <div style={{ fontWeight: 600, marginBottom: '6px' }}>
+          {tPay('fallbackTitle')}
         </div>
-
-        <button
-          type="button"
-          onClick={startDirectCheckout}
-          disabled={directPending}
-          style={{
-            width: '100%',
-            minHeight: '45px',
-            marginTop: '12px',
-            padding: '0 20px',
-            background: '#ffc439',
-            color: '#003087',
-            border: 'none',
-            borderRadius: '4px',
-            cursor: directPending ? 'default' : 'pointer',
-            opacity: directPending ? 0.7 : 1,
-            fontSize: 'var(--text-base)',
-            fontWeight: 700,
-            letterSpacing: '0.01em',
-          }}
-        >
-          {directPending
-            ? tPay('fallbackRedirecting')
-            : `${tPay('fallbackCta')} · ${formatUsd(PRICING[tier].amountCents, locale)}`}
-        </button>
-
-        {directError && (
-          <div style={{
-            marginTop: '8px',
-            fontSize: 'var(--text-xs)',
-            color: 'var(--element-fire)',
-            lineHeight: 1.5,
-          }}>
-            {directError}
-          </div>
-        )}
-
-        {/* 原始错误收进 <details>：需要排障的人能拿到，普通访客看不到 */}
-        <details style={{ marginTop: '8px' }}>
-          <summary style={{
-            cursor: 'pointer',
-            fontSize: 'var(--text-xs)',
-            color: 'var(--text-secondary)',
-          }}>
-            {initError}
-          </summary>
-          <div style={{
-            marginTop: '4px',
-            fontSize: 'var(--text-xs)',
-            color: 'var(--text-secondary)',
-            lineHeight: 1.5,
-          }}>
-            {tPay('fallbackDesc')}
-          </div>
-        </details>
+        <div style={{ color: 'var(--text-secondary)' }}>
+          {tPay('fallbackDesc')}
+        </div>
       </div>
-    );
-  }
+
+      <button
+        type="button"
+        onClick={startDirectCheckout}
+        disabled={directPending}
+        style={{
+          width: '100%',
+          minHeight: '45px',
+          marginTop: '12px',
+          padding: '0 20px',
+          background: '#ffc439',
+          color: '#003087',
+          border: 'none',
+          borderRadius: '4px',
+          cursor: directPending ? 'default' : 'pointer',
+          opacity: directPending ? 0.7 : 1,
+          fontSize: 'var(--text-base)',
+          fontWeight: 700,
+          letterSpacing: '0.01em',
+        }}
+      >
+        {directPending
+          ? tPay('fallbackRedirecting')
+          : `${tPay('fallbackCta')} · ${formatUsd(PRICING[tier].amountCents, locale)}`}
+      </button>
+
+      {directError && (
+        <div style={{
+          marginTop: '8px',
+          fontSize: 'var(--text-xs)',
+          color: 'var(--element-fire)',
+          lineHeight: 1.5,
+        }}>
+          {directError}
+        </div>
+      )}
+
+      {/* 原始错误收进 <details>：需要排障的人能拿到，普通访客看不到 */}
+      <details style={{ marginTop: '8px' }}>
+        <summary style={{
+          cursor: 'pointer',
+          fontSize: 'var(--text-xs)',
+          color: 'var(--text-secondary)',
+        }}>
+          {initError}
+        </summary>
+        <div style={{
+          marginTop: '4px',
+          fontSize: 'var(--text-xs)',
+          color: 'var(--text-secondary)',
+          lineHeight: 1.5,
+        }}>
+          {tPay('fallbackDesc')}
+        </div>
+      </details>
+    </div>
+  ) : null;
 
   return (
     <div style={{ width: '100%' }}>
-      {isLoading && (
+      {fallbackPanel}
+      {isLoading && !initError && (
         <div style={{
           height: '45px',
           display: 'flex',
@@ -627,7 +631,7 @@ export default function PayPalV6Button({
 
       {/* 按钮渲染成功但点了没反应（弹窗被弹窗拦截器拦掉、iframe 内容空白）
           时的第二入口。低调放在按钮下方，不干扰主路径。 */}
-      {!isLoading && (
+      {!isLoading && !initError && (
         <div style={{ marginTop: '8px', textAlign: 'center' }}>
           {directError && (
             <div style={{
@@ -661,7 +665,7 @@ export default function PayPalV6Button({
       )}
 
       {/* 页面内直填卡号（CardFields 可用时才出现） */}
-      {!isLoading && cardSupported && (
+      {!isLoading && !initError && cardSupported && (
         <>
           <div style={{
             display: 'flex',

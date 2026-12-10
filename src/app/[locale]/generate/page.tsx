@@ -14,6 +14,7 @@ import { getPinyinWithTone } from '@/lib/pinyin';
 import { PRICING, formatUsd } from '@/lib/pricing';
 import { getErrorMessage } from '@/lib/errors';
 import { localePath } from '@/lib/seo';
+import { useAuthoritativePremium } from '@/lib/use-authoritative-premium';
 import styles from './page.module.css';
 
 const CATEGORIES = [
@@ -80,6 +81,15 @@ export default function GeneratePage() {
   const locale = useLocale();
   const router = useRouter();
   const { user, isLoaded } = useUser();
+  const metadataPremium = user?.publicMetadata?.isPremium === true;
+  const metadataUntil = user?.publicMetadata?.premiumUntil as number | undefined;
+  // metadata 落后于 D1（capture 时 Clerk 写失败）时，向服务端确认一次。
+  const { serverPremium } = useAuthoritativePremium({
+    isLoaded,
+    userId: user?.id,
+    metadataPremium,
+    metadataUntil,
+  });
 
   // 若已生成过名字且未点击重置，自动重定向到上次的名字结果页
   useEffect(() => {
@@ -183,11 +193,16 @@ export default function GeneratePage() {
     } else if (isLoaded && user) {
       const premiumUntil = user.publicMetadata?.premiumUntil as number | undefined;
       const nowSec = Math.floor(Date.now() / 1000);
-      setIsPremiumUser(user.publicMetadata?.isPremium === true && (!premiumUntil || nowSec < premiumUntil));
+      const metadataActive =
+        user.publicMetadata?.isPremium === true &&
+        (!premiumUntil || nowSec < premiumUntil);
+      // serverPremium 来自 /api/premium/status 的 D1 确认：
+      // capture 后 metadata 还没补上时，付费用户不会被困在免费态。
+      setIsPremiumUser(metadataActive || serverPremium);
     } else {
       setIsPremiumUser(false);
     }
-  }, [devIsPremium, isLoaded, user]);
+  }, [devIsPremium, isLoaded, user, serverPremium]);
 
   const toggleCategory = (cat: string) => {
     setSelectedCategories(prev =>

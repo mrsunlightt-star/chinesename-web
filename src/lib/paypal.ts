@@ -35,6 +35,15 @@ export function isValidPayPalOrderId(orderId: string): boolean {
 }
 
 /**
+ * PayPal access token 的模块级缓存。
+ *
+ * Workers 的 isolate 会复用，token 有效期通常 9 小时；每次 capture / webhook
+ * 都换一次 token 是没必要的往返。缓存 key 里带 apiUrl + clientId，避免
+ * 本地 sandbox 与生产 live 串用。
+ */
+let tokenCache: { key: string; token: string; expiresAt: number } | null = null;
+
+/**
  * 获取 PayPal Oauth2 访问 Token。
  */
 export async function getPayPalAccessToken(
@@ -42,6 +51,11 @@ export async function getPayPalAccessToken(
   clientSecret: string,
   apiUrl: string
 ): Promise<string> {
+  const cacheKey = `${apiUrl}\u0000${clientId}`;
+  if (tokenCache && tokenCache.key === cacheKey && Date.now() < tokenCache.expiresAt) {
+    return tokenCache.token;
+  }
+
   const authStr = btoa(`${clientId}:${clientSecret}`);
   const response = await fetch(`${apiUrl}/v1/oauth2/token`, {
     method: 'POST',
@@ -50,6 +64,7 @@ export async function getPayPalAccessToken(
       'Content-Type': 'application/x-www-form-urlencoded',
     },
     body: 'grant_type=client_credentials',
+    signal: AbortSignal.timeout(10_000),
   });
 
   if (!response.ok) {
@@ -57,6 +72,18 @@ export async function getPayPalAccessToken(
     throw new Error(`Failed to get PayPal access token: ${errorText}`);
   }
 
-  const data = (await response.json()) as { access_token: string };
+  const data = (await response.json()) as {
+    access_token: string;
+    expires_in?: number;
+  };
+
+  // 提前 60 秒过期，避免边界上拿到刚失效的 token
+  const ttlSeconds = Math.max(60, (data.expires_in ?? 300) - 60);
+  tokenCache = {
+    key: cacheKey,
+    token: data.access_token,
+    expiresAt: Date.now() + ttlSeconds * 1000,
+  };
+
   return data.access_token;
 }

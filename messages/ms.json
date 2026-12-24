@@ -111,7 +111,12 @@
       "birthDateInvalid": "Sila masukkan tarikh yang sah"
     },
     "freeLimit": "Pengguna percuma boleh menjana sekali sehari",
-    "upgradeHint": "Naik taraf ke Premium untuk penjanaan tanpa had"
+    "upgradeHint": "Naik taraf ke Premium untuk penjanaan tanpa had",
+    "ritual": {
+      "weaving": "Lima elemen sedang menenun nama anda...",
+      "reveal": "Sentuh halaman untuk mendedahkan nama anda",
+      "interrupted": "Ritual terganggu"
+    }
   },
   "result": {
     "title": "Nama Cina Anda",

@@ -9,6 +9,7 @@ import { SURNAMES } from '@/data/surnames';
 import { getPinyinWithTone } from '@/lib/pinyin';
 import { getErrorMessage } from '@/lib/errors';
 import { localePath } from '@/lib/seo';
+import type { RitualResult } from '@/components/ritual/NameRitual';
 
 export const CATEGORIES = [
   'wisdom', 'courage', 'beauty', 'nature', 'fortune',
@@ -43,6 +44,10 @@ export function useGenerateForm(isPremiumUser: boolean) {
   const [formError, setFormError] = useState('');
   const errorRef = useRef<HTMLSpanElement>(null);
   const formErrorRef = useRef<HTMLSpanElement>(null);
+  const [ritualOpen, setRitualOpen] = useState(false);
+  const [ritualResult, setRitualResult] = useState<RitualResult | null>(null);
+  const [ritualError, setRitualError] = useState<string | null>(null);
+  const ritualTargetRef = useRef<string | null>(null);
 
   useEffect(() => {
     const target = nameError ? errorRef.current : formError ? formErrorRef.current : null;
@@ -142,6 +147,10 @@ export function useGenerateForm(isPremiumUser: boolean) {
       }
     }
 
+    ritualTargetRef.current = null;
+    setRitualResult(null);
+    setRitualError(null);
+    setRitualOpen(true);
     setIsGenerating(true);
 
     try {
@@ -186,16 +195,34 @@ export function useGenerateForm(isPremiumUser: boolean) {
           localStorage.setItem('last_gen_date', todayStr);
         }
 
-        const targetPath = localePath(locale, `/result/${generatedNameId}`);
-        router.push(targetPath);
+        ritualTargetRef.current = localePath(locale, `/result/${generatedNameId}`);
+        setRitualResult({
+          fullName: data.data[0].fullName,
+          pinyin: data.data[0].pinyin,
+        });
       } else {
         throw new Error(data.error || 'Failed to generate');
       }
     } catch (err) {
-      setFormError(getErrorMessage(err, tCommon('error')));
-    } finally {
+      const message = getErrorMessage(err, tCommon('error'));
+      setFormError(message);
+      setRitualError(message);
       setIsGenerating(false);
     }
+  };
+
+  const completeRitual = () => {
+    const target = ritualTargetRef.current;
+    setRitualOpen(false);
+    setRitualResult(null);
+    setIsGenerating(false);
+    if (target) router.push(target);
+  };
+
+  const dismissRitualError = () => {
+    setRitualOpen(false);
+    setRitualError(null);
+    setIsGenerating(false);
   };
 
   return {
@@ -213,6 +240,8 @@ export function useGenerateForm(isPremiumUser: boolean) {
     yinyangPreference, setYinyangPreference,
     customSurname, surnameStatus, surnamePinyin, handleSurnameChange,
     handleGenerate,
+    ritualOpen, ritualResult, ritualError,
+    completeRitual, dismissRitualError,
   };
 }
 

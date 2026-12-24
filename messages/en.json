@@ -111,7 +111,12 @@
       "birthDateInvalid": "Please enter a valid calendar date"
     },
     "freeLimit": "Free users can generate once per day",
-    "upgradeHint": "Upgrade to Premium for unlimited generations"
+    "upgradeHint": "Upgrade to Premium for unlimited generations",
+    "ritual": {
+      "weaving": "The five elements are weaving your name...",
+      "reveal": "Touch the page to reveal your name",
+      "interrupted": "The ritual was interrupted"
+    }
   },
   "result": {
     "title": "Your Chinese Name",

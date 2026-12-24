@@ -111,7 +111,12 @@
       "birthDateInvalid": "Informe uma data válida"
     },
     "freeLimit": "Usuários gratuitos podem gerar uma vez por dia",
-    "upgradeHint": "Assine o Premium para gerações ilimitadas"
+    "upgradeHint": "Assine o Premium para gerações ilimitadas",
+    "ritual": {
+      "weaving": "Os cinco elementos estão tecendo seu nome...",
+      "reveal": "Toque na página para revelar seu nome",
+      "interrupted": "O ritual foi interrompido"
+    }
   },
   "result": {
     "title": "Seu Nome Chinês",

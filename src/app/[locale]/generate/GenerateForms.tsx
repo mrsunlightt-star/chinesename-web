@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import NameRitual from '@/components/ritual/NameRitual';
 import {
   CATEGORIES,
   GENDER_OPTIONS,
@@ -285,12 +286,21 @@ export function FreeGenerateForm() {
   const form = useGenerateForm(false);
 
   return (
-    <form onSubmit={form.handleGenerate} noValidate>
-      <NameField form={form} />
-      <GenderField form={form} />
-      <CategoryField form={form} />
-      <SubmitArea form={form} isPremium={false} />
-    </form>
+    <>
+      <form onSubmit={form.handleGenerate} noValidate>
+        <NameField form={form} />
+        <GenderField form={form} />
+        <CategoryField form={form} />
+        <SubmitArea form={form} isPremium={false} />
+      </form>
+      <NameRitual
+        open={form.ritualOpen}
+        result={form.ritualResult}
+        error={form.ritualError}
+        onReveal={form.completeRitual}
+        onDismissError={form.dismissRitualError}
+      />
+    </>
   );
 }
 
@@ -298,15 +308,24 @@ export function PremiumGenerateForm() {
   const form = useGenerateForm(true);
 
   return (
-    <form onSubmit={form.handleGenerate} noValidate>
-      <NameField form={form} />
-      <SurnameField form={form} />
-      <GenderField form={form} />
-      <BirthdayField form={form} />
-      <CategoryField form={form} />
-      <WuxingField form={form} />
-      <YinyangField form={form} />
-      <SubmitArea form={form} isPremium />
-    </form>
+    <>
+      <form onSubmit={form.handleGenerate} noValidate>
+        <NameField form={form} />
+        <SurnameField form={form} />
+        <GenderField form={form} />
+        <BirthdayField form={form} />
+        <CategoryField form={form} />
+        <WuxingField form={form} />
+        <YinyangField form={form} />
+        <SubmitArea form={form} isPremium />
+      </form>
+      <NameRitual
+        open={form.ritualOpen}
+        result={form.ritualResult}
+        error={form.ritualError}
+        onReveal={form.completeRitual}
+        onDismissError={form.dismissRitualError}
+      />
+    </>
   );
 }

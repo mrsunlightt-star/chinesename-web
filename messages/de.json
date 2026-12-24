@@ -111,7 +111,12 @@
       "birthDateInvalid": "Bitte ein gültiges Kalenderdatum eingeben"
     },
     "freeLimit": "Kostenlose Nutzer können einmal pro Tag generieren",
-    "upgradeHint": "Upgrade auf Premium für unbegrenzte Generierungen"
+    "upgradeHint": "Upgrade auf Premium für unbegrenzte Generierungen",
+    "ritual": {
+      "weaving": "Die fünf Elemente weben deinen Namen...",
+      "reveal": "Berühre die Seite, um deinen Namen zu enthüllen",
+      "interrupted": "Das Ritual wurde unterbrochen"
+    }
   },
   "result": {
     "title": "Dein Chinesischer Name",

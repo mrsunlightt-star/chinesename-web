@@ -111,8 +111,7 @@
       "birthDateInvalid": "Introduce una fecha válida"
     },
     "freeLimit": "Los usuarios gratuitos pueden generar una vez al día",
-    "upgradeHint": "Actualiza a Premium para generaciones ilimitadas",
-    "eyebrow": "Empieza tu nombre"
+    "upgradeHint": "Actualiza a Premium para generaciones ilimitadas"
   },
   "result": {
     "title": "Tu Nombre Chino",

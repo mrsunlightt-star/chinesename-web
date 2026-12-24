@@ -111,8 +111,7 @@
       "birthDateInvalid": "Please enter a valid calendar date"
     },
     "freeLimit": "Free users can generate once per day",
-    "upgradeHint": "Upgrade to Premium for unlimited generations",
-    "eyebrow": "Begin Your Name"
+    "upgradeHint": "Upgrade to Premium for unlimited generations"
   },
   "result": {
     "title": "Your Chinese Name",

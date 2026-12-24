@@ -38,8 +38,7 @@
 /* Form layout — open, editorial workbook style */
 
 .formGroup {
-  margin-bottom: var(--space-5);
-  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-4);
 }
 
 .formGroup:last-of-type {
@@ -47,36 +46,52 @@
 }
 
 .label {
+  position: relative;
   display: block;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: var(--space-4);
-  font-size: var(--text-sm);
-  letter-spacing: 0.02em;
+  padding-left: 12px;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin-bottom: var(--space-2);
+  font-size: var(--text-base);
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+.label::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.18em;
+  width: 3px;
+  height: 0.95em;
+  border-radius: 2px;
+  background: var(--primary-color);
 }
 
 .hint {
   font-size: var(--text-xs);
   color: var(--text-secondary);
   font-weight: normal;
+  letter-spacing: 0;
 }
 
 /* Calligraphy name input — signature element of this page */
 .nameInputWrapper {
   position: relative;
-  margin-top: var(--space-2);
+  max-width: 230px;
 }
 
 .nameCalligraphyInput {
   width: 100%;
-  padding: var(--space-4) 0;
+  padding: var(--space-2) 0;
   border: none;
   border-bottom: 3px solid var(--primary-color);
   border-radius: 0;
   background: transparent;
   color: var(--primary-color);
-  font-size: var(--text-3xl);
+  font-size: 25px;
   font-weight: 700;
+  line-height: 1.25;
   letter-spacing: 0.05em;
   outline: none;
   font-family: inherit;
@@ -86,7 +101,7 @@
 .nameCalligraphyInput::placeholder {
   color: var(--text-secondary);
   font-weight: 400;
-  font-size: var(--text-xl);
+  font-size: 25px;
   opacity: 0.5;
 }
 
@@ -113,7 +128,7 @@
 /* Gender options — larger, more visual */
 .radioGroup {
   display: flex;
-  gap: var(--space-4);
+  gap: var(--space-2) var(--space-3);
 }
 
 .flex1 {
@@ -125,92 +140,71 @@
 .categoryGrid {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
-/* Premium panel section — ink wash background */
-.premiumDivider {
-  padding-top: var(--space-5);
-  margin-top: var(--space-5);
-  position: relative;
+.surnameMeta {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--text-secondary);
 }
 
-.premiumDivider::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  top: 0;
-  background: radial-gradient(ellipse at 20% 50%, rgba(211,47,47,0.015) 0%, transparent 50%),
-              radial-gradient(ellipse at 80% 20%, rgba(212,175,55,0.015) 0%, transparent 50%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.premiumDivider > * {
-  position: relative;
-  z-index: 1;
-}
-
-.premiumSectionTitle {
-  color: var(--primary-color);
-  font-size: var(--text-lg);
-  font-weight: 600;
-  margin: 0;
-  padding: var(--space-1) 0;
-  margin-bottom: var(--space-4);
-}
-
-.premiumFields {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-}
-
-.premiumFieldLabel {
+.birthdayError {
+  display: block;
+  margin-top: var(--space-1);
   font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--text-primary);
 }
 
 .premiumDateRow {
   display: flex;
   gap: var(--space-3);
   width: 100%;
+  max-width: 460px;
 }
 
 .premiumDateInput {
-  padding: 10px 14px;
+  padding: var(--space-2) 0;
   border-radius: 0;
   border: none;
-  border-bottom: 2px solid var(--border-color);
+  border-bottom: 3px solid var(--primary-color);
   background: transparent;
-  color: var(--text-primary);
+  color: var(--primary-color);
   outline: none;
   /* 字号必须 >=16px,否则 iOS Safari 聚焦时会自动放大整个页面 */
-  font-size: var(--text-base);
+  font-size: 25px;
+  line-height: 1.25;
   font-family: inherit;
   box-sizing: border-box;
   transition: border-color var(--transition-fast);
-  min-height: 44px;
+  min-height: 40px;
+}
+
+.premiumDateInput::placeholder {
+  color: var(--text-secondary);
+  font-weight: 400;
+  font-size: 25px;
+  opacity: 0.5;
 }
 
 .premiumDateInput:focus {
-  border-color: var(--primary-color);
-  border-bottom-width: 2px;
+  border-color: var(--primary-hover);
+  border-bottom-width: 3px;
   box-shadow: none;
 }
 
 .submitArea {
-  margin-top: var(--space-12);
+  margin-top: var(--space-8);
   text-align: center;
   border-top: 1px solid var(--border-color);
-  padding-top: var(--space-10);
+  padding-top: var(--space-6);
 }
 
 .limitText {
   font-size: var(--text-sm);
   color: var(--text-secondary);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
 }
 
 .generateBtn {
@@ -282,5 +276,6 @@
 
   .premiumDateRow {
     flex-direction: column;
+    gap: var(--space-2);
   }
 }

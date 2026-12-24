@@ -147,7 +147,6 @@ export default function GeneratePage() {
 
         <div className="editorial-header" style={{ textAlign: 'left', borderBottom: 'none', paddingBottom: '16px' }}>
           <span className="ghost-character" aria-hidden="true">筆</span>
-          <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>{t('eyebrow')}</span>
           <h1 className="editorial-title" style={{ fontSize: 'var(--text-page-title)', marginTop: '16px' }}>{t('title')}</h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-lg)', marginTop: '12px', lineHeight: 1.6 }}>{t('subtitle')}</p>
         </div>

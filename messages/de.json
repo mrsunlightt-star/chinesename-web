@@ -21,7 +21,6 @@
       "disclaimer": "Haftungsausschluss: Kulturelle Erklärungen, Fünf-Elemente- und I-Ging-Analysen dienen ausschließlich Unterhaltungs- und Erkundungszwecken."
     },
     "language": "Sprache",
-    "getStarted": "Loslegen",
     "learnMore": "Mehr Erfahren",
     "loading": "Laden...",
     "error": "Etwas ist schiefgelaufen",
@@ -32,8 +31,7 @@
     "hero": {
       "title": "Dein Name, auf Chinesisch",
       "subtitle": "Entdecke einen wunderschönen chinesischen Namen, der deine Persönlichkeit widerspiegelt und Jahrhunderte kultureller Bedeutung in sich trägt",
-      "cta": "Hol Dir Deinen Chinesischen Namen",
-      "tagline": "Ein Name trägt Kultur. Lass deiner die Tür sein — zu einem Volk, zu einem Abenteuer."
+      "cta": "Hol Dir Deinen Chinesischen Namen"
     },
     "features": {
       "title": "Warum Einen Chinesischen Namen?",

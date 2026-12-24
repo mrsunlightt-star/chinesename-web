@@ -21,7 +21,6 @@
       "disclaimer": "Disclaimer: Cultural explanations, Wu Xing, and I Ching analyses are provided for entertainment and exploration purposes only."
     },
     "language": "Language",
-    "getStarted": "Get Started",
     "learnMore": "Learn More",
     "loading": "Loading...",
     "error": "Something went wrong",
@@ -32,8 +31,7 @@
     "hero": {
       "title": "Your Name, in Chinese",
       "subtitle": "Discover a beautiful Chinese name that reflects your personality and carries centuries of cultural meaning",
-      "cta": "Get Your Chinese Name",
-      "tagline": "A name carries a culture. Let yours be the doorway — to a people, to an adventure."
+      "cta": "Get Your Chinese Name"
     },
     "features": {
       "title": "Why Get a Chinese Name?",

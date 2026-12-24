@@ -21,7 +21,6 @@
       "disclaimer": "Avertissement : Les explications culturelles et les analyses du Yi Jing et des Cinq Éléments sont fournies uniquement à des fins de divertissement et de découverte."
     },
     "language": "Langue",
-    "getStarted": "Commencer",
     "learnMore": "En Savoir Plus",
     "loading": "Chargement...",
     "error": "Une erreur est survenue",
@@ -32,8 +31,7 @@
     "hero": {
       "title": "Votre Nom, en Chinois",
       "subtitle": "Découvrez un magnifique nom chinois qui reflète votre personnalité et porte des siècles de signification culturelle",
-      "cta": "Obtenez Votre Nom Chinois",
-      "tagline": "Un nom porte une culture. Que le vôtre soit la porte — vers un peuple, vers une aventure."
+      "cta": "Obtenez Votre Nom Chinois"
     },
     "features": {
       "title": "Pourquoi Avoir un Nom Chinois ?",

@@ -21,7 +21,6 @@
       "disclaimer": "Descargo de responsabilidad: Las explicaciones culturales y los análisis de Cinco Elementos e I Ching se proporcionan únicamente con fines de entretenimiento y exploración."
     },
     "language": "Idioma",
-    "getStarted": "Comenzar",
     "learnMore": "Saber Más",
     "loading": "Cargando...",
     "error": "Algo salió mal",
@@ -32,8 +31,7 @@
     "hero": {
       "title": "Tu Nombre, en Chino",
       "subtitle": "Descubre un hermoso nombre chino que refleje tu personalidad y porte siglos de significado cultural",
-      "cta": "Obtén Tu Nombre Chino",
-      "tagline": "Un nombre lleva una cultura. Que el tuyo sea la puerta — a un pueblo, a una aventura."
+      "cta": "Obtén Tu Nombre Chino"
     },
     "features": {
       "title": "¿Por Qué Tener un Nombre Chino?",

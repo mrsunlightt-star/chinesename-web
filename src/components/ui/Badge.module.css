@@ -38,11 +38,9 @@
   color: var(--primary-color);
 }
 
-/* 选中态：底色来自调用方的 activeColor（寓意分类的 10 种色相），
-   文字色由 JS 按相对亮度算出（见 Badge.tsx contrastText），
-   避免白字压在 #eab308 / #22c55e 这类亮色上只有 1.9~2.3:1。 */
+/* 选中态：全站统一用主色，避免不同选项出现多种背景色 */
 .activeBadge {
-  background: var(--badge-active-color, #ff6699) !important;
-  color: var(--badge-active-text, #ffffff) !important;
-  border-color: var(--badge-active-color, #ff6699) !important;
+  background: var(--primary-color) !important;
+  color: var(--text-on-primary) !important;
+  border-color: var(--primary-color) !important;
 }

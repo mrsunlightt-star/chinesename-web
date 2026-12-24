@@ -54,16 +54,18 @@ export function useAuthoritativePremium({
     fetch(`/api/premium/status?r=${refreshKey ?? 0}`, { credentials: 'same-origin' })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { isPremium?: boolean; premiumUntil?: number | null } | null) => {
-        if (cancelled || !data?.isPremium) return;
+        if (cancelled) return;
         setServerStatus({
           userId,
-          premium: true,
-          premiumUntil:
-            typeof data.premiumUntil === 'number' ? data.premiumUntil : null,
+          premium: Boolean(data?.isPremium),
+          premiumUntil: typeof data?.premiumUntil === 'number' ? data.premiumUntil : null,
         });
       })
       .catch(() => {
-        // 状态确认失败不影响页面，继续用 metadata 的结论
+        // 确认失败时视为非会员（与 metadata 缓存结论一致），但不能一直卡在加载态
+        if (!cancelled) {
+          setServerStatus({ userId, premium: false, premiumUntil: null });
+        }
       });
 
     return () => {
@@ -76,6 +78,7 @@ export function useAuthoritativePremium({
     serverPremium && typeof serverStatus?.premiumUntil === 'number'
       ? serverStatus.premiumUntil
       : null;
+  const serverChecked = Boolean(userId && serverStatus?.userId === userId);
 
-  return { serverPremium, serverPremiumUntil };
+  return { serverPremium, serverPremiumUntil, serverChecked };
 }

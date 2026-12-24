@@ -24,6 +24,21 @@ const loginLabels: Record<string, string> = {
   ms: "Log Masuk"
 };
 
+// 与 loginLabels 对应的注册按钮文字映射表
+const signupLabels: Record<string, string> = {
+  en: "Sign Up",
+  de: "Registrieren",
+  fr: "S'inscrire",
+  es: "Registrarse",
+  "pt-BR": "Cadastrar-se",
+  ko: "회원가입",
+  ru: "Регистрация",
+  ja: "新規登録",
+  lo: "ລົງທະບຽນ",
+  th: "สมัครสมาชิก",
+  ms: "Daftar"
+};
+
 // 头像下拉菜单项:图标 + 文案 key(渲染 SVG 时统一 stroke currentColor)
 const ACCOUNT_MENU_ITEMS = [
   { path: '/account/favorites', labelKey: 'tabs.favorites', icon: 'heart' },
@@ -65,6 +80,7 @@ export default function Header() {
   const locale = useLocale();
   const pathname = usePathname() || '';
   const loginText = loginLabels[locale] || loginLabels.en;
+  const signupText = signupLabels[locale] || signupLabels.en;
   const { user, isSignedIn, isLoaded } = useUser();
   const { signOut, openSignIn, openSignUp } = useClerk();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -184,7 +200,7 @@ export default function Header() {
                     <Button size="sm" variant="ghost">{loginText}</Button>
                   </SignInButton>
                   <SignUpButton mode="modal">
-                    <Button size="sm">{t('getStarted')}</Button>
+                    <Button size="sm">{signupText}</Button>
                   </SignUpButton>
                 </div>
               ) : (
@@ -365,7 +381,7 @@ export default function Header() {
                 className={styles.mobileNavLink}
                 style={{ border: 'none', background: 'transparent', cursor: 'pointer', textAlign: 'left', color: 'var(--primary-color)', fontWeight: 700 }}
               >
-                {t('getStarted')}
+                {signupText}
               </button>
             </>
           )}

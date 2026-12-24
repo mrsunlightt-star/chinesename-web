@@ -103,17 +103,6 @@
   max-width: 80%;
 }
 
-.heroTagline {
-  font-family: var(--font-kaiti-ui);
-  font-size: 1.02rem;
-  color: var(--text-secondary);
-  margin-top: -28px;
-  margin-bottom: 40px;
-  max-width: 80%;
-  opacity: 0.85;
-  letter-spacing: 0.02em;
-}
-
 .ctaGroup {
   display: flex;
   gap: 16px;
@@ -143,11 +132,6 @@
   }  
   .heroText p {
     margin: 0 auto 40px auto;
-  }
-
-  .heroTagline {
-    margin-left: auto;
-    margin-right: auto;
   }
 
   .ctaGroup {

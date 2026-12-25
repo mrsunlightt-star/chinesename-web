@@ -112,6 +112,11 @@
     },
     "freeLimit": "Usuários gratuitos podem gerar uma vez por dia",
     "upgradeHint": "Assine o Premium para gerações ilimitadas",
+    "scene": {
+      "bookHint": "Toque no Livro do Destino para iniciar seu ritual de nomes",
+      "start": "Começar",
+      "scrollHint": "Toque na página enrolada para desenrolá-la"
+    },
     "ritual": {
       "weaving": "Os cinco elementos estão tecendo seu nome...",
       "reveal": "Toque na página para revelar seu nome",

@@ -1,13 +1,15 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useUser } from '@clerk/nextjs';
 import { localePath } from '@/lib/seo';
 import { useAuthoritativePremium } from '@/lib/use-authoritative-premium';
 import { FreeGenerateForm, PremiumGenerateForm } from './GenerateForms';
+import CouncilScene from './CouncilScene';
+import RitualOpening, { type IntroPhase } from './RitualOpening';
 import styles from './page.module.css';
 
 function GenerateFormSkeleton({ label }: { label: string }) {
@@ -73,6 +75,60 @@ export default function GeneratePage() {
 
   const [isDev, setIsDev] = useState(false);
   const [devIsPremium, setDevIsPremium] = useState(true);
+  // 两段式流程：
+  // 点 start → 书展开、飞出一张展开平铺书页（表单居中）→ 提交后表单回书
+  // → 阵图疾转、飞出一连串书页 → 一张微卷书页落定 → 点击跳转到名字结果页
+  const [phase, setPhase] = useState<IntroPhase>('idle');
+  const timersRef = useRef<number[]>([]);
+  const resultTargetRef = useRef<string | null>(null);
+  const prefersReduced = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const handleStart = () => {
+    if (phase !== 'idle') return;
+    if (prefersReduced()) {
+      setPhase('form');
+      return;
+    }
+    setPhase('book');
+    timersRef.current.push(window.setTimeout(() => setPhase('form'), 1500));
+  };
+
+  const handleSubmitted = (target: string) => {
+    resultTargetRef.current = target;
+    if (prefersReduced()) {
+      setPhase('scroll');
+      return;
+    }
+    setPhase('returning');
+    timersRef.current.push(
+      window.setTimeout(() => setPhase('summon'), 850),
+      window.setTimeout(() => setPhase('scroll'), 3550)
+    );
+  };
+
+  const handleScrollReveal = () => {
+    if (phase !== 'scroll') return;
+    const target = resultTargetRef.current;
+    if (target) router.push(target);
+  };
+
+  // 表单书页落定后聚焦名字输入框
+  useEffect(() => {
+    if (phase !== 'form') return;
+    const id = window.setTimeout(() => {
+      document.getElementById('generate-name')?.focus({ preventScroll: true });
+    }, prefersReduced() ? 0 : 260);
+    return () => window.clearTimeout(id);
+  }, [phase]);
+
+  useEffect(() => {
+    return () => {
+      timersRef.current.forEach((id) => window.clearTimeout(id));
+      timersRef.current = [];
+    };
+  }, []);
   // 默认先隐藏表单：会员身份确认前不能错误展示免费/会员任意一套
   const [isPremiumUser, setIsPremiumUser] = useState(false);
   const [membershipReady, setMembershipReady] = useState(false);
@@ -126,8 +182,11 @@ export default function GeneratePage() {
   }, [devIsPremium, isLoaded, user, serverPremium, serverChecked]);
 
   return (
-    <div className="container">
-      <div className={`${styles.pageWrapper} editorial-layout`}>
+    <div className={styles.stage} data-phase={phase}>
+      <div className={styles.ambient} aria-hidden="true" />
+      <div className={styles.runes} aria-hidden="true" />
+
+      <div className={styles.shell}>
         {/* Developer Testing Banner */}
         {isDev && (
           <div className={styles.devBanner}>
@@ -145,20 +204,56 @@ export default function GeneratePage() {
           </div>
         )}
 
-        <div className="editorial-header" style={{ textAlign: 'left', borderBottom: 'none', paddingBottom: '16px' }}>
-          <span className="ghost-character" aria-hidden="true">筆</span>
-          <h1 className="editorial-title" style={{ fontSize: 'var(--text-page-title)', marginTop: '16px' }}>{t('title')}</h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-lg)', marginTop: '12px', lineHeight: 1.6 }}>{t('subtitle')}</p>
-        </div>
+        <section className={styles.hero}>
+          <div className={styles.heroCopy}>
+            <span className={styles.eyebrow} aria-hidden="true">✦</span>
+            <h1 className={styles.title}>{t('title')}</h1>
+            <p className={styles.subtitle}>{t('subtitle')}</p>
+          </div>
 
-        {!membershipReady ? (
-          <GenerateFormSkeleton label={tCommon('loading')} />
-        ) : isPremiumUser ? (
-          <PremiumGenerateForm />
-        ) : (
-          <FreeGenerateForm />
+          <CouncilScene
+            phase={phase}
+            bookHint={t('scene.bookHint')}
+            startLabel={t('scene.start')}
+            onStart={handleStart}
+          />
+        </section>
+
+        {(phase === 'form' || phase === 'returning') && (
+          <section
+            className={styles.formSheetStage}
+            data-returning={phase === 'returning' ? 'true' : undefined}
+          >
+            <div className={styles.formSheet}>
+              <div className={`${styles.formSheetInner} ${styles.scrollBody}`}>
+                <div className={styles.scrollOrnament} aria-hidden="true">
+                  <svg viewBox="0 0 168 24" width="168" height="24" focusable="false">
+                    <path d="M2 12H66M102 12H166" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+                    <path d="M84 2.5L94.5 12L84 21.5L73.5 12Z" fill="none" stroke="currentColor" strokeWidth="1.2" />
+                    <circle cx="84" cy="12" r="3" fill="currentColor" opacity=".8" />
+                    <circle cx="68.5" cy="12" r="1.6" fill="currentColor" opacity=".7" />
+                    <circle cx="99.5" cy="12" r="1.6" fill="currentColor" opacity=".7" />
+                  </svg>
+                </div>
+
+                {!membershipReady ? (
+                  <GenerateFormSkeleton label={tCommon('loading')} />
+                ) : isPremiumUser ? (
+                  <PremiumGenerateForm onSubmitted={handleSubmitted} />
+                ) : (
+                  <FreeGenerateForm onSubmitted={handleSubmitted} />
+                )}
+              </div>
+            </div>
+          </section>
         )}
       </div>
+
+      <RitualOpening
+        phase={phase}
+        scrollHint={t('ritual.reveal')}
+        onScrollReveal={handleScrollReveal}
+      />
     </div>
   );
 }

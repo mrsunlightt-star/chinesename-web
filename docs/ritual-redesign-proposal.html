@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>起名仪式动画 · 优化方案</title>
+<style>
+@font-face{font-family:'ZhiMang';src:url('../public/fonts/zhi-mang-xing.names.woff2') format('woff2');font-display:swap}
+:root{
+  --bg:#0d0b0a; --panel:#16130f; --line:#2a241d; --ink:#e9e1d3; --dim:#9a9083; --faint:#6b6258;
+  --gold:#d9b25c; --red:#c0392b; --paper:#efe4cc;
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  --kai:"ZhiMang","Kaiti SC","STKaiti","KaiTi","Noto Serif CJK SC",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:72px 24px 120px}
+h1{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.25;margin:0 0 12px;font-weight:600;letter-spacing:.02em}
+h2{font-size:1.4rem;margin:64px 0 8px;font-weight:600;letter-spacing:.02em}
+h3{font-size:1.05rem;margin:28px 0 8px;font-weight:600;color:var(--gold)}
+p{margin:0 0 14px;color:var(--dim);font-size:.96rem}
+.eyebrow{font-size:.78rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:18px}
+.lede{font-size:1.05rem;color:var(--ink);max-width:min(100%,880px)}
+.rule{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:48px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;color:#e6c98a;background:#1d1914;padding:1px 6px;border-radius:3px}
+
+/* 诊断 */
+.finding{border-left:2px solid var(--line);padding:2px 0 2px 18px;margin:22px 0}
+.finding[data-sev="P0"]{border-left-color:var(--red)}
+.finding[data-sev="P1"]{border-left-color:var(--gold)}
+.finding .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;padding:2px 8px;border:1px solid currentColor;border-radius:2px;margin-right:10px;vertical-align:2px}
+.finding[data-sev="P0"] .tag{color:var(--red)}
+.finding[data-sev="P1"] .tag{color:var(--gold)}
+.finding[data-sev="P2"] .tag{color:var(--faint)}
+.finding h4{margin:0 0 6px;font-size:1rem;font-weight:600;color:var(--ink)}
+.finding p{margin:0;font-size:.9rem}
+.finding .ev{display:block;margin-top:6px;font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:var(--faint)}
+
+/* 原则 */
+.princ{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin:24px 0}
+.princ>div{background:var(--panel);padding:20px 22px}
+.princ b{display:block;color:var(--ink);font-size:.98rem;margin-bottom:4px;font-weight:600}
+.princ span{color:var(--dim);font-size:.88rem}
+@media(min-width:720px){.princ{grid-template-columns:repeat(3,1fr)}}
+
+/* 舞台 */
+.stage-card{margin:28px 0 0;border:1px solid var(--line);background:var(--panel)}
+.stage-head{display:flex;align-items:baseline;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.stage-head .id{font-size:.72rem;letter-spacing:.2em;color:var(--gold)}
+.stage-head .nm{font-size:1.12rem;font-weight:600}
+.stage-head .cost{margin-left:auto;font-size:.78rem;color:var(--faint)}
+.stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#050403;cursor:pointer;user-select:none}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.stage-bar button{font:inherit;font-size:.82rem;color:var(--ink);background:transparent;border:1px solid var(--line);padding:6px 14px;border-radius:2px;cursor:pointer}
+.stage-bar button:hover{border-color:var(--gold);color:var(--gold)}
+.stage-bar .beat{font-size:.74rem;color:var(--faint);padding:4px 9px;border:1px solid transparent;border-radius:2px;transition:.25s}
+.stage-bar .beat.on{color:var(--gold);border-color:var(--line);background:#1b1712}
+.stage-note{padding:16px 22px 20px;border-top:1px solid var(--line);font-size:.88rem;color:var(--dim)}
+.stage-note b{color:var(--ink);font-weight:600}
+
+/* A 墨·显字 */
+#sa{background:radial-gradient(ellipse 62% 58% at 50% 52%,#f1e6cf 0%,#e2d2b2 38%,#a48a61 66%,#3a2c1b 86%,#140f09 100%);--nfs:clamp(2.6rem,9.5vw,6.2rem)}
+#sa .inkwell{transform-origin:500px 300px;opacity:0}
+#sa .blob{transform-box:fill-box;transform-origin:center}
+#sa .name{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.14em;font-family:var(--kai);font-size:var(--nfs);color:#17110b;letter-spacing:.06em;--nfs:clamp(2.6rem,9.5vw,6.2rem)}
+#sa .name .ch{position:relative;width:1.15em;height:1.15em;display:grid;place-items:center;opacity:0}
+#sa .name .ch .tx{opacity:0}
+#sa .name .ch .hw{position:absolute;inset:0}
+#sa .seal{position:absolute;left:calc(50% + 2.22 * var(--nfs));top:calc(50% + .46 * var(--nfs));width:.5em;height:.5em;font-size:var(--nfs);margin:-.25em 0 0 -.25em;transform:scale(2.4) rotate(-8deg);background:var(--red);color:#fbeedd;display:grid;place-items:center;font-family:var(--kai);border-radius:3px;box-shadow:inset 0 0 0 .03em rgba(255,255,255,.22);opacity:0;line-height:1}
+#sa .seal b{font-size:.26em;font-weight:400}
+#sa .py{position:absolute;left:0;right:0;bottom:16%;text-align:center;font-family:Georgia,serif;font-style:italic;letter-spacing:.2em;color:#4b3a26;font-size:clamp(.8rem,1.7vw,1.05rem);opacity:0}
+#sa .hint,#sb .hint,#sc .hint{position:absolute;left:0;right:0;bottom:5%;text-align:center;font-size:.78rem;letter-spacing:.28em;color:rgba(20,15,9,.55);opacity:0;transition:opacity .6s}
+#sb .hint,#sc .hint{color:rgba(233,225,211,.5)}
+.stage.done .hint{opacity:1}
+
+/* B 星·命盘 */
+#sb{background:radial-gradient(ellipse at 50% 50%,#141a26 0%,#0a0d14 55%,#040508 100%)}
+#sb .ring{transform-origin:500px 300px;opacity:0}
+#sb .orbs{transform-origin:500px 300px}
+#sb .orb{opacity:0}
+#sb .halo{transform-origin:500px 300px;opacity:0;transform:scale(0)}
+#sb .name{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.1em;font-family:var(--kai);font-size:clamp(2.6rem,9.5vw,6.2rem);letter-spacing:.06em}
+#sb .name .ch{opacity:0;filter:blur(14px);transform:scale(1.25);color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+#sb .py{position:absolute;left:0;right:0;bottom:16%;text-align:center;font-family:Georgia,serif;font-style:italic;letter-spacing:.2em;color:var(--gold);font-size:clamp(.8rem,1.7vw,1.05rem);opacity:0}
+
+/* C 爻·掷卦 */
+#sc{background:radial-gradient(ellipse at 50% 46%,#1c1710 0%,#0e0b07 58%,#050403 100%)}
+#sc .yao{opacity:0;transform-box:fill-box;transform-origin:center}
+#sc .coin{opacity:0;transform-box:fill-box;transform-origin:center}
+#sc .gua{position:absolute;left:0;right:0;top:14%;text-align:center;font-family:var(--kai);font-size:clamp(1rem,2.2vw,1.4rem);letter-spacing:.5em;color:var(--gold);opacity:0}
+#sc .name{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.1em;font-family:var(--kai);font-size:clamp(2.4rem,8.6vw,5.6rem);letter-spacing:.06em;padding-top:6%}
+#sc .name .ch{opacity:0;transform:translateY(12px);color:var(--paper);text-shadow:0 0 26px rgba(217,178,92,.45)}
+#sc .py{position:absolute;left:0;right:0;bottom:14%;text-align:center;font-family:Georgia,serif;font-style:italic;letter-spacing:.2em;color:var(--gold);font-size:clamp(.8rem,1.7vw,1.05rem);opacity:0}
+
+/* 对比表 */
+table{width:100%;border-collapse:collapse;margin:24px 0;font-size:.88rem}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--faint);font-weight:500;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase}
+td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+td{color:var(--dim)}
+.win{color:var(--gold)}
+.col-a{background:rgba(217,178,92,.06)}
+
+/* 落地 */
+ol.steps{margin:18px 0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:14px 0 14px 46px;border-bottom:1px solid var(--line);color:var(--dim);font-size:.9rem}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:14px;width:26px;height:26px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:.78rem;border-radius:50%}
+ol.steps li b{color:var(--ink);font-weight:600}
+.pick{border:1px solid var(--gold);background:rgba(217,178,92,.07);padding:24px 26px;margin:28px 0}
+.pick h3{margin-top:0}
+.ask{border:1px solid var(--line);padding:22px 24px;margin-top:32px}
+.ask ul{margin:10px 0 0;padding-left:20px;color:var(--dim);font-size:.9rem}
+.ask li{margin-bottom:8px}
+.foot{margin-top:64px;font-size:.8rem;color:var(--faint)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="eyebrow">work/major-changes · 8a7da2d</div>
+<h1>起名仪式动画：诊断与三个重设计方案</h1>
+<p class="lede">现有实现是「五位五行巫师围着法典施法」的具象插画场景。技术上是完整可用的，但神秘感不足——它把一切都摆在了明面上。下面先说清楚问题出在哪，再给三个可以直接播放的原型。文档末尾是推荐组合和落地改动清单，代码我一行都没动。</p>
+
+<div class="rule"></div>
+
+<h2>一、为什么现在「不神秘」</h2>
+<p>神秘感的心理机制是<strong>遮蔽 + 延迟 + 不可预测</strong>：观众必须先感到"有什么东西正在发生，但我看不清"，之后揭示才有重量。对照这个标准，现有实现有六个偏差。</p>
+
+<div class="finding" data-sev="P0">
+  <h4><span class="tag">P0</span>仪式嵌在表单下方、浅色纸面上，光效全部失效</h4>
+  <p>组件是 inline 的（<code>position: relative</code>，<code>background: transparent</code>），靠 <code>scrollIntoView</code> 进入视野。页面背景是 <code>#FCFCFC</code> 冷白，而 aura、bookGlow、ember、mote、brazier 全是为暗底设计的发光/粒子元素——在白底上它们不是"发光"，是"发灰"。光是神秘感的唯一载体，光失效了，气氛就没了。</p>
+  <span class="ev">NameRitual.module.css:1–12 · RitualScene.tsx:179–190（aura 径向渐变）· globals.css:91（--background-color: #FCFCFC）</span>
+</div>
+
+<div class="finding" data-sev="P0">
+  <h4><span class="tag">P0</span>五个人形巫师同时全亮入场，是插画不是仪式</h4>
+  <p><code>ELEMENTS</code> 五位巫师（含脸、胡须、手指等约 500 行 SVG 路径）延迟 0.04–0.28s 依次淡入后全部常驻可见。神秘需要"看不见的东西在动"，而这里是五个看得清清楚楚的卡通老人围着桌子。信息量在开场 0.3 秒内就全部交完了，之后的 3 秒只是原地循环。</p>
+  <span class="ev">RitualScene.tsx:29–88（五行配置）· 342–711（Sorcerer 组件）· NameRitual.module.css:88–93（figureIn 0.95s）</span>
+</div>
+
+<div class="finding" data-sev="P0">
+  <h4><span class="tag">P0</span>全程匀速循环，没有张力曲线</h4>
+  <p>时间线是 invoke 0.65s → cast 1.5s → summon → 最短 3s 揭示，而 cast/summon 阶段的动画全部是 <code>infinite alternate</code> 的匀速往复（auraPulse、castGesture、orbPulse、bookLevitate、bookBreathe、beamFlow）。没有"静默—屏息"段，也就没有"爆发"。名字是被一张卡片 0.95s 翻出来的，不是自己长出来的。</p>
+  <span class="ev">NameRitual.tsx:37（MIN_RITUAL_MS = 3000）· 83–86（cast/summon 定时）· NameRitual.module.css:107–125, 177–193</span>
+</div>
+
+<div class="finding" data-sev="P1">
+  <h4><span class="tag">P1</span>22 张飞页是纯噪音，且与结果无因果</h4>
+  <p><code>ORBIT_PAGES</code> 用「名德和雅明安…」22 个固定字绕中心做 CSS 圆周运动，周期 3.8–7.3s 各不相同，视觉上是一团转速不一的纸片。它们和最终生成的名字没有任何关系，用户会本能地去找"哪张是我名字"，找不到——这是一个落空的暗示。</p>
+  <span class="ev">NameRitual.tsx:24–35, 151–170 · NameRitual.module.css:246–274（orbitSpin）</span>
+</div>
+
+<div class="finding" data-sev="P1">
+  <h4><span class="tag">P1</span>暗色模式下会刺眼</h4>
+  <p>仪式内文字色硬编码为深棕（<code>#3f2a1a</code> / <code>#6d4c2c</code>），revealCard 固定米黄，status 直接用 <code>var(--primary-color)</code>。系统处于 dark 时页面变 <code>#121212</code>，这套浅底深字的仪式会变成一块突兀的亮斑。</p>
+  <span class="ev">NameRitual.module.css:9, 452–470, 293–320 · globals.css:184–196</span>
+</div>
+
+<div class="finding" data-sev="P2">
+  <h4><span class="tag">P2</span>重资产常驻，中低端安卓有掉帧风险</h4>
+  <p>993 行 SVG 常驻 DOM、5 个巫师各带 blur filter、22 个 <code>will-change: transform</code> 飞页、sigilRing 上挂了 <code>drop-shadow</code>。掉帧比动画简陋更破坏神秘感——卡顿会让"仪式"变成"加载中"。</p>
+  <span class="ev">RitualScene.tsx:149–151（feGaussianBlur）· NameRitual.module.css:139–143, 254, 199</span>
+</div>
+
+<div class="finding" data-sev="P2">
+  <h4><span class="tag">P2</span>文案太直白，且 12 语种只有 3 个 key</h4>
+  <p>「The five elements are weaving your name...」「Touch the page to reveal your name」把底牌全说了。神秘感靠少说。另外 <code>check:i18n-keys.mjs</code> 会校验 11 份 JSON 键集合一致，新增文案必须 12 份同步。</p>
+  <span class="ev">messages/en.json → generator.ritual.{weaving,reveal,interrupted} · scripts/check-i18n-keys.mjs</span>
+</div>
+
+<div class="rule"></div>
+
+<h2>二、六条设计原则</h2>
+<p>这六条是三个方案共同遵守的约束，也是判断任何后续改动的标尺。</p>
+<div class="princ">
+  <div><b>1 · 暗场优先</b><span>仪式必须接管全屏、脱离表单、压暗页面。从"页面的一部分"变成"另一个空间"，这是最大的一步。</span></div>
+  <div><b>2 · 少即是多</b><span>删掉具象人形。抽象符号（墨、星、爻）比画出来的老人更让人不安，也更容易做高级。</span></div>
+  <div><b>3 · 张力曲线</b><span>静 → 聚 → 屏息 → 显。必须有 0.5–1s 什么都不动的静默段，爆发才有分量。</span></div>
+  <div><b>4 · 名字自己生长</b><span>揭示必须与文字本身相关（笔画、墨迹、描边），而不是一张卡片翻转出现。</span></div>
+  <div><b>5 · 每次不同</b><span>随机种子决定变体：墨晕形状、星轨相位、爻象。用户第二次生成时看到的不能是同一段动画。</span></div>
+  <div><b>6 · 可降级可跳过</b><span>3 秒内必须能跳过；<code>prefers-reduced-motion</code> 降级为静态（现有实现已做，保留）；移动端关掉 SVG filter。</span></div>
+</div>
+
+<div class="rule"></div>
+
+<h2>三、三个方案原型</h2>
+<p>下面三个原型都是可直接播放的（点击舞台或「重播」）。演示用的是固定名字，真实实现会读 API 返回的 <code>fullName</code> / <code>pinyin</code>。方案 A 的逐笔书写依赖 <code>hanzi-writer</code>——它已经在 <code>package.json</code> 里，目前只用在结果页。</p>
+
+<!-- A -->
+<div class="stage-card">
+  <div class="stage-head"><span class="id">方案 A</span><span class="nm">墨 · 显字</span><span class="cost">成本 中 · 最贴合现有书法品牌</span></div>
+  <div class="stage" id="sa">
+    <svg viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <filter id="inkf" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="4" seed="7" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="110" xChannelSelector="R" yChannelSelector="G" result="d"/>
+          <feGaussianBlur in="d" stdDeviation="34"/>
+        </filter>
+        <radialGradient id="inkg"><stop offset="0" stop-color="#1b130c" stop-opacity=".26"/><stop offset="50%" stop-color="#1b130c" stop-opacity=".13"/><stop offset="100%" stop-color="#1b130c" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g class="inkwell" filter="url(#inkf)">
+        <circle class="blob b1" cx="500" cy="300" r="190" fill="url(#inkg)"/>
+        <circle class="blob b2" cx="512" cy="292" r="150" fill="url(#inkg)"/>
+        <circle class="blob b3" cx="486" cy="312" r="170" fill="url(#inkg)"/>
+      </g>
+    </svg>
+    <div class="name"><span class="ch"><span class="tx">林</span></span><span class="ch"><span class="tx">清</span></span><span class="ch"><span class="tx">晏</span></span></div>
+    <div class="py">Lín Qīng Yàn</div>
+    <div class="seal"><b>名</b></div>
+    <div class="hint">点击继续</div>
+  </div>
+  <div class="stage-bar">
+    <button data-replay="a">重播</button>
+    <span class="beat" data-b="a0">落墨</span><span class="beat" data-b="a1">洇开</span><span class="beat" data-b="a2">屏息</span><span class="beat" data-b="a3">运笔</span><span class="beat" data-b="a4">落印</span>
+  </div>
+  <div class="stage-note"><b>怎么做的：</b>一灯照纸，四周压暗（径向渐变，不用图片）。墨滴落下 → 用 <code>feTurbulence + feDisplacementMap + feGaussianBlur</code> 把圆撕成不规则墨晕并缓慢扩散 → 静默 0.7s → <code>hanzi-writer</code> 逐笔书写三个字 → 笔画淡出、交接给项目自己的书法字体（与结果页字形一致）→ 朱印砸落 + 拼音淡入。神秘感来自"看得见纸、看不见写字的人"。<br><b>原型实测：</b>全段约 9.5s（比目标长，见下方风险项）；笔顺数据在落墨阶段就并行预取，否则运笔时会逐字等 CDN。</div>
+</div>
+
+<!-- B -->
+<div class="stage-card">
+  <div class="stage-head"><span class="id">方案 B</span><span class="nm">星 · 命盘</span><span class="cost">成本 低 · 抽象度最高 · 可复用现有 sigilRing</span></div>
+  <div class="stage" id="sb">
+    <svg viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice">
+      <g class="ring r1"><circle cx="500" cy="300" r="232" fill="none" stroke="#d9b25c" stroke-opacity=".34" stroke-width="1.2"/><circle cx="500" cy="300" r="214" fill="none" stroke="#d9b25c" stroke-opacity=".22" stroke-width="1" stroke-dasharray="2 10"/></g>
+      <g class="ring r2"><circle cx="500" cy="300" r="168" fill="none" stroke="#d9b25c" stroke-opacity=".3" stroke-width="1"/><rect x="382" y="182" width="236" height="236" fill="none" stroke="#d9b25c" stroke-opacity=".2" transform="rotate(45 500 300)"/></g>
+      <g class="ring r3"><circle cx="500" cy="300" r="104" fill="none" stroke="#c0392b" stroke-opacity=".4" stroke-width="1" stroke-dasharray="18 9"/></g>
+      <g class="orbs">
+        <circle class="orb o1" cx="500" cy="68" r="7" fill="#56d99c"/><circle class="orb o2" cx="712" cy="222" r="7" fill="#ff7a4d"/><circle class="orb o3" cx="639" cy="470" r="7" fill="#f5b94c"/><circle class="orb o4" cx="361" cy="470" r="7" fill="#66b6f2"/><circle class="orb o5" cx="288" cy="222" r="7" fill="#c9def0"/>
+      </g>
+      <circle class="halo" cx="500" cy="300" r="250" fill="none" stroke="#f3d68f" stroke-width="2"/>
+      <circle class="halo h2" cx="500" cy="300" r="330" fill="none" stroke="#f3d68f" stroke-opacity=".5" stroke-width="1"/>
+    </svg>
+    <div class="name"><span class="ch">苏</span><span class="ch">星</span><span class="ch">野</span></div>
+    <div class="py">Sū Xīng Yě</div>
+    <div class="hint">点击继续</div>
+  </div>
+  <div class="stage-bar">
+    <button data-replay="b">重播</button>
+    <span class="beat" data-b="b0">定盘</span><span class="beat" data-b="b1">五行运</span><span class="beat" data-b="b2">聚</span><span class="beat" data-b="b3">屏息</span><span class="beat" data-b="b4">显</span>
+  </div>
+  <div class="stage-note"><b>怎么做的：</b>把五位巫师换成五个光点，沿三层同心轨道运行；<code>sigilRing</code> 的八卦环代码可以整体保留，只是从"地面装饰"提到"唯一主体"。五点加速内收 → 撞出两圈光环 → 静默 → 名字以金色描边 + 模糊收缩的方式显影（<code>text-stroke</code> + <code>blur</code> → 实心）。五行只作为色点存在，不解释、不标注，观众自己去猜。</div>
+</div>
+
+<!-- C -->
+<div class="stage-card">
+  <div class="stage-head"><span class="id">方案 C</span><span class="nm">爻 · 掷卦</span><span class="cost">成本 高 · 唯一有用户参与的方案</span></div>
+  <div class="stage" id="sc">
+    <div class="gua">地天泰</div>
+    <svg viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid meet">
+      <g transform="translate(0 -86)">
+      <g class="coins">
+        <g class="coin c1"><circle cx="430" cy="150" r="24" fill="none" stroke="#d9b25c" stroke-width="3"/><rect x="421" y="141" width="18" height="18" fill="none" stroke="#d9b25c" stroke-width="2"/></g>
+        <g class="coin c2"><circle cx="500" cy="150" r="24" fill="none" stroke="#d9b25c" stroke-width="3"/><rect x="491" y="141" width="18" height="18" fill="none" stroke="#d9b25c" stroke-width="2"/></g>
+        <g class="coin c3"><circle cx="570" cy="150" r="24" fill="none" stroke="#d9b25c" stroke-width="3"/><rect x="561" y="141" width="18" height="18" fill="none" stroke="#d9b25c" stroke-width="2"/></g>
+      </g>
+      <g class="yaos">
+        <g class="yao y1"><rect x="430" y="204" width="64" height="9" rx="2" fill="#d9b25c"/><rect x="506" y="204" width="64" height="9" rx="2" fill="#d9b25c"/></g>
+        <g class="yao y2"><rect x="430" y="224" width="140" height="9" rx="2" fill="#d9b25c"/></g>
+        <g class="yao y3"><rect x="430" y="244" width="64" height="9" rx="2" fill="#d9b25c"/><rect x="506" y="244" width="64" height="9" rx="2" fill="#d9b25c"/></g>
+        <g class="yao y4"><rect x="430" y="264" width="140" height="9" rx="2" fill="#d9b25c"/></g>
+        <g class="yao y5"><rect x="430" y="284" width="64" height="9" rx="2" fill="#d9b25c"/><rect x="506" y="284" width="64" height="9" rx="2" fill="#d9b25c"/></g>
+        <g class="yao y6"><rect x="430" y="304" width="64" height="9" rx="2" fill="#d9b25c"/><rect x="506" y="304" width="64" height="9" rx="2" fill="#d9b25c"/></g>
+      </g>
+      </g>
+    </svg>
+    <div class="name"><span class="ch">顾</span><span class="ch">知</span><span class="ch">遥</span></div>
+    <div class="py">Gù Zhī Yáo</div>
+    <div class="hint">点击继续</div>
+  </div>
+  <div class="stage-bar">
+    <button data-replay="c">重播</button>
+    <span class="beat" data-b="c0">落钱</span><span class="beat" data-b="c1">六爻</span><span class="beat" data-b="c2">成卦</span><span class="beat" data-b="c3">屏息</span><span class="beat" data-b="c4">显</span>
+  </div>
+  <div class="stage-note"><b>怎么做的：</b>三枚铜钱落下，六爻自下而上逐爻生成（阴阳随机，每爻之间有不等长的停顿），成卦后卦名一闪即隐，名字浮现。神秘感来自"不确定 + 是我在摇"——用户可以点击加速一次落钱，把 3 秒等待变成参与。缺点：需要 Canvas 物理模拟、移动端触控适配、且和五行/八字数据没有真实关联时容易被认真用户质疑"这卦是假的"。</div>
+</div>
+
+<div class="rule"></div>
+
+<h2>四、对比</h2>
+<table>
+  <thead><tr><th>维度</th><th class="col-a">A 墨·显字</th><th>B 星·命盘</th><th>C 爻·掷卦</th></tr></thead>
+  <tbody>
+    <tr><td>神秘感来源</td><td class="col-a">看不见的书写者；光只照一张纸</td><td>抽象、不可解读；黑暗中的光</td><td class="win">不确定性与参与感</td></tr>
+    <tr><td>与品牌一致性</td><td class="col-a win">最强——直接复用书法字体与朱印</td><td>中——偏占星，弱化了"书法起名"</td><td>中——偏占卜，与五行/八字能对上</td></tr>
+    <tr><td>揭示与文字的关联</td><td class="col-a win">最强——逐笔书写，名字自己长出来</td><td>弱——描边显影，与字形无关</td><td>弱——文字只是最后浮现</td></tr>
+    <tr><td>实现成本</td><td class="col-a">中（hanzi-writer 已装，需处理 CDN 失败降级）</td><td class="win">低（纯 SVG/CSS，零新依赖）</td><td>高（物理模拟 + 触控 + 爻象随机）</td></tr>
+    <tr><td>移动端性能</td><td class="col-a">中——feDisplacementMap 需在窄屏降级为纯 CSS 模糊</td><td class="win">好——十几个元素，无 filter</td><td>差——Canvas 常驻 + 多次重绘</td></tr>
+    <tr><td>可降级性</td><td class="col-a win">好——笔顺加载失败就退化为 CSS 擦除显现</td><td>好</td><td>中——需单独做静态版</td></tr>
+    <tr><td>二次生成的新鲜感</td><td class="col-a">墨晕种子随机 + 笔顺本身不同</td><td>轨道相位随机</td><td class="win">每次卦象都不同</td></tr>
+    <tr><td>主要风险</td><td class="col-a">CDN 笔顺数据可用性 + hanzi-writer 回调不触发（见下）</td><td>过于抽象，可能显得空</td><td>认真用户会追问"卦与名字有何关系"</td></tr>
+  </tbody>
+</table>
+
+<div class="finding" data-sev="P0">
+  <h4><span class="tag">P0</span>原型实测：hanzi-writer 的 <code>animateCharacter()</code> 返回的 promise 在页面里不 resolve</h4>
+  <p>笔画全部画完（dashoffset 归零），但 promise 永不 settle——直接 <code>await</code> 会让仪式卡在第一个字。原型里改用显式 <code>onComplete</code> 回调 + 1.5s 超时兜底 + <code>showCharacter()</code> 补齐终态，才跑通。落地时<strong>必须沿用这个写法</strong>，不要直接 await。<code>HanziWriterComponent.tsx</code> 现在用的是 <code>onComplete</code>，没有这个问题——但它也没有超时兜底，笔顺加载失败时只有静态字，仪式里不够。</p>
+  <span class="ev">原型验证于 2026-12-24 · 隔离环境下 promise 正常 resolve，页面内不 resolve，差异未定位（疑与 <code>charDataLoader</code> 返回时机有关）</span>
+</div>
+
+<div class="rule"></div>
+
+<h2>五、推荐</h2>
+<div class="pick">
+  <h3>以 A 为骨架，把 B 的暗场与光点当作 A 的前奏</h3>
+  <p>单看神秘感，C 最强；但 C 成本最高、且"假卦"是长期隐患。单看成本，B 最低；但 B 的揭示与文字无关，名字还是"被给的"。<strong>A 的独到之处是：它让"揭示"这件事本身就是文字的诞生</strong>——而这恰好是 <code>hanzi-writer</code> 已经装好、笔顺 CDN 容错已经写好的现成资产。</p>
+  <p>具体组合：全屏暗场（原则 1）→ 前 1.2s 用 B 的五行光点沿轨道内收做"聚气"，此时纸面还没亮 → 光点撞开的一瞬，中心亮起一方宣纸（A 的聚光）→ 墨晕洇开 → 静默 0.7s → 逐笔书写 → 朱印落下 → 淡出到结果页。巫师、飞页、书、火盆全部删除。</p>
+  <p>总时长目标 5–6s（原型 A 实测 9.5s，需压到目标区间：笔顺预取 + <code>strokeAnimationSpeed</code> 调高 + 三字并行落笔）；<code>prefers-reduced-motion</code> 下整段降级为"墨字静态显现 + 立即可点"。</p>
+</div>
+
+<h3>落地改动清单（按顺序）</h3>
+<ol class="steps">
+  <li><b>新增 <code>RitualStage</code> 外壳：</b>全屏 fixed 遮罩 + body 滚动锁定 + 焦点陷阱 + 右上角「跳过」按钮（3 秒内可见）。<code>NameRitual</code> 的对外 props（<code>open / result / error / onReveal / onDismissError</code>）保持不变，<code>useGenerateForm</code> 一行都不用改。</li>
+  <li><b>重写时间线为 5 段状态机：</b>把 <code>invoke / cast / summon / reveal / depart</code> 换成 <code>gather / bloom / hush / write / seal</code>，用 CSS 自定义属性驱动，删除所有 <code>infinite alternate</code> 的匀速循环，改为一次性关键帧。</li>
+  <li><b>删除具象资产：</b>移除 <code>Sorcerer</code> / <code>CastingArm</code> / <code>Beard</code>（约 500 行）与 <code>ORBIT_PAGES</code> 22 张飞页；保留 <code>SigilRing</code>、<code>BEAMS</code> 改造成光点轨迹。</li>
+  <li><b>接入 hanzi-writer 书写层：</b>把 <code>HanziWriterComponent</code> 里的四源 CDN 容错 loader 抽成 <code>lib/char-data.ts</code> 复用并加内存缓存；<strong>用 <code>onComplete</code> 回调而非 await promise，并加 1.5s 超时 + <code>showCharacter()</code> 兜底</strong>；全部失败时退化为 CSS 擦除显现，保证仪式永不卡在 loading。</li>
+  <li><b>随机种子：</b>墨晕 <code>seed</code>、光点初始相位、书写速度微差都从 <code>Math.random()</code> 取，<code>prefers-reduced-motion</code> 除外。</li>
+  <li><b>性能预算：</b>同时动画元素 ≤ 20；窄屏（≤768px）关闭 <code>feDisplacementMap</code>，改用 CSS <code>filter: blur</code> 模拟墨晕；不在旋转元素上挂 <code>drop-shadow</code>。</li>
+  <li><b>暗色适配：</b>仪式固定暗场（这是刻意的，不跟随主题），但移除所有硬编码浅色文字，改为局部 CSS 变量，避免 dark 模式下页面与仪式的交界处出现亮斑。</li>
+  <li><b>i18n：</b>新增 <code>ritual.skip</code> 等 2–3 个 key，<strong>12 份 <code>messages/*.json</code> 必须同步</strong>，否则 <code>npm run check:i18n</code> 会失败。现有 <code>weaving / reveal / interrupted</code> 文案改得更含蓄（例：weaving → 「…」，reveal → 「轻触」）。</li>
+  <li><b>移动端验证：</b>现实现的 <code>.sceneWrap { width: 150% }</code> 靠溢出裁切放大，新方案不再需要；重点验证 360×640 下名字不被裁、朱印不压字。</li>
+</ol>
+
+<div class="ask">
+  <h3 style="margin-top:0">需要你定的三件事</h3>
+  <ul>
+    <li><b>方向：</b>直接按推荐的 A+B 组合做，还是先只做 A（更快看到效果）？</li>
+    <li><b>时长：</b>目标 5–6s 可接受吗？原型 A 实测 9.5s（笔顺 CDN 等待占大头），落地时我会压到 6s 以内。免费用户每天只能生成一次，仪式偏长其实有利于留存，但不能长到让人想点跳过。</li>
+    <li><b>是否保留五行巫师：</b>我倾向全删。如果它们是品牌资产舍不得，我可以只保留一个作为"剪影"（压到 12% 不透明度、去掉五官），但那会让画面回到"具象插画"的方向。</li>
+  </ul>
+</div>
+
+<p class="foot">本文件为方案演示，未改动任何源码。原型中的笔顺数据来自 hanzi-writer CDN，离线时自动降级为静态显现。</p>
+
+</div>
+
+<script>
+(function(){
+  var HW='https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js';
+  var DATA=[
+    'https://gcore.jsdelivr.net/npm/hanzi-writer-data@2.0/',
+    'https://fastly.jsdelivr.net/npm/hanzi-writer-data@2.0/',
+    'https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/',
+    'https://unpkg.com/hanzi-writer-data@2.0/'
+  ];
+  var hwPromise=null;
+  function loadHW(){
+    if(hwPromise)return hwPromise;
+    hwPromise=new Promise(function(res,rej){
+      var s=document.createElement('script');s.src=HW;s.onload=function(){res(window.HanziWriter)};s.onerror=rej;
+      document.head.appendChild(s);
+    });
+    return hwPromise;
+  }
+  var dataCache={};
+  function charData(ch){
+    if(dataCache[ch])return dataCache[ch];
+    dataCache[ch]=(async function(){
+      for(var i=0;i<DATA.length;i++){
+        try{var r=await fetch(DATA[i]+ch+'.json');if(r.ok)return await r.json()}catch(e){}
+      }
+      throw new Error('no cdn');
+    })();
+    return dataCache[ch];
+  }
+  function prefetchChars(chars){
+    chars.forEach(function(c){charData(c).catch(function(){})});
+  }
+  function beat(key,i,on){
+    var el=document.querySelector('.beat[data-b="'+key+i+'"]');
+    if(el)el.classList.toggle('on',on);
+  }
+  function clearBeats(key,n){for(var i=0;i<n;i++)beat(key,i,false)}
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  function css(el,prop,v){el.style.setProperty(prop,v)}
+  function anim(el,frames,opts){return el.animate(frames,opts)}
+
+  var timers=[];
+  function at(ms,fn){timers.push(setTimeout(fn,ms))}
+  function reset(){timers.forEach(clearTimeout);timers=[];}
+
+  /* ---------- A 墨·显字 ---------- */
+  var sa=document.getElementById('sa');
+  var A={ch:sa.querySelectorAll('.name .ch'),tx:sa.querySelectorAll('.name .tx'),
+    well:sa.querySelector('.inkwell'),b1:sa.querySelector('.b1'),b2:sa.querySelector('.b2'),b3:sa.querySelector('.b3'),
+    py:sa.querySelector('.py'),seal:sa.querySelector('.seal'),run:null};
+
+  function resetA(){
+    reset();clearBeats('a',5);sa.classList.remove('done');
+    [A.b1,A.b2,A.b3].forEach(function(b){b.style.transform='scale(0)';b.style.opacity=0});
+    A.well.style.opacity=0;
+    A.ch.forEach(function(c){c.style.opacity=1;var w=c.querySelector('.hw');if(w)w.remove();c.querySelector('.tx').style.opacity=0});
+    A.py.style.opacity=0;A.seal.style.opacity=0;
+  }
+
+  async function writeA(){
+    var HW=null;
+    try{HW=await loadHW()}catch(e){}
+    for(var i=0;i<A.ch.length;i++){
+      var box=A.ch[i],tx=box.querySelector('.tx'),ch=tx.textContent,done=false,w=null;
+      if(HW){
+        try{
+          var holder=document.createElement('div');holder.className='hw';
+          holder.style.cssText='position:absolute;inset:0';
+          box.appendChild(holder);
+          var size=box.getBoundingClientRect().width||120;
+          w=HW.create(holder,ch,{width:size,height:size,padding:4,showOutline:false,showCharacter:false,
+            strokeColor:'#17110b',strokeAnimationSpeed:3.4,delayBetweenStrokes:25,charDataLoader:charData});
+          // 实测：hanzi-writer 返回的 promise 在本页不 resolve（笔画已画完但回调不触发），
+          // 所以以显式 onComplete 为准，并用超时兜底 + showCharacter() 补齐终态，仪式不会卡住。
+          var r=await Promise.race([
+            new Promise(function(res){w.animateCharacter({onComplete:function(){res('ok')}})}),
+            wait(1500).then(function(){return 'timeout'})
+          ]);
+          if(r==='timeout'&&w&&w.showCharacter){try{w.showCharacter()}catch(e){}}
+          done=!!holder.querySelector('svg path');
+        }catch(e){done=false}
+      }
+      if(!done){
+        // 降级：CSS 擦除显现
+        tx.style.opacity=1;
+        await anim(tx,[{clipPath:'inset(0 0 100% 0)',filter:'blur(6px)',opacity:0},{clipPath:'inset(0 0 0 0)',filter:'blur(0)',opacity:1}],
+          {duration:620,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'}).finished;
+      }else{
+        tx.style.opacity=1;tx.style.color='transparent';
+      }
+      await wait(120);
+    }
+    // 墨干：笔顺笔画淡出，交接给项目自己的书法字体（与结果页字形一致）
+    A.ch.forEach(function(box,i){
+      var tx=box.querySelector('.tx'),h=box.querySelector('.hw');
+      if(!h)return;   // 降级路径已是最终字形，无需交接
+      anim(h,[{opacity:1},{opacity:0}],{duration:700,delay:i*90,easing:'ease-in',fill:'forwards'});
+      anim(tx,[{color:'rgba(23,17,11,0)'},{color:'rgba(23,17,11,1)'}],
+        {duration:700,delay:i*90+180,easing:'ease-out',fill:'forwards'});
+    });
+    await wait(1000);
+  }
+
+  function playA(){
+    resetA();
+    // 笔顺数据在落墨阶段就并行预取，避免运笔时逐字等 CDN
+    prefetchChars(Array.prototype.map.call(A.tx,function(t){return t.textContent}));
+    loadHW().catch(function(){});
+    // 0 落墨
+    beat('a',0,true);
+    anim(sa.querySelector('.inkwell'),[{opacity:0},{opacity:1}],{duration:400,fill:'forwards'});
+    anim(A.b1,[{transform:'scale(0)',opacity:1},{transform:'scale(.14)',opacity:1}],{duration:700,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
+    at(700,function(){beat('a',0,false);beat('a',1,true);
+      // 1 洇开
+      anim(A.b1,[{transform:'scale(.14)'},{transform:'scale(1)'}],{duration:2000,easing:'cubic-bezier(.2,.6,.2,1)',fill:'forwards'});
+      anim(A.b2,[{transform:'scale(0)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:2200,easing:'cubic-bezier(.2,.6,.2,1)',fill:'forwards'});
+      anim(A.b3,[{transform:'scale(0)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:2400,easing:'cubic-bezier(.2,.6,.2,1)',fill:'forwards'});
+    });
+    at(2700,function(){beat('a',1,false);beat('a',2,true)});   // 2 屏息（什么都不做）
+    at(3400,function(){beat('a',2,false);beat('a',3,true);writeA().then(function(){
+      beat('a',3,false);beat('a',4,true);
+      // 4 落印
+      anim(A.seal,[{opacity:0,transform:'scale(2.4) rotate(-8deg)'},
+        {opacity:1,transform:'scale(.92) rotate(-8deg)',offset:.7},
+        {opacity:1,transform:'scale(1) rotate(-8deg)'}],
+        {duration:520,easing:'cubic-bezier(.2,.9,.3,1)',fill:'forwards'});
+      anim(A.py,[{opacity:0,letterSpacing:'.5em'},{opacity:1,letterSpacing:'.2em'}],{duration:900,delay:200,fill:'forwards'});
+      at(1100,function(){sa.classList.add('done');beat('a',4,false)});
+    })});
+  }
+
+  /* ---------- B 星·命盘 ---------- */
+  var sb=document.getElementById('sb');
+  var B={r1:sb.querySelector('.r1'),r2:sb.querySelector('.r2'),r3:sb.querySelector('.r3'),
+    orbs:sb.querySelectorAll('.orb'),orbsG:sb.querySelector('.orbs'),
+    h1:sb.querySelector('.halo'),h2:sb.querySelector('.h2'),
+    ch:sb.querySelectorAll('.name .ch'),py:sb.querySelector('.py')};
+
+  function playB(){
+    reset();clearBeats('b',5);sb.classList.remove('done');
+    B.ch.forEach(function(c){c.style.opacity=0});B.py.style.opacity=0;
+    [B.r1,B.r2,B.r3].forEach(function(r){r.style.opacity=0});
+    B.orbs.forEach(function(o){o.style.opacity=0});
+    B.h1.style.transform='scale(0)';B.h2.style.transform='scale(0)';
+    beat('b',0,true);
+    [B.r1,B.r2,B.r3].forEach(function(r,i){
+      anim(r,[{opacity:0,transform:'rotate(-40deg) scale(.9)'},{opacity:1,transform:'rotate(0) scale(1)'}],
+        {duration:900,delay:i*140,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
+    });
+    at(1000,function(){beat('b',0,false);beat('b',1,true);
+      B.orbs.forEach(function(o,i){anim(o,[{opacity:0},{opacity:.9}],{duration:500,delay:i*90,fill:'forwards'})});
+      // 五行公转
+      anim(B.orbsG,[{transform:'rotate(0deg) scale(1)'},{transform:'rotate(120deg) scale(1)'}],
+        {duration:1300,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards'});
+    });
+    at(2300,function(){beat('b',1,false);beat('b',2,true);
+      // 聚：加速内收
+      anim(B.orbsG,[{transform:'rotate(120deg) scale(1)'},{transform:'rotate(560deg) scale(.06)'}],
+        {duration:900,easing:'cubic-bezier(.6,0,.9,.4)',fill:'forwards'});
+      [B.r1,B.r2,B.r3].forEach(function(r){
+        anim(r,[{opacity:1,transform:'rotate(0) scale(1)'},{opacity:.35,transform:'rotate(40deg) scale(.82)'}],
+          {duration:900,easing:'cubic-bezier(.6,0,.9,.4)',fill:'forwards'});
+      });
+    });
+    at(3200,function(){
+      // 撞击光环
+      anim(B.h1,[{transform:'scale(0)',opacity:1},{transform:'scale(1)',opacity:0}],{duration:1200,easing:'cubic-bezier(.1,.7,.2,1)',fill:'forwards'});
+      anim(B.h2,[{transform:'scale(0)',opacity:.7},{transform:'scale(1)',opacity:0}],{duration:1500,easing:'cubic-bezier(.1,.7,.2,1)',fill:'forwards'});
+      beat('b',2,false);beat('b',3,true);
+    });
+    at(4300,function(){beat('b',3,false);beat('b',4,true);
+      B.ch.forEach(function(c,i){
+        anim(c,[{opacity:0,filter:'blur(14px)',transform:'scale(1.25)',color:'transparent','-webkit-text-stroke':'1.5px #d9b25c'},
+          {opacity:1,filter:'blur(0)',transform:'scale(1)',color:'#f0e2bf','-webkit-text-stroke':'1.5px rgba(217,178,92,0)'}],
+          {duration:900,delay:i*180,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
+      });
+      anim(B.py,[{opacity:0},{opacity:.85}],{duration:800,delay:700,fill:'forwards'});
+      at(1700,function(){sb.classList.add('done');beat('b',4,false)});
+    });
+  }
+
+  /* ---------- C 爻·掷卦 ---------- */
+  var sc=document.getElementById('sc');
+  var C={coins:sc.querySelectorAll('.coin'),yao:sc.querySelectorAll('.yao'),gua:sc.querySelector('.gua'),
+    ch:sc.querySelectorAll('.name .ch'),py:sc.querySelector('.py')};
+
+  function playC(){
+    reset();clearBeats('c',5);sc.classList.remove('done');
+    C.yao.forEach(function(y){y.style.opacity=0});
+    C.coins.forEach(function(c){c.style.opacity=0});
+    C.ch.forEach(function(c){c.style.opacity=0});
+    C.gua.style.opacity=0;C.py.style.opacity=0;
+    beat('c',0,true);
+    C.coins.forEach(function(c,i){
+      var dx=(i-1)*18;
+      anim(c,[{opacity:0,transform:'translateY(-120px) rotate(-200deg)'},
+        {opacity:1,transform:'translateY(6px) rotate(0deg)',offset:.7},
+        {opacity:1,transform:'translateY(0) rotate(0deg)'}],
+        {duration:900,delay:i*130,easing:'cubic-bezier(.3,.8,.3,1)',fill:'forwards'});
+    });
+    at(1500,function(){beat('c',0,false);beat('c',1,true);
+      var t=0;
+      C.yao.forEach(function(y,i){
+        at(t,function(){
+          anim(y,[{opacity:0,transform:'scaleX(.2)'},{opacity:1,transform:'scaleX(1)'}],
+            {duration:420,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
+        });
+        t+= 380+Math.floor(Math.random()*300);   // 不等长停顿
+      });
+      at(t+200,function(){
+        beat('c',1,false);beat('c',2,true);
+        anim(C.gua,[{opacity:0,letterSpacing:'.9em'},{opacity:.9,letterSpacing:'.5em'}],{duration:600,fill:'forwards'});
+        at(900,function(){anim(C.gua,[{opacity:.9},{opacity:0}],{duration:500,fill:'forwards'});beat('c',2,false);beat('c',3,true)});
+      });
+      at(t+2600,function(){beat('c',3,false);beat('c',4,true);
+        C.ch.forEach(function(c,i){
+          anim(c,[{opacity:0,transform:'translateY(12px)',filter:'blur(8px)'},
+            {opacity:1,transform:'translateY(0)',filter:'blur(0)'}],
+            {duration:800,delay:i*200,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
+        });
+        anim(C.py,[{opacity:0},{opacity:.85}],{duration:800,delay:750,fill:'forwards'});
+        at(1700,function(){sc.classList.add('done');beat('c',4,false)});
+      });
+    });
+  }
+
+  var players={a:playA,b:playB,c:playC};
+  document.querySelectorAll('[data-replay]').forEach(function(b){
+    b.addEventListener('click',function(e){e.stopPropagation();players[b.dataset.replay]()});
+  });
+  sa.addEventListener('click',function(){sa.classList.contains('done')?playA():null});
+  sb.addEventListener('click',function(){sb.classList.contains('done')?playB():null});
+  sc.addEventListener('click',function(){sc.classList.contains('done')?playC():null});
+
+  // 进入视口时自动播放一次
+  var seen={};
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      var id=en.target.id.slice(1);
+      if(en.isIntersecting&&!seen[id]){seen[id]=1;players[id]()}
+    });
+  },{threshold:.45});
+  io.observe(sa);io.observe(sb);io.observe(sc);
+})();
+</script>
+</body>
+</html>

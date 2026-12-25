@@ -112,6 +112,11 @@
     },
     "freeLimit": "Kostenlose Nutzer können einmal pro Tag generieren",
     "upgradeHint": "Upgrade auf Premium für unbegrenzte Generierungen",
+    "scene": {
+      "bookHint": "Berühre das Buch des Schicksals, um dein Namensritual zu beginnen",
+      "start": "Starten",
+      "scrollHint": "Tippe auf die gerollte Seite, um sie zu entrollen"
+    },
     "ritual": {
       "weaving": "Die fünf Elemente weben deinen Namen...",
       "reveal": "Berühre die Seite, um deinen Namen zu enthüllen",

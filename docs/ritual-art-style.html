@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仪式画面 · 画法风格对比</title>
+<style>
+@font-face{font-family:'ZhiMang';src:url('../public/fonts/zhi-mang-xing.names.woff2') format('woff2');font-display:swap}
+:root{
+  --bg:#0d0b0a; --panel:#16130f; --line:#2a241d; --ink:#e9e1d3; --dim:#9a9083; --faint:#6b6258;
+  --gold:#d9b25c; --red:#c0392b; --paper:#efe4cc;
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  --kai:"ZhiMang","Kaiti SC","STKaiti","KaiTi","Noto Serif CJK SC",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:72px 24px 120px}
+h1{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.25;margin:0 0 12px;font-weight:600;letter-spacing:.02em}
+h2{font-size:1.4rem;margin:64px 0 8px;font-weight:600;letter-spacing:.02em}
+h3{font-size:1.05rem;margin:28px 0 8px;font-weight:600;color:var(--gold)}
+p{margin:0 0 14px;color:var(--dim);font-size:.96rem}
+.eyebrow{font-size:.78rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:18px}
+.lede{font-size:1.05rem;color:var(--ink);max-width:min(100%,880px)}
+.rule{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:48px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;color:#e6c98a;background:#1d1914;padding:1px 6px;border-radius:3px}
+
+/* 诊断 */
+.finding{border-left:2px solid var(--line);padding:2px 0 2px 18px;margin:22px 0}
+.finding[data-sev="P0"]{border-left-color:var(--red)}
+.finding[data-sev="P1"]{border-left-color:var(--gold)}
+.finding .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;padding:2px 8px;border:1px solid currentColor;border-radius:2px;margin-right:10px;vertical-align:2px}
+.finding[data-sev="P0"] .tag{color:var(--red)}
+.finding[data-sev="P1"] .tag{color:var(--gold)}
+.finding h4{margin:0 0 6px;font-size:1rem;font-weight:600;color:var(--ink)}
+.finding p{margin:0;font-size:.9rem}
+.finding .ev{display:block;margin-top:6px;font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:var(--faint);word-break:break-all}
+
+/* 原则 */
+.princ{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin:24px 0}
+.princ>div{background:var(--panel);padding:20px 22px}
+.princ b{display:block;color:var(--ink);font-size:.98rem;margin-bottom:4px;font-weight:600}
+.princ span{color:var(--dim);font-size:.88rem}
+@media(min-width:720px){.princ{grid-template-columns:repeat(3,1fr)}}
+
+/* 画法卡片 */
+.art-grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin:24px 0}
+@media(min-width:640px){.art-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.art-grid.cols-3{grid-template-columns:repeat(3,1fr)}}
+.art{margin:0;background:var(--panel);display:flex;flex-direction:column}
+.art-stage{position:relative;aspect-ratio:13/14;background:#0b0806;overflow:hidden}
+.art-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.art figcaption{padding:14px 18px 18px;flex:1}
+.art figcaption b{display:block;color:var(--ink);font-size:1rem;font-weight:600;margin-bottom:2px}
+.art figcaption em{font-style:normal;font-size:.7rem;letter-spacing:.14em;color:var(--gold);display:block;margin-bottom:6px}
+.art figcaption span{color:var(--dim);font-size:.86rem;display:block}
+.art figcaption i{font-style:normal;color:var(--faint);font-size:.76rem;display:block;margin-top:8px;font-family:ui-monospace,Menlo,monospace}
+.art.rec figcaption b::after{content:'推荐';margin-left:8px;font-size:.68rem;letter-spacing:.12em;color:#0d0b0a;background:var(--gold);padding:1px 7px;border-radius:2px;vertical-align:2px}
+.art.bad figcaption b::after{content:'现状';margin-left:8px;font-size:.68rem;letter-spacing:.12em;color:var(--red);border:1px solid var(--red);padding:0 6px;border-radius:2px;vertical-align:2px}
+
+.book-grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin:24px 0}
+@media(min-width:640px){.book-grid{grid-template-columns:repeat(2,1fr)}}
+.book{margin:0;background:var(--panel)}
+.book-stage{position:relative;aspect-ratio:400/260;background:#0b0806;overflow:hidden}
+.book-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.book figcaption{padding:14px 18px 18px}
+.book figcaption b{display:block;color:var(--ink);font-size:1rem;font-weight:600;margin-bottom:2px}
+.book figcaption em{font-style:normal;font-size:.7rem;letter-spacing:.14em;color:var(--gold);display:block;margin-bottom:6px}
+.book figcaption span{color:var(--dim);font-size:.86rem;display:block}
+.book.rec figcaption b::after{content:'推荐';margin-left:8px;font-size:.68rem;letter-spacing:.12em;color:#0d0b0a;background:var(--gold);padding:1px 7px;border-radius:2px;vertical-align:2px}
+.book.bad figcaption b::after{content:'现状';margin-left:8px;font-size:.68rem;letter-spacing:.12em;color:var(--red);border:1px solid var(--red);padding:0 6px;border-radius:2px;vertical-align:2px}
+
+/* 对照 */
+.vs{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin:24px 0}
+@media(min-width:820px){.vs{grid-template-columns:1fr 1fr}}
+.vs figure{margin:0;background:var(--panel)}
+.vs-stage{position:relative;aspect-ratio:4/3;background:#0b0806;overflow:hidden}
+.vs-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.vs figcaption{padding:14px 18px 18px;font-size:.88rem;color:var(--dim)}
+.vs figcaption b{display:block;color:var(--ink);font-size:1rem;margin-bottom:4px;font-weight:600}
+.vs figure.lhs figcaption b{color:#e08a7d}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.88rem}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--faint);font-weight:400;font-size:.76rem;letter-spacing:.1em}
+td{color:var(--dim)}
+td b{color:var(--ink);font-weight:600}
+.num{font-family:ui-monospace,Menlo,monospace;color:#e6c98a;white-space:nowrap}
+.tbl-wrap{overflow-x:auto}
+
+/* 统一演示舞台 */
+.stage-card{margin:24px 0 0;border:1px solid var(--line);background:var(--panel)}
+.stage-head{display:flex;align-items:baseline;gap:14px;padding:16px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.stage-head .id{font-size:.72rem;letter-spacing:.2em;color:var(--gold)}
+.stage-head .nm{font-size:1.12rem;font-weight:600}
+.stage-head .cost{margin-left:auto;font-size:.78rem;color:var(--faint)}
+.stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#050403;cursor:pointer;user-select:none}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.stage-bar button{font:inherit;font-size:.82rem;color:var(--ink);background:transparent;border:1px solid var(--line);padding:6px 14px;border-radius:2px;cursor:pointer}
+.stage-bar button:hover{border-color:var(--gold);color:var(--gold)}
+.stage-bar .beat{font-size:.74rem;color:var(--faint);padding:4px 9px;border:1px solid transparent;border-radius:2px;transition:.25s}
+.stage-bar .beat.on{color:var(--gold);border-color:var(--line);background:#1b1712}
+.stage-note{padding:16px 22px 20px;border-top:1px solid var(--line);font-size:.88rem;color:var(--dim)}
+.stage-note b{color:var(--ink);font-weight:600}
+
+/* 清单 */
+ol.steps{margin:20px 0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:10px 0 10px 42px;border-bottom:1px solid var(--line);color:var(--dim);font-size:.92rem}
+ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:11px;font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:var(--gold)}
+ol.steps li b{color:var(--ink);font-weight:600}
+ul.ask{margin:20px 0;padding:0;list-style:none}
+ul.ask li{padding:12px 16px;margin-bottom:10px;border:1px solid var(--line);background:var(--panel);color:var(--dim);font-size:.92rem}
+ul.ask li b{color:var(--ink);font-weight:600}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 共享造型：三种画法共用同一套路径（robe / cowl / casting arm），确保对比公平 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="fig">
+    <path d="M -34 -18 C -50 -4 -55 14 -54 34 C -70 46 -82 66 -82 92 C -76 109 -42 118 0 118 C 42 118 76 109 82 92 C 82 66 70 46 54 34 C 55 14 50 -4 34 -18 Z"/>
+    <path d="M -35 -33 C -36 -70 -20 -99 0 -105 C 20 -99 36 -70 35 -33 C 35 -8 24 8 0 15 C -24 8 -35 -8 -35 -33 Z"/>
+    <path d="M 28 32 C 48 24 68 20 84 8 C 96 13 100 30 94 46 C 86 58 68 64 50 62 C 40 61 32 54 28 46 Z"/>
+    <circle cx="90" cy="14" r="12"/>
+  </g>
+  <radialGradient id="backglow"><stop offset="0" stop-color="#f3d08a" stop-opacity=".5"/><stop offset=".5" stop-color="#b8762e" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <linearGradient id="bamboo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f6f3e"/><stop offset=".35" stop-color="#c9a66b"/><stop offset="1" stop-color="#7a5c30"/></linearGradient>
+  <!-- 拓片：撕边 + 斑驳漏白 -->
+  <filter id="rub" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="8" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="14" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.055 0.09" numOctaves="4" seed="3" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -11 7.4" result="speck"/>
+    <feComposite in="d" in2="speck" operator="in"/>
+  </filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+      <g id="slipsRef">
+        <rect x="-236" y="-30" width="20" height="112" rx="3"/><rect x="-213" y="-30" width="20" height="112" rx="3"/>
+        <rect x="-190" y="-30" width="20" height="112" rx="3"/><rect x="-167" y="-30" width="20" height="112" rx="3"/>
+        <rect x="-144" y="-30" width="20" height="112" rx="3"/><rect x="-121" y="-30" width="20" height="112" rx="3"/>
+        <rect x="-98" y="-30" width="20" height="112" rx="3"/><rect x="-75" y="-30" width="20" height="112" rx="3"/>
+        <rect x="-52" y="-30" width="20" height="112" rx="3"/><rect x="-29" y="-30" width="20" height="112" rx="3"/>
+        <rect x="-6" y="-30" width="20" height="112" rx="3"/><rect x="17" y="-30" width="20" height="112" rx="3"/>
+        <rect x="40" y="-30" width="20" height="112" rx="3"/><rect x="63" y="-30" width="20" height="112" rx="3"/>
+        <rect x="86" y="-30" width="20" height="112" rx="3"/><rect x="109" y="-30" width="20" height="112" rx="3"/>
+        <rect x="132" y="-30" width="20" height="112" rx="3"/><rect x="155" y="-30" width="20" height="112" rx="3"/>
+        <rect x="178" y="-30" width="20" height="112" rx="3"/><rect x="201" y="-30" width="20" height="112" rx="3"/>
+        <path d="M -240 -14 H 226 M -240 -9 H 226 M -240 72 H 226 M -240 77 H 226" stroke="#a61d18" stroke-width="4" fill="none"/>
+      </g>
+    </defs></svg>
+
+<div class="wrap">
+
+<p class="eyebrow">Ritual · Art Direction</p>
+<h1>人物和书为什么"假"——以及换哪种画法</h1>
+<p class="lede">结论先说：现在的问题不是画得不够细，而是<b>在用矢量路径模拟写实</b>。五官、瞳孔高光、五根手指都画了，但每个细节在真实屏幕上不足 1 像素。这种"半写实"是矢量手绘的必然上限，再加细节只会更假。解法是换到一种<b>不需要写实</b>的画法——剪影、白描、拓片、符号。平面风格不假装自己是立体的，所以不会被"假"评判。</p>
+
+<div class="rule"></div>
+
+<h2>诊断：四个具体原因</h2>
+
+<div class="finding" data-sev="P0">
+  <h4><span class="tag">P0</span>细节密度超过了像素预算</h4>
+  <p>场景 <code>viewBox 1000×620</code>，容器 <code>aspect-ratio: 1000/620</code>。手机上容器宽约 340px，<b>1 个 SVG 单位 ≈ 0.34 物理像素</b>。据此：眼睛半径 5.8 单位 → 2px；瞳孔 1.7 → 0.58px；瞳孔高光 0.5 → <b>0.17px</b>；睫毛线宽 0.7 → 0.24px；书页小字 <code>fontSize 5.4</code> → <b>1.8px</b>。这些"精心画出来的细节"在手机上全部低于 1 像素，浏览器抗锯齿后变成一团灰雾——这就是"糊"和"脏"的来源。桌面上 1.2 倍缩放勉强可辨，但线宽仍在 1px 边缘发虚。</p>
+  <span class="ev">RitualScene.tsx:443-454（眼/瞳孔/高光）· 461-467（睫毛）· 826-861（fontSize 5.4）· NameRitual.module.css:62（aspect-ratio）</span>
+</div>
+
+<div class="finding" data-sev="P0">
+  <h4><span class="tag">P0</span>四种视觉语言混在一屏</h4>
+  <p>人物是<b>半写实卡通</b>（渐变皮肤、眼白、手指）；书是<b>三维透视精装书</b>（皮革封面、烫金边、丝带书签、页厚）；法阵是<b>纯几何线稿</b>；飞页是<b>扁平矩形</b>。四种语言的透视、描边粗细、明度体系全不通用，放在一起必然割裂。割裂感不是动画问题，是美术资产问题。</p>
+  <span class="ev">RitualScene.tsx:342-471（写实人物）· 757-894（三维书）· 713-755（几何法阵）</span>
+</div>
+
+<div class="finding" data-sev="P0">
+  <h4><span class="tag">P0</span>五个光源互相抢</h4>
+  <p>每个巫师有自己色板的 <code>aura</code> 径向渐变（fire <code>#ff7a4d</code>、metal <code>#c9def0</code>、water <code>#66b6f2</code>…），书另有金色 <code>bookGlow</code>，远处还有 <code>ember</code>。等于同一暗场里有 7 个互不遮挡的光源，人物却没有对应的受光面和背光面——所以是"纸片贴在背景上"，而不是"站在光里"。</p>
+  <span class="ev">RitualScene.tsx:31-88（五套 palette）· 353-360（aura）· 760（bookGlow）· 918-935（ember）</span>
+</div>
+
+<div class="finding" data-sev="P1">
+  <h4><span class="tag">P1</span>书的透视自身不成立</h4>
+  <p>翻开的书由三层曲线叠成：页块 <code>M -86 5 …</code>、封面 <code>M -94 1 …</code>、内页 <code>M 0 2 …</code>。三层的弧度、端点、收敛方向各不相同，没有共同的灭点，所以看上去"歪"。这类造型只要多叠一层细节，歪得就更明显。</p>
+  <span class="ev">RitualScene.tsx:764-816（三层路径）</span>
+</div>
+
+<div class="rule"></div>
+
+<h2>原则：为什么"换风格"是唯一出路</h2>
+<div class="princ">
+  <div><b>写实 = 会被判假</b><span>只要画了眼睛、手指、书页厚度，观众就会用真人的标准去比对。矢量路径达不到，必然落入恐怖谷。</span></div>
+  <div><b>平面 = 无从判假</b><span>剪影、白描、拓片、符号本来就不追求立体。观众不会问"为什么没有脸"，因为它本来就不该有。</span></div>
+  <div><b>全场景只留一种语言</b><span>选一种画法，人物、书、法阵、飞页全用它。统一之后割裂感自动消失，比修任何单个资产都有效。</span></div>
+</div>
+
+<div class="rule"></div>
+
+<h2>人物：同一造型，五种画法</h2>
+<p>下面五个卡片用的是<b>完全相同的路径数据</b>（从 <code>Sorcerer</code> 里抄出来的袍、兜帽、施法手臂），只换渲染方式。区别不在造型，在画法。</p>
+
+<div class="art-grid cols-3">
+
+  <!-- 现状复刻 -->
+  <figure class="art bad">
+    <div class="art-stage"><svg viewBox="-130 -135 260 280">
+      <rect x="-130" y="-135" width="260" height="280" fill="#0b0806"/>
+      <ellipse cx="0" cy="-20" rx="110" ry="110" fill="url(#backglow)"/>
+      <g transform="scale(1.15)">
+        <ellipse cx="0" cy="108" rx="82" ry="16" fill="#8b5a2b" opacity=".24" filter="url(#soft)"/>
+        <path d="M -34 -18 C -50 -4 -55 14 -54 34 C -70 46 -82 66 -82 92 C -76 109 -42 118 0 118 C 42 118 76 109 82 92 C 82 66 70 46 54 34 C 55 14 50 -4 34 -18 Z" fill="#421712"/>
+        <path d="M -35 -33 C -36 -70 -20 -99 0 -105 C 20 -99 36 -70 35 -33 C 35 -8 24 8 0 15 C -24 8 -35 -8 -35 -33 Z" fill="#5a2018" stroke="#d7a887" stroke-opacity=".16" stroke-width="1.2"/>
+        <path d="M -31 -34 C -32 -67 -18 -91 0 -97 C 18 -91 32 -67 31 -34 C 31 -8 21 8 0 14 C -21 8 -31 -8 -31 -34 Z" fill="#060302"/>
+        <path d="M -20 14 L 0 42 L 20 14 L 27 28 L 0 56 L -27 28 Z" fill="#180807"/>
+        <!-- 脸 -->
+        <path d="M -15.5 -66 C -16.5 -81 -8 -90 0 -90 C 8 -90 16.5 -81 15.5 -66 C 16 -51 11 -34 0 -27 C -11 -34 -16 -51 -15.5 -66 Z" fill="#d9a37e"/>
+        <path d="M 1 -89 C 10 -87 16 -79 15.5 -66 C 16 -51 11 -34 0 -27 C 6 -40 8.5 -55 7.5 -69 C 6.5 -79 4 -85 1 -89 Z" fill="#000" opacity=".34"/>
+        <path d="M -16 -73 C -10 -80 10 -80 16 -73 C 16 -65 10 -61 0 -61 C -10 -61 -16 -65 -16 -73 Z" fill="#090403" opacity=".36"/>
+        <path d="M -12 -55 C -9 -52 -8 -46 -10 -41 M 12 -55 C 9 -52 8 -46 10 -41" stroke="#f4d5b6" stroke-opacity=".28" stroke-width="1.3" fill="none"/>
+        <ellipse cx="-7.4" cy="-60.2" rx="5.8" ry="3.8" fill="#2b150d" opacity=".34"/>
+        <ellipse cx="7.4" cy="-60.2" rx="5.8" ry="3.8" fill="#2b150d" opacity=".34"/>
+        <path d="M -13.5 -64.6 C -10 -67.4 -5.5 -67.2 -2 -64.8" stroke="#24150e" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+        <path d="M 13.5 -64.6 C 10 -67.4 5.5 -67.2 2 -64.8" stroke="#24150e" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+        <path d="M -11.2 -59.8 Q -7.2 -62.4 -3.4 -59.8 Q -7.2 -57.4 -11.2 -59.8 Z" fill="#cdb89f"/>
+        <path d="M 3.4 -59.8 Q 7.2 -62.4 11.2 -59.8 Q 7.2 -57.4 3.4 -59.8 Z" fill="#cdb89f"/>
+        <circle cx="-7.1" cy="-59.8" r="1.7" fill="#3a2416"/>
+        <circle cx="7.1" cy="-59.8" r="1.7" fill="#3a2416"/>
+        <circle cx="-7.1" cy="-59.8" r=".75" fill="#120906"/>
+        <circle cx="7.1" cy="-59.8" r=".75" fill="#120906"/>
+        <circle cx="-7.6" cy="-60.4" r=".5" fill="#ff7a4d"/>
+        <circle cx="6.6" cy="-60.4" r=".5" fill="#ff7a4d"/>
+        <path d="M -10.5 -56.8 Q -7.2 -55.8 -4 -56.8 M 4 -56.8 Q 7.2 -55.8 10.5 -56.8" stroke="#5e3f2c" stroke-opacity=".45" stroke-width=".7" fill="none"/>
+        <path d="M .4 -62 C .2 -56 .8 -51 2.8 -47.6 C 1.3 -45.8 -1.3 -45.8 -2.8 -47 C -1.6 -47.8 -.8 -49 -.8 -51.5" fill="none" stroke="#8a5a3c" stroke-width="1.1"/>
+        <!-- 胡须 -->
+        <path d="M -12 -40 C -10 -20 -6 -4 0 6 C 6 -4 10 -20 12 -40 C 6 -34 -6 -34 -12 -40 Z" fill="#8f8a84"/>
+        <path d="M -8 -36 C -7 -18 -4 -4 0 4 M 8 -36 C 7 -18 4 -4 0 4 M 0 -36 L 0 6" stroke="#6f675f" stroke-width=".7" fill="none" opacity=".7"/>
+        <!-- 手臂 + 手 -->
+        <path d="M 28 32 C 48 24 68 20 84 8 C 96 13 100 30 94 46 C 86 58 68 64 50 62 C 40 61 32 54 28 46 Z" fill="#6b251b"/>
+        <path d="M 86 10 C 92 2 102 2 107 8 C 112 14 109 23 101 26 C 94 28 87 23 84 17 Z" fill="#d9a37e"/>
+        <path d="M 102 8 C 108 6 114 9 115 13 M 105 14 C 111 14 116 18 115 22 M 101 20 C 107 22 111 26 109 30 M 94 5 C 98 0 104 0 108 3" stroke="#c99771" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+        <circle cx="108" cy="-4" r="11" fill="#ff7a4d" opacity=".85"/>
+      </g>
+    </svg></div>
+    <figcaption>
+      <b>半写实卡通</b><em>现状 · 照抄 Sorcerer 路径</em>
+      <span>眼白、瞳孔、双层高光、睫毛、鼻梁、胡须发丝、五根手指全画了。放大看是"用心"，缩到实际尺寸是一团灰雾。</span>
+      <i>约 500 行 SVG 路径 · 手机上瞳孔 0.58px</i>
+    </figcaption>
+  </figure>
+
+  <!-- 剪影 -->
+  <figure class="art rec">
+    <div class="art-stage"><svg viewBox="-130 -135 260 280">
+      <rect x="-130" y="-135" width="260" height="280" fill="#0b0806"/>
+      <ellipse cx="0" cy="-20" rx="120" ry="120" fill="url(#backglow)"/>
+      <ellipse cx="0" cy="116" rx="88" ry="9" fill="#000" opacity=".55" filter="url(#soft)"/>
+      <use href="#fig" fill="#f0cf8e" opacity=".55" transform="translate(-3 -3)"/>
+      <use href="#fig" fill="#090605"/>
+    </svg></div>
+    <figcaption>
+      <b>剪影 · 背光</b><em>零内部细节</em>
+      <span>同一条路径，纯色填充，只在左上留一道错位的亮边当受光。兜帽里是黑的——看不见脸，观众自己会想象。皮影戏的路子，最省也最稳。</span>
+      <i>3 行渲染 · 删 500 行</i>
+    </figcaption>
+  </figure>
+
+  <!-- 白描 -->
+  <figure class="art">
+    <div class="art-stage"><svg viewBox="-130 -135 260 280">
+      <rect x="-130" y="-135" width="260" height="280" fill="#0b0806"/>
+      <g transform="scale(1.05)" fill="none" stroke="#d9b25c" stroke-linejoin="round" stroke-linecap="round">
+        <use href="#fig" stroke-width="1.7"/>
+        <path d="M -20 22 C -26 58 -34 90 -46 112 M 12 26 C 18 60 28 92 42 112" stroke-width="1.1" opacity=".62"/>
+        <!-- 兜帽内留黑：盖掉穿过兜帽的袍线，只留兜帽开口一圈 -->
+        <path d="M -31 -34 C -32 -67 -18 -91 0 -97 C 18 -91 32 -67 31 -34 C 31 -8 21 8 0 14 C -21 8 -31 -8 -31 -34 Z" fill="#0b0806" stroke="#d9b25c" stroke-width="1.5"/>
+      </g>
+    </svg></div>
+    <figcaption>
+      <b>金线白描</b><em>只描线，不填色</em>
+      <span>工笔白描的路子。线宽统一 1.7，兜帽内留一块深色。结构的交叠线本身就是装饰，不需要任何写实细节。最"贵气"，也最耐看。</span>
+      <i>约 20 行 · 线宽统一是关键</i>
+    </figcaption>
+  </figure>
+
+  <!-- 拓片 -->
+  <figure class="art">
+    <div class="art-stage"><svg viewBox="-130 -135 260 280">
+      <rect x="-130" y="-135" width="260" height="280" fill="#0b0806"/>
+      <use href="#fig" fill="#e6dcc6" filter="url(#rub)"/>
+    </svg></div>
+    <figcaption>
+      <b>拓片 · 石刻</b><em>边缘撕碎 + 斑驳漏白</em>
+      <span>一个 SVG 滤镜（<code>feTurbulence</code> + <code>feDisplacementMap</code> + 阈值化）把干净矢量变成碑拓质感。残破感天然掩盖手绘的不足，还省掉了所有描边。</span>
+      <i>1 个 filter · 约 10 行</i>
+    </figcaption>
+  </figure>
+
+  <!-- 符号化 -->
+  <figure class="art">
+    <div class="art-stage"><svg viewBox="-130 -135 260 280">
+      <rect x="-130" y="-135" width="260" height="280" fill="#0b0806"/>
+      <ellipse cx="0" cy="-20" rx="115" ry="115" fill="url(#backglow)"/>
+      <g fill="none" stroke="#d9b25c" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="0" cy="-70" r="23" stroke-width="2"/>
+        <path d="M 0 -45 L 78 112 L -78 112 Z" stroke-width="2"/>
+        <path d="M -52 42 C -22 66 22 66 52 42" stroke-width="1.4" opacity=".72"/>
+        <circle cx="0" cy="-70" r="4" fill="#d9b25c" stroke="none"/>
+      </g>
+    </svg></div>
+    <figcaption>
+      <b>符号化</b><em>圆 + 三角</em>
+      <span>人物退化成象形符号：一个圆是头，一个三角是身。介于甲骨文和图标之间。适合"人物只是在场"的定位，落地成本几乎为零。</span>
+      <i>4 个图元</i>
+    </figcaption>
+  </figure>
+
+  <!-- 无人物 -->
+  <figure class="art">
+    <div class="art-stage"><svg viewBox="-130 -135 260 280">
+      <rect x="-130" y="-135" width="260" height="280" fill="#0b0806"/>
+      <ellipse cx="0" cy="0" rx="120" ry="120" fill="url(#backglow)"/>
+      <g>
+        <path d="M -34 116 L 34 116 L 24 98 L -24 98 Z" fill="#2a1c10"/>
+        <rect x="-6" y="34" width="12" height="64" fill="#2a1c10"/>
+        <path d="M -40 34 L 40 34 L 28 14 L -28 14 Z" fill="#3a2715"/>
+        <path d="M 0 -46 C 16 -20 16 0 0 14 C -16 0 -16 -20 0 -46 Z" fill="#f3d08a"/>
+        <path d="M 0 -30 C 8 -14 8 -4 0 6 C -8 -4 -8 -14 0 -30 Z" fill="#fff6dc"/>
+      </g>
+    </svg></div>
+    <figcaption>
+      <b>不画人 · 一盏灯</b><em>以物代人的在场</em>
+      <span>用物件代替人物：一盏豆灯，一段光。"有人在"由光和影子暗示。这是神秘感最强的方案，也彻底绕开了"人物画不像"的问题。</span>
+      <i>5 个图元</i>
+    </figcaption>
+  </figure>
+
+</div>
+
+<p>我的排序：<b>剪影</b> &gt; <b>拓片</b> &gt; <b>白描</b> &gt; 符号化 &gt; 灯。剪影保留了"人"的在场感，同时把假脸的成本降到零；拓片在剪影之上加一层质感，但滤镜在低端机上比纯填充贵；白描最雅致，可线宽一旦被缩放打乱就会显得单薄，需要固定线宽（<code>vector-effect: non-scaling-stroke</code>）。</p>
+
+<div class="rule"></div>
+
+<h2>书：四种画法</h2>
+<p>书的问题和人物同源：<b>在平面上硬造三维透视</b>。而中国古籍本来就有大量天生平面的形态——竹简、线装书、卷轴——画它们不需要透视，也就不可能透视出错。</p>
+
+<div class="book-grid">
+
+  <figure class="book bad">
+    <div class="book-stage"><svg viewBox="0 0 400 260">
+      <rect width="400" height="260" fill="#0b0806"/>
+      <ellipse cx="200" cy="150" rx="170" ry="80" fill="url(#backglow)"/>
+      <g transform="translate(200 130) scale(1.55)">
+        <path d="M -86 5 C -58 -7 -29 -3 0 14 C 29 -3 58 -7 86 5 L 79 56 C 52 44 26 48 0 63 C -26 48 -52 44 -79 56 Z" fill="#6d5332" stroke="#2a170b"/>
+        <path d="M -94 1 C -62 -13 -31 -8 0 9 C 31 -8 62 -13 94 1 L 86 59 C 55 45 28 49 0 65 C -28 49 -55 45 -86 59 Z" fill="#3b2416" stroke="#d9b25c" stroke-opacity=".62" stroke-width="1.6"/>
+        <path d="M 0 2 C -28 -12 -59 -12 -84 0 L -78 45 C -52 34 -25 36 0 48 Z" fill="#e6d6ae" stroke="#b08f58" stroke-width=".9"/>
+        <path d="M 0 2 C 28 -12 59 -12 84 0 L 78 45 C 52 34 25 36 0 48 Z" fill="#f1e3c2" stroke="#b08f58" stroke-width=".9"/>
+        <path d="M 0 5 C -29 -8 -60 -8 -85 3 M 0 5 C 29 -8 60 -8 85 3 M 0 8 C -29 -5 -58 -5 -83 5 M 0 8 C 29 -5 58 -5 83 5" fill="none" stroke="#b08f58" stroke-opacity=".5" stroke-width=".8"/>
+        <g class="oldglyphs" font-size="5.4" text-anchor="middle" fill="#4d2c18" opacity=".48" font-family="Kaiti SC,STKaiti,KaiTi,serif"></g>
+        <path d="M 0 3 C -1.5 18 -1.5 34 0 49" stroke="#2b0c09" stroke-width="3.4" fill="none" opacity=".7"/>
+        <path d="M -6 46 C -12 60 -5 73 3 82 L 11 64 Z" fill="#a61d18"/>
+        <circle cx="0" cy="24" r="14" fill="none" stroke="#ffcf86" stroke-width=".8" opacity=".55"/>
+        <path d="M 0 10 L 4 24 L 0 38 L -4 24 Z" fill="none" stroke="#ffcf86" stroke-width=".7" opacity=".55"/>
+      </g>
+    </svg></div>
+    <figcaption>
+      <b>三维透视精装书</b><em>现状 · 照抄 Book 路径</em>
+      <span>页块、封面、内页三层曲线没有共同灭点，叠得越多歪得越明显。书页上的 32 个小字实际 1.8px，是噪声不是内容。丝带、烫金边、页厚都是"细节堆砌"，没有一处承担叙事。</span>
+    </figcaption>
+  </figure>
+
+  <figure class="book rec">
+    <div class="book-stage"><svg viewBox="0 0 400 260">
+      <rect width="400" height="260" fill="#0b0806"/>
+      <ellipse cx="200" cy="130" rx="180" ry="110" fill="url(#backglow)" opacity=".7"/>
+      <g id="slips"></g>
+      <path d="M 36 50 H 364 M 36 54 H 364" stroke="#a61d18" stroke-width="2.4" fill="none" opacity=".9"/>
+      <path d="M 36 208 H 364 M 36 212 H 364" stroke="#a61d18" stroke-width="2.4" fill="none" opacity=".9"/>
+    </svg></div>
+    <figcaption>
+      <b>竹简</b><em>零透视 · 可展开</em>
+      <span>十二条竖竹片加两道编绳。纯正面、零透视，不可能画歪。竖排字有足够的空间放大到可读（而不是 1.8px 的噪声）。展开动画天然就是仪式：简册一卷卷摊开。</span>
+    </figcaption>
+  </figure>
+
+  <figure class="book">
+    <div class="book-stage"><svg viewBox="0 0 400 260">
+      <rect width="400" height="260" fill="#0b0806"/>
+      <ellipse cx="200" cy="130" rx="180" ry="110" fill="url(#backglow)" opacity=".6"/>
+      <rect x="62" y="46" width="286" height="176" fill="#d9c79c"/>
+      <rect x="56" y="40" width="286" height="176" fill="#1d2c3a" stroke="#0d161e" stroke-width="1.2"/>
+      <path d="M 342 40 L 342 216" stroke="#0d161e" stroke-width="1" opacity=".6"/>
+      <g stroke="#c9b38a" stroke-width="1.6" fill="none">
+        <path d="M 316 40 V 216"/>
+        <path d="M 316 66 H 342 M 316 109 H 342 M 316 152 H 342 M 316 195 H 342"/>
+      </g>
+      <g fill="#0b0806">
+        <circle cx="316" cy="66" r="3.2"/><circle cx="316" cy="109" r="3.2"/>
+        <circle cx="316" cy="152" r="3.2"/><circle cx="316" cy="195" r="3.2"/>
+      </g>
+      <path d="M 342 40 L 318 40 L 342 64 Z M 342 216 L 318 216 L 342 192 Z" fill="#c9a66b" opacity=".85"/>
+      <rect x="82" y="58" width="36" height="124" fill="#efe4cc" stroke="#8a7a5a" stroke-width="1"/>
+      <g id="qian" font-family="Kaiti SC,STKaiti,KaiTi,serif" font-size="20" fill="#1a120a" text-anchor="middle"></g>
+    </svg></div>
+    <figcaption>
+      <b>线装书 · 俯视</b><em>零透视 · 最快落地</em>
+      <span>矩形封面 + 四眼订线 + 题签 + 包角。全是直线和圆，10 分钟能画完，而且一眼就是"中国古书"。题签竖排字可以放大成真正的信息位（写姓氏、写生辰）。</span>
+    </figcaption>
+  </figure>
+
+  <figure class="book">
+    <div class="book-stage"><svg viewBox="0 0 400 260">
+      <rect width="400" height="260" fill="#0b0806"/>
+      <ellipse cx="200" cy="130" rx="150" ry="120" fill="url(#backglow)" opacity=".7"/>
+      <rect x="142" y="20" width="116" height="220" fill="#efe4cc"/>
+      <path d="M 142 20 H 258" stroke="#c9b38a" stroke-width="1"/>
+      <g id="sheet" font-family="Kaiti SC,STKaiti,KaiTi,serif" font-size="19" fill="#1a120a" text-anchor="middle"></g>
+      <rect x="150" y="204" width="22" height="22" fill="#a61d18" rx="2"/>
+      <text x="161" y="220" font-family="Kaiti SC,STKaiti,KaiTi,serif" font-size="14" fill="#fbeedd" text-anchor="middle">名</text>
+    </svg></div>
+    <figcaption>
+      <b>一张纸</b><em>极简 · 最强留白</em>
+      <span>连书都不要，只有一张竖纸、一列字、一枚印。仪式从"翻开一本书"变成"纸上显出字"。和"墨·显字"方案是同一件事，资产成本最低。</span>
+    </figcaption>
+  </figure>
+
+</div>
+
+<div class="rule"></div>
+
+<h2>割裂感：并排看一眼就明白了</h2>
+<p>左边把现状的四种视觉语言放进同一个画面，右边全部统一成剪影。造型复杂度右边低一个数量级，但右边明显更像一个"场景"。</p>
+
+<div class="vs">
+  <figure class="lhs">
+    <div class="vs-stage"><svg viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="#0b0806"/>
+      <!-- 几何法阵 -->
+      <ellipse cx="200" cy="236" rx="150" ry="44" fill="none" stroke="#b57d3c" stroke-opacity=".4" stroke-width="1.4"/>
+      <ellipse cx="200" cy="236" rx="166" ry="50" fill="none" stroke="#b57d3c" stroke-opacity=".22" stroke-width="1"/>
+      <!-- 扁平飞页 -->
+      <g fill="#e6d6ae" opacity=".8">
+        <rect x="70" y="60" width="26" height="34" transform="rotate(-18 83 77)"/>
+        <rect x="300" y="52" width="24" height="32" transform="rotate(24 312 68)"/>
+        <rect x="118" y="34" width="22" height="30" transform="rotate(8 129 49)"/>
+      </g>
+      <!-- 写实人物 -->
+      <g transform="translate(140 150) scale(.72)">
+        <ellipse cx="0" cy="-20" rx="100" ry="100" fill="url(#backglow)"/>
+        <path d="M -34 -18 C -50 -4 -55 14 -54 34 C -70 46 -82 66 -82 92 C -76 109 -42 118 0 118 C 42 118 76 109 82 92 C 82 66 70 46 54 34 C 55 14 50 -4 34 -18 Z" fill="#143125"/>
+        <path d="M -35 -33 C -36 -70 -20 -99 0 -105 C 20 -99 36 -70 35 -33 C 35 -8 24 8 0 15 C -24 8 -35 -8 -35 -33 Z" fill="#1d4634"/>
+        <path d="M -31 -34 C -32 -67 -18 -91 0 -97 C 18 -91 32 -67 31 -34 C 31 -8 21 8 0 14 C -21 8 -31 -8 -31 -34 Z" fill="#060302"/>
+        <path d="M -15.5 -66 C -16.5 -81 -8 -90 0 -90 C 8 -90 16.5 -81 15.5 -66 C 16 -51 11 -34 0 -27 C -11 -34 -16 -51 -15.5 -66 Z" fill="#d9a37e"/>
+        <path d="M -11.2 -59.8 Q -7.2 -62.4 -3.4 -59.8 Q -7.2 -57.4 -11.2 -59.8 Z" fill="#cdb89f"/>
+        <path d="M 3.4 -59.8 Q 7.2 -62.4 11.2 -59.8 Q 7.2 -57.4 3.4 -59.8 Z" fill="#cdb89f"/>
+        <circle cx="-7.1" cy="-59.8" r="1.7" fill="#3a2416"/>
+        <circle cx="7.1" cy="-59.8" r="1.7" fill="#3a2416"/>
+        <path d="M -12 -40 C -10 -20 -6 -4 0 6 C 6 -4 10 -20 12 -40 C 6 -34 -6 -34 -12 -40 Z" fill="#6f675f"/>
+        <path d="M 28 32 C 48 24 68 20 84 8 C 96 13 100 30 94 46 C 86 58 68 64 50 62 C 40 61 32 54 28 46 Z" fill="#2b5a41"/>
+        <path d="M 86 10 C 92 2 102 2 107 8 C 112 14 109 23 101 26 C 94 28 87 23 84 17 Z" fill="#d9a37e"/>
+        <path d="M 102 8 C 108 6 114 9 115 13 M 105 14 C 111 14 116 18 115 22 M 101 20 C 107 22 111 26 109 30" stroke="#c99771" stroke-width="1.7" fill="none"/>
+        <circle cx="108" cy="-4" r="11" fill="#56d99c" opacity=".85"/>
+      </g>
+      <g transform="translate(270 170) scale(.6)">
+        <ellipse cx="0" cy="-20" rx="100" ry="100" fill="url(#backglow)"/>
+        <path d="M -34 -18 C -50 -4 -55 14 -54 34 C -70 46 -82 66 -82 92 C -76 109 -42 118 0 118 C 42 118 76 109 82 92 C 82 66 70 46 54 34 C 55 14 50 -4 34 -18 Z" fill="#112740"/>
+        <path d="M -35 -33 C -36 -70 -20 -99 0 -105 C 20 -99 36 -70 35 -33 C 35 -8 24 8 0 15 C -24 8 -35 -8 -35 -33 Z" fill="#234d78"/>
+        <path d="M -31 -34 C -32 -67 -18 -91 0 -97 C 18 -91 32 -67 31 -34 C 31 -8 21 8 0 14 C -21 8 -31 -8 -31 -34 Z" fill="#060302"/>
+        <path d="M -15.5 -66 C -16.5 -81 -8 -90 0 -90 C 8 -90 16.5 -81 15.5 -66 C 16 -51 11 -34 0 -27 C -11 -34 -16 -51 -15.5 -66 Z" fill="#d9a37e"/>
+        <path d="M -11.2 -59.8 Q -7.2 -62.4 -3.4 -59.8 Q -7.2 -57.4 -11.2 -59.8 Z" fill="#cdb89f"/>
+        <path d="M 3.4 -59.8 Q 7.2 -62.4 11.2 -59.8 Q 7.2 -57.4 3.4 -59.8 Z" fill="#cdb89f"/>
+        <circle cx="-7.1" cy="-59.8" r="1.7" fill="#3a2416"/>
+        <circle cx="7.1" cy="-59.8" r="1.7" fill="#3a2416"/>
+        <path d="M -12 -40 C -10 -20 -6 -4 0 6 C 6 -4 10 -20 12 -40 C 6 -34 -6 -34 -12 -40 Z" fill="#7e8e9a"/>
+        <path d="M 28 32 C 48 24 68 20 84 8 C 96 13 100 30 94 46 C 86 58 68 64 50 62 C 40 61 32 54 28 46 Z" fill="#234d78"/>
+        <path d="M 86 10 C 92 2 102 2 107 8 C 112 14 109 23 101 26 C 94 28 87 23 84 17 Z" fill="#d9a37e"/>
+        <circle cx="108" cy="-4" r="11" fill="#66b6f2" opacity=".85"/>
+      </g>
+      <!-- 三维书 -->
+      <g transform="translate(200 248) scale(.95)">
+        <path d="M -94 1 C -62 -13 -31 -8 0 9 C 31 -8 62 -13 94 1 L 86 59 C 55 45 28 49 0 65 C -28 49 -55 45 -86 59 Z" fill="#3b2416" stroke="#d9b25c" stroke-opacity=".62" stroke-width="1.6"/>
+        <path d="M 0 2 C -28 -12 -59 -12 -84 0 L -78 45 C -52 34 -25 36 0 48 Z" fill="#e6d6ae"/>
+        <path d="M 0 2 C 28 -12 59 -12 84 0 L 78 45 C 52 34 25 36 0 48 Z" fill="#f1e3c2"/>
+        <path d="M -6 46 C -12 60 -5 73 3 82 L 11 64 Z" fill="#a61d18"/>
+      </g>
+    </svg></div>
+    <figcaption><b>混搭：四种语言</b>写实人物 + 三维书 + 几何法阵 + 扁平飞页。人、书、阵、页各说各话，色温也各走各的（绿、蓝、金、棕）。这就是割裂感的全部来源。</figcaption>
+  </figure>
+
+  <figure class="rhs">
+    <div class="vs-stage"><svg viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="#0b0806"/>
+      <ellipse cx="200" cy="160" rx="190" ry="150" fill="url(#backglow)"/>
+      <ellipse cx="200" cy="262" rx="150" ry="16" fill="#000" opacity=".6" filter="url(#soft)"/>
+      <g transform="translate(130 168) scale(.72)">
+        <use href="#fig" fill="#f0cf8e" opacity=".5" transform="translate(-3 -3)"/>
+        <use href="#fig" fill="#090605"/>
+      </g>
+      <g transform="translate(272 176) scale(.62)">
+        <use href="#fig" fill="#f0cf8e" opacity=".5" transform="translate(-3 -3)"/>
+        <use href="#fig" fill="#090605"/>
+      </g>
+      <g transform="translate(200 150) scale(.5)" opacity=".8">
+        <use href="#fig" fill="#f0cf8e" opacity=".4" transform="translate(-3 -3)"/>
+        <use href="#fig" fill="#090605"/>
+      </g>
+      <g transform="translate(200 262) scale(.36)">
+        <use href="#slipsRef" fill="#b08f58"/>
+      </g>
+    </svg></div>
+    <figcaption><b>统一：只有剪影 + 竹简</b>三个人物是同一个符号的三次复用，光源只有一个（背后那团光），明度体系只有"黑 / 一点金"。造型复杂度低一个数量级，但它是一个场景，不是拼贴。</figcaption>
+  </figure>
+</div>
+
+<div class="rule"></div>
+
+<h2>推荐组合：统一演示</h2>
+<p>下面这个舞台是完整可播放的——<b>剪影人物 + 竹简 + 单一光源</b>，点击重播。它把"换风格"这件事直接变成结果，你可以判断这条路对不对。</p>
+
+<div class="stage-card">
+  <div class="stage-head">
+    <span class="id">DEMO</span>
+    <span class="nm">剪影 · 竹简 · 一束光</span>
+    <span class="cost">点击舞台重播 · 约 4.2s</span>
+  </div>
+  <div class="stage" id="sd">
+    <svg viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid meet">
+      <rect width="1000" height="562" fill="#070504"/>
+      <ellipse class="d-glow" cx="500" cy="280" rx="430" ry="300" fill="url(#backglow)" opacity="0"/>
+      <ellipse class="d-floor" cx="500" cy="470" rx="420" ry="22" fill="#000" opacity="0" filter="url(#soft)"/>
+
+      <g class="d-fig d-f1" transform="translate(186 326) scale(1.05)" opacity="0">
+        <use href="#fig" fill="#f0cf8e" opacity=".5" transform="translate(-3 -3)"/>
+        <use href="#fig" fill="#070504"/>
+      </g>
+      <g class="d-fig d-f2" transform="translate(814 326) scale(-1.05 1.05)" opacity="0">
+        <use href="#fig" fill="#f0cf8e" opacity=".5" transform="translate(-3 -3)"/>
+        <use href="#fig" fill="#070504"/>
+      </g>
+
+      <g class="d-slips" transform="translate(500 432)">
+        <g class="d-slipwrap">
+          <g id="dslips"></g>
+          <path class="d-cord" d="M -236 22 H 236 M -236 27 H 236 M -236 -42 H 236 M -236 -37 H 236" stroke="#a61d18" stroke-width="3" fill="none" opacity="0"/>
+        </g>
+      </g>
+      <g class="d-name" transform="translate(500 300)" opacity="0">
+        <text class="d-nm" x="0" y="0" text-anchor="middle" font-family="ZhiMang,Kaiti SC,STKaiti,KaiTi,serif" font-size="76" fill="#f0cf8e">林清晏</text>
+      </g>
+      <text class="d-py" x="500" y="528" text-anchor="middle" font-family="Songti SC,Georgia,serif" font-size="20" letter-spacing="6" fill="#d9b25c" opacity="0">Lín Qīng Yàn</text>
+    </svg>
+  </div>
+  <div class="stage-bar">
+    <button id="dPlay">重播</button>
+    <span class="beat" data-b="0">暗场</span>
+    <span class="beat" data-b="1">光起</span>
+    <span class="beat" data-b="2">人影</span>
+    <span class="beat" data-b="3">展简</span>
+    <span class="beat" data-b="4">显字</span>
+  </div>
+  <div class="stage-note"><b>怎么做的：</b>全场景只有三种颜色——黑（<code>#070504</code>）、金（<code>#f0cf8e</code>）、朱（<code>#a61d18</code>）。人物是同一条路径的三次复用；光源只有背后那一团，所以人物只需要一道错位亮边；竹简从中间向两侧摊开，字在简上浮现。整个舞台没有一处渐变皮肤、没有一条 1px 以下的线。</div>
+</div>
+
+<div class="rule"></div>
+
+<h2>成本与风险</h2>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>方案</th><th>删</th><th>增</th><th>净变化</th><th>主要风险</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><b>人物 → 剪影</b></td>
+      <td class="num">Sorcerer / Beard / CastingArm<br>约 500 行</td>
+      <td class="num">约 15 行</td>
+      <td class="num">−485 行</td>
+      <td>几乎无。唯一要注意的是兜帽内必须是纯黑，一旦透出背景就露馅。</td>
+    </tr>
+    <tr>
+      <td><b>书 → 竹简</b></td>
+      <td class="num">Book<br>约 140 行</td>
+      <td class="num">约 60 行</td>
+      <td class="num">−80 行</td>
+      <td>无。纯正面矩形，零透视。</td>
+    </tr>
+    <tr>
+      <td><b>人物 → 拓片</b></td>
+      <td class="num">同上</td>
+      <td class="num">约 25 行（含 filter）</td>
+      <td class="num">−475 行</td>
+      <td><code>feTurbulence</code> 在低端安卓机上重绘成本高（每帧重算）。需实测，或只在静止帧用。</td>
+    </tr>
+    <tr>
+      <td><b>人物 → 白描</b></td>
+      <td class="num">同上</td>
+      <td class="num">约 30 行</td>
+      <td class="num">−470 行</td>
+      <td>必须加 <code>vector-effect: non-scaling-stroke</code>，否则线宽随缩放变化，会显得粗细不均。</td>
+    </tr>
+    <tr>
+      <td><b>书 → 线装书</b></td>
+      <td class="num">同上</td>
+      <td class="num">约 45 行</td>
+      <td class="num">−95 行</td>
+      <td>无。直线 + 圆，最快落地。</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>三个方案都比现状<b>少几百行代码</b>。这在仪式这种"一次性播放、每天只播一次"的场景里是纯收益：包体更小、首屏更快、也没有会出错的手绘细节。</p>
+
+<div class="rule"></div>
+
+<h2>落地清单</h2>
+<ol class="steps">
+  <li><b>定画法：</b>人物（剪影 / 拓片 / 白描）+ 书（竹简 / 线装 / 一张纸）。下面的问题里选。</li>
+  <li><b>抽共享造型：</b>把袍 + 兜帽 + 手臂三条路径收进一个 <code>&lt;defs&gt;</code> 的 <code>&lt;g id="figure"&gt;</code>，所有人物 <code>&lt;use&gt;</code> 它。将来换画法只改一处。</li>
+  <li><b>删掉写实层：</b>移除 <code>Face</code> / <code>Beard</code> / <code>CastingArm</code> 三个组件、<code>rit-skin</code> 与五套 <code>rit-cloak-*</code> / <code>rit-sleeve-*</code> / <code>rit-orb-*</code> 渐变定义、<code>rit-soft</code> 之外的滤镜。</li>
+  <li><b>收敛色板：</b>五行色板（<code>ELEMENTS</code>）从 7 色缩到 3 色：<code>silhouette</code> / <code>rim</code> / <code>accent</code>。五行差异改由<b>位置和大小</b>表达，或干脆减到一个人物。</li>
+  <li><b>统一光源：</b>删掉 per-figure <code>aura</code> 和 <code>ember</code>，只留一个场景级背光。人物受光用"错位亮边"实现（同一路径偏移 3 单位、填充 rim 色、置于下层）。</li>
+  <li><b>换掉书：</b>按上面选的方案重写 <code>Book</code>。竖排文字放大到 ≥ 14 单位（手机上 ≥ 5px），否则不如不写。</li>
+  <li><b>清理法阵与飞页：</b><code>SigilRing</code> 的线稿可以保留（它和剪影不冲突，都是"平面符号"），但线宽要提到 ≥ 1.5 单位；22 张飞页要么删，要么改成竹简碎片/纸屑，形状和主资产同语言。</li>
+  <li><b>降级与无障碍：</b>剪影方案没有需要降级的东西；<code>prefers-reduced-motion</code> 下直接显示终态。拓片方案需额外提供"滤镜关闭"的静态版本。</li>
+  <li><b>回归检查：</b>在 375px 宽的视口下截一张图，确认没有任何一条线细于 1 物理像素、没有任何一个文字小于 9px。</li>
+</ol>
+
+<div class="rule"></div>
+
+<h2>需要你定三件事</h2>
+<ul class="ask">
+  <li><b>人物画法：</b>剪影（最稳，零风险）／拓片（剪影 + 质感，最有味道，但滤镜在低端机偏贵）／白描（最雅，线宽需固定）。我倾向剪影打底，等有真机数据再考虑叠拓片滤镜。</li>
+  <li><b>书：</b>竹简（可展开，仪式感强）／线装书（最快落地，题签能放姓氏）／一张纸（最极简，和"墨·显字"方案合并）。</li>
+  <li><b>人物数量：</b>现在是五个五行巫师。剪影之后，五个同形剪影会显得重复——减到 1 个（居中，最大）还是保留 5 个（靠大小和位置区分）？我倾向减到 1 个，把"五行"交给别的东西表达。</li>
+</ul>
+
+<p style="margin-top:32px;color:var(--faint);font-size:.84rem">本文档所有舞台均为纯 SVG / CSS / Web Animations，无外部依赖。现状卡片中的路径数据直接抄自 <code>src/components/ritual/RitualScene.tsx</code>，未做任何改动。</p>
+
+</div>
+
+<script>
+(function(){
+  var NS = 'http://www.w3.org/2000/svg';
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function anim(el, kf, opt){ return el.animate(kf, opt); }
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  /* ---------- 静态卡片里的文字 ---------- */
+  var GLYPHS = Array.from('天地玄黄宇宙洪荒日月盈昃辰宿列张寒来暑往秋收冬藏');
+  var old = $('.oldglyphs');
+  if (old) {
+    for (var i = 0; i < 16; i++) {
+      var c = i % 4, r = Math.floor(i / 4);
+      var t1 = document.createElementNS(NS, 'text');
+      t1.setAttribute('x', -66 + c * 14 + r * 1.1);
+      t1.setAttribute('y', 11 + r * 8 + c * 0.55);
+      t1.textContent = GLYPHS[i];
+      old.appendChild(t1);
+      var t2 = document.createElementNS(NS, 'text');
+      t2.setAttribute('x', 66 - c * 14 - r * 1.1);
+      t2.setAttribute('y', 11 + r * 8 + c * 0.55);
+      t2.textContent = GLYPHS[16 + i];
+      old.appendChild(t2);
+    }
+  }
+
+  /* 竹简卡片 */
+  function buildSlips(host, n, x0, gap, w, y, h, fontSize, charOffset){
+    var chars = Array.from('天地玄黄宇宙洪荒日月盈昃辰宿列张');
+    for (var i = 0; i < n; i++) {
+      var dy = (i % 3) * 3;
+      var rect = document.createElementNS(NS, 'rect');
+      rect.setAttribute('x', x0 + i * gap);
+      rect.setAttribute('y', y + dy);
+      rect.setAttribute('width', w);
+      rect.setAttribute('height', h - dy);
+      rect.setAttribute('rx', 3);
+      rect.setAttribute('fill', 'url(#bamboo)');
+      rect.setAttribute('stroke', '#5a4320');
+      rect.setAttribute('stroke-width', '.8');
+      host.appendChild(rect);
+      var rows = Math.floor((h - 60) / (fontSize * 1.45));
+      for (var j = 0; j < rows; j++) {
+        var t = document.createElementNS(NS, 'text');
+        t.setAttribute('x', x0 + i * gap + w / 2);
+        t.setAttribute('y', y + 46 + j * fontSize * 1.45);
+        t.setAttribute('text-anchor', 'middle');
+        t.setAttribute('font-size', fontSize);
+        t.setAttribute('font-family', 'Kaiti SC,STKaiti,KaiTi,serif');
+        t.setAttribute('fill', '#24160a');
+        t.setAttribute('opacity', '.82');
+        t.textContent = chars[(i * rows + j + (charOffset || 0)) % chars.length];
+        host.appendChild(t);
+      }
+    }
+  }
+  var slips = $('#slips');
+  if (slips) buildSlips(slips, 12, 44, 26, 22, 36, 188, 17, 0);
+
+  /* 线装书题签 */
+  var qian = $('#qian');
+  if (qian) {
+    ['名', '字', '谱'].forEach(function(ch, i){
+      var t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', 100); t.setAttribute('y', 92 + i * 38);
+      t.textContent = ch; qian.appendChild(t);
+    });
+  }
+
+  /* 一张纸 */
+  var sheet = $('#sheet');
+  if (sheet) {
+    var cols = ['天地玄黄', '宇宙洪荒', '日月盈昃', '辰宿列张'];
+    cols.forEach(function(col, ci){
+      Array.from(col).forEach(function(ch, ri){
+        var t = document.createElementNS(NS, 'text');
+        t.setAttribute('x', 232 - ci * 32);
+        t.setAttribute('y', 60 + ri * 42);
+        t.textContent = ch; sheet.appendChild(t);
+      });
+    });
+  }
+
+  /* 统一演示里的竹简（横置、文字留空给名字） */
+  var dslips = $('#dslips');
+  if (dslips) {
+    for (var k = 0; k < 20; k++) {
+      var rr = document.createElementNS(NS, 'rect');
+      rr.setAttribute('class', 'd-slip');
+      rr.setAttribute('x', -230 + k * 23);
+      rr.setAttribute('y', -56);
+      rr.setAttribute('width', 20);
+      rr.setAttribute('height', 112);
+      rr.setAttribute('rx', 3);
+      rr.setAttribute('fill', 'url(#bamboo)');
+      rr.setAttribute('stroke', '#5a4320');
+      rr.setAttribute('stroke-width', '.8');
+      dslips.appendChild(rr);
+    }
+  }
+
+  /* ---------- 统一演示播放 ---------- */
+  var sd = $('#sd');
+  var beats = $$('.stage-bar .beat');
+  function beat(i, on){
+    beats.forEach(function(b, n){ b.classList.toggle('on', on && n === i); });
+  }
+  function resetD(){
+    sd.getAnimations({ subtree: true }).forEach(function(a){ a.cancel(); });
+    var wrap = $('.d-slipwrap');
+    if (wrap) { wrap.style.transform = ''; }
+    beat(-1, false);
+  }
+  function playD(){
+    resetD();
+    var glow = $('.d-glow'), floor = $('.d-floor');
+    var figs = [$('.d-f1'), $('.d-f2')];
+    var cord = $('.d-cord'), name = $('.d-name'), py = $('.d-py');
+    var slipsEls = $$('.d-slip', sd);
+
+    beat(0, true);
+    anim(glow, [{ opacity: 0 }, { opacity: 1 }], { duration: 1500, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
+    anim(floor, [{ opacity: 0 }, { opacity: .6 }], { duration: 1200, delay: 300, fill: 'forwards' });
+
+    setTimeout(function(){ beat(0, false); beat(1, true); }, 500);
+    setTimeout(function(){ beat(1, false); beat(2, true); }, 1400);
+
+    figs.forEach(function(f, i){
+      anim(f, [{ opacity: 0 }, { opacity: 1 }], { duration: 1100, delay: 1500 + i * 240, easing: 'ease-out', fill: 'forwards' });
+    });
+
+    setTimeout(function(){ beat(2, false); beat(3, true); }, 2700);
+
+    slipsEls.forEach(function(s, i){
+      var d = Math.abs(i - 9.5) / 9.5;
+      anim(s, [{ opacity: 0, transform: 'scaleY(.2)' }, { opacity: 1, transform: 'scaleY(1)' }],
+        { duration: 620, delay: 2800 + d * 520, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+    });
+    anim(cord, [{ opacity: 0 }, { opacity: .9 }], { duration: 600, delay: 3500, fill: 'forwards' });
+
+    setTimeout(function(){ beat(3, false); beat(4, true); }, 3700);
+
+    anim(name, [{ opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0)' }],
+      { duration: 900, delay: 3800, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
+    anim(py, [{ opacity: 0, letterSpacing: '14px' }, { opacity: .85, letterSpacing: '6px' }],
+      { duration: 900, delay: 4300, easing: 'ease-out', fill: 'forwards' });
+    setTimeout(function(){ beat(4, false); }, 5300);
+  }
+
+  var played = false;
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting && !played) { played = true; playD(); io.disconnect(); }
+      });
+    }, { threshold: .45 });
+    io.observe(sd);
+  } else { playD(); }
+  sd.addEventListener('click', playD);
+  var btn = $('#dPlay');
+  if (btn) btn.addEventListener('click', playD);
+})();
+</script>
+</body>
+</html>

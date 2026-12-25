@@ -112,6 +112,11 @@
     },
     "freeLimit": "Free users can generate once per day",
     "upgradeHint": "Upgrade to Premium for unlimited generations",
+    "scene": {
+      "bookHint": "Touch the Book of Fate to begin your naming ritual",
+      "start": "Start",
+      "scrollHint": "Tap the rolled page to unroll it"
+    },
     "ritual": {
       "weaving": "The five elements are weaving your name...",
       "reveal": "Touch the page to reveal your name",

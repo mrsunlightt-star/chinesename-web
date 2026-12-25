@@ -2,6 +2,7 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 
 import React, { useEffect, useRef, useState } from 'react';
+import { loadCharData } from '@/lib/hanzi-char-data';
 
 interface HanziWriterComponentProps {
   character: string;
@@ -67,33 +68,8 @@ export function HanziWriterComponent({ character }: HanziWriterComponentProps) {
           // 初始不显示完整红字,只显示浅灰轮廓
           // animateCharacter 会从空白逐笔绘制,这是 HanziWriter 最稳定的动画模式
           showCharacter: false,
-          // 从 CDN 加载汉字笔顺数据,按国内可达性排序多源容错
-          // 返回 Promise 模式(HanziWriter 最稳定支持方式)
-          charDataLoader: (char: string) => {
-            const cdnUrls = [
-              `https://gcore.jsdelivr.net/npm/hanzi-writer-data@2.0/${char}.json`,
-              `https://fastly.jsdelivr.net/npm/hanzi-writer-data@2.0/${char}.json`,
-              `https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${char}.json`,
-              `https://unpkg.com/hanzi-writer-data@2.0/${char}.json`,
-            ];
-            return (async () => {
-              // C11 修复: AbortSignal.timeout 在 Safari < 16.4 不支持,做特性检测
-              const signal = typeof AbortSignal.timeout === 'function'
-                ? AbortSignal.timeout(8000)
-                : undefined;
-              for (const url of cdnUrls) {
-                try {
-                  const res = await fetch(url, signal ? { signal } : {});
-                  if (res.ok) {
-                    return await res.json();
-                  }
-                } catch {
-                  // 当前 CDN 失败,尝试下一个
-                }
-              }
-              throw new Error(`No CDN available for char ${char}`);
-            })();
-          },
+          // 从 CDN 加载汉字笔顺数据（四源容错，见 lib/hanzi-char-data）
+          charDataLoader: (char: string) => loadCharData(char),
           onLoadCharDataSuccess: () => {
             if (!cancelled) setStatus('ready');
           },

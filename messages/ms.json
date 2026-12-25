@@ -112,6 +112,11 @@
     },
     "freeLimit": "Pengguna percuma boleh menjana sekali sehari",
     "upgradeHint": "Naik taraf ke Premium untuk penjanaan tanpa had",
+    "scene": {
+      "bookHint": "Sentuh Kitab Takdir untuk memulakan ritual pemberian nama anda",
+      "start": "Mula",
+      "scrollHint": "Ketik halaman bergulung untuk membukanya"
+    },
     "ritual": {
       "weaving": "Lima elemen sedang menenun nama anda...",
       "reveal": "Sentuh halaman untuk mendedahkan nama anda",

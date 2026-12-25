@@ -3,7 +3,6 @@
 import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import NameRitual from '@/components/ritual/NameRitual';
 import {
   CATEGORIES,
   GENDER_OPTIONS,
@@ -100,6 +99,7 @@ function GenderField({ form }: { form: GenerateFormController }) {
             variant="outline"
             selected={form.gender === g.key}
             onClick={() => form.setGender(g.key)}
+            className={styles.chip}
           >
             {t(`form.genderOptions.${g.key}`)}
           </Badge>
@@ -192,6 +192,7 @@ function CategoryField({ form }: { form: GenerateFormController }) {
             variant="outline"
             selected={form.selectedCategories.includes(cat)}
             onClick={() => form.toggleCategory(cat)}
+            className={styles.chip}
           >
             {t(`form.meaningCategories.${cat}`)}
           </Badge>
@@ -215,6 +216,7 @@ function WuxingField({ form }: { form: GenerateFormController }) {
             variant="outline"
             selected={form.wuxingPreference === elem}
             onClick={() => form.setWuxingPreference(elem)}
+            className={styles.chip}
           >
             {elem === 'none'
               ? t('form.wuxingPrefOptions.none')
@@ -239,6 +241,7 @@ function YinyangField({ form }: { form: GenerateFormController }) {
             variant="outline"
             selected={form.yinyangPreference === pref}
             onClick={() => form.setYinyangPreference(pref)}
+            className={styles.chip}
           >
             {pref === 'none'
               ? t('form.yinyangPrefOptions.none')
@@ -282,50 +285,32 @@ function SubmitArea({ form, isPremium }: { form: GenerateFormController; isPremi
   );
 }
 
-export function FreeGenerateForm() {
-  const form = useGenerateForm(false);
+export function FreeGenerateForm({ onSubmitted }: { onSubmitted?: (target: string) => void }) {
+  const form = useGenerateForm(false, onSubmitted);
 
   return (
-    <>
-      <form onSubmit={form.handleGenerate} noValidate>
-        <NameField form={form} />
-        <GenderField form={form} />
-        <CategoryField form={form} />
-        <SubmitArea form={form} isPremium={false} />
-      </form>
-      <NameRitual
-        open={form.ritualOpen}
-        result={form.ritualResult}
-        error={form.ritualError}
-        onReveal={form.completeRitual}
-        onDismissError={form.dismissRitualError}
-      />
-    </>
+    <form className={styles.form} onSubmit={form.handleGenerate} noValidate>
+      <NameField form={form} />
+      <GenderField form={form} />
+      <CategoryField form={form} />
+      <SubmitArea form={form} isPremium={false} />
+    </form>
   );
 }
 
-export function PremiumGenerateForm() {
-  const form = useGenerateForm(true);
+export function PremiumGenerateForm({ onSubmitted }: { onSubmitted?: (target: string) => void }) {
+  const form = useGenerateForm(true, onSubmitted);
 
   return (
-    <>
-      <form onSubmit={form.handleGenerate} noValidate>
-        <NameField form={form} />
-        <SurnameField form={form} />
-        <GenderField form={form} />
-        <BirthdayField form={form} />
-        <CategoryField form={form} />
-        <WuxingField form={form} />
-        <YinyangField form={form} />
-        <SubmitArea form={form} isPremium />
-      </form>
-      <NameRitual
-        open={form.ritualOpen}
-        result={form.ritualResult}
-        error={form.ritualError}
-        onReveal={form.completeRitual}
-        onDismissError={form.dismissRitualError}
-      />
-    </>
+    <form className={styles.form} onSubmit={form.handleGenerate} noValidate>
+      <NameField form={form} />
+      <SurnameField form={form} />
+      <GenderField form={form} />
+      <BirthdayField form={form} />
+      <CategoryField form={form} />
+      <WuxingField form={form} />
+      <YinyangField form={form} />
+      <SubmitArea form={form} isPremium />
+    </form>
   );
 }

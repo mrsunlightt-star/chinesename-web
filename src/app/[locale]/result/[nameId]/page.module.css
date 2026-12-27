@@ -205,11 +205,13 @@
 }
 
 .sectionBody {
-  /* 与全站长文排版统一:衬线 / 1.7 / 左对齐 pretty(不再 justify) */
-  font-family: var(--font-serif);
-  font-size: var(--text-base);
-  line-height: 1.7;
+  /* Paper & Ink：结果解读与博客长文统一 —— Open Sans 17px / 1.75 / 字宽 64ch */
+  font-family: var(--font-reading);
+  font-size: var(--text-reading-sm);
+  line-height: var(--leading-reading);
+  letter-spacing: var(--tracking-reading);
   color: var(--text-primary);
+  max-width: var(--measure-reading);
   text-wrap: pretty;
 }
 
@@ -245,19 +247,24 @@
 
 .surnameOriginBody {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--text-base);
-  line-height: 1.7;
+  font-family: var(--font-reading);
+  font-size: var(--text-reading-sm);
+  line-height: var(--leading-reading);
+  letter-spacing: var(--tracking-reading);
   color: var(--text-primary);
+  max-width: var(--measure-reading);
   text-wrap: pretty;
 }
 
 .culturalNote {
-  font-family: var(--font-serif);
-  color: var(--text-secondary);
+  /* 短注记：Poppins Light Italic + 压深的引用灰 */
+  font-family: var(--font-reading-accent);
+  font-weight: 300;
+  color: var(--text-reading-muted);
   font-style: italic;
-  font-size: var(--text-sm);
-  line-height: 1.5;
+  font-size: var(--text-base);
+  line-height: 1.75;
+  letter-spacing: 0.005em;
   margin-bottom: var(--space-6);
 }
 

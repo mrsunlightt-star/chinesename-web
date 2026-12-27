@@ -124,10 +124,13 @@
 }
 
 .faqAnswer {
-  color: var(--text-secondary);
-  font-size: var(--text-base);
-  line-height: 1.7;
+  color: var(--text-primary);
+  font-family: var(--font-reading);
+  font-size: var(--text-reading-sm);
+  letter-spacing: var(--tracking-reading);
+  line-height: var(--leading-reading);
   margin: 0;
+  max-width: 64ch;
 }
 
 /* Responsive */

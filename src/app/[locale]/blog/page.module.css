@@ -65,8 +65,11 @@
 
 .postExcerpt {
   color: var(--text-secondary);
+  /* Paper & Ink：列表摘要与长文正文同一阅读字体，16px / 1.65 */
+  font-family: var(--font-reading);
   font-size: var(--text-base);
-  line-height: 1.5;
+  line-height: 1.65;
+  letter-spacing: 0.003em;
   margin: 0 0 10px;
   /* 限制 2 行,避免长摘要把卡片撑过高,保持信息密度 */
   display: -webkit-box;

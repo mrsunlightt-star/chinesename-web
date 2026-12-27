@@ -167,7 +167,7 @@ export function HanziWriterComponent({ character }: HanziWriterComponentProps) {
           避免 React reconciliation 与 HanziWriter 的 DOM 操作冲突 */}
       <div
         style={{
-          background: '#FAF9F6',
+          background: 'var(--surface-elevated)',
           border: '1px solid var(--border-color)',
           borderRadius: 'var(--radius-sm)',
           boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.03)',

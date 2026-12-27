@@ -96,7 +96,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         }}
       />
       
-      <div className={styles.hero}>
+      {/* data-page="home" 触发 globals.css 的首页作用域：恢复改版前的中性色，不铺纸纹 */}
+      <div className={styles.hero} data-page="home">
         <div className="container">
           <div className={styles.heroContent}>
             <div className={styles.heroText}>

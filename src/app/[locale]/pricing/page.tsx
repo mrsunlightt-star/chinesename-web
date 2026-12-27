@@ -191,7 +191,9 @@ export default function PricingPage() {
 
   return (
     <>
-      <div className="container" style={{ padding: '60px 24px', maxWidth: '1000px' }}>
+      {/* Band 1 · 暖纸：Hero + 套餐卡 + 对比 + 结账面板 */}
+      <section className="band band-paper">
+        <div className="container" style={{ padding: '0 24px', maxWidth: '1000px' }}>
         <div style={{ textAlign: 'center', marginBottom: '60px' }}>
           <h1 style={{ fontSize: 'var(--text-page-title)', color: 'var(--primary-color)', marginBottom: '12px' }}>
             {t('title')}
@@ -246,7 +248,7 @@ export default function PricingPage() {
             padding: '30px 26px 26px',
             display: 'flex',
             flexDirection: 'column',
-            background: '#FAF9F6',
+            background: 'var(--surface-color)',
             height: '100%'
           }}>
             <h2 style={{ fontSize: 'var(--text-2xl)', marginBottom: '10px', fontFamily: 'var(--font-kaiti-ui)' }}>{t('free.name')}</h2>
@@ -279,7 +281,7 @@ export default function PricingPage() {
             flexDirection: 'column',
             border: '2px solid var(--primary-color)',
             position: 'relative',
-            background: '#FAF9F6',
+            background: 'var(--surface-color)',
             height: '100%',
             boxShadow: selectedTier === 'day_pass' ? '0 0 0 4px rgba(211,47,47,0.10)' : 'none',
             transition: 'box-shadow 0.2s ease'
@@ -337,7 +339,7 @@ export default function PricingPage() {
             flexDirection: 'column',
             border: '1px solid var(--border-color)',
             position: 'relative',
-            background: '#FAF9F6',
+            background: 'var(--surface-color)',
             height: '100%',
             boxShadow: selectedTier === 'monthly_premium' ? '0 0 0 4px rgba(63,58,53,0.08)' : 'none',
             transition: 'box-shadow 0.2s ease'
@@ -581,27 +583,21 @@ export default function PricingPage() {
             </div>
           </section>
         )}
+        </div>
+      </section>
 
-        {/* Premium Features Preview Showcase Section */}
-        <div style={{ marginTop: '80px', textAlign: 'center' }}>
-          <h3 style={{ fontSize: 'var(--text-3xl)', color: 'var(--primary-color)', marginBottom: '16px' }}>
+      {/* Band 2 · 暖白：Premium Features Preview Showcase 标题 + Row 1 */}
+      <section className="band band-white">
+        <div className="container" style={{ padding: '0 24px', maxWidth: '1000px' }}>
+          <h3 style={{ textAlign: 'center', fontSize: 'var(--text-3xl)', color: 'var(--primary-color)', marginBottom: '16px' }}>
             {t('preview.title')}
           </h3>
-          <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-lg)', maxWidth: '600px', margin: '0 auto 40px' }}>
+          <p style={{ textAlign: 'center', color: 'var(--text-secondary)', fontSize: 'var(--text-lg)', maxWidth: '600px', margin: '0 auto 56px' }}>
             {t('preview.subtitle')}
           </p>
 
-          <div style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '80px',
-            textAlign: 'left',
-            maxWidth: '1000px',
-            margin: '0 auto',
-            marginTop: '60px'
-          }}>
             {/* Row 1: Wu Xing & I Ching */}
-            <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', position: 'relative', marginBottom: '60px' }}>
+            <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', position: 'relative', marginBottom: 0, textAlign: 'left' }}>
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', right: '10px' }}>卦</span>
               <div style={{ flex: '1.5', minWidth: '280px' }}>
                 <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 01 · 易经五行</span>
@@ -616,7 +612,7 @@ export default function PricingPage() {
                 </p>
               </div>
               {/* Visual simulation box */}
-              <div className="editorial-frame" style={{ flex: '1', minWidth: '280px', padding: '24px', display: 'flex', justifyContent: 'space-around', alignItems: 'center', minHeight: '180px', background: '#FAF9F6' }}>
+              <div className="editorial-frame" style={{ flex: '1', minWidth: '280px', padding: '24px', display: 'flex', justifyContent: 'space-around', alignItems: 'center', minHeight: '180px', background: 'var(--surface-elevated)' }}>
                 {/* Bagua */}
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', scale: '1.05' }}>
                   <svg viewBox="0 0 120 120" width="90" height="90">
@@ -641,18 +637,22 @@ export default function PricingPage() {
                     </g>
                     <circle cx="100" cy="100" r="72" stroke="#E0E0E0" strokeWidth="1" fill="none" strokeDasharray="2" />
                     <line x1="53" y1="155" x2="176" y2="75" stroke="#D32F2F" strokeWidth="2.5" />
-                    <circle cx="100" cy="30" r="12" fill="#FAF9F6" stroke="#8E8D8A" strokeWidth="2" /><text x="100" y="34" fontSize="9" fontWeight="bold" textAnchor="middle">木</text>
+                    <circle cx="100" cy="30" r="12" fill="#F4EDDF" stroke="#8E8D8A" strokeWidth="2" /><text x="100" y="34" fontSize="9" fontWeight="bold" textAnchor="middle">木</text>
                     <circle cx="176" cy="75" r="12" fill="var(--element-fire)" stroke="#FFF" strokeWidth="2" /><text x="176" y="79" fontSize="9" fontWeight="bold" textAnchor="middle" fill="#FFF">火</text>
-                    <circle cx="147" cy="155" r="12" fill="#FAF9F6" stroke="#8E8D8A" strokeWidth="2" /><text x="147" y="159" fontSize="9" fontWeight="bold" textAnchor="middle">土</text>
+                    <circle cx="147" cy="155" r="12" fill="#F4EDDF" stroke="#8E8D8A" strokeWidth="2" /><text x="147" y="159" fontSize="9" fontWeight="bold" textAnchor="middle">土</text>
                     <circle cx="53" cy="155" r="12" fill="var(--element-metal)" stroke="#FFF" strokeWidth="2" /><text x="53" y="159" fontSize="9" fontWeight="bold" textAnchor="middle" fill="#FFF">金</text>
-                    <circle cx="24" cy="75" r="12" fill="#FAF9F6" stroke="#8E8D8A" strokeWidth="2" /><text x="24" y="79" fontSize="9" fontWeight="bold" textAnchor="middle">水</text>
+                    <circle cx="24" cy="75" r="12" fill="#F4EDDF" stroke="#8E8D8A" strokeWidth="2" /><text x="24" y="79" fontSize="9" fontWeight="bold" textAnchor="middle">水</text>
                   </svg>
                 </div>
               </div>
             </div>
+        </div>
+      </section>
 
-            {/* Row 2: Premium Customized Naming Options */}
-            <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', position: 'relative', marginBottom: '60px' }}>
+      {/* Band 3 · 暖纸：Row 2 Premium Customized Naming Options */}
+      <section className="band band-paper">
+        <div className="container" style={{ padding: '0 24px', maxWidth: '1000px' }}>
+            <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', position: 'relative', marginBottom: 0, textAlign: 'left' }}>
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', right: '10px' }}>名</span>
               <div style={{ flex: '1.2', minWidth: '280px' }}>
                 <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 02 · 个性定制</span>
@@ -670,7 +670,7 @@ export default function PricingPage() {
               <div className="editorial-frame" style={{ 
                 flex: '1.8', 
                 minWidth: '280px', 
-                background: '#FAF9F6', 
+                background: 'var(--surface-elevated)', 
                 padding: '24px', 
                 display: 'flex', 
                 flexDirection: 'column',
@@ -742,9 +742,13 @@ export default function PricingPage() {
                 </div>
               </div>
             </div>
+        </div>
+      </section>
 
-            {/* Row 3: Personal Custom Seal Stamp */}
-            <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', flexDirection: 'row-reverse', position: 'relative', marginBottom: '60px' }}>
+      {/* Band 4 · 暖白：Row 3 Personal Custom Seal Stamp */}
+      <section className="band band-white">
+        <div className="container" style={{ padding: '0 24px', maxWidth: '1000px' }}>
+            <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', flexDirection: 'row-reverse', position: 'relative', marginBottom: 0, textAlign: 'left' }}>
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', left: '10px' }}>印</span>
               <div style={{ flex: '1.2', minWidth: '280px' }}>
                 <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 03 · 专属印章</span>
@@ -775,7 +779,7 @@ export default function PricingPage() {
               <div className="editorial-frame" style={{ 
                 flex: '1.8', 
                 minWidth: '280px', 
-                background: '#FAF9F6', 
+                background: 'var(--surface-elevated)', 
                 padding: '20px', 
                 display: 'flex', 
                 justifyContent: 'space-around', 
@@ -791,7 +795,7 @@ export default function PricingPage() {
                     border: '6px solid var(--primary-color)', 
                     borderRadius: '4px', 
                     padding: '4px', 
-                    backgroundColor: '#FAF9F6', 
+                    backgroundColor: 'var(--surface-elevated)', 
                     display: 'grid', 
                     gridTemplateColumns: '1fr 1fr', 
                     gridTemplateRows: '1fr 1fr', 
@@ -830,9 +834,13 @@ export default function PricingPage() {
                 </div>
               </div>
             </div>
+        </div>
+      </section>
 
-            {/* Row 4: Vector Calligraphy Wallpapers */}
-            <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', position: 'relative', marginBottom: '60px' }}>
+      {/* Band 5 · 暖纸：Row 4 Vector Calligraphy Wallpapers */}
+      <section className="band band-paper">
+        <div className="container" style={{ padding: '0 24px', maxWidth: '1000px' }}>
+            <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', position: 'relative', marginBottom: 0, textAlign: 'left' }}>
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', right: '10px' }}>书</span>
               <div style={{ flex: '1.5', minWidth: '280px' }}>
                 <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 04 · 精美壁纸</span>
@@ -847,7 +855,7 @@ export default function PricingPage() {
                 </p>
               </div>
               {/* Visual simulation box for Wallpapers */}
-              <div className="editorial-frame" style={{ flex: '1.2', minWidth: '300px', background: '#FAF9F6', padding: '20px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '20px', minHeight: '200px' }}>
+              <div className="editorial-frame" style={{ flex: '1.2', minWidth: '300px', background: 'var(--surface-elevated)', padding: '20px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '20px', minHeight: '200px' }}>
                 <div style={{ width: '110px', height: '190px', borderRadius: '8px', border: '3px solid #333', overflow: 'hidden', boxShadow: '0 6px 16px rgba(0,0,0,0.15)', display: 'flex' }}>
                   <img src="/images/wallpapers/pricing_wp_panda.webp" alt="Panda Wallpaper Preview" width={110} height={190} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
@@ -856,9 +864,13 @@ export default function PricingPage() {
                 </div>
               </div>
             </div>
+        </div>
+      </section>
 
-            {/* Row 5: Interactive Stroke Writing */}
-            <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', flexDirection: 'row-reverse', position: 'relative', marginBottom: '60px' }}>
+      {/* Band 6 · 暖白：Row 5 Interactive Stroke Writing */}
+      <section className="band band-white">
+        <div className="container" style={{ padding: '0 24px', maxWidth: '1000px' }}>
+            <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', flexDirection: 'row-reverse', position: 'relative', marginBottom: 0, textAlign: 'left' }}>
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', left: '10px' }}>笔</span>
               <div style={{ flex: '1.5', minWidth: '280px' }}>
                 <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Preview 05 · 笔画顺序</span>
@@ -872,7 +884,7 @@ export default function PricingPage() {
                   {t('preview.strokeDesc2')}
                 </p>
               </div>
-              <div className="editorial-frame" style={{ flex: '1', minWidth: '280px', background: '#FAF9F6', padding: '24px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '14px', minHeight: '180px' }}>
+              <div className="editorial-frame" style={{ flex: '1', minWidth: '280px', background: 'var(--surface-elevated)', padding: '24px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '14px', minHeight: '180px' }}>
                 <div style={{ fontSize: '3rem', fontFamily: 'serif', color: '#D32F2F', border: '1px dashed #D32F2F', width: '80px', height: '80px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#FFF', position: 'relative', borderRadius: '4px', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
                   书
                   <div style={{ position: 'absolute', top: 6, left: 12, width: 8, height: 8, borderLeft: '2px solid #D32F2F', borderTop: '2px solid #D32F2F', transform: 'rotate(-45deg)' }} />
@@ -883,9 +895,13 @@ export default function PricingPage() {
                 </div>
               </div>
             </div>
-          </div>
         </div>
-        <div style={{ marginTop: '80px', width: '100%' }}>
+      </section>
+
+      {/* Band 7 · 暖纸：FAQ */}
+      <section className="band band-paper">
+        <div className="container" style={{ padding: '0 24px', maxWidth: '1000px' }}>
+        <div style={{ width: '100%' }}>
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
@@ -950,10 +966,14 @@ export default function PricingPage() {
                     hidden={!isOpen}
                     style={{
                       padding: isOpen ? '0 24px 20px 24px' : '0 24px',
-                      color: 'var(--text-secondary)',
-                      fontSize: 'var(--text-base)',
-                      lineHeight: 1.6,
+                      /* Paper & Ink：FAQ 答案属于说明性长文，走阅读字体（17px / 1.75） */
+                      fontFamily: 'var(--font-reading)',
+                      letterSpacing: 'var(--tracking-reading)',
+                      color: 'var(--text-primary)',
+                      fontSize: 'var(--text-reading-sm)',
+                      lineHeight: 'var(--leading-reading)',
                       margin: 0,
+                      maxWidth: '64ch',
                     }}
                   >
                     {item.answer}
@@ -963,7 +983,8 @@ export default function PricingPage() {
             })}
           </div>
         </div>
-      </div>
+        </div>
+      </section>
     </>
   );
 }

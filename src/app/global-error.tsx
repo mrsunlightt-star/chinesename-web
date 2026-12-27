@@ -20,10 +20,10 @@ export default function GlobalError({
       <body
         style={{
           margin: 0,
-          backgroundColor: '#FAF9F6',
+          backgroundColor: 'var(--background-color, #FBF5E8)',
           fontFamily:
             "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-          color: '#212121',
+          color: 'var(--text-primary, #544B3B)',
         }}
       >
         <div

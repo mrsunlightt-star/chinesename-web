@@ -104,21 +104,18 @@ function SurnameOriginCard({ surname }: { surname: SurnameWithOrigins }) {
             .map((para, i) => (
               <p
                 key={i}
+                className="reading"
                 style={{
                   margin: 0,
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: 'var(--text-lg)',
-                  lineHeight: 1.7,
-                  color: 'var(--text-primary)',
                   textAlign: 'left',
-                  ...(i > 0 ? { marginTop: 'var(--para-gap)' } : {}),
+                  ...(i > 0 ? { marginTop: 'var(--reading-para-gap)' } : {}),
                 }}
               >
                 {renderInlineEmphasis(para)}
               </p>
             ))
         ) : (
-          <p style={{ margin: 0, fontFamily: 'var(--font-serif)', fontSize: 'var(--text-lg)', lineHeight: 1.6, color: 'var(--text-secondary)', fontStyle: 'italic', textAlign: 'left' }}>
+          <p className="reading-accent" style={{ margin: 0, textAlign: 'left' }}>
             {t('surnameGenericOrigin')}
           </p>
         )}
@@ -862,14 +859,7 @@ export default function ResultPage() {
           }}>
             NAME SIGNIFICANCE · 寓意解读
           </h2>
-          <p style={{
-            fontFamily: 'var(--font-serif)',
-            fontSize: 'var(--text-lg)',
-            lineHeight: 1.7,
-            color: 'var(--text-primary)',
-            margin: 0,
-            textAlign: 'left'
-          }}>
+          <p className="reading" style={{ margin: 0, textAlign: 'left' }}>
             {data.meaning}
           </p>
         </div>
@@ -877,13 +867,15 @@ export default function ResultPage() {
         {/* 书法展示 - 毛笔卷轴展示 (在寓意解读的下方) */}
         <div style={{ marginBottom: '32px' }}>
           <CalligraphyDisplay name={data.fullName} />
-          <p style={{ fontFamily: 'var(--font-serif)', textAlign: 'center', color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', marginTop: '10px', fontStyle: 'italic' }}>
+          <p className="reading-accent" style={{ textAlign: 'center', fontSize: '1rem', lineHeight: 1.7, margin: '10px 0 0' }}>
             {t('calligraphyCaption')}
           </p>
         </div>
 
+        {/* 文化背景 + 历史人物：暖白通栏带（与上方暖纸、下方分享区交替） */}
+        <div className="band-bleed band-bleed-pad">
         {/* Cultural Background & Surname Origin */}
-        <div style={{ marginTop: '24px', borderTop: '1px dashed var(--border-color)', paddingTop: '20px' }}>
+        <div>
           <h2 style={{ fontSize: 'var(--text-xl)', marginBottom: '12px', color: 'var(--primary-color)' }}>
             {t('culturalBackground')}
           </h2>
@@ -892,14 +884,11 @@ export default function ResultPage() {
             .map((para, i, arr) => (
               <p
                 key={i}
+                className="reading"
                 style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: 'var(--text-lg)',
-                  lineHeight: 1.7,
-                  color: 'var(--text-primary)',
                   textAlign: 'left',
                   margin: 0,
-                  ...(i > 0 ? { marginTop: 'var(--para-gap)' } : {}),
+                  ...(i > 0 ? { marginTop: 'var(--reading-para-gap)' } : {}),
                   ...(i === arr.length - 1 ? { marginBottom: '24px' } : {}),
                 }}
               >
@@ -920,7 +909,7 @@ export default function ResultPage() {
             });
 
             return (
-              <p style={{ fontFamily: 'var(--font-serif)', color: 'var(--text-secondary)', fontStyle: 'italic', fontSize: 'var(--text-base)', lineHeight: 1.5, marginBottom: '24px' }}>
+              <p className="reading-accent" style={{ fontSize: 'var(--text-base)', lineHeight: 1.75, margin: '0 0 24px' }}>
                 {culturalNote}
               </p>
             );
@@ -940,6 +929,7 @@ export default function ResultPage() {
             </div>
           </div>
         )}
+        </div>
 
         {/* Share / Action Panel — 内嵌在主卡片底部
             仅会员渲染:非会员跳过空容器,避免「章回收尾」前出现大片空白 */}
@@ -996,27 +986,30 @@ export default function ResultPage() {
 
       {/* 会员功能模块 — 会员看完整内容,非会员看「章回收尾」
           免费内容以说书人式收尾 + 一行红字续篇链接,真实会员数据不渲染 */}
-      {/* 阴阳偏好没被精确满足时，卡片上方给一句说明——否则用户看到
-          「要 50% 平衡」得到的却是 40%，只会以为算法错了。 */}
-      {data.yinyangSatisfied === false && (
-        <p
-          style={{
-            margin: '24px auto 0',
-            maxWidth: '640px',
-            textAlign: 'center',
-            color: 'var(--text-secondary)',
-            fontSize: 'var(--text-sm)',
-          }}
-        >
-          {t('yinyangApprox')}
-        </p>
-      )}
+      {/* 会员功能 / 章回收尾：暖白通栏带，与上方分享区（暖纸）交替 */}
+      <div className="band-bleed band-bleed-pad">
+        {/* 阴阳偏好没被精确满足时，卡片上方给一句说明——否则用户看到
+            「要 50% 平衡」得到的却是 40%，只会以为算法错了。 */}
+        {data.yinyangSatisfied === false && (
+          <p
+            style={{
+              margin: '0 auto 16px',
+              maxWidth: '640px',
+              textAlign: 'center',
+              color: 'var(--text-secondary)',
+              fontSize: 'var(--text-sm)',
+            }}
+          >
+            {t('yinyangApprox')}
+          </p>
+        )}
 
-      {isPremium ? (
-        <PremiumFeatures data={data} t={t} isOwner={isOwner} />
-      ) : (
-        <ChapterEnd data={data} />
-      )}
+        {isPremium ? (
+          <PremiumFeatures data={data} t={t} isOwner={isOwner} />
+        ) : (
+          <ChapterEnd data={data} />
+        )}
+      </div>
 
       {/* 删除入口：只给归属者。服务端 DELETE 独立鉴权，这里只负责不把
           一个必然 403 的按钮摆给访客看。 */}

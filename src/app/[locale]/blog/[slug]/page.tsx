@@ -222,10 +222,67 @@ export default async function BlogPostPage({
   }
 
   // 正文按双换行分段
-  const paragraphs = String(post.content).split(/\n\n+/);
+  const paragraphs = String(post.content).split(/\n\n+/).filter((p) => p.trim().length > 0);
+
+  // Paper & Ink：按 `## ` 小节把正文切成若干块，渲染成暖纸 / 暖白交替的通栏带。
+  // 第一个 `## ` 之前的导语留在文章头部所在的暖纸带。
+  const introBlocks: string[] = [];
+  const sections: string[][] = [];
+  for (const para of paragraphs) {
+    if (para.startsWith('## ')) {
+      sections.push([para]);
+    } else if (sections.length === 0) {
+      introBlocks.push(para);
+    } else {
+      sections[sections.length - 1].push(para);
+    }
+  }
+  // 与最后一个内容带相反，保持纸 / 白交替
+  const ctaBandClass = sections.length % 2 === 0 ? 'band-white' : 'band-paper';
 
   // 构建 BlogPosting JSON-LD(失败时返回 null,不阻塞渲染)
   const blogPostingJsonLd = await buildBlogPostingJsonLd(locale, slug);
+
+  // 渲染单个正文块（导语 / 各小节共用）
+  const renderBlock = (para: string, i: number) => {
+    // 图片标记: ![alt text](image_url)
+    if (para.startsWith('![')) {
+      const match = para.match(/^!\[(.*?)\]\((.*?)\)$/);
+      if (match) {
+        const [, alt, src] = match;
+        return (
+          <figure key={i} className={styles.contentFigure}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={src}
+              alt={alt}
+              className={styles.contentImage}
+            />
+            {alt && (
+              <figcaption className={styles.contentCaption}>
+                {alt}
+              </figcaption>
+            )}
+          </figure>
+        );
+      }
+    }
+    if (para.startsWith('## ')) {
+      return (
+        <h3 key={i} className={styles.subtitle}>
+          {para.slice(3)}
+        </h3>
+      );
+    }
+    if (para.startsWith('> ')) {
+      return (
+        <blockquote key={i} className={styles.blockquote}>
+          {renderInlineFormatting(para.slice(2))}
+        </blockquote>
+      );
+    }
+    return <p key={i}>{renderInlineFormatting(para)}</p>;
+  };
 
   return (
     <>
@@ -235,10 +292,10 @@ export default async function BlogPostPage({
           dangerouslySetInnerHTML={{ __html: blogPostingJsonLd }}
         />
       )}
-    <article
-      className="editorial-layout"
-      style={{ maxWidth: '680px', margin: '0 auto', padding: '64px 20px' }}
-    >
+    <article className={styles.article}>
+      {/* Band 1 · 暖纸：返回链接 + 标题 + Hero 图 + 导语 */}
+      <section className="band band-paper">
+        <div className={styles.inner}>
       {/* 返回链接 */}
       <Link
         href={localePath(locale, '/blog')}
@@ -288,16 +345,7 @@ export default async function BlogPostPage({
         >
           {post.title}
         </h1>
-        <p
-          style={{
-            fontSize: 'var(--text-xl)',
-            /* 导语与标题同一档灰度 —— 层级靠字号建立，正文才是浅一档 */
-            color: 'var(--text-strong)',
-            fontWeight: 400,
-            lineHeight: 1.5,
-            margin: 0,
-          }}
-        >
+        <p className={styles.excerpt}>
           {post.excerpt}
         </p>
       </header>
@@ -319,61 +367,42 @@ export default async function BlogPostPage({
         </figure>
       )}
 
-      {/* 正文 */}
-      <div className={styles.content}>
-        {paragraphs.map((para, i) => {
-          // 图片标记: ![alt text](image_url)
-          if (para.startsWith('![')) {
-            const match = para.match(/^!\[(.*?)\]\((.*?)\)$/);
-            if (match) {
-              const [, alt, src] = match;
-              return (
-                <figure key={i} className={styles.contentFigure}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={src}
-                    alt={alt}
-                    className={styles.contentImage}
-                  />
-                  {alt && (
-                    <figcaption className={styles.contentCaption}>
-                      {alt}
-                    </figcaption>
-                  )}
-                </figure>
-              );
-            }
-          }
-          if (para.startsWith('## ')) {
-            return (
-              <h3 key={i} className={styles.subtitle}>
-                {para.slice(3)}
-              </h3>
-            );
-          }
-          if (para.startsWith('> ')) {
-            return (
-              <blockquote key={i} className={styles.blockquote}>
-                {renderInlineFormatting(para.slice(2))}
-              </blockquote>
-            );
-          }
-          return <p key={i}>{renderInlineFormatting(para)}</p>;
-        })}
-      </div>
+          {/* 导语留在暖纸带 */}
+          {introBlocks.length > 0 && (
+            <div className={styles.content}>
+              {introBlocks.map((para, i) => renderBlock(para, i))}
+            </div>
+          )}
+        </div>
+      </section>
 
-      {/* 底部 CTA(与列表页风格一致: 透明背景 + 边框 + 轻阴影) */}
-      <div
-        style={{
-          marginTop: '48px',
-          padding: '28px',
-          borderRadius: 'var(--radius-md)',
-          background: 'transparent',
-          boxShadow: '0 1px 2px rgba(0, 0, 0, 0.04)',
-          textAlign: 'center',
-          border: '1px solid var(--border-color)',
-        }}
-      >
+      {/* 正文各小节：暖白 → 暖纸 → 暖白 … 交替 */}
+      {sections.map((blocks, si) => (
+        <section
+          key={si}
+          className={`band ${si % 2 === 0 ? 'band-white' : 'band-paper'}`}
+        >
+          <div className={styles.inner}>
+            <div className={styles.content}>
+              {blocks.map((para, i) => renderBlock(para, i))}
+            </div>
+          </div>
+        </section>
+      ))}
+
+      {/* 底部 CTA：与最后一个内容带相反的表面，保持纸 / 白交替 */}
+      <section className={`band ${ctaBandClass}`}>
+        <div className={styles.inner}>
+          <div
+            style={{
+              padding: '28px',
+              borderRadius: 'var(--radius-md)',
+              background: ctaBandClass === 'band-white' ? 'transparent' : 'var(--surface-color)',
+              boxShadow: '0 1px 2px rgba(0, 0, 0, 0.04)',
+              textAlign: 'center',
+              border: '1px solid var(--border-color)',
+            }}
+          >
         <h2 style={{ marginBottom: '8px', fontSize: 'var(--text-2xl)' }}>
           {t('cta.title')}
         </h2>
@@ -399,7 +428,9 @@ export default async function BlogPostPage({
         >
           {t('cta.button')}
         </Link>
-      </div>
+          </div>
+        </div>
+      </section>
     </article>
     </>
   );

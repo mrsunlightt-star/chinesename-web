@@ -66,11 +66,11 @@ export default async function BlogIndexPage({
     .sort((a, b) => b.date.localeCompare(a.date));
 
   return (
-    <div
-      className="editorial-layout"
-      style={{ maxWidth: '960px', margin: '0 auto', padding: '64px 20px' }}
-    >
-      <header style={{ marginBottom: '64px', textAlign: 'center' }}>
+    <>
+      {/* Band 1 · 暖纸：页面标题 */}
+      <section className="band band-paper" style={{ paddingBottom: '24px' }}>
+        <div className="container" style={{ maxWidth: '960px', padding: '0 20px' }}>
+      <header style={{ textAlign: 'center' }}>
         <span
           className="editorial-meta-tag"
           style={{
@@ -99,7 +99,12 @@ export default async function BlogIndexPage({
           {t('subtitle')}
         </p>
       </header>
+        </div>
+      </section>
 
+      {/* Band 2 · 暖白：文章列表 */}
+      <section className="band band-white" style={{ paddingTop: '40px', paddingBottom: '72px' }}>
+        <div className="container" style={{ maxWidth: '960px', padding: '0 20px' }}>
       <div className={styles.postList}>
         {posts.map((post) => (
           <article key={post.slug} className={styles.postCard}>
@@ -119,11 +124,15 @@ export default async function BlogIndexPage({
           </article>
         ))}
       </div>
+        </div>
+      </section>
 
+      {/* Band 3 · 暖纸：底部 CTA */}
+      <section className="band band-paper" style={{ paddingTop: '64px' }}>
+        <div className="container" style={{ maxWidth: '960px', padding: '0 20px' }}>
       {/* CTA: 引导用户去生成名字(与列表同一语言:无框,只靠留白与字号) */}
       <div
         style={{
-          marginTop: '64px',
           padding: '0 0 8px',
           textAlign: 'center',
         }}
@@ -157,6 +166,8 @@ export default async function BlogIndexPage({
           {t('cta.button')}
         </Link>
       </div>
-    </div>
+        </div>
+      </section>
+    </>
   );
 }

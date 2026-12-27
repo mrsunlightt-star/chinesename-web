@@ -10,8 +10,8 @@ export default function PrivacyPage() {
   const isEn = true; // 项目不支持 zh 路由，统一使用英文合规文件
 
   return (
-    <div className="container" style={{ padding: '60px 24px', maxWidth: '720px' }}>
-      <div style={{ marginBottom: '40px' }}>
+    <div className="container" style={{ padding: '0 24px', maxWidth: '720px' }}>
+      <div style={{ padding: '60px 0 36px' }}>
         <Link href={localePath(locale, '') || '/'} style={{ fontSize: 'var(--text-sm)', color: 'var(--primary-color)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
           ← {isEn ? 'Back to Home' : '返回首页'}
         </Link>
@@ -23,7 +23,8 @@ export default function PrivacyPage() {
         </p>
       </div>
 
-      <div className="glass-panel prose" style={{ padding: '36px' }}>
+      {/* 每个 <section> 由 .legalProse 做成暖纸 / 暖白交替的通栏带 */}
+      <div className="prose legalProse">
         
         {isEn ? (
           <>

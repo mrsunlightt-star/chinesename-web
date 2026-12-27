@@ -1,12 +1,25 @@
+.article {
+  width: 100%;
+}
+
+/* 每个通栏带内部保持原来的 680px 栏宽（正文 640px ≈ 70 字符） */
+.inner {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
 .content {
-  /* 18px / 1.7 / 640px 行宽 ≈ 每行 70 字符，落在舒适阅读区间(60–75)；
-     原先 17px / 1.8 / 720px 是每行 85 字符，眼睛回行容易串行 */
-  font-size: var(--text-lg);
-  line-height: 1.7;
-  /* 长文用衬线：屏幕长读时行基线更明确；界面与标题仍是 Inter */
-  font-family: var(--font-serif);
+  /* Paper & Ink：Open Sans 19px / 1.75 / 字距 0.003em / 行宽 64ch（≈76 字符），
+     落在 65–80 字符舒适区；外框 680px 时正文实际 640px（约 70 字符）。
+     段落靠 1.15em 段距分隔，不再用首行缩进。 */
+  font-family: var(--font-reading);
+  font-size: var(--text-reading);
+  line-height: var(--leading-reading);
+  letter-spacing: var(--tracking-reading);
   color: var(--text-primary);
-  /* 避免段落末尾出现孤词(渐进增强,旧浏览器忽略) */
+  max-width: var(--measure-reading);
   text-wrap: pretty;
 }
 
@@ -24,17 +37,40 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
+/* 图注 / 引语：Poppins Light Italic，压深到 5.32:1（纸底） */
 .heroCaption {
   margin-top: 12px;
   text-align: center;
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
+  font-family: var(--font-reading-accent);
+  font-weight: 300;
   font-style: italic;
+  font-size: var(--text-reading-sm);
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+  color: var(--text-reading-muted);
+}
+
+/* 文章导语（参考图 2 的白色引言带气质）：短句斜体浅灰，不用于长段正文 */
+.excerpt {
+  margin: 0;
+  font-family: var(--font-reading-accent);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.375rem;
+  line-height: 1.8;
+  letter-spacing: 0.005em;
+  color: var(--text-reading-muted);
+  max-width: 62ch;
+  text-wrap: pretty;
 }
 
 .content p {
-  /* 与全站共用一个段间距变量 */
-  margin: 0 0 var(--para-gap);
+  margin: 0 0 var(--reading-para-gap);
+}
+
+.content strong {
+  font-weight: 700;
+  color: var(--text-strong);
 }
 
 .content p:first-letter {
@@ -43,9 +79,9 @@
 }
 
 .content > p:first-child::first-letter {
-  /* 3.75rem × line-height 1 ≈ 两行正文(2 × 30.6px)，让首字母真正压住两行；
-     原来 3rem 只占 1.6 行，第二行被缩进却没有字压在旁边 */
-  font-size: 3.75rem;
+  /* 3.5rem × line-height 1 ≈ 两行正文(2 × 33.25px)，让首字母真正压住两行；
+     原来 3.75rem 在 18px/1.7 下只占 1.9 行，与 19px/1.75 不匹配 */
+  font-size: 3.5rem;
   float: left;
   line-height: 1;
   padding: 0 12px 0 0;
@@ -63,12 +99,18 @@
 
 .blockquote {
   border-left: 3px solid var(--primary-color);
-  padding: 12px 20px;
-  margin: 24px 0;
-  background: var(--surface-elevated);
-  color: var(--text-secondary);
+  padding: 4px 0 4px 24px;
+  margin: 32px 0;
+  background: transparent;
+  color: var(--text-reading-muted);
+  font-family: var(--font-reading-accent);
   font-style: italic;
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-weight: 300;
+  font-size: 1.25rem;
+  line-height: 1.85;
+  letter-spacing: 0.005em;
+  border-radius: 0;
+  max-width: 62ch;
 }
 
 /* 正文内嵌配图(文章中段插图) */
@@ -89,19 +131,32 @@
 
 .contentCaption {
   margin-top: 10px;
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
+  font-family: var(--font-reading-accent);
+  font-weight: 300;
   font-style: italic;
-  line-height: 1.5;
+  font-size: var(--text-base);
+  color: var(--text-reading-muted);
+  line-height: 1.7;
+  letter-spacing: 0.005em;
 }
 
 @media (max-width: 640px) {
   .content {
-    font-size: var(--text-base);
+    font-size: var(--text-reading-sm);
     line-height: 1.7;
   }
 
   .content > p:first-child::first-letter {
-    font-size: var(--text-4xl);
+    font-size: 2.75rem;
+  }
+
+  .excerpt {
+    font-size: 1.1875rem;
+    line-height: 1.75;
+  }
+
+  .blockquote {
+    font-size: 1.125rem;
+    line-height: 1.8;
   }
 }

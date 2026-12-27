@@ -1,1 +1,162 @@
-/* No longer needed. UI uses global editorial classes. */
+/* About — Paper & Ink 阅读排版
+   把原先散落在四十余处内联 style 里的字体 / 字号 / 行高收敛到模块类：
+   - 正文：全局 .reading（Open Sans 19px / 1.75 / 字距 0.003em / 行宽 64ch）
+   - 段首引言：全局 .reading-accent（Poppins Light Italic 20px / 1.85 / #6E6A62）
+   标题、眉批、书法水印与结构边的样式保持原样。 */
+
+.page {
+  width: 100%;
+}
+
+/* 每个通栏带内部保持原来的 860px 单列 */
+.bandInner {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header {
+  text-align: left;
+  border-bottom: none;
+  padding-bottom: 40px;
+}
+
+.headerSubtitle {
+  color: var(--text-strong);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 64ch;
+}
+
+.section {
+  margin-bottom: 72px;
+  position: relative;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.section .sectionTitle {
+  font-size: var(--text-3xl);
+  margin: 16px 0 8px 0;
+}
+
+/* 与下一段正文的间距；与 .reading 的段间节奏一致 */
+.sectionLead {
+  margin: 0 0 var(--reading-para-gap);
+}
+
+.sectionBody {
+  margin: 0 0 var(--reading-para-gap);
+}
+
+.section .subheading {
+  font-size: var(--text-2xl);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+
+/* 卡片栅格：保留原有三档最小列宽 */
+.cardGrid {
+  display: grid;
+  gap: 32px;
+}
+
+.cardGridMid {
+  composes: cardGrid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.cardGridWide {
+  composes: cardGrid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.cardGridSmall {
+  composes: cardGrid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.section .cardTitle {
+  font-size: var(--text-2xl);
+  margin-bottom: 16px;
+}
+
+.section .cardTitleSm {
+  font-size: var(--text-xl);
+  margin-bottom: 12px;
+}
+
+/* 卡片内说明文字：沿用阅读字体与节奏，字号收一档（17px / 1.75） */
+.cardDesc {
+  color: var(--text-secondary);
+  font-family: var(--font-reading);
+  font-size: var(--text-reading-sm);
+  line-height: var(--leading-reading);
+  letter-spacing: var(--tracking-reading);
+  max-width: 64ch;
+  text-wrap: pretty;
+}
+
+.cardDescSm {
+  composes: cardDesc;
+  font-size: var(--text-base);
+}
+
+/* 姓名结构卡（姓 / 名） */
+.nameCardLabel {
+  font-weight: 600;
+  font-size: var(--text-xl);
+  margin-bottom: 8px;
+}
+
+.nameCardDesc {
+  color: var(--text-secondary);
+  font-family: var(--font-reading);
+  font-size: var(--text-base);
+  line-height: var(--leading-reading);
+}
+
+/* 阴阳 / 五行区块 */
+.yinYangRow {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.yinYangText {
+  flex: 1;
+  min-width: 300px;
+}
+
+.elementRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.elementItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.elementBox {
+  width: 72px;
+  height: 72px;
+  font-size: var(--text-3xl);
+  background: var(--surface-color);
+}
+
+@media (max-width: 640px) {
+  .section {
+    margin-bottom: 56px;
+  }
+}

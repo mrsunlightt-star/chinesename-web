@@ -8,7 +8,7 @@ export default function Loading() {
         alignItems: 'center',
         justifyContent: 'center',
         gap: '20px',
-        background: '#FAF9F6',
+        background: 'var(--background-color)',
       }}
       role="status"
       aria-label="Loading"
@@ -17,7 +17,7 @@ export default function Loading() {
         style={{
           width: '48px',
           height: '48px',
-          border: '3px solid var(--border-color, #E0E0E0)',
+          border: '3px solid var(--border-color, #E6DCC8)',
           borderTopColor: 'var(--primary-color, #D32F2F)',
           borderRadius: '50%',
           animation: 'slowRotate 0.8s linear infinite',

@@ -25,10 +25,11 @@
 }
 
 .bodyText {
-  /* 报告正文与博客长文统一:衬线 / 1.7 行高 / 左对齐 pretty(不再 justify) */
-  font-family: var(--font-serif);
-  font-size: var(--text-base);
-  line-height: 1.7;
+  /* Paper & Ink：报告正文与博客长文统一 —— Open Sans 17px / 1.75 / 字距 0.003em */
+  font-family: var(--font-reading);
+  font-size: var(--text-reading-sm);
+  line-height: var(--leading-reading);
+  letter-spacing: var(--tracking-reading);
   color: var(--text-primary);
   text-wrap: pretty;
 }
@@ -190,11 +191,12 @@
   border-left: 2px solid var(--secondary-color);
 }
 
-/* sealDescGroup 内的多段正文:与全站长文统一(衬线 1rem / 行高 1.7),左对齐 */
+/* sealDescGroup 内的多段正文:与全站长文统一(Open Sans 17px / 1.75),左对齐 */
 .sealDescGroup .bodyText {
-  font-family: var(--font-serif);
-  font-size: var(--text-base);
-  line-height: 1.7;
+  font-family: var(--font-reading);
+  font-size: var(--text-reading-sm);
+  line-height: var(--leading-reading);
+  letter-spacing: var(--tracking-reading);
   text-align: left;
 }
 
@@ -428,10 +430,13 @@
 
 .ichingQuote {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--text-base);
+  /* 卦辞是短句引言：Poppins Light Italic，17px / 1.8 */
+  font-family: var(--font-reading-accent);
+  font-weight: 300;
+  font-size: var(--text-reading-sm);
   color: #3A4550;
-  line-height: 1.7;
+  line-height: 1.8;
+  letter-spacing: 0.005em;
   font-style: italic;
 }
 
@@ -500,10 +505,11 @@
 
 .energyFlow {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--text-base);
+  font-family: var(--font-reading);
+  font-size: var(--text-reading-sm);
   color: #3A4550;
-  line-height: 1.7;
+  line-height: var(--leading-reading);
+  letter-spacing: var(--tracking-reading);
 }
 
 /* Weekly fortune — dashed ruled rows instead of white cards */
@@ -559,10 +565,11 @@
 
 .weeklyGuidance {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--text-base);
+  font-family: var(--font-reading);
+  font-size: var(--text-reading-sm);
   color: #3A4550;
-  line-height: 1.7;
+  line-height: var(--leading-reading);
+  letter-spacing: var(--tracking-reading);
 }
 
 /* Cultural foundations glossary */
@@ -571,11 +578,12 @@
   flex-direction: column;
   /* 条目间距与全站段距统一（博客/关于页同为 --para-gap） */
   gap: var(--para-gap);
-  /* 0.92rem → 1rem:与 energyFlow / ichingQuote 正文一致 */
-  font-family: var(--font-serif);
-  font-size: var(--text-base);
+  /* 与 energyFlow / ichingQuote 正文一致：Open Sans 17px / 1.75 */
+  font-family: var(--font-reading);
+  font-size: var(--text-reading-sm);
   color: #4A5560;
-  line-height: 1.7;
+  line-height: var(--leading-reading);
+  letter-spacing: var(--tracking-reading);
 }
 
 .glossaryItem {
@@ -635,12 +643,13 @@
 
 .zodiacDesc {
   /* 与 .bodyText 视觉重量一致 */
-  font-family: var(--font-serif);
-  font-size: var(--text-base);
+  font-family: var(--font-reading);
+  font-size: var(--text-reading-sm);
   color: #555;
   text-align: center;
   margin-bottom: 24px;
-  line-height: 1.7;
+  line-height: var(--leading-reading);
+  letter-spacing: var(--tracking-reading);
 }
 
 .zodiacDateRow {
@@ -726,9 +735,10 @@
   background: rgba(0, 0, 0, 0.02);
   padding: 16px;
   border-radius: 6px;
-  font-family: var(--font-serif);
-  font-size: var(--text-base);
-  line-height: 1.7;
+  font-family: var(--font-reading);
+  font-size: var(--text-reading-sm);
+  line-height: var(--leading-reading);
+  letter-spacing: var(--tracking-reading);
 }
 
 .zodiacCompatNote {
@@ -740,9 +750,10 @@
   border-bottom: 1px solid var(--border-color);
   padding: 12px 16px;
   border-radius: 4px;
-  font-family: var(--font-serif);
-  font-size: var(--text-base);
-  line-height: 1.7;
+  font-family: var(--font-reading);
+  font-size: var(--text-reading-sm);
+  line-height: var(--leading-reading);
+  letter-spacing: var(--tracking-reading);
   color: #555;
 }
 
@@ -770,11 +781,12 @@
   gap: var(--space-2);
 }
 
-/* Callout 内的正文:与 sealDescGroup 一致(衬线 1rem / 1.7 / 左对齐) */
+/* Callout 内的正文:与 sealDescGroup 一致（Open Sans 17px / 1.75 / 左对齐） */
 .sealNoticeCallout .bodyText {
-  font-family: var(--font-serif);
-  font-size: var(--text-base);
-  line-height: 1.7;
+  font-family: var(--font-reading);
+  font-size: var(--text-reading-sm);
+  line-height: var(--leading-reading);
+  letter-spacing: var(--tracking-reading);
   text-align: left;
 }
 

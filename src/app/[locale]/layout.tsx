@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Source_Serif_4 } from 'next/font/google';
+import { Inter, Source_Serif_4, Open_Sans, Poppins } from 'next/font/google';
 import Script from 'next/script';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -52,8 +52,10 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
-// 长文正文用的衬线体：只服务博客正文，界面/按钮/标题仍然是 Inter。
-// 首页不渲染衬线正文，所以不预加载 —— 否则每个访客白下 101KB。
+// Source Serif 4：Paper & Ink 改版后长文阅读面已换用 Open Sans，
+// 此字体暂只留给 generate 暗场仪式页的衬线装饰。
+// 首页不渲染衬线，所以不预加载 —— 否则每个访客白下 101KB；
+// 保留注册不影响首屏，未渲染到衬线的页面不会触发下载。
 const sourceSerif = Source_Serif_4({
   subsets: ['latin'],
   weight: 'variable',
@@ -63,8 +65,30 @@ const sourceSerif = Source_Serif_4({
   variable: '--font-source-serif',
 });
 
-// 全站只保留两套字形：Inter（界面/正文/标题）与本地 Zhi Mang Xing（书法）。
-// 马善政已移除：它的字形气质与志莽行重叠，却只服务三个英文标题。
+// 英文长文正文（Paper & Ink）：Open Sans Variable 人文无衬线。
+// 只被 .reading / .prose 等阅读容器引用；preload:false —— 首页与工具页不渲染长文，
+// 不会白下这份字体。latin 42KB + latin-ext 30KB，按 unicode-range 按需获取。
+const openSans = Open_Sans({
+  subsets: ['latin', 'latin-ext'],
+  weight: 'variable',
+  style: 'normal',
+  display: 'swap',
+  preload: false,
+  variable: '--font-open-sans',
+});
+
+// 斜体引言 / 图注：Poppins Light Italic，用于 1–3 句的编辑性强调，不用于长段正文。
+const poppins = Poppins({
+  subsets: ['latin', 'latin-ext'],
+  weight: '300',
+  style: 'italic',
+  display: 'swap',
+  preload: false,
+  variable: '--font-poppins',
+});
+
+// 全站字形：Inter（界面/标题）、Open Sans（长文正文）、Poppins Light Italic（斜体引言）、
+// Source Serif 4（暗场仪式页暂留）与本地 Zhi Mang Xing（书法）。
 // 移动端 viewport 配置:
 // - viewportFit=cover 启用 iPhone 刘海屏/底部安全区 (env(safe-area-inset-*))
 // - themeColor 让移动浏览器顶栏适配品牌色
@@ -74,8 +98,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FAFAFA' },
-    { media: '(prefers-color-scheme: dark)', color: '#121212' },
+    { media: '(prefers-color-scheme: light)', color: '#FBF5E8' },
+    { media: '(prefers-color-scheme: dark)', color: '#171411' },
   ],
 };
 
@@ -235,7 +259,7 @@ export default async function LocaleLayout({
 
 
   return (
-    <html lang={locale} className={`${inter.variable} ${sourceSerif.variable}`} suppressHydrationWarning>
+    <html lang={locale} className={`${inter.variable} ${sourceSerif.variable} ${openSans.variable} ${poppins.variable}`} suppressHydrationWarning>
       <head>
         {/* 书法字体只预加载 3.2KB 的 UI 分片。
             之前 preload 的是 623KB 全量子集 —— 每个页面的 <head> 都下它，
@@ -289,4 +313,3 @@ export default async function LocaleLayout({
     </html>
   );
 }
-

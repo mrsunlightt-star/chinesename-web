@@ -63,7 +63,7 @@
     }
   },
   "generator": {
-    "title": "Cipta Nama Cina Anda",
+    "title": "Minta tuan guru memberi nama anda",
     "subtitle": "Beritahu kami tentang diri anda dan kami akan menghasilkan nama Cina yang bermakna khas untuk anda",
     "form": {
       "name": "Nama Anda (Bahasa Inggeris)",
@@ -87,7 +87,6 @@
         "virtue": "Kebajikan & Integriti",
         "art": "Seni & Kreativiti"
       },
-      "submit": "Janakan Nama Saya",
       "generating": "Menghasilkan nama anda...",
       "nameError": "Sila masukkan nama anda",
       "selectLimitHint": "(Pilih sehingga 3)",
@@ -112,16 +111,20 @@
     },
     "freeLimit": "Pengguna percuma boleh menjana sekali sehari",
     "upgradeHint": "Naik taraf ke Premium untuk penjanaan tanpa had",
-    "scene": {
-      "bookHint": "Sentuh Kitab Takdir untuk memulakan ritual pemberian nama anda",
-      "start": "Mula",
-      "scrollHint": "Ketik halaman bergulung untuk membukanya"
+    "listening": "Tuan guru sedang mendengar…",
+    "submit": "Terima nama saya",
+    "act": {
+      "open": "Buka daftar nama",
+      "choose": "Memilih aksara",
+      "ink": "Menggiling dakwat",
+      "write": "Menulis nama anda",
+      "seal": "Memeterai"
     },
-    "ritual": {
-      "weaving": "Lima elemen sedang menenun nama anda...",
-      "reveal": "Sentuh halaman untuk mendedahkan nama anda",
-      "interrupted": "Ritual terganggu"
-    }
+    "skip": "Langkau",
+    "maxTraits": "Paling banyak tiga",
+    "thinking": "Tuan guru sedang merenung…",
+    "again": "Minta nama yang lain",
+    "viewMeaning": "Lihat makna penuh"
   },
   "result": {
     "title": "Nama Cina Anda",

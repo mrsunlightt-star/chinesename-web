@@ -63,7 +63,7 @@
     }
   },
   "generator": {
-    "title": "Créez Votre Nom Chinois",
+    "title": "Demandez votre nom au maître",
     "subtitle": "Parlez-nous de vous et nous créerons un nom chinois plein de sens rien que pour vous",
     "form": {
       "name": "Votre Nom (en anglais)",
@@ -87,7 +87,6 @@
         "virtue": "Vertu et Intégrité",
         "art": "Art et Créativité"
       },
-      "submit": "Générer Mon Nom",
       "generating": "Création de votre nom...",
       "nameError": "Veuillez entrer votre nom",
       "selectLimitHint": "(Sélectionnez jusqu'à 3)",
@@ -112,16 +111,20 @@
     },
     "freeLimit": "Les utilisateurs gratuits peuvent générer une fois par jour",
     "upgradeHint": "Passez à Premium pour des générations illimitées",
-    "scene": {
-      "bookHint": "Touchez le Livre du Destin pour commencer votre rituel de choix du nom",
-      "start": "Commencer",
-      "scrollHint": "Touchez la page enroulée pour la dérouler"
+    "listening": "Le maître vous écoute…",
+    "submit": "Recevoir mon nom",
+    "act": {
+      "open": "Ouvrir le registre",
+      "choose": "Choisir les caractères",
+      "ink": "Broyer l’encre",
+      "write": "Écrire votre nom",
+      "seal": "Apposer le sceau"
     },
-    "ritual": {
-      "weaving": "Les cinq éléments tissent votre nom...",
-      "reveal": "Touchez la page pour révéler votre nom",
-      "interrupted": "Le rituel a été interrompu"
-    }
+    "skip": "Passer",
+    "maxTraits": "Trois au maximum",
+    "thinking": "Le maître réfléchit…",
+    "again": "Demander un autre nom",
+    "viewMeaning": "Voir la signification complète"
   },
   "result": {
     "title": "Votre Nom Chinois",

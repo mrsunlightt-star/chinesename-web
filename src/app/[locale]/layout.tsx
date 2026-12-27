@@ -53,7 +53,7 @@ const inter = Inter({
 });
 
 // Source Serif 4：Paper & Ink 改版后长文阅读面已换用 Open Sans，
-// 此字体暂只留给 generate 暗场仪式页的衬线装饰。
+// 此字体留给 generate 命名礼页的衬线标题、结果页引言等展示性衬线。
 // 首页不渲染衬线，所以不预加载 —— 否则每个访客白下 101KB；
 // 保留注册不影响首屏，未渲染到衬线的页面不会触发下载。
 const sourceSerif = Source_Serif_4({
@@ -88,7 +88,7 @@ const poppins = Poppins({
 });
 
 // 全站字形：Inter（界面/标题）、Open Sans（长文正文）、Poppins Light Italic（斜体引言）、
-// Source Serif 4（暗场仪式页暂留）与本地 Zhi Mang Xing（书法）。
+// Source Serif 4（命名礼标题/引言等展示衬线）与本地 Zhi Mang Xing（书法）。
 // 移动端 viewport 配置:
 // - viewportFit=cover 启用 iPhone 刘海屏/底部安全区 (env(safe-area-inset-*))
 // - themeColor 让移动浏览器顶栏适配品牌色

@@ -9,6 +9,7 @@ import {
   WUXING_OPTIONS,
   YINYANG_OPTIONS,
   useGenerateForm,
+  type GenerateFormCallbacks,
   type GenerateFormController,
 } from './useGenerateForm';
 import styles from './page.module.css';
@@ -25,6 +26,11 @@ function NameField({ form }: { form: GenerateFormController }) {
           className={styles.nameCalligraphyInput}
           placeholder={t('form.namePlaceholder')}
           value={form.name}
+          autoComplete="given-name"
+          autoCapitalize="words"
+          spellCheck={false}
+          onFocus={form.handleNameFocus}
+          onBlur={form.handleNameBlur}
           aria-invalid={form.nameError ? true : undefined}
           aria-describedby={form.nameError ? 'generate-name-error' : undefined}
           onChange={e => {
@@ -33,14 +39,14 @@ function NameField({ form }: { form: GenerateFormController }) {
             form.setFormError('');
           }}
         />
-        <div className={styles.nameInputBrush} />
+        <div className={styles.nameInputBrush} aria-hidden="true" />
       </div>
       {form.nameError && (
         <span
           ref={form.errorRef}
           id="generate-name-error"
           role="alert"
-          style={{ color: 'var(--primary-color)', fontSize: 'var(--text-sm)', marginTop: '8px', display: 'block' }}
+          className={styles.fieldError}
         >
           {form.nameError}
         </span>
@@ -64,18 +70,17 @@ function SurnameField({ form }: { form: GenerateFormController }) {
         value={form.customSurname}
         onChange={form.handleSurnameChange}
         placeholder={t('form.customSurnamePlaceholder')}
-        className={styles.premiumDateInput}
-        style={{ maxWidth: '140px' }}
+        className={styles.surnameInput}
         aria-invalid={form.surnameStatus === 'invalid' ? true : undefined}
         aria-describedby="surname-feedback"
       />
       <span id="surname-feedback" className={styles.surnameMeta}>
         {form.surnameStatus === 'valid' ? (
-          <span style={{ color: 'var(--element-wood)' }}>
+          <span className={styles.surnameValid}>
             ✓ {form.customSurname}{form.surnamePinyin ? ` · ${form.surnamePinyin}` : ''}
           </span>
         ) : form.surnameStatus === 'invalid' ? (
-          <span style={{ color: 'var(--primary-color)' }}>
+          <span className={styles.surnameInvalid}>
             {t('form.customSurnameInvalid')}
           </span>
         ) : (
@@ -92,7 +97,7 @@ function GenderField({ form }: { form: GenerateFormController }) {
   return (
     <div className={styles.formGroup} role="group" aria-labelledby="generate-gender-label">
       <span id="generate-gender-label" className={styles.label}>{t('form.gender')}</span>
-      <div className={styles.radioGroup} style={{ flexWrap: 'wrap' }}>
+      <div className={styles.radioGroup}>
         {GENDER_OPTIONS.map(g => (
           <Badge
             key={g.key}
@@ -121,8 +126,8 @@ function BirthdayField({ form }: { form: GenerateFormController }) {
       <div className={styles.premiumDateRow}>
         <input
           type="number"
+          inputMode="numeric"
           className={styles.premiumDateInput}
-          style={{ flex: 1.6 }}
           placeholder={tResult('premium.yearLabel') || 'Year (YYYY)'}
           aria-label={tResult('premium.yearLabel') || 'Year (YYYY)'}
           min="1900"
@@ -135,8 +140,8 @@ function BirthdayField({ form }: { form: GenerateFormController }) {
         />
         <input
           type="number"
+          inputMode="numeric"
           className={styles.premiumDateInput}
-          style={{ flex: 1 }}
           placeholder={tResult('premium.monthLabel') || 'Month (MM)'}
           aria-label={tResult('premium.monthLabel') || 'Month (MM)'}
           min="1"
@@ -152,8 +157,8 @@ function BirthdayField({ form }: { form: GenerateFormController }) {
         />
         <input
           type="number"
+          inputMode="numeric"
           className={styles.premiumDateInput}
-          style={{ flex: 1 }}
           placeholder={tResult('premium.dayLabel') || 'Day (DD)'}
           aria-label={tResult('premium.dayLabel') || 'Day (DD)'}
           min="1"
@@ -169,7 +174,7 @@ function BirthdayField({ form }: { form: GenerateFormController }) {
         />
       </div>
       {form.birthDateInvalid && (
-        <span className={styles.birthdayError} role="alert" style={{ color: 'var(--primary-color)' }}>
+        <span className={styles.birthdayError} role="alert">
           {t('form.birthDateInvalid')}
         </span>
       )}
@@ -198,6 +203,14 @@ function CategoryField({ form }: { form: GenerateFormController }) {
           </Badge>
         ))}
       </div>
+      <p
+        className={styles.limitNotice}
+        role="status"
+        aria-live="polite"
+        data-show={form.limitNotice ? 'true' : 'false'}
+      >
+        {form.limitNotice ? t('maxTraits') : '\u00A0'}
+      </p>
     </div>
   );
 }
@@ -263,12 +276,7 @@ function SubmitArea({ form, isPremium }: { form: GenerateFormController; isPremi
         <span
           ref={form.formErrorRef}
           role="alert"
-          style={{
-            display: 'block',
-            color: 'var(--primary-color)',
-            fontSize: '0.9375rem',
-            marginBottom: '12px',
-          }}
+          className={styles.fieldError}
         >
           {form.formError}
         </span>
@@ -279,14 +287,14 @@ function SubmitArea({ form, isPremium }: { form: GenerateFormController; isPremi
         className={styles.generateBtn}
         isLoading={form.isGenerating}
       >
-        {form.isGenerating ? t('form.generating') : t('form.submit')}
+        {form.isGenerating ? t('form.generating') : t('submit')}
       </Button>
     </div>
   );
 }
 
-export function FreeGenerateForm({ onSubmitted }: { onSubmitted?: (target: string) => void }) {
-  const form = useGenerateForm(false, onSubmitted);
+export function FreeGenerateForm({ callbacks }: { callbacks?: GenerateFormCallbacks }) {
+  const form = useGenerateForm(false, callbacks);
 
   return (
     <form className={styles.form} onSubmit={form.handleGenerate} noValidate>
@@ -298,8 +306,8 @@ export function FreeGenerateForm({ onSubmitted }: { onSubmitted?: (target: strin
   );
 }
 
-export function PremiumGenerateForm({ onSubmitted }: { onSubmitted?: (target: string) => void }) {
-  const form = useGenerateForm(true, onSubmitted);
+export function PremiumGenerateForm({ callbacks }: { callbacks?: GenerateFormCallbacks }) {
+  const form = useGenerateForm(true, callbacks);
 
   return (
     <form className={styles.form} onSubmit={form.handleGenerate} noValidate>

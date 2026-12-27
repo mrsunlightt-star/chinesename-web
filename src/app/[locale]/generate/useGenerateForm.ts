@@ -5,6 +5,7 @@ import { useTranslations, useLocale } from 'next-intl';
 import { CHINESE_SURNAMES } from '@/data/chinese-surnames';
 import { SURNAME_PINYIN } from '@/data/surname-pinyin';
 import { SURNAMES } from '@/data/surnames';
+import type { GeneratedName } from '@/lib/name-generator';
 import { getPinyinWithTone } from '@/lib/pinyin';
 import { getErrorMessage } from '@/lib/errors';
 import { localePath } from '@/lib/seo';
@@ -25,12 +26,42 @@ export const WUXING_OPTIONS = ['none', 'metal', 'wood', 'water', 'fire', 'earth'
 export const YINYANG_OPTIONS = ['none', 'balanced', 'yang', 'yin'] as const;
 
 /**
+ * 寓意类目 → 候选字（每类 2 字）。
+ * 选中寓意时在命名册上方以淡墨浮现约 1.2s，表示先生心里有了字。
+ */
+export const CATEGORY_CANDIDATES: Record<string, readonly [string, string]> = {
+  wisdom: ['慧', '澄'],
+  courage: ['勇', '毅'],
+  beauty: ['婉', '雅'],
+  nature: ['岚', '汀'],
+  fortune: ['福', '泽'],
+  strength: ['毅', '岳'],
+  harmony: ['安', '宁'],
+  elegance: ['韵', '秀'],
+  virtue: ['德', '谦'],
+  art: ['墨', '韵'],
+};
+
+export interface GenerateFormCallbacks {
+  /** 校验通过、即将发请求的同一刻调用（用于并行播放先生动作视频） */
+  onStart?: () => void;
+  /** 生成成功：target 为结果页路径，data 为生成结果 */
+  onSuccess?: (target: string, data: GeneratedName) => void;
+  /** 生成失败（hook 内已写入 formError） */
+  onError?: () => void;
+  /** 英文名输入框聚焦/失焦（油灯微亮 + 倾听提示） */
+  onListeningChange?: (listening: boolean) => void;
+  /** 选中一个新的寓意类目（用于候选字浮现） */
+  onCategoryAdd?: (category: string) => void;
+}
+
+/**
  * 免费/会员两套表单共用的状态与提交逻辑。
  * 组件本身只负责各自的界面结构，数据校验、免费额度、API 请求都收在这里。
  */
 export function useGenerateForm(
   isPremiumUser: boolean,
-  onSubmitted?: (target: string) => void
+  callbacks?: GenerateFormCallbacks
 ) {
   const t = useTranslations('generator');
   const tCommon = useTranslations('common');
@@ -42,16 +73,23 @@ export function useGenerateForm(
   const [isGenerating, setIsGenerating] = useState(false);
   const [nameError, setNameError] = useState('');
   const [formError, setFormError] = useState('');
+  const [limitNotice, setLimitNotice] = useState(false);
   const errorRef = useRef<HTMLSpanElement>(null);
   const formErrorRef = useRef<HTMLSpanElement>(null);
-  const ritualTargetRef = useRef<string | null>(null);
-  const onSubmittedRef = useRef(onSubmitted);
-  onSubmittedRef.current = onSubmitted;
+  const limitTimerRef = useRef<number | null>(null);
+  const callbacksRef = useRef(callbacks);
+  callbacksRef.current = callbacks;
 
   useEffect(() => {
     const target = nameError ? errorRef.current : formError ? formErrorRef.current : null;
     target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, [nameError, formError]);
+
+  useEffect(() => {
+    return () => {
+      if (limitTimerRef.current) window.clearTimeout(limitTimerRef.current);
+    };
+  }, []);
 
   // 会员专属字段
   const [birthDate, setBirthDate] = useState('');
@@ -65,12 +103,28 @@ export function useGenerateForm(
   const [surnameStatus, setSurnameStatus] = useState<'empty' | 'valid' | 'invalid'>('empty');
   const [surnamePinyin, setSurnamePinyin] = useState('');
 
+  // 寓意最多选 3 个；选满后再点未选项给出轻提示，不再静默截断。
   const toggleCategory = (cat: string) => {
-    setSelectedCategories(prev =>
-      prev.includes(cat)
-        ? prev.filter(c => c !== cat)
-        : [...prev, cat].slice(0, 3)
-    );
+    if (selectedCategories.includes(cat)) {
+      setSelectedCategories(prev => prev.filter(c => c !== cat));
+      return;
+    }
+    if (selectedCategories.length >= 3) {
+      setLimitNotice(true);
+      if (limitTimerRef.current) window.clearTimeout(limitTimerRef.current);
+      limitTimerRef.current = window.setTimeout(() => setLimitNotice(false), 1600);
+      return;
+    }
+    callbacksRef.current?.onCategoryAdd?.(cat);
+    setSelectedCategories(prev => [...prev, cat]);
+  };
+
+  const handleNameFocus = () => {
+    callbacksRef.current?.onListeningChange?.(true);
+  };
+
+  const handleNameBlur = () => {
+    callbacksRef.current?.onListeningChange?.(false);
   };
 
   // 三格日期是自由输入，必须校验真实日历（2 月 31 日、13 月等要拦住）
@@ -129,8 +183,8 @@ export function useGenerateForm(
 
   const handleGenerate = async (event?: React.FormEvent<HTMLFormElement>) => {
     event?.preventDefault();
-    setNameError('');
     setFormError('');
+    setNameError('');
 
     if (!name.trim()) {
       setNameError(t('form.nameError'));
@@ -146,8 +200,11 @@ export function useGenerateForm(
       }
     }
 
-    ritualTargetRef.current = null;
     setIsGenerating(true);
+
+    // 校验通过的同一刻通知页面：先生开始动作、API 并行发出，不再等接口成功才播。
+    callbacksRef.current?.onListeningChange?.(false);
+    callbacksRef.current?.onStart?.();
 
     try {
       const res = await fetch('/api/generate', {
@@ -182,8 +239,9 @@ export function useGenerateForm(
       const data = await res.json();
 
       if (data.success && data.data && data.data.length > 0) {
-        const generatedNameId = data.data[0].id;
-        sessionStorage.setItem(`name_${generatedNameId}`, JSON.stringify(data.data[0]));
+        const generated: GeneratedName = data.data[0];
+        const generatedNameId = generated.id;
+        sessionStorage.setItem(`name_${generatedNameId}`, JSON.stringify(generated));
         sessionStorage.setItem('latestNameId', generatedNameId);
 
         if (!isPremiumUser) {
@@ -192,8 +250,8 @@ export function useGenerateForm(
         }
 
         const target = localePath(locale, `/result/${generatedNameId}`);
-        ritualTargetRef.current = target;
-        onSubmittedRef.current?.(target);
+        setIsGenerating(false);
+        callbacksRef.current?.onSuccess?.(target, generated);
       } else {
         throw new Error(data.error || 'Failed to generate');
       }
@@ -201,14 +259,17 @@ export function useGenerateForm(
       const message = getErrorMessage(err, tCommon('error'));
       setFormError(message);
       setIsGenerating(false);
+      callbacksRef.current?.onError?.();
     }
   };
 
   return {
     t,
     name, setName, nameError, setNameError,
+    handleNameFocus, handleNameBlur,
     gender, setGender,
     selectedCategories, toggleCategory,
+    limitNotice,
     isGenerating, formError, setFormError,
     errorRef, formErrorRef,
     birthDate, birthYear, setBirthYear,

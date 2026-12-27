@@ -63,7 +63,7 @@
     }
   },
   "generator": {
-    "title": "Erstelle Deinen Chinesischen Namen",
+    "title": "Bitte den Meister um deinen Namen",
     "subtitle": "Erzähl uns von dir und wir gestalten einen bedeutungsvollen chinesischen Namen nur für dich",
     "form": {
       "name": "Dein Name (Englisch)",
@@ -87,7 +87,6 @@
         "virtue": "Tugend & Integrität",
         "art": "Kunst & Kreativität"
       },
-      "submit": "Meinen Namen Generieren",
       "generating": "Dein Name wird erstellt...",
       "nameError": "Bitte geben Sie Ihren Namen ein",
       "selectLimitHint": "(Wählen Sie bis zu 3)",
@@ -112,16 +111,20 @@
     },
     "freeLimit": "Kostenlose Nutzer können einmal pro Tag generieren",
     "upgradeHint": "Upgrade auf Premium für unbegrenzte Generierungen",
-    "scene": {
-      "bookHint": "Berühre das Buch des Schicksals, um dein Namensritual zu beginnen",
-      "start": "Starten",
-      "scrollHint": "Tippe auf die gerollte Seite, um sie zu entrollen"
+    "listening": "Der Meister hört zu…",
+    "submit": "Meinen Namen empfangen",
+    "act": {
+      "open": "Das Register aufschlagen",
+      "choose": "Zeichen wählen",
+      "ink": "Tusche anreiben",
+      "write": "Deinen Namen schreiben",
+      "seal": "Das Siegel setzen"
     },
-    "ritual": {
-      "weaving": "Die fünf Elemente weben deinen Namen...",
-      "reveal": "Berühre die Seite, um deinen Namen zu enthüllen",
-      "interrupted": "Das Ritual wurde unterbrochen"
-    }
+    "skip": "Überspringen",
+    "maxTraits": "Höchstens drei",
+    "thinking": "Der Meister sinnt nach…",
+    "again": "Um einen weiteren Namen bitten",
+    "viewMeaning": "Die vollständige Bedeutung ansehen"
   },
   "result": {
     "title": "Dein Chinesischer Name",

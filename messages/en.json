@@ -63,7 +63,7 @@
     }
   },
   "generator": {
-    "title": "Create Your Chinese Name",
+    "title": "Ask the master for your name",
     "subtitle": "Tell us about yourself and we'll craft a meaningful Chinese name just for you",
     "form": {
       "name": "Your Name (English)",
@@ -87,7 +87,6 @@
         "virtue": "Virtue & Integrity",
         "art": "Art & Creativity"
       },
-      "submit": "Generate My Name",
       "generating": "Crafting your name...",
       "nameError": "Please enter your name",
       "selectLimitHint": "(Select up to 3)",
@@ -112,16 +111,20 @@
     },
     "freeLimit": "Free users can generate once per day",
     "upgradeHint": "Upgrade to Premium for unlimited generations",
-    "scene": {
-      "bookHint": "Touch the Book of Fate to begin your naming ritual",
-      "start": "Start",
-      "scrollHint": "Tap the rolled page to unroll it"
+    "listening": "The master is listening…",
+    "submit": "Receive my name",
+    "act": {
+      "open": "Open the register",
+      "choose": "Choosing characters",
+      "ink": "Grinding ink",
+      "write": "Writing your name",
+      "seal": "Sealing it"
     },
-    "ritual": {
-      "weaving": "The five elements are weaving your name...",
-      "reveal": "Touch the page to reveal your name",
-      "interrupted": "The ritual was interrupted"
-    }
+    "skip": "Skip",
+    "maxTraits": "Up to three",
+    "thinking": "The master is pondering…",
+    "again": "Ask for another name",
+    "viewMeaning": "View full meaning"
   },
   "result": {
     "title": "Your Chinese Name",

@@ -99,7 +99,10 @@ export default async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+    // 注意：静态资源豁免必须包含视频/音频等媒体扩展名。
+    // 生成页白描命名礼的背景视频（/ritual/baimiao/*.mp4|webm）若落进 next-intl
+    // 中间件，会被当成页面路由重写并 404；视频和图片一样必须直接走静态资源。
+    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|avif|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|mp4|webm|ogg|ogv|mov|mp3|wav|m4a|pdf)).*)",
     "/(api|trpc)(.*)",
   ],
 };

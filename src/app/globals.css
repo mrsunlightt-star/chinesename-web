@@ -264,7 +264,7 @@
 
    注意 --font-reading 也要一起改：Paper & Ink 改版后博客与法务正文走
    --font-reading（Open Sans → 各语言系统字体），只改 sans 的话，
-   日语正文的假名/汉字会落到错误的 fallback；--font-serif 留给暗场仪式页。
+   日语正文的假名/汉字会落到错误的 fallback；--font-serif 留给展示性衬线。
    ========================================= */
 
 /* 日文 */
@@ -371,6 +371,84 @@ body:has([data-page="home"]) {
     --border-color: #333333;
     --glass-bg: rgba(30, 30, 30, 0.7);
     --glass-border: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* ============ 生成页作用域：白描舞台保持暖纸浅色 ============
+   生成页的舞台是一幅宣纸白描，浅色底是画面的一部分（朱印、墨色在纸本上最可读）。
+   暗色模式不做简单反色，而是让生成页整页保持暖纸浅色（与首页作用域同一做法）：
+   token 写在 body 上，Header / Footer 自动继承；不支持的旧浏览器回退为普通深色主题。 */
+body:has([data-page="generate"]) {
+  color-scheme: light;
+  --surface-subtle: rgba(84, 75, 59, 0.05);
+  --surface-hover: rgba(84, 75, 59, 0.09);
+  --border-subtle: rgba(84, 75, 59, 0.12);
+  --background-color: #FBF5E8;
+  --surface-color: #FFFDF7;
+  --surface-elevated: #F4EDDF;
+  --text-strong: #2F2A21;
+  --text-primary: #544B3B;
+  --text-secondary: #736958;
+  --text-reading-muted: #6E6A62;
+  --border-color: #E6DCC8;
+  --primary-color: #D32F2F;
+  --primary-hover: #B71C1C;
+  --secondary-color: #D4AF37;
+  --secondary-text: #8A6D1F;
+  --text-on-primary: #FFFFFF;
+  --text-on-secondary: #1A1A1A;
+  --element-wood: #4CAF50;
+  --element-fire: #F44336;
+  --element-earth: #FF9800;
+  --element-metal: #9E9E9E;
+  --element-water: #2196F3;
+  --wuxing-wood: #8B6F47;
+  --wuxing-fire: #D32F2F;
+  --wuxing-earth: #F5C518;
+  --wuxing-metal: #C5A028;
+  --wuxing-water: #1E88E5;
+  --glass-bg: rgba(253, 247, 231, 0.82);
+  --glass-border: rgba(255, 253, 247, 0.6);
+  background-color: #FBF5E8;
+  background-image: url('/textures/paper-grain.webp');
+  background-repeat: repeat;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:has([data-page="generate"]) {
+    color-scheme: light;
+    --surface-subtle: rgba(84, 75, 59, 0.05);
+    --surface-hover: rgba(84, 75, 59, 0.09);
+    --border-subtle: rgba(84, 75, 59, 0.12);
+    --background-color: #FBF5E8;
+    --surface-color: #FFFDF7;
+    --surface-elevated: #F4EDDF;
+    --text-strong: #2F2A21;
+    --text-primary: #544B3B;
+    --text-secondary: #736958;
+    --text-reading-muted: #6E6A62;
+    --border-color: #E6DCC8;
+    --primary-color: #D32F2F;
+    --primary-hover: #B71C1C;
+    --secondary-color: #D4AF37;
+    --secondary-text: #8A6D1F;
+    --text-on-primary: #FFFFFF;
+    --text-on-secondary: #1A1A1A;
+    --element-wood: #4CAF50;
+    --element-fire: #F44336;
+    --element-earth: #FF9800;
+    --element-metal: #9E9E9E;
+    --element-water: #2196F3;
+    --wuxing-wood: #8B6F47;
+    --wuxing-fire: #D32F2F;
+    --wuxing-earth: #F5C518;
+    --wuxing-metal: #C5A028;
+    --wuxing-water: #1E88E5;
+    --glass-bg: rgba(253, 247, 231, 0.82);
+    --glass-border: rgba(255, 253, 247, 0.6);
+    background-color: #FBF5E8;
+    background-image: url('/textures/paper-grain.webp');
+    background-repeat: repeat;
   }
 }
 

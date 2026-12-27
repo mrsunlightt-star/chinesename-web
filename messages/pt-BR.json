@@ -63,7 +63,7 @@
     }
   },
   "generator": {
-    "title": "Crie Seu Nome Chinês",
+    "title": "Peça ao mestre o seu nome",
     "subtitle": "Conte-nos sobre você e criaremos um nome chinês cheio de significado especialmente para você",
     "form": {
       "name": "Seu Nome (em inglês)",
@@ -87,7 +87,6 @@
         "virtue": "Virtude e Integridade",
         "art": "Arte e Criatividade"
       },
-      "submit": "Gerar Meu Nome",
       "generating": "Criando seu nome...",
       "nameError": "Por favor, digite seu nome",
       "selectLimitHint": "(Selecione até 3)",
@@ -112,16 +111,20 @@
     },
     "freeLimit": "Usuários gratuitos podem gerar uma vez por dia",
     "upgradeHint": "Assine o Premium para gerações ilimitadas",
-    "scene": {
-      "bookHint": "Toque no Livro do Destino para iniciar seu ritual de nomes",
-      "start": "Começar",
-      "scrollHint": "Toque na página enrolada para desenrolá-la"
+    "listening": "O mestre está ouvindo…",
+    "submit": "Receber meu nome",
+    "act": {
+      "open": "Abrir o registro",
+      "choose": "Escolher os caracteres",
+      "ink": "Preparar a tinta",
+      "write": "Escrever o seu nome",
+      "seal": "Aplicar o selo"
     },
-    "ritual": {
-      "weaving": "Os cinco elementos estão tecendo seu nome...",
-      "reveal": "Toque na página para revelar seu nome",
-      "interrupted": "O ritual foi interrompido"
-    }
+    "skip": "Pular",
+    "maxTraits": "Até três",
+    "thinking": "O mestre está ponderando…",
+    "again": "Pedir outro nome",
+    "viewMeaning": "Ver o significado completo"
   },
   "result": {
     "title": "Seu Nome Chinês",

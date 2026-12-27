@@ -63,7 +63,7 @@
     }
   },
   "generator": {
-    "title": "Crea Tu Nombre Chino",
+    "title": "Pide al maestro tu nombre",
     "subtitle": "Cuéntanos sobre ti y crearemos un nombre chino con significado especial para ti",
     "form": {
       "name": "Tu Nombre (en inglés)",
@@ -87,7 +87,6 @@
         "virtue": "Virtud e Integridad",
         "art": "Arte y Creatividad"
       },
-      "submit": "Generar Mi Nombre",
       "generating": "Creando tu nombre...",
       "nameError": "Por favor ingrese su nombre",
       "selectLimitHint": "(Seleccione hasta 3)",
@@ -112,16 +111,20 @@
     },
     "freeLimit": "Los usuarios gratuitos pueden generar una vez al día",
     "upgradeHint": "Actualiza a Premium para generaciones ilimitadas",
-    "scene": {
-      "bookHint": "Toca el Libro del Destino para comenzar tu ritual de nombres",
-      "start": "Comenzar",
-      "scrollHint": "Toca la página enrollada para desenrollarla"
+    "listening": "El maestro está escuchando…",
+    "submit": "Recibir mi nombre",
+    "act": {
+      "open": "Abrir el registro",
+      "choose": "Elegir los caracteres",
+      "ink": "Moler la tinta",
+      "write": "Escribir tu nombre",
+      "seal": "Estampar el sello"
     },
-    "ritual": {
-      "weaving": "Los cinco elementos están tejiendo tu nombre...",
-      "reveal": "Toca la página para revelar tu nombre",
-      "interrupted": "El ritual fue interrumpido"
-    }
+    "skip": "Omitir",
+    "maxTraits": "Como máximo tres",
+    "thinking": "El maestro está meditando…",
+    "again": "Pedir otro nombre",
+    "viewMeaning": "Ver el significado completo"
   },
   "result": {
     "title": "Tu Nombre Chino",

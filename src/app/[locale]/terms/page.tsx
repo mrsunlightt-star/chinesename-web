@@ -12,13 +12,13 @@ export default function TermsPage() {
   return (
     <div className="container" style={{ padding: '0 24px', maxWidth: '720px' }}>
       <div style={{ padding: '60px 0 36px' }}>
-        <Link href={localePath(locale, '') || '/'} style={{ fontSize: 'var(--text-sm)', color: 'var(--primary-color)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
+        <Link href={localePath(locale, '') || '/'} style={{ fontSize: 'var(--text-label)', lineHeight: 'var(--leading-label)', color: 'var(--primary-color)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
           ← {isEn ? 'Back to Home' : '返回首页'}
         </Link>
-        <h1 style={{ fontSize: 'var(--text-page-title)', color: 'var(--text-primary)', marginTop: '16px', marginBottom: '8px', fontWeight: 700 }}>
+        <h1 style={{ fontSize: 'var(--text-h1)', lineHeight: 'var(--leading-h1)', letterSpacing: 'var(--tracking-h1)', color: 'var(--text-strong)', marginTop: '16px', marginBottom: '8px' }}>
           {isEn ? 'Terms of Service' : '服务条款'}
         </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-base)' }}>
+        <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-body)', lineHeight: 'var(--leading-body)' }}>
           {isEn ? 'Last updated: June 12, 2026' : '最近更新日期：2026年6月12日'}
         </p>
       </div>

@@ -80,7 +80,7 @@ export default function FavoriteButton({ nameId }: FavoriteButtonProps) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        color: favorited ? '#FFFFFF' : 'var(--primary-color)',
+        color: favorited ? 'var(--text-on-primary)' : 'var(--primary-color)',
         boxShadow: favorited ? '0 4px 12px rgba(211,47,47,0.25)' : 'none',
         transition: 'transform 0.15s ease, background 0.2s ease',
         opacity: busy ? 0.6 : 1,

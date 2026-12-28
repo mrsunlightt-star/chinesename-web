@@ -31,21 +31,21 @@ export default function NotFound() {
         <span
           className="ghost-character"
           aria-hidden="true"
-          style={{ fontSize: '260px', right: '-40px', top: '-60px' }}
+          style={{ right: '-40px', top: '-60px' }}
         >
           無
         </span>
         <span className="section-eyebrow" style={{ textAlign: 'center' }}>
           404 · Lost in Translation
         </span>
-        <h1 className="editorial-title" style={{ fontSize: '2.75rem', marginTop: '8px' }}>
+        <h1 className="editorial-title" style={{ fontSize: 'var(--text-h1)', lineHeight: 'var(--leading-h1)', letterSpacing: 'var(--tracking-h1)', marginTop: '8px' }}>
           Page Not Found
         </h1>
         <p
           style={{
             color: 'var(--text-secondary)',
-            fontSize: 'var(--text-lg)',
-            lineHeight: 1.7,
+            fontSize: 'var(--text-body)',
+            lineHeight: 'var(--leading-body)',
             marginTop: '12px',
           }}
         >
@@ -60,8 +60,11 @@ export default function NotFound() {
             alignItems: 'center',
             justifyContent: 'center',
             backgroundColor: 'var(--primary-color)',
-            color: '#ffffff',
-            fontWeight: 600,
+            color: 'var(--text-on-primary)',
+            fontSize: 'var(--text-button)',
+            lineHeight: 'var(--leading-button)',
+            letterSpacing: 'var(--tracking-button)',
+            fontWeight: 'var(--weight-strong)',
             padding: '14px 32px',
             borderRadius: 'var(--radius-full)',
             textDecoration: 'none',

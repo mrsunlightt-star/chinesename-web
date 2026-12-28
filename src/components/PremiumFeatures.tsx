@@ -476,8 +476,8 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
     await Promise.allSettled([
       // 书法缺失字时壁纸名字降级宋体（系统字体无需显式 load），仅书法路径需要 load
       // 字体栈拆分后要按栈顺序 load：壁纸渲染的是真名，落在 Names 分片
-      document.fonts.load(useCalligraphy ? "170px 'Zhi Mang Xing UI'" : "170px 'Songti SC'", [...data.fullName].join('')),
-      document.fonts.load("bold 44px Inter"),
+      document.fonts.load(useCalligraphy ? "170px 'Zhi Mang Xing UI'" : "600 170px 'Noto Serif SC'", [...data.fullName].join('')),
+      document.fonts.load("600 44px 'Open Sans'"),
     ]);
     await document.fonts.ready;
 
@@ -512,7 +512,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
       ctx.textBaseline = 'middle';
       ctx.font = useCalligraphy
         ? "170px 'Zhi Mang Xing UI', 'Zhi Mang Xing Names', 'STKaiti', serif"
-        : "170px 'Songti SC', 'STSong', 'SimSun', serif";
+        : "600 170px 'Noto Serif SC', 'Songti SC', 'STSong', serif";
 
       const chars = [...data.fullName];
       const startY = H / 2 - ((chars.length - 1) * 210) / 2 - 60;
@@ -533,7 +533,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
       ctx.shadowOffsetX = 0;
       ctx.shadowOffsetY = wp.isDark ? 2 : 1;
       ctx.fillStyle = wp.isDark ? '#FAF9F6' : '#5A4A3A';
-      ctx.font = "bold 44px sans-serif";
+      ctx.font = "600 44px 'Open Sans', sans-serif";
 
       const pinyinY = startY + chars.length * 210 + 30;
       ctx.fillText(pinyinList.join(' '), W / 2, pinyinY);
@@ -681,7 +681,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
     // 含书法字体缺失字时整印降级宋体，避免印章内行书/楷体混排
     const sealFontStack = useCalligraphy
       ? "'Zhi Mang Xing UI', 'Zhi Mang Xing Names', 'STKaiti', serif"
-      : "'Songti SC', 'STSong', 'SimSun', serif";
+      : "'Noto Serif SC', 'Songti SC', 'STSong', serif";
     const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
   <defs>
     <style>@font-face{font-family:'Zhi Mang Xing UI';src:url('${uiFontUrl}') format('woff2');font-weight:400;font-style:normal;}@font-face{font-family:'Zhi Mang Xing Names';src:url('${namesFontUrl}') format('woff2');font-weight:400;font-style:normal;}</style>
@@ -785,7 +785,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
         {activeTab === 'seal' && (
           <div style={{ position: 'relative' }}>
             <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>印</span>
-            <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>{t('premium.sealEyebrow')}</span>
+            <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: 'var(--tracking-eyebrow)' }}>{t('premium.sealEyebrow')}</span>
             <h3 className={styles.sectionTitle} style={{ margin: '16px 0 8px 0' }}>{t('premium.sealTitle')}</h3>
 
             {/* Three Views */}
@@ -803,7 +803,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                           textAnchor="middle"
                           dominantBaseline="central"
                           fill="currentColor"
-                          style={{ fontFamily: useCalligraphy ? 'var(--font-calligraphy)' : 'var(--font-song)' }}
+                          style={{ fontFamily: useCalligraphy ? 'var(--font-calligraphy)' : 'var(--font-serif-cn)' }}
                         >
                           {ch}
                         </text>
@@ -849,11 +849,11 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
 
             <div className={styles.sealNoticeCallout}>
               <h4 className={styles.sealNoticeTitle}>{t('premium.sealDesc1Title')}</h4>
-              <SplitParagraphs text={t('premium.sealDesc1')} className={styles.bodyText} style={{ fontStyle: 'italic' }} />
+              <SplitParagraphs text={t('premium.sealDesc1')} className={styles.bodyText} />
             </div>
 
             <div className={styles.sealDescGroup}>
-              <SplitParagraphs text={t('premium.sealDesc2')} className={styles.bodyText} style={{ fontStyle: 'italic' }} />
+              <SplitParagraphs text={t('premium.sealDesc2')} className={styles.bodyText} />
               <img
                 src="/images/hall_of_supreme_harmony.webp"
                 alt="Hall of Supreme Harmony, Forbidden City"
@@ -863,8 +863,8 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                 width={1254}
                 height={1254}
               />
-              <p className={styles.bodyText} style={{ fontStyle: 'italic' }}>{t('premium.sealDesc4')}</p>
-              <SplitParagraphs text={t('premium.sealDesc3')} className={styles.bodyText} style={{ fontStyle: 'italic' }} />
+              <p className={styles.bodyText}>{t('premium.sealDesc4')}</p>
+              <SplitParagraphs text={t('premium.sealDesc3')} className={styles.bodyText} />
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'center', marginTop: '10px' }}>
@@ -889,7 +889,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
         {activeTab === 'wallpaper' && (
           <div className={styles.wpCol} style={{ position: 'relative' }}>
             <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>壁</span>
-            <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Calligraphy Wallpaper · 书法壁纸</span>
+            <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: 'var(--tracking-eyebrow)' }}>Calligraphy Wallpaper · 书法壁纸</span>
             <h3 className={styles.sectionTitle} style={{ margin: '16px 0 0 0' }}>{t('premium.wallpaperTitle')}</h3>
 
             {/* Phone simulator preview */}
@@ -928,14 +928,14 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                 alignItems: 'center',
                 color: WALLPAPERS[selectedWallpaper].fontColor,
                 opacity: 0.8,
-                fontFamily: 'sans-serif',
+                fontFamily: 'var(--font-sans)',
                 zIndex: 2,
                 textShadow: WALLPAPERS[selectedWallpaper].isDark
                   ? '0 1px 3px rgba(0,0,0,0.8)'
                   : '0 1px 2px rgba(0,0,0,0.1)'
               }}>
-                <span style={{ fontSize: 'var(--text-3xl)', fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>12:30</span>
-                <span style={{ fontSize: 'var(--text-base)' }}>{t('premium.wallpaperDate')}</span>
+                <span style={{ fontSize: 'var(--text-h2)', lineHeight: 'var(--leading-h2)', fontWeight: 'var(--weight-strong)', fontVariantNumeric: 'tabular-nums' }}>12:30</span>
+                <span style={{ fontSize: 'var(--text-label)', lineHeight: 'var(--leading-label)' }}>{t('premium.wallpaperDate')}</span>
               </div>
 
               {/* Calligraphy Name in Wallpaper */}
@@ -944,10 +944,11 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                 flexDirection: 'column',
                 alignItems: 'center',
                 color: WALLPAPERS[selectedWallpaper].fontColor,
-                fontFamily: "'Zhi Mang Xing UI', 'Zhi Mang Xing Names', 'STKaiti', 'Songti SC', serif",
-                fontSize: 'var(--text-5xl)',
-                lineHeight: 1.2,
-                letterSpacing: '4px',
+                fontFamily: 'var(--font-calligraphy)',
+                fontSize: 'var(--text-name-home)',
+                fontWeight: 'var(--weight-regular)',
+                lineHeight: 'var(--leading-name)',
+                letterSpacing: 'var(--tracking-name)',
                 writingMode: 'vertical-rl',
                 textOrientation: 'upright',
                 textShadow: WALLPAPERS[selectedWallpaper].isDark
@@ -960,10 +961,11 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                 {data.fullName}
 
                 <span style={{
-                  fontSize: 'var(--text-base)',
-                  fontFamily: 'sans-serif',
+                  fontSize: 'var(--text-pinyin)',
+                  lineHeight: 'var(--leading-pinyin)',
+                  letterSpacing: 'var(--tracking-pinyin)',
+                  fontFamily: 'var(--font-sans)',
                   opacity: 0.8,
-                  letterSpacing: '2px',
                   marginTop: '8px',
                   textShadow: WALLPAPERS[selectedWallpaper].isDark
                     ? '0 1px 3px rgba(0,0,0,0.8)'
@@ -1007,7 +1009,8 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                 alignItems: 'center',
                 color: WALLPAPERS[selectedWallpaper].fontColor,
                 opacity: 0.5,
-                fontSize: 'var(--text-xl)',
+                fontSize: 'var(--text-h3)',
+                lineHeight: 'var(--leading-h3)',
                 zIndex: 2,
                 textShadow: WALLPAPERS[selectedWallpaper].isDark
                   ? '0 1px 3px rgba(0,0,0,0.8)'
@@ -1050,13 +1053,13 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                     role="status"
                     aria-live="polite"
                     style={{
-                      fontSize: 'var(--text-base)',
+                      fontSize: 'var(--text-body)',
                       color: downloadStatus.includes('fail') || downloadStatus.includes('错误')
                         ? 'var(--primary-color)'
                         : 'var(--text-secondary)',
                       textAlign: 'center',
                       maxWidth: '100%',
-                      lineHeight: 1.4,
+                      lineHeight: 'var(--leading-body)',
                     }}
                   >
                     {downloadStatus}
@@ -1079,7 +1082,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
         {activeTab === 'strokes' && (
           <div style={{ position: 'relative' }}>
             <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>笔</span>
-            <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>Stroke Guide · 笔顺指引</span>
+            <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: 'var(--tracking-eyebrow)' }}>Stroke Guide · 笔顺指引</span>
             <h3 className={styles.sectionTitle} style={{ margin: '16px 0 8px 0' }}>{t('premium.strokeTitle')}</h3>
             <p className={styles.bodyText} style={{ marginBottom: '24px' }}>
               {t('premium.strokeDesc')}
@@ -1182,14 +1185,14 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                 <div className={styles.reportBlock}>
                   <h6 className={styles.reportBlockTitle}>{t('premium.yinYangBalanceTitle')}</h6>
                   <div className={styles.yinYangBar}>
-                    <div className={styles.yinYangBarSeg} style={{ width: `${yinPercentage}%`, background: '#111', color: 'white' }}>
+                    <div className={styles.yinYangBarSeg} style={{ width: `${yinPercentage}%`, background: 'var(--text-strong)', color: 'var(--surface-color)' }}>
                       {t('premium.yinLabel')} ({yinPercentage}%)
                     </div>
-                    <div className={styles.yinYangBarSeg} style={{ width: `${yangPercentage}%`, background: '#F8FAFC', color: '#111' }}>
+                    <div className={styles.yinYangBarSeg} style={{ width: `${yangPercentage}%`, background: 'var(--surface-elevated)', color: 'var(--text-strong)' }}>
                       {t('premium.yangLabel')} ({yangPercentage}%)
                     </div>
                   </div>
-                  <p style={{ margin: 0, fontSize: 'var(--text-base)', color: '#3A4550', lineHeight: 1.7 }}>
+                  <p style={{ margin: 0, fontSize: 'var(--text-body)', color: 'var(--text-primary)', lineHeight: 'var(--leading-body)' }}>
                     {yangPercentage === 50 ? (
                       t('premium.yinYangEquilibrium')
                     ) : yangPercentage > 50 ? (
@@ -1272,10 +1275,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                       <div key={index} className={styles.elementChip}>
                         <div className={styles.elementChipLabel}>{t('premium.charPrefix')} {index + 1}</div>
                         <div className={styles.elementChipChar}>{char.character}</div>
-                        <span
-                          className={styles.elementChipBadge}
-                          style={{ background: `var(--wuxing-${char.element})` }}
-                        >
+                        <span className={styles.elementChipBadge}>
                           {t(`elements.${char.element}`) || char.element}
                         </span>
                       </div>
@@ -1327,28 +1327,28 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                       {/* Five Element Nodes — 加大半径与描边,中文加粗放大 */}
                       {/* Wood */}
                       <circle cx="100" cy="30" r="15" fill={elements.includes('wood') ? 'var(--wuxing-wood)' : '#FFF'} stroke={elements.includes('wood') ? '#FFF' : '#5A6878'} strokeWidth="2" />
-                      <text x="100" y="35" fontSize="14" fontWeight="bold" textAnchor="middle" fill={elements.includes('wood') ? '#FFF' : '#1A1A1A'}>木</text>
-                      <text x="100" y="10" fontSize="13" fontWeight="600" textAnchor="middle" fill="#3A4550">{t('elements.wood')}</text>
+                      <text x="100" y="35" fontSize="14" fontWeight="600" textAnchor="middle" fill={elements.includes('wood') ? '#FFF' : '#1A1A1A'}>木</text>
+                      <text x="100" y="10" fontSize="13" fontWeight="600" textAnchor="middle" fill="var(--text-secondary)">{t('elements.wood')}</text>
 
                       {/* Fire */}
                       <circle cx="176" cy="75" r="15" fill={elements.includes('fire') ? 'var(--wuxing-fire)' : '#FFF'} stroke={elements.includes('fire') ? '#FFF' : '#5A6878'} strokeWidth="2" />
-                      <text x="176" y="80" fontSize="14" fontWeight="bold" textAnchor="middle" fill={elements.includes('fire') ? '#FFF' : '#1A1A1A'}>火</text>
-                      <text x="200" y="79" fontSize="13" fontWeight="600" textAnchor="middle" fill="#3A4550">{t('elements.fire')}</text>
+                      <text x="176" y="80" fontSize="14" fontWeight="600" textAnchor="middle" fill={elements.includes('fire') ? '#FFF' : '#1A1A1A'}>火</text>
+                      <text x="200" y="79" fontSize="13" fontWeight="600" textAnchor="middle" fill="var(--text-secondary)">{t('elements.fire')}</text>
 
                       {/* Earth */}
                       <circle cx="147" cy="155" r="15" fill={elements.includes('earth') ? 'var(--wuxing-earth)' : '#FFF'} stroke={elements.includes('earth') ? '#FFF' : '#5A6878'} strokeWidth="2" />
-                      <text x="147" y="160" fontSize="14" fontWeight="bold" textAnchor="middle" fill={elements.includes('earth') ? '#FFF' : '#1A1A1A'}>土</text>
-                      <text x="167" y="178" fontSize="13" fontWeight="600" textAnchor="middle" fill="#3A4550">{t('elements.earth')}</text>
+                      <text x="147" y="160" fontSize="14" fontWeight="600" textAnchor="middle" fill={elements.includes('earth') ? '#FFF' : '#1A1A1A'}>土</text>
+                      <text x="167" y="178" fontSize="13" fontWeight="600" textAnchor="middle" fill="var(--text-secondary)">{t('elements.earth')}</text>
 
                       {/* Metal */}
                       <circle cx="53" cy="155" r="15" fill={elements.includes('metal') ? 'var(--wuxing-metal)' : '#FFF'} stroke={elements.includes('metal') ? '#FFF' : '#5A6878'} strokeWidth="2" />
-                      <text x="53" y="160" fontSize="14" fontWeight="bold" textAnchor="middle" fill={elements.includes('metal') ? '#FFF' : '#1A1A1A'}>金</text>
-                      <text x="33" y="178" fontSize="13" fontWeight="600" textAnchor="middle" fill="#3A4550">{t('elements.metal')}</text>
+                      <text x="53" y="160" fontSize="14" fontWeight="600" textAnchor="middle" fill={elements.includes('metal') ? '#FFF' : '#1A1A1A'}>金</text>
+                      <text x="33" y="178" fontSize="13" fontWeight="600" textAnchor="middle" fill="var(--text-secondary)">{t('elements.metal')}</text>
 
                       {/* Water */}
                       <circle cx="24" cy="75" r="15" fill={elements.includes('water') ? 'var(--wuxing-water)' : '#FFF'} stroke={elements.includes('water') ? '#FFF' : '#5A6878'} strokeWidth="2" />
-                      <text x="24" y="80" fontSize="14" fontWeight="bold" textAnchor="middle" fill={elements.includes('water') ? '#FFF' : '#1A1A1A'}>水</text>
-                      <text x="0" y="79" fontSize="13" fontWeight="600" textAnchor="middle" fill="#3A4550">{t('elements.water')}</text>
+                      <text x="24" y="80" fontSize="14" fontWeight="600" textAnchor="middle" fill={elements.includes('water') ? '#FFF' : '#1A1A1A'}>水</text>
+                      <text x="0" y="79" fontSize="13" fontWeight="600" textAnchor="middle" fill="var(--text-secondary)">{t('elements.water')}</text>
                     </svg>
                     <span className={styles.pentagramCaption}>{t('premium.wuxingChartCaption')}</span>
                   </div>
@@ -1396,15 +1396,15 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
 
                 {/* Cultural Advice */}
                 <div style={{ borderTop: '1px dashed #E0E0E0', paddingTop: '16px' }}>
-                  <h6 className={styles.sectionTitle} style={{ fontSize: 'var(--text-lg)', margin: '0 0 8px 0', color: '#111' }}>{t('premium.harmonizerAdviceTitle')}</h6>
-                  <p style={{ margin: 0, fontSize: 'var(--text-base)', color: '#555', lineHeight: 1.7 }}>
+                  <h6 className={styles.sectionTitle} style={{ fontFamily: 'var(--font-sans)', fontSize: 'var(--text-h3)', lineHeight: 'var(--leading-h3)', fontWeight: 'var(--weight-strong)', margin: '0 0 8px 0', color: 'var(--text-strong)' }}>{t('premium.harmonizerAdviceTitle')}</h6>
+                  <p style={{ margin: 0, fontSize: 'var(--text-body)', color: 'var(--text-primary)', lineHeight: 'var(--leading-body)' }}>
                     {t('premium.harmonizerAdviceDesc', { elements: data.givenName.map(c => t(`elements.${c.element}`) || c.element).join(' & ') })}
                   </p>
                 </div>
 
                 {/* Cultural Foundations Glossary (阴阳五行与易经八卦的国学文化科普) */}
                 <div style={{ borderTop: '2px solid rgba(211,47,47,0.15)', marginTop: '24px', paddingTop: '20px' }}>
-                  <h6 className={styles.sectionTitle} style={{ fontSize: 'var(--text-2xl)', margin: '0 0 16px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <h6 className={styles.sectionTitle} style={{ fontSize: 'var(--text-h2)', lineHeight: 'var(--leading-h2)', margin: '0 0 16px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     {t('premium.culturalFoundationsTitle')}
                   </h6>
                   <div className={styles.glossary}>

@@ -36,7 +36,7 @@ type MeaningCategoryKey = 'wisdom' | 'courage' | 'beauty' | 'nature' | 'fortune'
 function renderInlineEmphasis(text: string) {
   return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
     /^\*\*[^*]+\*\*$/.test(part) ? (
-      <strong key={i} style={{ fontWeight: 700 }}>{part.slice(2, -2)}</strong>
+      <strong key={i} style={{ fontWeight: 'var(--weight-strong)' }}>{part.slice(2, -2)}</strong>
     ) : (
       <span key={i}>{part}</span>
     )
@@ -95,7 +95,7 @@ function SurnameOriginCard({ surname }: { surname: SurnameWithOrigins }) {
       )}
 
       <div>
-        <h3 style={{ margin: '0 0 10px 0', fontSize: 'var(--text-lg)', color: 'var(--primary-color)', fontWeight: 600 }}>
+        <h3 style={{ margin: '0 0 10px 0', fontSize: 'var(--text-h3)', lineHeight: 'var(--leading-h3)', color: 'var(--text-strong)', fontWeight: 'var(--weight-strong)' }}>
           {t('originOfSurname', { character: surname.character, pinyin: surname.pinyin })}
         </h3>
         {originText ? (
@@ -115,7 +115,7 @@ function SurnameOriginCard({ surname }: { surname: SurnameWithOrigins }) {
               </p>
             ))
         ) : (
-          <p className="reading-accent" style={{ margin: 0, textAlign: 'left' }}>
+          <p className="reading" style={{ margin: 0, textAlign: 'left' }}>
             {t('surnameGenericOrigin')}
           </p>
         )}
@@ -287,7 +287,7 @@ export default function ResultPage() {
     // 数据加载失败:提供友好的恢复路径,而非永远卡在 "Loading..."
     return (
       <div className="container flex-center" style={{ minHeight: '60vh', flexDirection: 'column', gap: '20px' }}>
-        <p style={{ fontSize: 'var(--text-lg)', color: 'var(--text-secondary)' }}>
+        <p style={{ fontSize: 'var(--text-body)', lineHeight: 'var(--leading-body)', color: 'var(--text-secondary)' }}>
           {t('notFoundOrExpired')}
         </p>
         <Link href={localePath(locale, '/generate')} className={styles.primaryLinkButton}>
@@ -332,7 +332,15 @@ export default function ResultPage() {
   const handleDownloadCard = async () => {
     // 确保字体已加载
     // 字体栈拆分后按栈顺序逐一 load：名字落在 Names 分片，UI 分片只覆盖固定文案
-    const fontStyles = ['68px "Zhi Mang Xing UI"', '68px "Zhi Mang Xing Names"', '20px "Inter"', '13px "Inter"'];
+    const fontStyles = [
+      '68px "Zhi Mang Xing UI"',
+      '68px "Zhi Mang Xing Names"',
+      '500 20px "Cormorant Garamond"',
+      '400 20px "Open Sans"',
+      '600 20px "Open Sans"',
+      '400 13px "Open Sans"',
+      '600 68px "Noto Serif SC"',
+    ];
     await Promise.allSettled(fontStyles.map(f => document.fonts.load(f)));
     await document.fonts.ready;
 
@@ -478,7 +486,7 @@ export default function ResultPage() {
     const maxWidth = 597; // 728 * 0.82
     const meaningText = data.meaning || '';
     
-    ctx.font = '13px "Inter", sans-serif';
+    ctx.font = '400 13px "Open Sans", sans-serif';
     const wrapMeaningText = (text: string, maxW: number): string[] => {
       const lines: string[] = [];
       let currentLine = '';
@@ -519,9 +527,9 @@ export default function ResultPage() {
     // 绘制书法名字
     // 含书法字体无法覆盖的字符时整名降级宋体（与卷轴策略一致，避免混排割裂）
     ctx.font = supportsCalligraphy(data.fullName)
-      ? '68px "Zhi Mang Xing UI", "Zhi Mang Xing Names", "STKaiti", serif'
-      : '68px "Songti SC", "STSong", "SimSun", serif';
-    ctx.fillStyle = '#1c1c1c';
+      ? '400 68px "Zhi Mang Xing UI", "Zhi Mang Xing Names", "STKaiti", serif'
+      : '600 68px "Noto Serif SC", "Songti SC", "STSong", serif';
+    ctx.fillStyle = '#2B2118';
     ctx.textBaseline = 'top';
     ctx.textAlign = 'left';
     const nameChars = [...data.fullName];
@@ -545,16 +553,16 @@ export default function ResultPage() {
 
     // 绘制拼音
     const pinyinY = nameY + nameHeight + gapNamePinyin;
-    ctx.font = '600 20px "Inter", sans-serif';
-    ctx.fillStyle = '#D32F2F';
+    ctx.font = '400 20px "Open Sans", sans-serif';
+    ctx.fillStyle = '#6B5D4F';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     ctx.fillText(pinyinList.join(' '), W / 2, pinyinY);
 
     // 绘制名字含义
     const meaningStartY = pinyinY + pinyinHeight + gapPinyinMeaning;
-    ctx.font = '13px "Inter", sans-serif';
-    ctx.fillStyle = '#424242';
+    ctx.font = '400 13px "Open Sans", sans-serif';
+    ctx.fillStyle = '#6B5D4F';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     meaningLines.forEach((line, idx) => {
@@ -639,9 +647,10 @@ export default function ResultPage() {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          fontSize: 'var(--text-sm)'
+          fontSize: 'var(--text-small)',
+          lineHeight: 'var(--leading-small)'
         }}>
-          <span style={{ color: 'var(--primary-color)', fontWeight: 600 }}>
+          <span style={{ color: 'var(--primary-color)', fontWeight: 'var(--weight-strong)' }}>
             🧪 测试工具栏 (Developer Mode): 模拟会员身份来测试分享功能
           </span>
           <button 
@@ -653,8 +662,9 @@ export default function ResultPage() {
               padding: '6px 12px',
               borderRadius: '4px',
               cursor: 'pointer',
-              fontWeight: 500,
-              fontSize: 'var(--text-sm)'
+              fontWeight: 'var(--weight-strong)',
+              fontSize: 'var(--text-small)',
+              lineHeight: 'var(--leading-small)',
             }}
           >
             {isPremium ? '切换为普通用户 (Free)' : '切换为已付费会员 (Premium)'}
@@ -663,10 +673,10 @@ export default function ResultPage() {
       )}
 
       <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-        <h1 style={{ fontSize: 'var(--text-page-title)', color: 'var(--primary-color)', marginBottom: '8px' }}>
+        <h1 style={{ fontSize: 'var(--text-h1)', lineHeight: 'var(--leading-h1)', letterSpacing: 'var(--tracking-h1)', color: 'var(--text-strong)', marginBottom: '8px' }}>
           {t('title')}
         </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-lg)' }}>
+        <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-body)', lineHeight: 'var(--leading-body)' }}>
           {t('subtitle')}
         </p>
       </div>
@@ -695,12 +705,13 @@ export default function ResultPage() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: 'clamp(5rem, 24vw, 10rem)',
-              fontFamily: 'var(--font-song)',
+              fontSize: 'var(--text-watermark-xl)',
+              fontFamily: 'var(--font-serif-cn)',
+              fontWeight: 'var(--weight-strong)',
               color: 'var(--text-primary)',
               opacity: 0.035,
-              letterSpacing: '0.15em',
-              paddingLeft: '0.15em',
+              letterSpacing: 'var(--tracking-name)',
+              paddingLeft: 'var(--tracking-name)',
               whiteSpace: 'nowrap',
               pointerEvents: 'none',
               userSelect: 'none',
@@ -712,12 +723,12 @@ export default function ResultPage() {
             {/* 大红色字姓名 - 使用 clamp 流体字号,避免 3-4 字姓名在小屏溢出 */}
             <div style={{
               position: 'relative',
-              fontSize: 'clamp(2.5rem, 12vw, 5rem)',
-              fontFamily: 'var(--font-song)',
-              color: 'var(--primary-color)',
-              fontWeight: 700,
-              letterSpacing: '0.05em',
-              lineHeight: 1.2,
+              fontSize: 'var(--text-name-result)',
+              fontFamily: 'var(--font-calligraphy)',
+              color: 'var(--text-strong)',
+              fontWeight: 'var(--weight-regular)',
+              letterSpacing: 'var(--tracking-name)',
+              lineHeight: 'var(--leading-name)',
               zIndex: 2,
               overflowWrap: 'break-word'
             }}>
@@ -735,11 +746,12 @@ export default function ResultPage() {
           }}>
             {pinyinList.map((syl, i) => (
               <span key={i} style={{
-                fontSize: 'var(--text-xl)',
+                fontSize: 'var(--text-pinyin)',
                 color: 'var(--text-secondary)',
                 fontFamily: 'var(--font-sans)',
-                fontWeight: 500,
-                letterSpacing: '0.03em'
+                fontWeight: 'var(--weight-regular)',
+                lineHeight: 'var(--leading-pinyin)',
+                letterSpacing: 'var(--tracking-pinyin)'
               }}>
                 {syl}
               </span>
@@ -812,7 +824,7 @@ export default function ResultPage() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#FFFFFF',
+              color: 'var(--text-on-primary)',
               boxShadow: '0 4px 12px rgba(211,47,47,0.25)',
               transition: 'transform 0.1s, opacity 0.2s',
               zIndex: 2,
@@ -850,12 +862,13 @@ export default function ResultPage() {
           boxShadow: 'none'
         }}>
           <h2 style={{
-            fontSize: 'var(--text-base)',
-            color: 'var(--primary-color)',
-            fontWeight: 600,
-            letterSpacing: '0.1em',
+            fontFamily: 'var(--font-sans)',
+            fontSize: 'var(--text-h3)',
+            lineHeight: 'var(--leading-h3)',
+            letterSpacing: 'var(--tracking-h3)',
+            color: 'var(--text-strong)',
+            fontWeight: 'var(--weight-strong)',
             margin: '0 0 12px 0',
-            textTransform: 'uppercase'
           }}>
             NAME SIGNIFICANCE · 寓意解读
           </h2>
@@ -867,7 +880,7 @@ export default function ResultPage() {
         {/* 书法展示 - 毛笔卷轴展示 (在寓意解读的下方) */}
         <div style={{ marginBottom: '32px' }}>
           <CalligraphyDisplay name={data.fullName} />
-          <p className="reading-accent" style={{ textAlign: 'center', fontSize: '1rem', lineHeight: 1.7, margin: '10px 0 0' }}>
+          <p className="caption" style={{ textAlign: 'center', margin: '10px 0 0' }}>
             {t('calligraphyCaption')}
           </p>
         </div>
@@ -876,7 +889,7 @@ export default function ResultPage() {
         <div className="band-bleed band-bleed-pad">
         {/* Cultural Background & Surname Origin */}
         <div>
-          <h2 style={{ fontSize: 'var(--text-xl)', marginBottom: '12px', color: 'var(--primary-color)' }}>
+          <h2 style={{ fontSize: 'var(--text-h2)', lineHeight: 'var(--leading-h2)', letterSpacing: 'var(--tracking-h2)', marginBottom: '12px', color: 'var(--text-strong)' }}>
             {t('culturalBackground')}
           </h2>
           {String(t('surnameImportance'))
@@ -909,7 +922,7 @@ export default function ResultPage() {
             });
 
             return (
-              <p className="reading-accent" style={{ fontSize: 'var(--text-base)', lineHeight: 1.75, margin: '0 0 24px' }}>
+              <p className="gloss" style={{ margin: '0 0 24px' }}>
                 {culturalNote}
               </p>
             );
@@ -919,7 +932,7 @@ export default function ResultPage() {
         {/* Historical Figures (Moved inside the card, directly following the origin section) */}
         {data.historicalFigures && data.historicalFigures.length > 0 && (
           <div style={{ marginTop: '24px', borderTop: '1px dashed var(--border-color)', paddingTop: '24px' }}>
-            <h2 style={{ fontSize: 'var(--text-xl)', marginBottom: '16px', color: 'var(--primary-color)' }}>
+            <h2 style={{ fontSize: 'var(--text-h2)', lineHeight: 'var(--leading-h2)', letterSpacing: 'var(--tracking-h2)', marginBottom: '16px', color: 'var(--text-strong)' }}>
               {t('historicalFigures')}
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -936,10 +949,10 @@ export default function ResultPage() {
         {isPremium && (
           <div style={{ marginTop: '32px', paddingTop: '32px', textAlign: 'center' }}>
             <div>
-              <h2 style={{ fontSize: 'var(--text-xl)', color: 'var(--primary-color)', marginBottom: '8px' }}>
+              <h2 style={{ fontSize: 'var(--text-h2)', lineHeight: 'var(--leading-h2)', letterSpacing: 'var(--tracking-h2)', color: 'var(--text-strong)', marginBottom: '8px' }}>
                 🎉 {t('share.title')}
               </h2>
-              <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-base)', marginBottom: '24px' }}>
+              <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-body)', lineHeight: 'var(--leading-body)', marginBottom: '24px' }}>
                 {t('share.description')}
               </p>
 
@@ -997,7 +1010,8 @@ export default function ResultPage() {
               maxWidth: '640px',
               textAlign: 'center',
               color: 'var(--text-secondary)',
-              fontSize: 'var(--text-sm)',
+              fontSize: 'var(--text-small)',
+              lineHeight: 'var(--leading-small)',
             }}
           >
             {t('yinyangApprox')}
@@ -1024,7 +1038,8 @@ export default function ResultPage() {
               border: 'none',
               padding: '4px 8px',
               color: 'var(--text-secondary)',
-              fontSize: 'var(--text-sm)',
+              fontSize: 'var(--text-small)',
+              lineHeight: 'var(--leading-small)',
               textDecoration: 'underline',
               cursor: isDeleting ? 'default' : 'pointer',
               opacity: isDeleting ? 0.6 : 1,
@@ -1033,7 +1048,7 @@ export default function ResultPage() {
             {t('deleteName')}
           </button>
           {deleteError && (
-            <p role="alert" style={{ margin: '8px 0 0 0', color: 'var(--element-fire)', fontSize: 'var(--text-sm)' }}>
+            <p role="alert" style={{ margin: '8px 0 0 0', color: 'var(--primary-color)', fontSize: 'var(--text-small)', lineHeight: 'var(--leading-small)' }}>
               {deleteError}
             </p>
           )}

@@ -319,7 +319,7 @@ export async function GET(request: Request) {
               alignItems: 'center',
               fontSize: 32,
               color: '#e94560',
-              fontWeight: 700,
+              fontWeight: 600,
               letterSpacing: 2,
             }}
           >

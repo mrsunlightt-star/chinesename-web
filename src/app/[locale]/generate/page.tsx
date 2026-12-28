@@ -566,7 +566,7 @@ export default function GeneratePage() {
     (phase === 'flipping' || phase === 'inking' || phase === 'poised');
 
   return (
-    <div className={styles.page} data-page="generate">
+    <div className={styles.page}>
       {isDev && (
         <div className={styles.devBanner}>
           <span className={styles.devBannerText}>

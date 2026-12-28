@@ -21,14 +21,16 @@
 }
 
 .logoIcon {
-  font-size: var(--text-2xl);
+  font-size: var(--text-h3);
 }
 
 .logoText {
-  font-size: var(--text-xl);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--primary-color);
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-serif);
+  line-height: var(--leading-h3);
+  letter-spacing: var(--tracking-h3);
+  color: var(--text-strong);
 }
 
 .nav {
@@ -37,7 +39,10 @@
 }
 
 .navLink {
-  font-weight: 500;
+  font-size: var(--text-label);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-label);
+  letter-spacing: var(--tracking-label);
   color: var(--text-secondary);
   /* 触控目标至少 44px,适配触摸屏笔记本 */
   display: inline-flex;
@@ -53,7 +58,7 @@
 /* 当前页指示：此前只有 hover 反馈，用户看不出自己在哪一页 */
 .navLink[aria-current='page'] {
   color: var(--primary-color);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   box-shadow: inset 0 -2px 0 var(--primary-color);
 }
 
@@ -121,7 +126,9 @@
     /* 触控目标 44px */
     padding: 14px 24px;
     min-height: 44px;
-    font-weight: 500;
+    font-size: var(--text-label);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-label);
     color: var(--text-secondary);
     text-decoration: none;
   }
@@ -133,6 +140,6 @@
 
   .mobileNavLink[aria-current='page'] {
     color: var(--primary-color);
-    font-weight: 600;
+    font-weight: var(--weight-strong);
   }
 }

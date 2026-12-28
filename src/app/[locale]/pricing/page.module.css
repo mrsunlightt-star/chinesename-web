@@ -6,7 +6,9 @@
   border-radius: var(--radius-sm);
   margin-bottom: var(--space-8);
   text-align: center;
-  font-weight: 600;
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-label);
 }
 
 .alertSuccess {
@@ -54,23 +56,27 @@
 }
 
 .featureTitle {
-  font-size: var(--text-xl);
-  color: var(--primary-color);
+  font-size: var(--text-h3);
+  color: var(--text-strong);
   margin-bottom: var(--space-5);
-  font-weight: 700;
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-h3);
+  letter-spacing: var(--tracking-h3);
 }
 
 .featureDesc {
-  font-size: var(--text-base);
+  font-size: var(--text-body);
   color: var(--text-primary);
-  line-height: 1.75;
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
   margin-bottom: var(--space-5);
 }
 
 .featureDescSecondary {
   composes: featureDesc;
   color: var(--text-secondary);
-  font-size: var(--text-sm);
+  font-size: var(--text-gloss);
+  line-height: var(--leading-gloss);
   margin-bottom: 0;
 }
 
@@ -117,20 +123,22 @@
 }
 
 .faqQuestion {
-  font-size: var(--text-lg);
+  font-size: var(--text-h3);
   margin-bottom: var(--space-4);
-  color: var(--text-primary);
-  font-weight: 700;
+  color: var(--text-strong);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-h3);
+  letter-spacing: var(--tracking-h3);
 }
 
 .faqAnswer {
   color: var(--text-primary);
   font-family: var(--font-reading);
-  font-size: var(--text-reading-sm);
+  font-size: var(--text-reading);
   letter-spacing: var(--tracking-reading);
   line-height: var(--leading-reading);
   margin: 0;
-  max-width: 64ch;
+  max-width: var(--measure-reading);
 }
 
 /* Responsive */

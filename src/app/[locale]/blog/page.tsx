@@ -76,21 +76,21 @@ export default async function BlogIndexPage({
           style={{
             border: 'none',
             padding: 0,
-            letterSpacing: '0.1em',
-            color: 'var(--primary-color)',
+            letterSpacing: 'var(--tracking-eyebrow)',
           }}
         >
           {t('metaTag')}
         </span>
         <h1
           className="editorial-title"
-          style={{ fontSize: 'clamp(2.5rem, 4vw, var(--text-page-title))', margin: '16px 0' }}
+          style={{ fontSize: 'var(--text-h1)', lineHeight: 'var(--leading-h1)', letterSpacing: 'var(--tracking-h1)', margin: '16px 0' }}
         >
           {t('title')}
         </h1>
         <p
           style={{
-            fontSize: 'var(--text-lg)',
+            fontSize: 'var(--text-body)',
+            lineHeight: 'var(--leading-body)',
             color: 'var(--text-secondary)',
             maxWidth: '600px',
             margin: '0 auto',
@@ -137,12 +137,14 @@ export default async function BlogIndexPage({
           textAlign: 'center',
         }}
       >
-        <h2 style={{ marginBottom: '12px', fontSize: 'var(--text-3xl)' }}>
+        <h2 style={{ marginBottom: '12px', fontSize: 'var(--text-h2)', lineHeight: 'var(--leading-h2)', letterSpacing: 'var(--tracking-h2)' }}>
           {t('cta.title')}
         </h2>
         <p
           style={{
             color: 'var(--text-secondary)',
+            fontSize: 'var(--text-body)',
+            lineHeight: 'var(--leading-body)',
             marginBottom: '24px',
             maxWidth: '500px',
             margin: '0 auto 24px',
@@ -160,7 +162,10 @@ export default async function BlogIndexPage({
             background: 'var(--primary-color)',
             color: 'var(--text-on-primary)',
             textDecoration: 'none',
-            fontWeight: 600,
+            fontSize: 'var(--text-button)',
+            lineHeight: 'var(--leading-button)',
+            letterSpacing: 'var(--tracking-button)',
+            fontWeight: 'var(--weight-strong)',
           }}
         >
           {t('cta.button')}

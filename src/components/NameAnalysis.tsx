@@ -111,8 +111,8 @@ export function NameAnalysis({ data, t }: NameAnalysisProps) {
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
-              <span style={{ fontWeight: 600, fontSize: 'var(--text-lg)', letterSpacing: '0.05em' }}>{t('familyNameLabel')}</span>
-              <span className="editorial-meta">
+              <span style={{ fontWeight: 'var(--weight-strong)', fontSize: 'var(--text-h3)', lineHeight: 'var(--leading-h3)', letterSpacing: 'var(--tracking-h3)' }}>{t('familyNameLabel')}</span>
+              <span className="editorial-meta-pinyin">
                 {data.surname.pinyin}
               </span>
               <button 
@@ -127,7 +127,7 @@ export function NameAnalysis({ data, t }: NameAnalysisProps) {
                 </svg>
               </button>
             </div>
-            <p style={{ fontWeight: 400, fontSize: 'var(--text-base)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+            <p style={{ fontWeight: 'var(--weight-regular)', fontSize: 'var(--text-body)', color: 'var(--text-secondary)', lineHeight: 'var(--leading-body)' }}>
               {surnameTr?.[data.surname.character]?.meaning || currentSurname.meaning || data.surname.meaning}
             </p>
           </div>
@@ -143,11 +143,11 @@ export function NameAnalysis({ data, t }: NameAnalysisProps) {
               </div>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px', flexWrap: 'wrap' }}>
-                  <span style={{ fontWeight: 600, fontSize: 'var(--text-lg)', letterSpacing: '0.05em' }}>{t('givenNameLabel')}</span>
-                  <span className="editorial-meta">
+                  <span style={{ fontWeight: 'var(--weight-strong)', fontSize: 'var(--text-h3)', lineHeight: 'var(--leading-h3)', letterSpacing: 'var(--tracking-h3)' }}>{t('givenNameLabel')}</span>
+                  <span className="editorial-meta-pinyin">
                     {char.pinyin}
                   </span>
-                  <span className="editorial-meta-tag" style={{ color: `var(--element-${char.element})`, borderColor: `var(--element-${char.element})` }}>
+                  <span className="editorial-meta-tag">
                     {t(`elements.${char.element}` as `elements.${typeof char.element}`) || char.element}
                   </span>
                   {/* 笔画数: 来自 GIVEN_NAME_CHARS(含新维度),旧数据无则隐藏 */}
@@ -174,7 +174,7 @@ export function NameAnalysis({ data, t }: NameAnalysisProps) {
                     </svg>
                   </button>
                 </div>
-                <p style={{ fontWeight: 400, fontSize: 'var(--text-base)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+                <p style={{ fontWeight: 'var(--weight-regular)', fontSize: 'var(--text-body)', color: 'var(--text-secondary)', lineHeight: 'var(--leading-body)' }}>
                   {givenNameTr?.[char.character]?.meaning || currentChar.meaning || char.meaning}
                 </p>
               </div>

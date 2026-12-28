@@ -21,7 +21,10 @@
 }
 
 .postCard:hover .postTitle {
-  color: var(--primary-color);
+  color: var(--text-strong);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
 }
 
 .postLink {
@@ -35,18 +38,19 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
   color: var(--text-secondary);
   margin-bottom: 6px;
 }
 
 .postCategory {
-  color: var(--primary-color);
-  font-weight: 600;
+  color: var(--text-secondary);
+  font-weight: var(--weight-strong);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  /* 从 0.75rem(11px)提升到 12px:小字加字距低于可读性下限 */
-  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-eyebrow);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
 }
 
 .postDate,
@@ -55,21 +59,21 @@
 }
 
 .postTitle {
-  /* 去掉卡片后可用宽度变大，标题可以更实一档 */
-  font-size: var(--text-2xl);
+  font-size: var(--text-h2);
   margin: 0 0 8px;
-  color: var(--text-primary);
-  line-height: 1.35;
+  color: var(--text-strong);
+  line-height: var(--leading-h2);
+  letter-spacing: var(--tracking-h2);
   transition: color var(--transition-fast);
 }
 
 .postExcerpt {
   color: var(--text-secondary);
-  /* Paper & Ink：列表摘要与长文正文同一阅读字体，16px / 1.65 */
+  /* 摘要与正文同一阅读字体与字阶 */
   font-family: var(--font-reading);
-  font-size: var(--text-base);
-  line-height: 1.65;
-  letter-spacing: 0.003em;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
   margin: 0 0 10px;
   /* 限制 2 行,避免长摘要把卡片撑过高,保持信息密度 */
   display: -webkit-box;
@@ -80,8 +84,10 @@
 
 .readMore {
   color: var(--primary-color);
-  font-weight: 600;
-  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+  font-size: var(--text-button);
+  line-height: var(--leading-button);
+  letter-spacing: var(--tracking-button);
 }
 
 @media (max-width: 640px) {
@@ -90,7 +96,7 @@
   }
 
   .postTitle {
-    font-size: var(--text-lg);
+    font-size: var(--text-h2);
   }
 
   .postMeta {

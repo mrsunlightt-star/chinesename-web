@@ -538,13 +538,13 @@ export default function PayPalV6Button({
         width: '100%',
         padding: '14px 16px',
         color: 'var(--text-primary)',
-        fontSize: 'var(--text-sm)',
+        fontSize: 'var(--text-body)',
+        lineHeight: 'var(--leading-body)',
         background: 'rgba(0,0,0,0.03)',
         border: '1px solid var(--border-color)',
         borderRadius: '6px',
-        lineHeight: 1.6,
       }}>
-        <div style={{ fontWeight: 600, marginBottom: '6px' }}>
+        <div style={{ fontWeight: 'var(--weight-strong)', marginBottom: '6px' }}>
           {tPay('fallbackTitle')}
         </div>
         <div style={{ color: 'var(--text-secondary)' }}>
@@ -567,9 +567,10 @@ export default function PayPalV6Button({
           borderRadius: '4px',
           cursor: directPending ? 'default' : 'pointer',
           opacity: directPending ? 0.7 : 1,
-          fontSize: 'var(--text-base)',
-          fontWeight: 700,
-          letterSpacing: '0.01em',
+          fontSize: 'var(--text-button)',
+          fontWeight: 'var(--weight-strong)',
+          lineHeight: 'var(--leading-button)',
+          letterSpacing: 'var(--tracking-button)',
         }}
       >
         {directPending
@@ -580,9 +581,9 @@ export default function PayPalV6Button({
       {directError && (
         <div style={{
           marginTop: '8px',
-          fontSize: 'var(--text-xs)',
-          color: 'var(--element-fire)',
-          lineHeight: 1.5,
+          fontSize: 'var(--text-small)',
+          color: 'var(--primary-color)',
+          lineHeight: 'var(--leading-small)',
         }}>
           {directError}
         </div>
@@ -592,16 +593,16 @@ export default function PayPalV6Button({
       <details style={{ marginTop: '8px' }}>
         <summary style={{
           cursor: 'pointer',
-          fontSize: 'var(--text-xs)',
+          fontSize: 'var(--text-small)',
           color: 'var(--text-secondary)',
         }}>
           {initError}
         </summary>
         <div style={{
           marginTop: '4px',
-          fontSize: 'var(--text-xs)',
+          fontSize: 'var(--text-small)',
           color: 'var(--text-secondary)',
-          lineHeight: 1.5,
+          lineHeight: 'var(--leading-small)',
         }}>
           {tPay('fallbackDesc')}
         </div>
@@ -621,7 +622,7 @@ export default function PayPalV6Button({
           background: 'rgba(0,0,0,0.03)',
           borderRadius: '4px',
           color: 'var(--text-secondary)',
-          fontSize: 'var(--text-sm)',
+          fontSize: 'var(--text-label)',
         }}>
           ⏳ {tCommon('loading')}
         </div>
@@ -639,10 +640,10 @@ export default function PayPalV6Button({
         <div style={{ marginTop: '8px', textAlign: 'center' }}>
           {directError && (
             <div style={{
-              fontSize: 'var(--text-xs)',
-              color: 'var(--element-fire)',
+              fontSize: 'var(--text-small)',
+              color: 'var(--primary-color)',
               marginBottom: '4px',
-              lineHeight: 1.5,
+              lineHeight: 'var(--leading-small)',
             }}>
               {directError}
             </div>
@@ -656,7 +657,7 @@ export default function PayPalV6Button({
               border: 'none',
               padding: '4px 8px',
               cursor: directPending ? 'default' : 'pointer',
-              fontSize: 'var(--text-xs)',
+              fontSize: 'var(--text-small)',
               color: 'var(--text-secondary)',
               textDecoration: 'underline',
               textUnderlineOffset: '3px',
@@ -679,9 +680,9 @@ export default function PayPalV6Button({
           }}>
             <div style={{ flex: 1, height: '1px', background: 'var(--border-color)' }} />
             <span style={{
-              fontSize: 'var(--text-xs)',
+              fontSize: 'var(--text-small)',
               color: 'var(--text-secondary)',
-              letterSpacing: '0.05em',
+              letterSpacing: 'var(--tracking-label)',
             }}>
               or
             </span>
@@ -700,8 +701,10 @@ export default function PayPalV6Button({
               border: `1px solid ${showCardForm ? 'var(--primary-color)' : 'var(--border-color)'}`,
               borderRadius: '8px',
               cursor: 'pointer',
-              fontSize: 'var(--text-base)',
-              fontWeight: 500,
+              fontSize: 'var(--text-button)',
+              fontWeight: 'var(--weight-strong)',
+              lineHeight: 'var(--leading-button)',
+              letterSpacing: 'var(--tracking-button)',
               transition: 'all 0.15s ease',
             }}
           >
@@ -713,10 +716,11 @@ export default function PayPalV6Button({
               <div style={{ marginBottom: '12px' }}>
                 <label style={{
                   display: 'block',
-                  fontSize: 'var(--text-xs)',
+                  fontSize: 'var(--text-label)',
+                  lineHeight: 'var(--leading-label)',
                   color: 'var(--text-secondary)',
                   marginBottom: '6px',
-                  fontWeight: 500,
+                  fontWeight: 'var(--weight-strong)',
                 }}>
                   Card number
                 </label>
@@ -732,10 +736,11 @@ export default function PayPalV6Button({
                 <div>
                   <label style={{
                     display: 'block',
-                    fontSize: 'var(--text-xs)',
+                    fontSize: 'var(--text-label)',
+                    lineHeight: 'var(--leading-label)',
                     color: 'var(--text-secondary)',
                     marginBottom: '6px',
-                    fontWeight: 500,
+                    fontWeight: 'var(--weight-strong)',
                   }}>
                     Expiry
                   </label>
@@ -744,10 +749,11 @@ export default function PayPalV6Button({
                 <div>
                   <label style={{
                     display: 'block',
-                    fontSize: 'var(--text-xs)',
+                    fontSize: 'var(--text-label)',
+                    lineHeight: 'var(--leading-label)',
                     color: 'var(--text-secondary)',
                     marginBottom: '6px',
-                    fontWeight: 500,
+                    fontWeight: 'var(--weight-strong)',
                   }}>
                     CVV
                   </label>
@@ -758,10 +764,11 @@ export default function PayPalV6Button({
               <div style={{ marginBottom: '12px' }}>
                 <label style={{
                   display: 'block',
-                  fontSize: 'var(--text-xs)',
+                  fontSize: 'var(--text-label)',
+                  lineHeight: 'var(--leading-label)',
                   color: 'var(--text-secondary)',
                   marginBottom: '6px',
-                  fontWeight: 500,
+                  fontWeight: 'var(--weight-strong)',
                 }}>
                   Billing ZIP / Postal code
                 </label>
@@ -776,13 +783,15 @@ export default function PayPalV6Button({
                     width: '100%',
                     padding: '12px 16px',
                     minHeight: '44px',
-                    fontSize: 'var(--text-base)',
-                    border: '1px solid #E0E0E0',
+                    fontSize: 'var(--text-input)',
+                    fontWeight: 'var(--weight-regular)',
+                    lineHeight: 'var(--leading-input)',
+                    border: '1px solid var(--border-color)',
                     borderRadius: '8px',
                     boxSizing: 'border-box',
-                    background: '#FFFFFF',
-                    color: '#212121',
-                    fontFamily: "'Inter', -apple-system, sans-serif",
+                    background: 'var(--surface-color)',
+                    color: 'var(--text-primary)',
+                    fontFamily: 'var(--font-sans)',
                   }}
                 />
               </div>
@@ -793,8 +802,9 @@ export default function PayPalV6Button({
                   marginBottom: '12px',
                   background: 'rgba(244,67,54,0.06)',
                   borderRadius: '6px',
-                  color: 'var(--element-fire, #D32F2F)',
-                  fontSize: 'var(--text-sm)',
+                  color: 'var(--primary-color)',
+                  fontSize: 'var(--text-small)',
+                  lineHeight: 'var(--leading-small)',
                 }}>
                   ⚠️ {cardError}
                 </div>
@@ -808,13 +818,15 @@ export default function PayPalV6Button({
                   width: '100%',
                   padding: '14px 16px',
                   minHeight: '48px',
-                  background: cardSubmitting ? '#ccc' : 'var(--primary-color)',
-                  color: 'white',
+                  background: cardSubmitting ? 'var(--surface-elevated)' : 'var(--primary-color)',
+                  color: cardSubmitting ? 'var(--text-secondary)' : 'var(--text-on-primary)',
                   border: 'none',
                   borderRadius: '8px',
                   cursor: cardSubmitting ? 'not-allowed' : 'pointer',
-                  fontSize: 'var(--text-base)',
-                  fontWeight: 600,
+                  fontSize: 'var(--text-button)',
+                  fontWeight: 'var(--weight-strong)',
+                  lineHeight: 'var(--leading-button)',
+                  letterSpacing: 'var(--tracking-button)',
                   opacity: cardSubmitting ? 0.7 : 1,
                 }}
               >
@@ -825,9 +837,9 @@ export default function PayPalV6Button({
 
               <p style={{
                 marginTop: '12px',
-                fontSize: 'var(--text-xs)',
+                fontSize: 'var(--text-small)',
                 color: 'var(--text-secondary)',
-                lineHeight: 1.5,
+                lineHeight: 'var(--leading-small)',
                 textAlign: 'center',
               }}>
                 By paying with your card, you acknowledge that your data will be processed by PayPal subject to the{' '}

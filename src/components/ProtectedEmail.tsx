@@ -41,7 +41,7 @@ export default function ProtectedEmail({
           color: 'inherit',
           cursor: 'pointer',
           textAlign: 'left',
-          fontWeight: strong ? 700 : undefined,
+          fontWeight: strong ? 'var(--weight-strong)' : undefined,
         }}
       >
         {buttonLabel}
@@ -56,7 +56,7 @@ export default function ProtectedEmail({
       className={className}
       style={{
         color: 'inherit',
-        fontWeight: strong ? 700 : undefined,
+        fontWeight: strong ? 'var(--weight-strong)' : undefined,
       }}
     >
       {address}

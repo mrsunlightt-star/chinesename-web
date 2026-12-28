@@ -4,8 +4,9 @@
   justify-content: center;
   padding: 6px 14px;
   border-radius: var(--radius-sm);
-  font-size: var(--text-sm);
-  font-weight: 500;
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-label);
   transition: all var(--transition-fast);
 }
 

@@ -277,7 +277,9 @@ export default function Header() {
                               padding: '10px 14px',
                               borderRadius: 'var(--radius-sm)',
                               color: 'var(--text-primary)',
-                              fontSize: 'var(--text-base)',
+                              fontSize: 'var(--text-label)',
+                              fontWeight: 'var(--weight-regular)',
+                              lineHeight: 'var(--leading-label)',
                               textDecoration: 'none',
                             }}
                           >
@@ -303,7 +305,9 @@ export default function Header() {
                             border: 'none',
                             background: 'transparent',
                             color: 'var(--text-secondary)',
-                            fontSize: 'var(--text-base)',
+                            fontSize: 'var(--text-label)',
+                            fontWeight: 'var(--weight-regular)',
+                            lineHeight: 'var(--leading-label)',
                             cursor: 'pointer',
                             textAlign: 'left',
                             width: '100%',
@@ -379,7 +383,7 @@ export default function Header() {
                   openSignUp();
                 }}
                 className={styles.mobileNavLink}
-                style={{ border: 'none', background: 'transparent', cursor: 'pointer', textAlign: 'left', color: 'var(--primary-color)', fontWeight: 700 }}
+                style={{ border: 'none', background: 'transparent', cursor: 'pointer', textAlign: 'left', color: 'var(--primary-color)', fontWeight: 'var(--weight-strong)' }}
               >
                 {signupText}
               </button>
@@ -417,7 +421,9 @@ export default function Header() {
                   background: 'transparent',
                   border: 'none',
                   color: 'var(--text-secondary)',
-                  fontSize: 'var(--text-base)',
+                  fontSize: 'var(--text-label)',
+                  fontWeight: 'var(--weight-regular)',
+                  lineHeight: 'var(--leading-label)',
                   cursor: 'pointer',
                   textAlign: 'left',
                   width: '100%',

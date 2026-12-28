@@ -66,17 +66,17 @@ export default async function AboutPage({
       {/* Editorial hero — left aligned, no centering */}
       <header className={`editorial-header ${styles.header}`}>
         <span className="ghost-character" aria-hidden="true">名</span>
-        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
+        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: 'var(--tracking-eyebrow)' }}>
           {t('sections.tradition.metaTag')}
         </span>
-        <h1 className="editorial-title" style={{ fontSize: 'var(--text-page-title)', margin: '16px 0' }}>{t('title')}</h1>
+        <h1 className="editorial-title" style={{ fontSize: 'var(--text-h1)', lineHeight: 'var(--leading-h1)', letterSpacing: 'var(--tracking-h1)', margin: '16px 0' }}>{t('title')}</h1>
         <p className={styles.headerSubtitle}>{t('subtitle')}</p>
       </header>
 
       {/* Tradition */}
       <section className={styles.section}>
         <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>道</span>
-        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
+        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: 'var(--tracking-eyebrow)' }}>
           {t('sections.tradition.chapter')}
         </span>
         <h2 className={`editorial-title ${styles.sectionTitle}`}>{t('sections.tradition.title')}</h2>
@@ -99,7 +99,7 @@ export default async function AboutPage({
       {/* Name Structure */}
       <section className={styles.section}>
         <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>名</span>
-        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
+        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: 'var(--tracking-eyebrow)' }}>
           {t('sections.structure.chapter')}
         </span>
         <h2 className={`editorial-title ${styles.sectionTitle}`}>{t('sections.structure.title')}</h2>
@@ -156,7 +156,7 @@ export default async function AboutPage({
       {/* Surname Origin */}
       <section className={styles.section}>
         <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>姓</span>
-        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
+        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: 'var(--tracking-eyebrow)' }}>
           {t('sections.surnameOrigin.chapter')}
         </span>
         <h2 className={`editorial-title ${styles.sectionTitle}`}>{t('sections.surnameOrigin.title')}</h2>
@@ -207,7 +207,7 @@ export default async function AboutPage({
       {/* Yin-Yang Origin */}
       <section className={styles.section}>
         <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>陰</span>
-        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
+        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: 'var(--tracking-eyebrow)' }}>
           {t('sections.yinyangOrigin.chapter')}
         </span>
         <h2 className={`editorial-title ${styles.sectionTitle}`}>{t('sections.yinyangOrigin.title')}</h2>
@@ -257,7 +257,7 @@ export default async function AboutPage({
       {/* Five Elements */}
       <section className={styles.section}>
         <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>元</span>
-        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
+        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: 'var(--tracking-eyebrow)' }}>
           {t('sections.fiveElements.chapter')}
         </span>
         <h2 className={`editorial-title ${styles.sectionTitle}`}>{t('sections.fiveElements.title')}</h2>
@@ -311,7 +311,7 @@ export default async function AboutPage({
       {/* Naming Association Methods */}
       <section className={styles.section}>
         <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>法</span>
-        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: '0.1em' }}>
+        <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: 'var(--tracking-eyebrow)' }}>
           {t('sections.namingAssociation.chapter')}
         </span>
         <h2 className={`editorial-title ${styles.sectionTitle}`}>{t('sections.namingAssociation.title')}</h2>

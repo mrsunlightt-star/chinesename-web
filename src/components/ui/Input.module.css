@@ -6,9 +6,11 @@
 }
 
 .label {
-  font-weight: 500;
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-label);
+  letter-spacing: var(--tracking-label);
   color: var(--text-primary);
-  font-size: var(--text-base);
 }
 
 .input {
@@ -19,7 +21,9 @@
   background: var(--surface-color);
   color: var(--text-primary);
   /* 字号必须 >=16px,否则 iOS Safari 聚焦时会自动放大整个页面 */
-  font-size: var(--text-base);
+  font-size: var(--text-input);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-input);
   transition: all var(--transition-fast);
   min-height: 44px;
 }
@@ -35,6 +39,7 @@
 }
 
 .errorText {
-  color: var(--element-fire);
-  font-size: var(--text-sm);
+  color: var(--primary-color);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
 }

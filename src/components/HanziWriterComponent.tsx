@@ -3,6 +3,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { loadCharData } from '@/lib/hanzi-char-data';
+import { Button } from '@/components/ui/Button';
 
 interface HanziWriterComponentProps {
   character: string;
@@ -61,9 +62,9 @@ export function HanziWriterComponent({ character }: HanziWriterComponentProps) {
           width: 100,
           height: 100,
           padding: 5,
-          strokeColor: '#D32F2F',
-          outlineColor: '#DDD',
-          drawingColor: '#333333',
+          strokeColor: 'var(--primary-color)',
+          outlineColor: 'var(--border-color)',
+          drawingColor: 'var(--text-strong)',
           showOutline: true,
           // 初始不显示完整红字,只显示浅灰轮廓
           // animateCharacter 会从空白逐笔绘制,这是 HanziWriter 最稳定的动画模式
@@ -194,7 +195,8 @@ export function HanziWriterComponent({ character }: HanziWriterComponentProps) {
         {status === 'loading' && (
           <span style={{
             position: 'absolute',
-            fontSize: 'var(--text-sm)',
+            fontSize: 'var(--text-small)',
+            lineHeight: 'var(--leading-small)',
             color: 'var(--text-secondary)',
             pointerEvents: 'none'
           }}>加载中…</span>
@@ -202,73 +204,46 @@ export function HanziWriterComponent({ character }: HanziWriterComponentProps) {
         {status === 'error' && (
           <span style={{
             position: 'absolute',
-            fontSize: '3rem',
-            fontFamily: 'var(--font-kaiti)',
-            color: 'var(--primary-color)',
+            fontSize: 'var(--text-name-home)',
+            fontFamily: 'var(--font-serif-cn)',
+            fontWeight: 'var(--weight-strong)',
+            lineHeight: 'var(--leading-name)',
+            color: 'var(--text-strong)',
             pointerEvents: 'none'
           }}>{character}</span>
         )}
       </div>
       <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
-        <button
+        <Button
+          type="button"
+          variant="primary"
+          size="sm"
           onClick={handleAnimate}
           disabled={btnDisabled}
-          style={{
-            padding: '10px 16px',
-            fontSize: 'var(--text-base)',
-            background: btnDisabled ? '#ccc' : 'var(--primary-color)',
-            color: 'var(--text-on-primary)',
-            border: 'none',
-            borderRadius: '4px',
-            cursor: btnDisabled ? 'not-allowed' : 'pointer',
-            fontWeight: 600,
-            opacity: btnDisabled ? 0.6 : 1,
-            minHeight: '44px'
-          }}
         >
           {status === 'loading' ? '⏳ 加载中' : '▶ Play'}
-        </button>
+        </Button>
 
         {isAnimating && (
-          <button
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
             onClick={togglePause}
-            style={{
-              padding: '10px 16px',
-              fontSize: 'var(--text-base)',
-              background: '#E0E0E0',
-              color: '#333',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontWeight: 600,
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              minHeight: '44px'
-            }}
           >
             {isPaused ? '▶ Resume' : '⏸ Pause'}
-          </button>
+          </Button>
         )}
 
-        <button
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
           onClick={handleLoop}
           disabled={btnDisabled}
-          style={{
-            padding: '10px 16px',
-            fontSize: 'var(--text-base)',
-            background: 'transparent',
-            color: btnDisabled ? '#aaa' : 'var(--text-secondary)',
-            border: '1px solid var(--border-color)',
-            borderRadius: '4px',
-            cursor: btnDisabled ? 'not-allowed' : 'pointer',
-            fontWeight: 500,
-            opacity: btnDisabled ? 0.6 : 1,
-            minHeight: '44px'
-          }}
         >
           🔁 Loop
-        </button>
+        </Button>
       </div>
     </div>
   );

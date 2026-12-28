@@ -87,8 +87,8 @@ export function HistoricalFigure({ figure, t, isPremium = false }: HistoricalFig
 
       <div>
         <div style={{ marginBottom: '16px' }}>
-          <h4 className="editorial-title" style={{ fontSize: 'var(--text-2xl)', marginBottom: '8px' }}>
-            {figure.name} <span style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-base)', fontFamily: 'var(--font-sans)', fontWeight: 400 }}>({figure.pinyin})</span>
+          <h4 className="editorial-title" style={{ fontSize: 'var(--text-h3)', marginBottom: '8px' }}>
+            {figure.name} <span style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-pinyin)', fontFamily: 'var(--font-sans)', fontWeight: 'var(--weight-regular)', letterSpacing: 'var(--tracking-pinyin)' }}>({figure.pinyin})</span>
           </h4>
           <div className="editorial-meta">
             <span className="editorial-meta-tag">
@@ -99,14 +99,14 @@ export function HistoricalFigure({ figure, t, isPremium = false }: HistoricalFig
           </div>
         </div>
         
-        <p style={{ fontSize: 'var(--text-lg)', lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: '16px' }}>
+        <p style={{ fontSize: 'var(--text-body)', lineHeight: 'var(--leading-body)', color: 'var(--text-primary)', marginBottom: '16px' }}>
           {figTr?.[figure.name]?.description || currentFig.description || figure.description}
         </p>
         
         <div className="editorial-h-divider"></div>
 
-        <div style={{ fontSize: 'var(--text-base)', lineHeight: 1.6 }}>
-          <span style={{ color: 'var(--secondary-text)', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', fontSize: 'var(--text-xs)', marginRight: '8px' }}>
+        <div style={{ fontSize: 'var(--text-gloss)', lineHeight: 'var(--leading-gloss)' }}>
+          <span style={{ color: 'var(--text-secondary)', fontWeight: 'var(--weight-strong)', letterSpacing: 'var(--tracking-eyebrow)', textTransform: 'uppercase', fontSize: 'var(--text-eyebrow)', marginRight: '8px' }}>
             {t('achievement') || 'Achievement'}
           </span>
           <span style={{ color: 'var(--text-secondary)' }}>
@@ -120,7 +120,7 @@ export function HistoricalFigure({ figure, t, isPremium = false }: HistoricalFig
             <h5 className="editorial-callout-title">
               {t('premiumStoryTitle') || 'Premium Historical Story'}
             </h5>
-            <p className="editorial-callout-text" style={{ fontStyle: 'italic' }}>
+            <p className="editorial-callout-text">
               {premiumStory}
             </p>
           </div>

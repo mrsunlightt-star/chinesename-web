@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Source_Serif_4, Open_Sans, Poppins } from 'next/font/google';
+import {
+  Cormorant_Garamond,
+  Open_Sans,
+  Poppins,
+} from 'next/font/google';
 import Script from 'next/script';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -24,60 +28,36 @@ const clerkLocalizationLoaders = {
 } as const;
 
 /*
- * 自托管正文与编辑标题字体：构建时下载并本地提供，避免运行时访问 Google。
+ * 字体规范（见《字体字重字号规范》）：
+ * - 英文标题：Cormorant Garamond 500（唯一标题衬线，只加载这一档）
+ * - 英文正文 / UI：Open Sans 400 + 600（只加载实际使用的两档）
+ * - 斜体点缀：Poppins Light Italic 300（仅 ≥20px 引文，按需加载）
+ * - 中文标题：Noto Serif SC 600（public/fonts 本地子集，按需加载）
+ * - 泰语 / 老挝语：public/fonts 本地 Noto Sans 400–600、Noto Serif 500，
+ *   保证回退后仍是 500/600 语义，不会掉进粗黑体大标题。
  *
- * preload 的取舍 —— next/font 会把 `subsets` × `style` 的每个组合都塞一个
- * <link rel=preload> 进每个页面的 <head>，浏览器无条件全部下载。实测首页
- * 因此拉了 8 份、412KB 字体，而其中一大半根本没被渲染：
- *
- *   Inter italic（cyrillic 20KB + latin-ext 90KB + latin 51KB = 161KB）
- *     全站 12 处 font-style: italic 全部落在 var(--font-serif) 上
- *     （about / result 的引言段），Inter 的斜体一次都用不到 → 不声明 italic
- *
- *   Inter cyrillic（19KB）保留在 subsets 里 —— 它承载 ru 语种的字形，
- *     删掉会让俄语页掉到系统无衬线体。只为 19KB 丢掉一个语种的排版不划算。
- *
- *   Source Serif（normal 50KB + italic 51KB = 101KB）
- *     只服务博客正文 / about / result 的引言，首页一个字都没有 →
- *     preload: false，变量照旧注入，用到时由 unicode-range 触发下载
- *
- * 收窄后首页字体 412KB → 151KB（latin 48 + latin-ext 84 + cyrillic 19），
- * 字形覆盖没有变化：三个 subsets 全部保留，只是不再预加载用不到的斜体与衬线体。
+ * 标题字体 preload 避免换字造成 CLS；正文字体与点缀字体 preload:false，
+ * 由 unicode-range 与真实渲染按需触发。next/font 在构建期把字体内联到
+ * 静态资源中，运行时仍然不经过 Worker 下载。
  */
-const inter = Inter({
+const cormorant = Cormorant_Garamond({
   subsets: ['latin', 'latin-ext', 'cyrillic'],
-  weight: 'variable',
+  weight: '500',
   style: 'normal',
   display: 'swap',
-  variable: '--font-inter',
+  preload: true,
+  variable: '--font-cormorant',
 });
 
-// Source Serif 4：Paper & Ink 改版后长文阅读面已换用 Open Sans，
-// 此字体留给 generate 命名礼页的衬线标题、结果页引言等展示性衬线。
-// 首页不渲染衬线，所以不预加载 —— 否则每个访客白下 101KB；
-// 保留注册不影响首屏，未渲染到衬线的页面不会触发下载。
-const sourceSerif = Source_Serif_4({
-  subsets: ['latin'],
-  weight: 'variable',
-  style: ['normal', 'italic'],
-  display: 'swap',
-  preload: false,
-  variable: '--font-source-serif',
-});
-
-// 英文长文正文（Paper & Ink）：Open Sans Variable 人文无衬线。
-// 只被 .reading / .prose 等阅读容器引用；preload:false —— 首页与工具页不渲染长文，
-// 不会白下这份字体。latin 42KB + latin-ext 30KB，按 unicode-range 按需获取。
 const openSans = Open_Sans({
-  subsets: ['latin', 'latin-ext'],
-  weight: 'variable',
+  subsets: ['latin', 'latin-ext', 'cyrillic'],
+  weight: ['400', '600'],
   style: 'normal',
   display: 'swap',
   preload: false,
   variable: '--font-open-sans',
 });
 
-// 斜体引言 / 图注：Poppins Light Italic，用于 1–3 句的编辑性强调，不用于长段正文。
 const poppins = Poppins({
   subsets: ['latin', 'latin-ext'],
   weight: '300',
@@ -87,8 +67,9 @@ const poppins = Poppins({
   variable: '--font-poppins',
 });
 
-// 全站字形：Inter（界面/标题）、Open Sans（长文正文）、Poppins Light Italic（斜体引言）、
-// Source Serif 4（命名礼标题/引言等展示衬线）与本地 Zhi Mang Xing（书法）。
+// 全站字形：Cormorant Garamond（英文标题）、Open Sans（正文/UI）、
+// Poppins Light Italic（≥20px 点缀）、泰老文字回退、本地 Zhi Mang Xing（书法）
+// 与本地 Noto Serif SC 600（中文标题）。
 // 移动端 viewport 配置:
 // - viewportFit=cover 启用 iPhone 刘海屏/底部安全区 (env(safe-area-inset-*))
 // - themeColor 让移动浏览器顶栏适配品牌色
@@ -259,12 +240,17 @@ export default async function LocaleLayout({
 
 
   return (
-    <html lang={locale} className={`${inter.variable} ${sourceSerif.variable} ${openSans.variable} ${poppins.variable}`} suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={[
+        cormorant.variable,
+        openSans.variable,
+        poppins.variable,
+      ].join(' ')}
+      suppressHydrationWarning
+    >
       <head>
-        {/* 书法字体只预加载 3.2KB 的 UI 分片。
-            之前 preload 的是 623KB 全量子集 —— 每个页面的 <head> 都下它，
-            首屏首次绘制被推到 3.1s。名字用的 274KB 分片不预加载：
-            只有结果页真的渲染书法大字时，字体栈才会去取它。 */}
+        {/* 书法字体只预加载 3.2KB 的 UI 分片；名字用的 274KB 分片按需加载。 */}
         <link
           rel="preload"
           href="/fonts/zhi-mang-xing.ui.woff2"

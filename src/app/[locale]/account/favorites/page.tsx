@@ -90,11 +90,11 @@ export default function FavoritesPage() {
   return (
     <section>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '12px', marginBottom: '24px' }}>
-        <h1 style={{ fontSize: 'var(--text-3xl)', color: 'var(--text-primary)', fontFamily: 'var(--font-sans)', margin: 0 }}>
+        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-h1)', lineHeight: 'var(--leading-h1)', letterSpacing: 'var(--tracking-h1)', fontWeight: 'var(--weight-serif)', color: 'var(--text-strong)', margin: 0 }}>
           {t('favorites.title')}
         </h1>
         {items && items.length > 0 && (
-          <span style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)' }}>
+          <span style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-small)', lineHeight: 'var(--leading-small)' }}>
             {t('favorites.count', { count: items.length })}
           </span>
         )}
@@ -136,8 +136,8 @@ export default function FavoritesPage() {
           <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--secondary-color)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
-          <p style={{ margin: 0, color: 'var(--text-primary)', fontWeight: 600 }}>{t('favorites.empty')}</p>
-          <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 'var(--text-base)', maxWidth: '360px' }}>
+          <p style={{ margin: 0, color: 'var(--text-primary)', fontWeight: 'var(--weight-strong)' }}>{t('favorites.empty')}</p>
+          <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 'var(--text-body)', lineHeight: 'var(--leading-body)', maxWidth: '360px' }}>
             {t('favorites.emptyHint')}
           </p>
           <Link href={generateHref} style={{
@@ -146,7 +146,10 @@ export default function FavoritesPage() {
             color: 'var(--text-on-primary)',
             borderRadius: 'var(--radius-sm)',
             textDecoration: 'none',
-            fontWeight: 600,
+            fontSize: 'var(--text-button)',
+            lineHeight: 'var(--leading-button)',
+            letterSpacing: 'var(--tracking-button)',
+            fontWeight: 'var(--weight-strong)',
             marginTop: '8px',
           }}>
             {t('favorites.browse')}
@@ -184,19 +187,20 @@ export default function FavoritesPage() {
                 }}
               >
                 <span style={{
-                  fontSize: '1.45rem',
-                  fontFamily: 'var(--font-song)',
-                  color: 'var(--primary-color)',
-                  fontWeight: 600,
-                  letterSpacing: '0.08em',
+                  fontFamily: 'var(--font-calligraphy)',
+                  fontSize: 'var(--text-h2)',
+                  lineHeight: 'var(--leading-name)',
+                  fontWeight: 'var(--weight-regular)',
+                  letterSpacing: 'var(--tracking-name)',
+                  color: 'var(--text-strong)',
                 }}>
                   {item.chinese_name || item.name_id}
                 </span>
-                <span style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <span style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-label)', lineHeight: 'var(--leading-label)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {item.pinyin}
                   {item.english_name ? ` · ${item.english_name}` : ''}
                 </span>
-                <span style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-xs)' }}>
+                <span style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-small)', lineHeight: 'var(--leading-small)' }}>
                   {dateFormatter.format(new Date(item.created_at * 1000))}
                 </span>
               </Link>

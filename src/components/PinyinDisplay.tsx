@@ -26,7 +26,14 @@ export function PinyinDisplay({ pinyin }: PinyinDisplayProps) {
           borderRadius: 'var(--radius-sm)',
           boxShadow: 'var(--shadow-sm)'
         }}>
-          <span style={{ fontSize: 'var(--text-xl)', fontWeight: 600, color: 'var(--primary-color)' }}>
+          <span style={{
+            fontFamily: 'var(--font-sans)',
+            fontSize: 'var(--text-pinyin)',
+            fontWeight: 'var(--weight-regular)',
+            lineHeight: 'var(--leading-pinyin)',
+            letterSpacing: 'var(--tracking-pinyin)',
+            color: 'var(--text-strong)',
+          }}>
             {syl}
           </span>
         </div>

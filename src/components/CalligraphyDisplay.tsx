@@ -83,9 +83,10 @@ export function CalligraphyDisplay({ name }: CalligraphyDisplayProps) {
         .bg-text-col {
           writing-mode: vertical-rl;
           font-family: var(--font-calligraphy);
-          font-size: 26px;
-          letter-spacing: 0.18em;
-          color: #3d1b18;
+          font-size: var(--text-h2);
+          font-weight: var(--weight-regular);
+          letter-spacing: var(--tracking-eyebrow);
+          color: var(--text-secondary);
           opacity: 0.16;
           filter: blur(0.6px);
           height: 100%;
@@ -109,7 +110,7 @@ export function CalligraphyDisplay({ name }: CalligraphyDisplayProps) {
           bottom: 6px;
           left: 16px;
           right: 16px;
-          background-color: #FFFFFF;
+          background-color: var(--surface-color);
           box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.03), 0 8px 16px rgba(0, 0, 0, 0.08);
           overflow: hidden;
           z-index: 5;
@@ -245,12 +246,13 @@ export function CalligraphyDisplay({ name }: CalligraphyDisplayProps) {
 
         .scroll-text {
           font-family: var(--font-calligraphy);
-          font-size: clamp(40px, 9vw, 84px);
-          color: #1c1c1c;
-          line-height: 1.1;
+          font-size: var(--text-name-result);
+          font-weight: var(--weight-regular);
+          color: var(--text-strong);
+          line-height: var(--leading-name);
           text-shadow: 1px 1px 2px rgba(0,0,0,0.06);
-          letter-spacing: 0.15em;
-          padding-left: 0.15em;
+          letter-spacing: var(--tracking-name);
+          padding-left: 0.02em;
           z-index: 7;
           white-space: nowrap;
         }
@@ -347,7 +349,7 @@ export function CalligraphyDisplay({ name }: CalligraphyDisplayProps) {
               {/* Calligraphy Name — 含书法字体无法覆盖的字符时整名降级宋体，避免同名字混排割裂 */}
               <div
                 className="scroll-text"
-                style={{ fontFamily: supportsCalligraphy(name) ? 'var(--font-calligraphy)' : 'var(--font-song)' }}
+                style={{ fontFamily: supportsCalligraphy(name) ? 'var(--font-calligraphy)' : 'var(--font-serif-cn)' }}
               >
                 {name}
               </div>

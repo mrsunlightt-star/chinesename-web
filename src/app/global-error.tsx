@@ -22,7 +22,7 @@ export default function GlobalError({
           margin: 0,
           backgroundColor: 'var(--background-color, #FBF5E8)',
           fontFamily:
-            "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+            "'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
           color: 'var(--text-primary, #544B3B)',
         }}
       >
@@ -39,11 +39,12 @@ export default function GlobalError({
             <span
               style={{
                 display: 'block',
-                fontSize: 'var(--text-xs)',
-                fontWeight: 700,
-                letterSpacing: '0.18em',
+                fontSize: 'var(--text-eyebrow)',
+                fontWeight: 'var(--weight-strong)',
+                lineHeight: 'var(--leading-eyebrow)',
+                letterSpacing: 'var(--tracking-eyebrow)',
                 textTransform: 'uppercase',
-                color: '#D32F2F',
+                color: 'var(--text-secondary)',
                 marginBottom: '12px',
               }}
             >
@@ -51,20 +52,22 @@ export default function GlobalError({
             </span>
             <h1
               style={{
-                fontFamily: "'Ma Shan Zheng', serif",
-                fontSize: 'var(--text-4xl)',
-                color: '#D32F2F',
+                fontFamily: "'Cormorant Garamond', 'Noto Serif SC', serif",
+                fontSize: 'var(--text-h1)',
+                fontWeight: 'var(--weight-serif)',
+                color: 'var(--text-strong)',
                 margin: '0 0 16px',
-                lineHeight: 1.2,
+                lineHeight: 'var(--leading-h1)',
+                letterSpacing: 'var(--tracking-h1)',
               }}
             >
               Something went wrong
             </h1>
             <p
               style={{
-                color: '#757575',
-                fontSize: 'var(--text-lg)',
-                lineHeight: 1.7,
+                color: 'var(--text-secondary)',
+                fontSize: 'var(--text-body)',
+                lineHeight: 'var(--leading-body)',
                 margin: '0 0 32px',
               }}
             >
@@ -78,13 +81,14 @@ export default function GlobalError({
                 alignItems: 'center',
                 justifyContent: 'center',
                 backgroundColor: '#D32F2F',
-                color: '#ffffff',
-                fontWeight: 600,
+                color: 'var(--text-on-primary)',
+                fontWeight: 'var(--weight-strong)',
+                lineHeight: 'var(--leading-button)',
                 padding: '14px 32px',
                 borderRadius: '9999px',
                 border: 'none',
                 cursor: 'pointer',
-                fontSize: 'var(--text-base)',
+                fontSize: 'var(--text-button)',
               }}
             >
               Try Again

@@ -96,8 +96,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         }}
       />
       
-      {/* data-page="home" 触发 globals.css 的首页作用域：恢复改版前的中性色，不铺纸纹 */}
-      <div className={styles.hero} data-page="home">
+      <div className={styles.hero}>
         <div className="container">
           <div className={styles.heroContent}>
             <div className={styles.heroText}>
@@ -145,11 +144,24 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 </div>
                 <div
                   className="calligraphy-text"
-                  style={{ fontSize: 'clamp(64px, 18vw, 120px)', color: 'var(--text-primary)', lineHeight: 1 }}
+                  style={{
+                    fontSize: 'var(--text-name-hero)',
+                    color: 'var(--text-strong)',
+                    lineHeight: 'var(--leading-name)',
+                    letterSpacing: 'var(--tracking-name)',
+                  }}
                 >
                   名字
                 </div>
-                <div style={{ fontSize: 'clamp(16px, 4vw, 24px)', color: 'var(--text-secondary)', marginTop: '16px', letterSpacing: 'clamp(2px, 1.5vw, 8px)' }}>
+                <div style={{
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: 'var(--text-pinyin)',
+                  fontWeight: 'var(--weight-regular)',
+                  lineHeight: 'var(--leading-pinyin)',
+                  color: 'var(--text-secondary)',
+                  marginTop: '16px',
+                  letterSpacing: 'var(--tracking-pinyin)',
+                }}>
                   míng zì
                 </div>
               </div>

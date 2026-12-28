@@ -3,7 +3,10 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-full);
-  font-weight: 600;
+  font-size: var(--text-button);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-button);
+  letter-spacing: var(--tracking-button);
   cursor: pointer;
   transition: all var(--transition-fast);
   border: none;
@@ -63,15 +66,12 @@
 /* Sizes */
 .size-sm {
   padding: 8px 16px;
-  font-size: var(--text-sm);
 }
 .size-md {
   padding: 12px 24px;
-  font-size: var(--text-base);
 }
 .size-lg {
-  padding: 16px 32px;
-  font-size: var(--text-lg);
+  padding: 16px 28px;
 }
 
 /* Loading state */

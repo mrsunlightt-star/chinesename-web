@@ -16,18 +16,19 @@
 }
 
 .sectionTitle {
-  /* 与 More to Discover 板块统一的杂志编辑风 */
-  font-size: var(--text-2xl);
-  color: var(--primary-color);
-  font-family: var(--font-kaiti-ui);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-serif);
+  line-height: var(--leading-h2);
+  letter-spacing: var(--tracking-h2);
+  color: var(--text-strong);
   margin-bottom: var(--space-4);
 }
 
 .bodyText {
-  /* Paper & Ink：报告正文与博客长文统一 —— Open Sans 17px / 1.75 / 字距 0.003em */
+  /* 报告正文与博客长文统一 —— Open Sans 17/16px / 1.65 / 字距 0 */
   font-family: var(--font-reading);
-  font-size: var(--text-reading-sm);
+  font-size: var(--text-reading);
   line-height: var(--leading-reading);
   letter-spacing: var(--tracking-reading);
   color: var(--text-primary);
@@ -80,10 +81,10 @@
   color: var(--text-secondary);
   border: none;
   border-radius: 0;
-  font-weight: 600;
-  /* 0.875rem → 1rem:tab 按钮也是核心导航,需清晰可读 */
-  font-size: var(--text-base);
-  letter-spacing: 0.02em;
+  font-weight: var(--weight-strong);
+  font-size: var(--text-button);
+  line-height: var(--leading-button);
+  letter-spacing: var(--tracking-button);
   cursor: pointer;
   white-space: nowrap;
   position: relative;
@@ -124,9 +125,10 @@
 
 .sealViewLabel {
   /* 0.875rem → 1rem:印章视图标签需清晰指明三种状态 */
-  font-size: var(--text-base);
+  font-size: var(--text-label);
   color: var(--text-secondary);
-  font-weight: 500;
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-label);
 }
 
 .sealViewBox {
@@ -194,7 +196,7 @@
 /* sealDescGroup 内的多段正文:与全站长文统一(Open Sans 17px / 1.75),左对齐 */
 .sealDescGroup .bodyText {
   font-family: var(--font-reading);
-  font-size: var(--text-reading-sm);
+  font-size: var(--text-reading);
   line-height: var(--leading-reading);
   letter-spacing: var(--tracking-reading);
   text-align: left;
@@ -250,8 +252,9 @@
   border: 1px solid var(--border-color);
   color: var(--text-primary);
   cursor: pointer;
-  font-weight: 500;
-  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
   background-size: cover;
   background-position: center;
   min-height: 44px;
@@ -300,17 +303,19 @@
 
 .strokeCellLabel {
   /* 0.75rem → 1rem:"姓/名"标签是关键索引 */
-  font-size: var(--text-base);
-  font-weight: 600;
-  color: var(--primary-color);
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-label);
+  color: var(--text-strong);
   text-align: center;
 }
 
 .strokeCellChar {
   /* 0.875rem → 1rem:汉字字符需清晰 */
-  font-size: var(--text-base);
+  font-size: var(--text-gloss);
   color: var(--text-primary);
-  font-weight: 500;
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-gloss);
 }
 
 /* =========================================
@@ -325,11 +330,11 @@
   background: transparent;
   border: none;
   border-radius: 0;
-  color: #1A1A1A;
+  color: var(--text-primary);
 }
 
 .reportHead {
-  border-bottom: 2px solid #D32F2F;
+  border-bottom: 2px solid var(--primary-color);
   padding-bottom: 16px;
   margin-bottom: 20px;
   display: flex;
@@ -338,19 +343,20 @@
 }
 
 .reportHeadTitle {
-  /* 与 .sectionTitle 统一:1.4rem 楷体 */
-  font-size: var(--text-2xl);
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
   margin: 0;
-  color: #D32F2F;
-  font-weight: 700;
-  font-family: var(--font-kaiti-ui);
+  color: var(--text-strong);
+  font-weight: var(--weight-serif);
+  line-height: var(--leading-h2);
+  letter-spacing: var(--tracking-h2);
 }
 
 .reportHeadName {
-  /* 0.875rem → 1rem:姓名标签需可读 */
-  font-size: var(--text-base);
-  color: #4A5560;
-  font-weight: 600;
+  font-size: var(--text-label);
+  color: var(--text-secondary);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-label);
 }
 
 .reportBlock {
@@ -358,11 +364,12 @@
 }
 
 .reportBlockTitle {
-  /* 1.125rem → 1.125rem:子标题与正文形成更明显层次 */
-  font-size: var(--text-lg);
+  font-size: var(--text-h3);
   margin: 0 0 10px 0;
-  font-weight: 700;
-  color: #1A1A1A;
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-h3);
+  letter-spacing: var(--tracking-h3);
+  color: var(--text-strong);
 }
 
 .yinYangBar {
@@ -371,7 +378,7 @@
   height: 32px;
   border-radius: var(--radius-full);
   overflow: hidden;
-  border: 1px solid #C5D0DA;
+  border: 1px solid var(--border-color);
   margin-bottom: 12px;
 }
 
@@ -379,9 +386,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /* 0.75rem → 0.875rem:阴阳比例标签清晰可读 */
-  font-size: var(--text-sm);
-  font-weight: 600;
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-label);
 }
 
 /* I-Ching callout — 太极八卦图单独占一行居中,文字解释在下方(与 pentagramWrap 一致的列式布局)
@@ -409,10 +416,10 @@
 }
 
 .ichingDiagramLabel {
-  /* 0.75rem → 1rem:"泰卦"等卦名标签需清晰 */
-  font-size: var(--text-base);
-  font-weight: 700;
-  color: #D32F2F;
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-label);
+  color: var(--text-strong);
   margin-top: 6px;
 }
 
@@ -422,21 +429,22 @@
 }
 
 .ichingHeading {
-  font-size: var(--text-base);
+  font-size: var(--text-gloss);
   margin: 0 0 6px 0;
-  font-weight: 700;
-  color: #D32F2F;
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-gloss);
+  color: var(--text-strong);
 }
 
 .ichingQuote {
   margin: 0;
-  /* 卦辞是短句引言：Poppins Light Italic，17px / 1.8 */
+  /* 卦辞是短句引言：Poppins Light Italic，20px / 1.8 */
   font-family: var(--font-reading-accent);
-  font-weight: 300;
-  font-size: var(--text-reading-sm);
-  color: #3A4550;
-  line-height: 1.8;
-  letter-spacing: 0.005em;
+  font-weight: var(--weight-accent);
+  font-size: var(--text-accent);
+  color: var(--text-secondary);
+  line-height: var(--leading-accent);
+  letter-spacing: 0;
   font-style: italic;
 }
 
@@ -460,27 +468,30 @@
 }
 
 .elementChipLabel {
-  /* 0.75rem → 0.875rem:"Surname Element" 标签 */
-  font-size: var(--text-sm);
-  color: #4A5560;
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+  color: var(--text-secondary);
   margin-bottom: 4px;
 }
 
 .elementChipChar {
-  /* 1.5rem → 1.7rem:五行汉字主体 */
-  font-size: 1.7rem;
-  font-weight: 700;
-  color: #1A1A1A;
+  font-family: var(--font-serif-cn);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-h2);
+  color: var(--text-strong);
   margin-bottom: 6px;
 }
 
 .elementChipBadge {
-  /* 0.75rem → 0.875rem:五行属性徽章 */
-  font-size: var(--text-sm);
+  font-size: var(--text-small);
   padding: 3px 10px;
-  border-radius: var(--radius-full);
-  color: white;
-  font-weight: 700;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-small);
   text-transform: uppercase;
 }
 
@@ -497,17 +508,17 @@
 }
 
 .pentagramCaption {
-  /* 0.75rem → 0.875rem:图示说明文字需可读 */
-  font-size: var(--text-sm);
-  color: #6B7680;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: var(--text-secondary);
   margin-top: 12px;
 }
 
 .energyFlow {
   margin: 0;
   font-family: var(--font-reading);
-  font-size: var(--text-reading-sm);
-  color: #3A4550;
+  font-size: var(--text-reading);
+  color: var(--text-primary);
   line-height: var(--leading-reading);
   letter-spacing: var(--tracking-reading);
 }
@@ -542,32 +553,32 @@
 }
 
 .weeklyDay {
-  /* 0.875rem → 0.875rem:周一~周日标签 */
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: #4A5560;
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-label);
+  color: var(--text-secondary);
   margin-bottom: 4px;
 }
 
 .weeklyStatus {
-  /* 0.75rem → 0.875rem:吉/凶状态 */
-  font-size: var(--text-sm);
-  font-weight: 700;
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-small);
 }
 
 .weeklyStars {
-  /* 0.75rem → 0.875rem:星级评分 */
-  font-size: var(--text-sm);
-  color: #FFD700;
+  font-size: var(--text-small);
+  color: var(--secondary-color);
   margin-top: 2px;
-  letter-spacing: -0.5px;
+  line-height: var(--leading-small);
+  letter-spacing: 0;
 }
 
 .weeklyGuidance {
   margin: 0;
   font-family: var(--font-reading);
-  font-size: var(--text-reading-sm);
-  color: #3A4550;
+  font-size: var(--text-reading);
+  color: var(--text-primary);
   line-height: var(--leading-reading);
   letter-spacing: var(--tracking-reading);
 }
@@ -578,10 +589,10 @@
   flex-direction: column;
   /* 条目间距与全站段距统一（博客/关于页同为 --para-gap） */
   gap: var(--para-gap);
-  /* 与 energyFlow / ichingQuote 正文一致：Open Sans 17px / 1.75 */
+  /* 与 energyFlow 正文一致：Open Sans 17/16px / 1.65 */
   font-family: var(--font-reading);
-  font-size: var(--text-reading-sm);
-  color: #4A5560;
+  font-size: var(--text-reading);
+  color: var(--text-primary);
   line-height: var(--leading-reading);
   letter-spacing: var(--tracking-reading);
 }
@@ -603,9 +614,10 @@
 }
 
 .glossaryTitle {
-  color: #111;
-  /* 1rem → 1.125rem:词条标题与 reportBlockTitle 一致 */
-  font-size: var(--text-lg);
+  color: var(--text-strong);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-h3);
   display: block;
   margin-bottom: 6px;
 }
@@ -628,24 +640,25 @@
   background: transparent;
   border: none;
   border-radius: 0;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .zodiacTitle {
-  /* 与 .sectionTitle 统一:1.4rem 楷体红色 */
-  font-size: var(--text-2xl);
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-serif);
+  line-height: var(--leading-h2);
+  letter-spacing: var(--tracking-h2);
   margin: 0 0 16px 0;
-  color: #D32F2F;
-  font-weight: 700;
-  font-family: var(--font-kaiti-ui);
+  color: var(--text-strong);
   text-align: center;
 }
 
 .zodiacDesc {
   /* 与 .bodyText 视觉重量一致 */
   font-family: var(--font-reading);
-  font-size: var(--text-reading-sm);
-  color: #555;
+  font-size: var(--text-reading);
+  color: var(--text-secondary);
   text-align: center;
   margin-bottom: 24px;
   line-height: var(--leading-reading);
@@ -666,18 +679,20 @@
 }
 
 .zodiacDateLabel {
-  /* 0.75rem → 0.875rem:Year/Month/Day 标签 */
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: #555;
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-label);
+  color: var(--text-secondary);
 }
 
 .zodiacSelect {
   padding: 10px 14px;
-  /* select 字号也补齐到 1rem,防 iOS 缩放 */
-  font-size: var(--text-base);
-  border: 1px solid #ccc;
-  background: white;
+  font-size: var(--text-input);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
   outline: none;
   font-family: inherit;
   min-height: 44px;
@@ -690,7 +705,7 @@
 }
 
 .zodiacResult {
-  border-top: 2px dashed rgba(211, 47, 47, 0.2);
+  border-top: 2px dashed color-mix(in srgb, var(--primary-color) 30%, transparent);
   padding-top: 20px;
   display: flex;
   flex-direction: column;
@@ -708,35 +723,37 @@
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: #D32F2F;
-  color: white;
+  background: var(--primary-color);
+  color: var(--text-on-primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 3rem;
-  font-weight: 700;
+  font-size: var(--text-name-home);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-name);
 }
 
 .zodiacResultName {
-  /* 1.25rem → 1.4rem:生肖结果名是关键信息 */
-  font-size: var(--text-2xl);
-  font-weight: 700;
-  color: #111;
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-serif);
+  line-height: var(--leading-h2);
+  color: var(--text-strong);
 }
 
 .zodiacResultElement {
-  /* 0.875rem → 1rem:五行属性副信息 */
-  font-size: var(--text-base);
-  color: #666;
+  font-size: var(--text-gloss);
+  line-height: var(--leading-gloss);
+  color: var(--text-secondary);
 }
 
 .zodiacProfile {
   width: 100%;
-  background: rgba(0, 0, 0, 0.02);
+  background: var(--surface-subtle);
   padding: 16px;
   border-radius: 6px;
   font-family: var(--font-reading);
-  font-size: var(--text-reading-sm);
+  font-size: var(--text-reading);
   line-height: var(--leading-reading);
   letter-spacing: var(--tracking-reading);
 }
@@ -744,17 +761,17 @@
 .zodiacCompatNote {
   width: 100%;
   background: transparent;
-  border-left: 4px solid #D32F2F;
+  border-left: 4px solid var(--primary-color);
   border-top: 1px solid var(--border-color);
   border-right: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
   padding: 12px 16px;
   border-radius: 4px;
   font-family: var(--font-reading);
-  font-size: var(--text-reading-sm);
+  font-size: var(--text-reading);
   line-height: var(--leading-reading);
   letter-spacing: var(--tracking-reading);
-  color: #555;
+  color: var(--text-primary);
 }
 
 .sealNoticeCallout {
@@ -772,9 +789,11 @@
 
 /* Callout 标题:与 editorial-callout-title(HistoricalFigure)样式一致 */
 .sealNoticeTitle {
-  font-family: var(--font-kaiti-ui);
-  font-size: var(--text-lg);
-  color: var(--secondary-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-h3);
+  color: var(--text-strong);
   margin-bottom: var(--space-2);
   display: flex;
   align-items: center;
@@ -784,7 +803,7 @@
 /* Callout 内的正文:与 sealDescGroup 一致（Open Sans 17px / 1.75 / 左对齐） */
 .sealNoticeCallout .bodyText {
   font-family: var(--font-reading);
-  font-size: var(--text-reading-sm);
+  font-size: var(--text-reading);
   line-height: var(--leading-reading);
   letter-spacing: var(--tracking-reading);
   text-align: left;
@@ -824,6 +843,15 @@
   .reportCard,
   .zodiacCard {
     /* 打印/导出 PDF 时恢复边框与内边距，避免内容贴边 */
+    --text-strong: #2B2118;
+    --text-primary: #2B2118;
+    --text-secondary: #6B5D4F;
+    --border-color: #E2D8C5;
+    --primary-color: #D32F2F;
+    --surface-color: #FFFDF7;
+    --surface-elevated: #F2EAD9;
+    --secondary-color: #D4AF37;
+    color: #2B2118 !important;
     background: #FFFFFF !important;
     box-shadow: none !important;
     border: 1px solid #CCC !important;
@@ -835,21 +863,5 @@
     box-shadow: none !important;
     border: 1px solid #CCC !important;
     padding: var(--space-5) !important;
-  }
-}
-
-/* =========================================
-   Dark mode — 五行报告 / 生肖两张"纸质"面板
-   这两个 tab 的文字色是为浅色纸面写死的（同时保证打印/PDF 可读），
-   不改它们的色值，而是在暗色主题下补一层纸面底色。
-   否则 #1A1A1A / #333 的正文会落在 #121212 背景上（约 1.2:1，等于不可读）。
-   ========================================= */
-@media (prefers-color-scheme: dark) {
-  .reportCard,
-  .zodiacCard {
-    background: #FAF9F6;
-    border-radius: var(--radius-md);
-    padding: clamp(16px, 4vw, 32px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   }
 }

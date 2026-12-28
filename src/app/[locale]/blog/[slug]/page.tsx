@@ -304,7 +304,8 @@ export default async function BlogPostPage({
           marginBottom: '32px',
           color: 'var(--text-secondary)',
           textDecoration: 'none',
-          fontSize: 'var(--text-sm)',
+          fontSize: 'var(--text-label)',
+          lineHeight: 'var(--leading-label)',
         }}
       >
         ← {t('backToList')}
@@ -317,18 +318,20 @@ export default async function BlogPostPage({
             display: 'flex',
             alignItems: 'center',
             gap: '16px',
-            fontSize: 'var(--text-sm)',
+            fontSize: 'var(--text-label)',
+            lineHeight: 'var(--leading-label)',
             color: 'var(--text-secondary)',
             marginBottom: '16px',
           }}
         >
           <span
             style={{
-              color: 'var(--primary-color)',
-              fontWeight: 600,
+              color: 'var(--text-secondary)',
+              fontWeight: 'var(--weight-strong)',
+              lineHeight: 'var(--leading-eyebrow)',
               textTransform: 'uppercase',
-              letterSpacing: '0.05em',
-              fontSize: 'var(--text-xs)',
+              letterSpacing: 'var(--tracking-eyebrow)',
+              fontSize: 'var(--text-eyebrow)',
             }}
           >
             {post.category}
@@ -338,9 +341,10 @@ export default async function BlogPostPage({
         </div>
         <h1
           style={{
-            fontSize: 'clamp(2.5rem, 4vw, var(--text-page-title))',
+            fontSize: 'var(--text-h1)',
+            lineHeight: 'var(--leading-h1)',
+            letterSpacing: 'var(--tracking-h1)',
             margin: '0 0 16px',
-            lineHeight: 'var(--heading-line-height)',
           }}
         >
           {post.title}
@@ -403,12 +407,14 @@ export default async function BlogPostPage({
               border: '1px solid var(--border-color)',
             }}
           >
-        <h2 style={{ marginBottom: '8px', fontSize: 'var(--text-2xl)' }}>
+        <h2 style={{ marginBottom: '8px', fontSize: 'var(--text-h2)', lineHeight: 'var(--leading-h2)', letterSpacing: 'var(--tracking-h2)' }}>
           {t('cta.title')}
         </h2>
         <p
           style={{
             color: 'var(--text-secondary)',
+            fontSize: 'var(--text-body)',
+            lineHeight: 'var(--leading-body)',
             marginBottom: '20px',
           }}
         >
@@ -423,7 +429,10 @@ export default async function BlogPostPage({
             background: 'var(--primary-color)',
             color: 'var(--text-on-primary)',
             textDecoration: 'none',
-            fontWeight: 600,
+            fontSize: 'var(--text-button)',
+            lineHeight: 'var(--leading-button)',
+            letterSpacing: 'var(--tracking-button)',
+            fontWeight: 'var(--weight-strong)',
           }}
         >
           {t('cta.button')}

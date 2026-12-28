@@ -21,10 +21,10 @@ function InfoRow({ label, value }: { label: string; value: React.ReactNode }) {
       padding: '16px 0',
       borderTop: '1px solid var(--border-color)',
     }}>
-      <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', letterSpacing: '0.05em', textTransform: 'uppercase', fontWeight: 500 }}>
+      <span style={{ fontSize: 'var(--text-eyebrow)', lineHeight: 'var(--leading-eyebrow)', color: 'var(--text-secondary)', letterSpacing: 'var(--tracking-eyebrow)', textTransform: 'uppercase', fontWeight: 'var(--weight-strong)' }}>
         {label}
       </span>
-      <span style={{ color: 'var(--text-primary)', fontSize: 'var(--text-base)', wordBreak: 'break-all' }}>{value}</span>
+      <span style={{ color: 'var(--text-primary)', fontSize: 'var(--text-body)', lineHeight: 'var(--leading-body)', wordBreak: 'break-all' }}>{value}</span>
     </div>
   );
 }
@@ -88,7 +88,7 @@ export default function ProfilePage() {
 
   return (
     <section>
-      <h1 style={{ fontSize: 'var(--text-3xl)', color: 'var(--text-primary)', fontFamily: 'var(--font-sans)', margin: '0 0 24px 0' }}>
+      <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-h1)', lineHeight: 'var(--leading-h1)', letterSpacing: 'var(--tracking-h1)', fontWeight: 'var(--weight-serif)', color: 'var(--text-strong)', margin: '0 0 24px 0' }}>
         {t('profile.title')}
       </h1>
 
@@ -105,7 +105,7 @@ export default function ProfilePage() {
 
         {/* 昵称编辑 */}
         <div style={{ padding: '16px 0', borderTop: '1px solid var(--border-color)' }}>
-          <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', letterSpacing: '0.05em', textTransform: 'uppercase', fontWeight: 500, display: 'block', marginBottom: '8px' }}>
+          <span style={{ fontSize: 'var(--text-eyebrow)', lineHeight: 'var(--leading-eyebrow)', color: 'var(--text-secondary)', letterSpacing: 'var(--tracking-eyebrow)', textTransform: 'uppercase', fontWeight: 'var(--weight-strong)', display: 'block', marginBottom: '8px' }}>
             {t('profile.nickname')}
           </span>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
@@ -123,7 +123,9 @@ export default function ProfilePage() {
                 borderRadius: 'var(--radius-sm)',
                 background: 'var(--surface-color)',
                 color: 'var(--text-primary)',
-                fontSize: 'var(--text-base)',
+                fontSize: 'var(--text-input)',
+                fontWeight: 'var(--weight-regular)',
+                lineHeight: 'var(--leading-input)',
                 outline: 'none',
               }}
             />
@@ -139,17 +141,17 @@ export default function ProfilePage() {
 
         {/* 今日生成额度 */}
         <div style={{ padding: '16px 0', borderTop: '1px solid var(--border-color)' }}>
-          <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', letterSpacing: '0.05em', textTransform: 'uppercase', fontWeight: 500, display: 'block', marginBottom: '8px' }}>
+          <span style={{ fontSize: 'var(--text-eyebrow)', lineHeight: 'var(--leading-eyebrow)', color: 'var(--text-secondary)', letterSpacing: 'var(--tracking-eyebrow)', textTransform: 'uppercase', fontWeight: 'var(--weight-strong)', display: 'block', marginBottom: '8px' }}>
             {t('profile.quota')}
           </span>
           {summary === null ? (
-            <span style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-base)' }}>{t('loading')}</span>
+            <span style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-body)', lineHeight: 'var(--leading-body)' }}>{t('loading')}</span>
           ) : summary.isPremium || summary.dailyLimit === null ? (
-            <span style={{ color: 'var(--secondary-text)', fontSize: 'var(--text-base)', fontWeight: 600 }}>
+            <span style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-body)', lineHeight: 'var(--leading-body)', fontWeight: 'var(--weight-strong)' }}>
               ★ {t('profile.unlimited')}
             </span>
           ) : (
-            <span style={{ color: 'var(--text-primary)', fontSize: 'var(--text-base)' }}>
+            <span style={{ color: 'var(--text-primary)', fontSize: 'var(--text-body)', lineHeight: 'var(--leading-body)' }}>
               {t('profile.quotaUsed', { used: summary.todayUsed, limit: summary.dailyLimit })}
             </span>
           )}
@@ -158,13 +160,13 @@ export default function ProfilePage() {
 
       {/* 安全与账号管理(Clerk 内置:改密码/登录方式/注销账号) */}
       <div style={{ marginBottom: '16px' }}>
-        <h2 style={{ fontSize: 'var(--text-lg)', color: 'var(--text-primary)', margin: '0 0 8px 0' }}>
+        <h2 style={{ fontSize: 'var(--text-h2)', lineHeight: 'var(--leading-h2)', letterSpacing: 'var(--tracking-h2)', color: 'var(--text-strong)', margin: '0 0 8px 0' }}>
           {t('profile.security')}
         </h2>
-        <p style={{ margin: '0 0 8px 0', color: 'var(--text-secondary)', fontSize: 'var(--text-sm)' }}>
+        <p style={{ margin: '0 0 8px 0', color: 'var(--text-secondary)', fontSize: 'var(--text-small)', lineHeight: 'var(--leading-small)' }}>
           {t('profile.securityHint')}
         </p>
-        <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 'var(--text-sm)' }}>
+        <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 'var(--text-small)', lineHeight: 'var(--leading-small)' }}>
           {t('profile.deleteWarning')}
         </p>
       </div>

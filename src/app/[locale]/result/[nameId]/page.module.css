@@ -16,23 +16,25 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: var(--text-sm);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
 }
 
 .devBannerText {
   color: var(--primary-color);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
 }
 
 .devBannerBtn {
   background: var(--primary-color);
-  color: white;
+  color: var(--text-on-primary);
   border: none;
   padding: 6px 12px;
   border-radius: 4px;
   cursor: pointer;
-  font-weight: 500;
-  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
 }
 
 /* Page header — open, editorial */
@@ -44,14 +46,17 @@
 }
 
 .title {
-  font-size: var(--text-4xl);
-  color: var(--primary-color);
+  font-size: var(--text-h1);
+  line-height: var(--leading-h1);
+  letter-spacing: var(--tracking-h1);
+  color: var(--text-strong);
   margin-bottom: var(--space-2);
 }
 
 .subtitle {
   color: var(--text-secondary);
-  font-size: var(--text-lg);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
 }
 
 /* Main result area — open layout, no card wrapper */
@@ -77,8 +82,9 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-family: var(--font-song);
-  font-size: 280px;
+  font-family: var(--font-serif-cn);
+  font-size: var(--text-watermark-xl);
+  font-weight: var(--weight-strong);
   color: var(--text-primary);
   opacity: 0.025;
   pointer-events: none;
@@ -94,15 +100,16 @@
 }
 
 .nameChars {
-  font-family: var(--font-song);
-  font-size: 120px;
-  color: var(--primary-color);
+  font-family: var(--font-calligraphy);
+  font-size: var(--text-name-result);
+  font-weight: var(--weight-regular);
+  color: var(--text-strong);
   margin: 0;
-  line-height: 1;
-  letter-spacing: 0.08em;
+  line-height: var(--leading-name);
+  letter-spacing: var(--tracking-name);
   /* letter-spacing 会在最后一个字之后也加间距,使居中文本视觉左偏约半个字距;
      translateX 按 em 定义,随字号(含移动端 80px)自动缩放补偿 */
-  transform: translateX(0.04em);
+  transform: translateX(0.02em);
 }
 
 /* Pinyin display — each character with its pinyin below */
@@ -123,21 +130,25 @@
 }
 
 .pinyinChar {
-  font-family: var(--font-song);
-  font-size: var(--text-2xl);
+  font-family: var(--font-serif-cn);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-name);
   color: var(--text-primary);
 }
 
 .pinyinRoman {
-  font-size: var(--text-sm);
+  font-size: var(--text-pinyin);
   color: var(--text-secondary);
-  font-weight: 500;
-  letter-spacing: 0.05em;
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-pinyin);
+  letter-spacing: var(--tracking-pinyin);
 }
 
 .pinyinBadge {
-  font-size: var(--text-xl);
-  font-weight: 600;
+  font-size: var(--text-h3);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-h3);
   color: var(--primary-color);
   background: var(--surface-color);
   border: 1px solid var(--border-color);
@@ -153,7 +164,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: var(--text-on-primary);
   border-radius: 50%;
   width: 48px;
   height: 48px;
@@ -172,9 +183,11 @@
 .calligraphyCaption {
   text-align: center;
   color: var(--text-secondary);
-  font-size: var(--text-sm);
+  font-family: var(--font-reading);
+  font-size: var(--text-small);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-small);
   margin-top: 10px;
-  font-style: italic;
 }
 
 /* Section dividers — stroke-divider style */
@@ -198,16 +211,18 @@
 }
 
 .sectionTitle {
-  font-size: var(--text-xl);
+  font-size: var(--text-h2);
   margin-bottom: var(--space-3);
-  color: var(--primary-color);
-  font-weight: 600;
+  color: var(--text-strong);
+  font-weight: var(--weight-serif);
+  line-height: var(--leading-h2);
+  letter-spacing: var(--tracking-h2);
 }
 
 .sectionBody {
   /* Paper & Ink：结果解读与博客长文统一 —— Open Sans 17px / 1.75 / 字宽 64ch */
   font-family: var(--font-reading);
-  font-size: var(--text-reading-sm);
+  font-size: var(--text-reading);
   line-height: var(--leading-reading);
   letter-spacing: var(--tracking-reading);
   color: var(--text-primary);
@@ -240,15 +255,17 @@
 
 .surnameOriginTitle {
   margin: 0 0 10px;
-  font-size: var(--text-lg);
-  color: var(--primary-color);
-  font-weight: 600;
+  font-size: var(--text-h3);
+  color: var(--text-strong);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-h3);
+  letter-spacing: var(--tracking-h3);
 }
 
 .surnameOriginBody {
   margin: 0;
   font-family: var(--font-reading);
-  font-size: var(--text-reading-sm);
+  font-size: var(--text-reading);
   line-height: var(--leading-reading);
   letter-spacing: var(--tracking-reading);
   color: var(--text-primary);
@@ -257,14 +274,14 @@
 }
 
 .culturalNote {
-  /* 短注记：Poppins Light Italic + 压深的引用灰 */
-  font-family: var(--font-reading-accent);
-  font-weight: 300;
+  /* 小字注记：Open Sans 15px，不使用 Poppins Light Italic */
+  font-family: var(--font-reading);
+  font-weight: var(--weight-regular);
   color: var(--text-reading-muted);
-  font-style: italic;
-  font-size: var(--text-base);
-  line-height: 1.75;
-  letter-spacing: 0.005em;
+  font-style: normal;
+  font-size: var(--text-gloss);
+  line-height: var(--leading-gloss);
+  letter-spacing: var(--tracking-gloss);
   margin-bottom: var(--space-6);
 }
 
@@ -288,29 +305,32 @@
 
 .premiumBannerTitle {
   margin: 0 0 var(--space-3);
-  font-size: var(--text-lg);
-  color: var(--primary-color);
-  font-weight: 600;
+  font-size: var(--text-h3);
+  color: var(--text-strong);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-h3);
 }
 
 .premiumBannerBody {
   margin: 0 0 var(--space-5);
   color: var(--text-primary);
-  font-size: var(--text-sm);
-  line-height: 1.7;
+  font-size: var(--text-gloss);
+  line-height: var(--leading-gloss);
   white-space: pre-line;
 }
 
 /* Premium share actions */
 .shareTitle {
-  font-size: var(--text-xl);
-  color: var(--primary-color);
+  font-size: var(--text-h2);
+  color: var(--text-strong);
+  line-height: var(--leading-h2);
   margin-bottom: var(--space-2);
 }
 
 .shareDesc {
   color: var(--text-secondary);
-  font-size: var(--text-sm);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
   margin-bottom: var(--space-6);
 }
 
@@ -329,7 +349,7 @@
 
 .generateAnotherLink {
   color: var(--primary-color);
-  font-weight: 500;
+  font-weight: var(--weight-strong);
   cursor: pointer;
 }
 
@@ -348,14 +368,6 @@
 
   .resultCard {
     padding: 0;
-  }
-
-  .nameChars {
-    font-size: 80px;
-  }
-
-  .nameGhost {
-    font-size: 180px;
   }
 
   .shareActions {
@@ -441,7 +453,10 @@
   border-radius: var(--radius-full);
   background: var(--primary-color);
   color: var(--text-on-primary);
-  font-weight: 600;
+  font-size: var(--text-button);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-button);
+  letter-spacing: var(--tracking-button);
   text-decoration: none;
   transition: background-color var(--transition-fast);
 }

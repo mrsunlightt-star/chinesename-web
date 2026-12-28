@@ -29,9 +29,14 @@
   },
   "home": {
     "hero": {
-      "title": "Dein Name, auf Chinesisch",
-      "subtitle": "Entdecke einen wunderschönen chinesischen Namen, der deine Persönlichkeit widerspiegelt und Jahrhunderte kultureller Bedeutung in sich trägt",
-      "cta": "Hol Dir Deinen Chinesischen Namen"
+      "title": "Ein chinesischer Name, mit Sorgfalt gewählt",
+      "subtitle": "Erzählen Sie uns Ihren Namen und was Ihnen wichtig ist. Der Meister öffnet sein Register, wägt Herkunft des Familiennamens und die Bedeutung der Zeichen ab und schreibt Ihren Namen ins Buch – mit Pinyin, Bedeutung und optionaler Fünf-Elemente-Perspektive.",
+      "cta": "Bitten Sie den Meister um Ihren Namen",
+      "secondaryCta": "Echte Beispiele ansehen",
+      "imageAlt": "Ein Meister in traditioneller Kleidung schreibt in einem offenen Register an seinem Schreibtisch in einer Papier-und-Tinte-Stube",
+      "exampleLabel": "Aus dem Register",
+      "pauseExamples": "Beispielnamen pausieren",
+      "playExamples": "Beispielnamen fortsetzen"
     },
     "features": {
       "title": "Warum Einen Chinesischen Namen?",
@@ -60,6 +65,46 @@
     },
     "testimonials": {
       "title": "Was Unsere Nutzer Sagen"
+    },
+    "steps": {
+      "title": "So wird Ihr Name gewählt",
+      "report": "Nennen Sie uns Ihren englischen Namen und die Eigenschaften oder Wünsche, die der Name tragen soll.",
+      "ponder": "Der Meister öffnet das Register und wägt die Herkunft des Familiennamens sowie Bedeutung, Klang und Balance jedes Zeichens ab.",
+      "write": "Ihr Name wird ins Buch geschrieben – mit Pinyin, einer Erklärung Zeichen für Zeichen und einem kleinen zinnoberroten Siegel."
+    },
+    "examples": {
+      "title": "Namen aus der Studierstube",
+      "subtitle": "Vier echte Ergebnisse aus dem Register. Jedes begann mit einem Namen und einer Absicht; die Bedeutungen stammen von ihrer Ergebnisseite.",
+      "cta": "Um Ihren eigenen Namen bitten",
+      "scenarios": {
+        "business": "Arbeit & Beruf",
+        "baby": "Baby & Familie",
+        "art": "Kunst & Tattoo",
+        "student": "Studium & Alltag"
+      }
+    },
+    "compare": {
+      "title": "Kostenlos beginnen. Als Premium tiefer gehen.",
+      "subtitle": "Starten Sie mit einem Namen pro Tag. Einmalige Pässe schalten unbegrenzte Namen und den vollständigen kulturellen Werkzeugkasten frei.",
+      "featureLabel": "Das erhalten Sie",
+      "premiumLabel": "Premium-Pässe",
+      "notIncluded": "Nicht enthalten",
+      "rows": {
+        "generations": "Namensgenerierungen",
+        "meanings": "Grundlegende Zeichenbedeutungen",
+        "pinyin": "Pinyin-Aussprache",
+        "calligraphy": "Kalligrafie-Darstellung",
+        "advanced": "Geburtsdatum, Fünf Elemente & Yin-Yang-Präferenzen",
+        "analysis": "Eingehende Fünf-Elemente- & Yin-Yang-Analyse",
+        "downloads": "Hintergründe, persönliches Siegel, Schreibanleitung & PDF-Bericht",
+        "surname": "Eigener Familienname"
+      },
+      "passNote": "Beide Pässe schalten dieselben Premium-Funktionen frei; der 30-Tage-Pass öffnet zusätzlich alle über 100 Familiengeschichten.",
+      "trustPaypal": "Sicherer Checkout mit PayPal",
+      "terms": "Zahlungs- & Rückerstattungsbedingungen"
+    },
+    "faq": {
+      "title": "Fragen vor dem Start"
     }
   },
   "generator": {
@@ -422,6 +467,18 @@
         {
           "question": "Wird mir nach Ablauf meines Tarifs automatisch etwas berechnet?",
           "answer": "Absolut nicht. Sowohl der 24-Stunden-Tagespass als auch der 30-Tage-Pass sind strikt einmalige, nicht wiederkehrende Zahlungen. Wir unterstützen keine automatischen Verlängerungen oder wiederkehrenden Gebühren, und Ihnen wird niemals automatisch etwas berechnet. Wenn Ihr Zugangszeitraum endet, wird Ihr Konto einfach auf den kostenlosen Tarif zurückgestuft. Um fortzufahren, kaufen Sie einfach einen neuen Pass."
+        },
+        {
+          "question": "Wie wird mein chinesischer Name erstellt?",
+          "answer": "Nennen Sie uns Ihren englischen Namen, Ihr Geschlecht und die Bedeutungen, die Ihnen wichtig sind. Aus einer kuratierten Sammlung von Familiennamen und Namenszeichen ordnen wir Familiennamen und Vornamenszeichen Ihren Wünschen zu und ergänzen Pinyin, Zeichenbedeutungen sowie optional Hinweise zu den Fünf Elementen und Yin-Yang."
+        },
+        {
+          "question": "Wofür kann ich meinen chinesischen Namen verwenden?",
+          "answer": "Viele nutzen ihren Namen für persönliche Markenbildung, als Ausgangspunkt für die Babynamensuche, für ein Tattoo oder Kunstwerk oder einfach, um sich auf Chinesisch vorzustellen. Ein Name kann jederzeit neu generiert werden; wenn Sie ihn förmlich nutzen möchten, prüfen Sie bitte vorher rechtliche oder kulturelle Anforderungen."
+        },
+        {
+          "question": "Sind Käufe erstattungsfähig?",
+          "answer": "Unsere Produkte sind digital und werden sofort bereitgestellt. Nach unserer Standardrichtlinie sind alle Käufe endgültig, sobald ein Inhalt freigeschaltet oder heruntergeladen wurde; die vollständige Rückerstattungsrichtlinie finden Sie in den Nutzungsbedingungen."
         }
       ]
     },

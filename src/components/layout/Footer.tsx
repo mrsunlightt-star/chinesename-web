@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import ProtectedEmail, { EMAIL_LOCAL_SUPPORT } from '../ProtectedEmail';
+import { localePath } from '../../lib/seo';
 import styles from './Footer.module.css';
 
 export default function Footer() {
@@ -45,6 +46,8 @@ export default function Footer() {
             <Link href={locale === 'en' ? '/' : `/${locale}`} className={styles.link}>{t('nav.home')}</Link>
             <Link href={locale === 'en' ? '/generate' : `/${locale}/generate`} className={styles.link}>{t('nav.generate')}</Link>
             <Link href={locale === 'en' ? '/pricing' : `/${locale}/pricing`} className={styles.link}>{t('nav.pricing')}</Link>
+            <Link href={localePath(locale, '/about')} className={styles.link}>{t('nav.about')}</Link>
+            <Link href={localePath(locale, '/blog')} className={styles.link}>{t('nav.blog')}</Link>
           </div>
 
           {/* Column 2: Legal & Safety */}

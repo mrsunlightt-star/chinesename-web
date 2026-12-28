@@ -29,9 +29,14 @@
   },
   "home": {
     "hero": {
-      "title": "Your Name, in Chinese",
-      "subtitle": "Discover a beautiful Chinese name that reflects your personality and carries centuries of cultural meaning",
-      "cta": "Get Your Chinese Name"
+      "title": "A Chinese name, chosen with care",
+      "subtitle": "Tell us your name and what matters to you. The master opens his register, weighs surname heritage and character meanings, and writes your name into the book — with pinyin, meaning, and an optional Five Elements lens.",
+      "cta": "Ask the master for your name",
+      "secondaryCta": "See real examples",
+      "imageAlt": "A master in traditional robes writing in an open register at his desk in a paper-and-ink study",
+      "exampleLabel": "From the register",
+      "pauseExamples": "Pause example names",
+      "playExamples": "Play example names"
     },
     "features": {
       "title": "Why Get a Chinese Name?",
@@ -60,6 +65,46 @@
     },
     "testimonials": {
       "title": "What Our Users Say"
+    },
+    "steps": {
+      "title": "How your name is chosen",
+      "report": "Tell us your English name and the qualities or wishes you would like the name to carry.",
+      "ponder": "The master opens the register and weighs the surname's heritage and each character's meaning, sound, and balance.",
+      "write": "Your name is written into the book, with pinyin, a character-by-character gloss, and a small vermilion seal."
+    },
+    "examples": {
+      "title": "Names made in the study",
+      "subtitle": "Four real results from the register. Each began with a name and an intention; the meanings are the ones shown on their result pages.",
+      "cta": "Ask for your own name",
+      "scenarios": {
+        "business": "Work & business",
+        "baby": "Baby & family",
+        "art": "Art & tattoo",
+        "student": "Study & everyday life"
+      }
+    },
+    "compare": {
+      "title": "Free to begin. Premium to go deeper.",
+      "subtitle": "Start with one name a day. One-time passes unlock unlimited names and the full cultural toolkit.",
+      "featureLabel": "What you get",
+      "premiumLabel": "Premium passes",
+      "notIncluded": "Not included",
+      "rows": {
+        "generations": "Name generations",
+        "meanings": "Basic character meanings",
+        "pinyin": "Pinyin pronunciation",
+        "calligraphy": "Calligraphy display",
+        "advanced": "Birth date, Five Elements & Yin-Yang preferences",
+        "analysis": "In-depth Five Elements & Yin-Yang analysis",
+        "downloads": "Wallpapers, personal seal, stroke guide & PDF report",
+        "surname": "Custom surname"
+      },
+      "passNote": "Both passes unlock the same premium features; the 30-Day Pass also opens all 100+ surname stories.",
+      "trustPaypal": "Secure checkout with PayPal",
+      "terms": "Payment & refund terms"
+    },
+    "faq": {
+      "title": "Questions before you begin"
     }
   },
   "generator": {
@@ -444,6 +489,18 @@
         {
           "question": "Will I be charged automatically after my plan expires?",
           "answer": "Absolutely not. Both the 24-Hour Day Pass and the 30-Day Pass are strict one-time, non-recurring payments. We do not support automatic renewals or recurring charges, and you will never be billed automatically. When your access period ends, your account simply reverts to the free tier. To continue, simply purchase a new pass."
+        },
+        {
+          "question": "How is my Chinese name created?",
+          "answer": "Tell us your English name, gender, and the meanings you care about. From a curated library of surnames and name characters, we match a surname and given-name characters to your preferences, then add pinyin, character meanings, and optional Five Elements and Yin-Yang guidance."
+        },
+        {
+          "question": "What can I use my Chinese name for?",
+          "answer": "Many people use theirs for personal branding, as a starting point for baby naming, in a tattoo or artwork, or simply to introduce themselves in Chinese. A name can be generated again at any time; if you plan to use it formally, check any legal or cultural requirements first."
+        },
+        {
+          "question": "Are purchases refundable?",
+          "answer": "Our products are digital and delivered instantly. Under our standard policy, all purchases are final once an asset is unlocked or downloaded; see the Terms of Service for the full refund policy."
         }
       ]
     },

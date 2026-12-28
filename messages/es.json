@@ -29,9 +29,14 @@
   },
   "home": {
     "hero": {
-      "title": "Tu Nombre, en Chino",
-      "subtitle": "Descubre un hermoso nombre chino que refleje tu personalidad y porte siglos de significado cultural",
-      "cta": "Obtén Tu Nombre Chino"
+      "title": "Un nombre chino, elegido con cuidado",
+      "subtitle": "Cuéntanos tu nombre y lo que te importa. El maestro abre su registro, sopesa la herencia del apellido y el significado de cada carácter, y escribe tu nombre en el libro: con pinyin, significado y una mirada opcional a los Cinco Elementos.",
+      "cta": "Pide al maestro tu nombre",
+      "secondaryCta": "Ver ejemplos reales",
+      "imageAlt": "Un maestro con ropas tradicionales escribe en un registro abierto en su escritorio, en un estudio de papel y tinta",
+      "exampleLabel": "Del registro",
+      "pauseExamples": "Pausar nombres de ejemplo",
+      "playExamples": "Reanudar nombres de ejemplo"
     },
     "features": {
       "title": "¿Por Qué Tener un Nombre Chino?",
@@ -60,6 +65,46 @@
     },
     "testimonials": {
       "title": "Lo Que Dicen Nuestros Usuarios"
+    },
+    "steps": {
+      "title": "Cómo se elige tu nombre",
+      "report": "Cuéntanos tu nombre en inglés y las cualidades o deseos que te gustaría que llevara tu nombre.",
+      "ponder": "El maestro abre el registro y sopesa el linaje del apellido y el significado, sonido y equilibrio de cada carácter.",
+      "write": "Tu nombre se escribe en el libro: con pinyin, una glosa carácter por carácter y un pequeño sello bermellón."
+    },
+    "examples": {
+      "title": "Nombres hechos en el estudio",
+      "subtitle": "Cuatro resultados reales del registro. Cada uno comenzó con un nombre y una intención; los significados son los que aparecen en su página de resultado.",
+      "cta": "Pide tu propio nombre",
+      "scenarios": {
+        "business": "Trabajo y negocios",
+        "baby": "Bebé y familia",
+        "art": "Arte y tatuaje",
+        "student": "Estudio y vida diaria"
+      }
+    },
+    "compare": {
+      "title": "Empieza gratis. Ve más lejos con Premium.",
+      "subtitle": "Empieza con un nombre al día. Los pases de pago único desbloquean nombres ilimitados y todo el conjunto de herramientas culturales.",
+      "featureLabel": "Lo que incluye",
+      "premiumLabel": "Pases Premium",
+      "notIncluded": "No incluido",
+      "rows": {
+        "generations": "Generaciones de nombres",
+        "meanings": "Significados básicos de los caracteres",
+        "pinyin": "Pronunciación en pinyin",
+        "calligraphy": "Presentación en caligrafía",
+        "advanced": "Fecha de nacimiento, Cinco Elementos y preferencias de Yin-Yang",
+        "analysis": "Análisis profundo de Cinco Elementos y Yin-Yang",
+        "downloads": "Fondos, sello personal, guía de trazos e informe PDF",
+        "surname": "Apellido personalizado"
+      },
+      "passNote": "Ambos pases desbloquean las mismas funciones premium; el pase de 30 días también abre más de 100 historias de apellidos.",
+      "trustPaypal": "Pago seguro con PayPal",
+      "terms": "Condiciones de pago y reembolso"
+    },
+    "faq": {
+      "title": "Preguntas antes de empezar"
     }
   },
   "generator": {
@@ -422,6 +467,18 @@
         {
           "question": "¿Se me cobrará automáticamente después de que expire mi plan?",
           "answer": "Absolutamente no. Tanto el Pase de 24 horas como el Pase de 30 días son pagos estrictamente únicos y no recurrentes. No admitimos renovaciones automáticas ni cargos recurrentes, y nunca se le facturará automáticamente. Cuando finalice su período de acceso, su cuenta simplemente volverá al nivel gratuito. Para continuar, simplemente compre un nuevo pase."
+        },
+        {
+          "question": "¿Cómo se crea mi nombre chino?",
+          "answer": "Cuéntanos tu nombre en inglés, tu género y los significados que te importan. A partir de una biblioteca seleccionada de apellidos y caracteres, emparejamos un apellido y caracteres de nombre con tus preferencias y añadimos pinyin, significados y, si quieres, orientación de Cinco Elementos y Yin-Yang."
+        },
+        {
+          "question": "¿Para qué puedo usar mi nombre chino?",
+          "answer": "Muchas personas lo usan para su marca personal, como punto de partida para buscar nombre de bebé, para un tatuaje o una obra de arte, o simplemente para presentarse en chino. Puedes generar otro nombre cuando quieras; si lo vas a usar formalmente, revisa antes los requisitos legales o culturales."
+        },
+        {
+          "question": "¿Se pueden reembolsar las compras?",
+          "answer": "Nuestros productos son digitales y se entregan al instante. Según nuestra política estándar, todas las compras son definitivas una vez desbloqueado o descargado un recurso; consulta las Condiciones del servicio para conocer la política completa de reembolsos."
         }
       ]
     },

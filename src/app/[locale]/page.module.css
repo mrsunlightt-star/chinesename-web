@@ -1,144 +1,980 @@
+/* =========================================================
+   首页 · 书房白描
+   - 与生成页同源：暖纸、白描静帧、墨色为主，朱红只做点缀
+   - 首屏：静帧铺底，标题/CTA 题在左侧留白，真实示例册页卡在右侧
+   - 移动端：白描图变 4:3 横幅，标题/示例/CTA 下置
+   ========================================================= */
+
 .hero {
-  /* 回退值：不支持 dvh 的浏览器沿用 vh */
-  min-height: calc(100vh - 72px);
-  /* 移动端 100vh 含地址栏高度，会顶出屏幕；dvh 跟随可视视口。
-     clamp 兜住超短屏（横屏手机）与超高屏（4K），避免版式被拉散。 */
-  min-height: clamp(520px, calc(100dvh - 72px), 860px);
-  display: flex;
-  align-items: center;
   position: relative;
-  z-index: 1;
-  /* 装饰性径向光晕宽 120%，在窄屏会把页面撑出 10px 横向滚动 */
-  overflow-x: clip;
-  background-image: radial-gradient(circle at top right, rgba(211, 47, 47, 0.05), transparent 40%),
-                    radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.05), transparent 40%);
+  overflow: clip;
+  background: var(--background-color);
+  isolation: isolate;
 }
 
-/* 完整故宫/长城画面：Hero 下方单独一段，保持原图比例，不再二次缩放或叠加 */
-.landscapeBand {
-  width: 100%;
-  aspect-ratio: 2048 / 972;
-  position: relative;
+.heroBackdrop {
+  position: absolute;
+  inset: 0;
   z-index: 0;
-  /* 上移到 CTA 按钮所在高度，让按钮落在图片顶部的天空区域。
-     用 clamp 约束位移：写死 -38vh 时，德语/泰语等更长的文案会把 hero 撑高，
-     图片就会错位（这里只是视觉层，不加约束不会遮住文字，但会露出接缝）。 */
-  margin-top: clamp(-360px, -34dvh, -160px);
-  /* 2048×972 的原图 289KB，但这一层是 opacity 0.55 的装饰底图，
-     上下还被 mask 渐隐掉，肉眼分辨不出 2048 与 1440 的差别。
-     默认用 1440 档（79KB）—— 这张图在 ≤992px 是 display:none，
-     所以 993px 起是它唯一可见的区间，1440 覆盖绝大多数桌面宽度。
-     超宽屏（≥1600px）才回落到原图，避免 1.3 倍以上放大发虚。 */
-  background-image: url('/images/hero/forbidden-city-great-wall-band-1440.webp');
-  background-size: cover;
-  background-position: center bottom;
-  background-repeat: no-repeat;
-  opacity: 0.55;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, 0.15) 5%,
-    rgba(0, 0, 0, 0.6) 10%,
-    #000 16%,
-    #000 94%,
-    rgba(0, 0, 0, 0.55) 97%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, 0.15) 5%,
-    rgba(0, 0, 0, 0.6) 10%,
-    #000 16%,
-    #000 94%,
-    rgba(0, 0, 0, 0.55) 97%,
-    transparent 100%
-  );
   pointer-events: none;
 }
 
-@media (min-width: 1600px) {
-  .landscapeBand {
-    background-image: url('/images/hero/forbidden-city-great-wall-band.webp');
-  }
+.heroBackdrop picture,
+.heroBackdrop img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
-  .landscapeBand {
-    opacity: 0.38;
-  }
+.heroBackdrop img {
+  object-fit: cover;
+  object-position: 50% 58%;
+  user-select: none;
+  -webkit-user-drag: none;
+  /* 边缘向暖纸底淡出，舞台不露矩形「窗口」边 */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 92%, transparent 100%);
+  mask-composite: intersect;
 }
 
-@media (max-width: 992px) {
-  .landscapeBand {
-    /* 移动端保持原有紧凑布局 */
-    display: none;
-  }
-}
-
-.heroContent {
+.heroInner {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
+  grid-template-columns: minmax(0, 430px) minmax(280px, 352px);
   align-items: center;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 56px);
+  min-height: clamp(600px, 46vw, 760px);
+  padding-top: clamp(28px, 5vw, 56px);
+  padding-bottom: clamp(32px, 5vw, 64px);
+}
+
+.heroText {
+  min-width: 0;
 }
 
 .heroText h1 {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
   font-size: var(--text-hero);
   font-weight: var(--weight-serif);
   line-height: var(--leading-hero);
   letter-spacing: var(--tracking-hero);
-  margin-bottom: 24px;
   color: var(--text-strong);
+  text-wrap: balance;
 }
 
-.heroText p {
+.heroSubtitle {
+  max-width: 42ch;
+  margin: 0 0 28px;
+  color: var(--text-secondary);
   font-size: var(--text-body);
   line-height: var(--leading-body);
-  color: var(--text-secondary);
-  margin-bottom: 40px;
-  max-width: 60ch;
+  text-wrap: pretty;
 }
 
 .ctaGroup {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
 }
 
-.heroVisual {
-  position: relative;
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0 4px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-strong);
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-label);
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
+
+.secondaryCta:hover {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+}
+
+.secondaryCta:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.heroCardWrap {
+  justify-self: end;
+  width: 100%;
+  max-width: 352px;
+  min-width: 0;
+}
+
+/* ---------- Hero 真实示例册页卡（透明纸面 + 白卡 + 暖阴影） ---------- */
 
 .heroCard {
-  position: relative;
-  padding: clamp(16px, 5vw, 48px);
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  min-height: 344px;
+  margin: 0;
+  padding: 18px 22px 14px;
+  border: 1px solid color-mix(in srgb, var(--border-color) 76%, transparent);
   border-radius: var(--radius-md);
   background: var(--surface-pure);
-  /* 纯白卡片 + 轻阴影：保留卡片的悬浮感，背景色不做其他叠加 */
   box-shadow:
-    0 0 0 1px rgba(84, 75, 59, 0.04),
-    0 14px 40px -18px rgba(43, 33, 24, 0.26);
+    0 0 0 1px rgba(84, 75, 59, 0.03),
+    0 18px 44px -22px rgba(43, 33, 24, 0.28);
 }
 
-@media (max-width: 992px) {
-  .heroContent {
-    grid-template-columns: 1fr;
+.heroCardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.heroCardLabel {
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.heroCardSeal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 36px;
+  border: 1.5px solid var(--primary-color);
+  border-radius: 2px;
+  color: var(--primary-color);
+  font-family: var(--font-serif-cn);
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  line-height: 1;
+  flex: none;
+}
+
+.heroCardBody {
+  flex: 1;
+  animation: exampleIn 0.45s ease both;
+}
+
+.heroCardSource {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 0 0 2px;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.heroCardArrow {
+  color: var(--primary-color);
+}
+
+.heroCardScenario {
+  color: var(--text-secondary);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.heroCardName {
+  margin: 0;
+  color: var(--text-strong);
+  font-family: var(--font-calligraphy);
+  font-size: var(--text-name-hero);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-name);
+  letter-spacing: var(--tracking-name);
+  white-space: nowrap;
+}
+
+.heroCardPinyin {
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-pinyin);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-pinyin);
+  letter-spacing: var(--tracking-pinyin);
+}
+
+.heroCardGlosses {
+  margin: 0;
+  padding: 11px 0 0;
+  border-top: 1px solid var(--border-color);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.heroCardGlosses li {
+  display: grid;
+  grid-template-columns: 1.4em 3.4em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px;
+}
+
+.heroCardChar {
+  color: var(--text-strong);
+  font-family: var(--font-serif-cn);
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-label);
+}
+
+.heroCardCharPinyin {
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.heroCardMeaning {
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.heroCardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.heroCardCount {
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  line-height: 1;
+  letter-spacing: var(--tracking-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.heroCardToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.heroCardToggle:hover {
+  color: var(--text-strong);
+  border-color: var(--text-secondary);
+}
+
+.heroCardToggle:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* ---------- 通用段落 ---------- */
+
+.sectionInner {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.sectionHead {
+  max-width: 720px;
+  margin: 0 auto clamp(28px, 4vw, 48px);
+  text-align: center;
+}
+
+.sectionHead h2 {
+  margin: 0 0 12px;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: var(--weight-serif);
+  line-height: var(--leading-h1);
+  letter-spacing: var(--tracking-h1);
+  text-wrap: balance;
+}
+
+.sectionHead p {
+  max-width: 58ch;
+  margin: 0 auto;
+  color: var(--text-secondary);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
+}
+
+/* ---------- 三步流程 ---------- */
+
+.stepsSection {
+  padding-top: clamp(40px, 5vw, 64px);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 48px);
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-color);
+}
+
+.stepMark {
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 2.4em;
+}
+
+.stepIndex {
+  color: var(--primary-color);
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-serif);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.step h3 {
+  margin: 0 0 8px;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-serif);
+  line-height: var(--leading-h3);
+  letter-spacing: var(--tracking-h3);
+}
+
+.step p {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+/* ---------- 示例名字墙 ---------- */
+
+.exampleWall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.exampleCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(20px, 2.4vw, 28px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--surface-pure);
+  box-shadow: 0 0 0 1px rgba(84, 75, 59, 0.03);
+}
+
+.exampleCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.exampleScenario {
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.exampleSeal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 30px;
+  border: 1.5px solid var(--primary-color);
+  border-radius: 2px;
+  color: var(--primary-color);
+  font-family: var(--font-serif-cn);
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
+  line-height: 1;
+  flex: none;
+}
+
+.exampleSource {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 2px;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.exampleSource span[aria-hidden='true'] {
+  color: var(--primary-color);
+}
+
+.exampleName {
+  margin: 0;
+  color: var(--text-strong);
+  font-family: var(--font-calligraphy);
+  font-size: var(--text-name-home);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-name);
+  letter-spacing: var(--tracking-name);
+  white-space: nowrap;
+}
+
+.examplePinyin {
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-pinyin);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-pinyin);
+  letter-spacing: var(--tracking-pinyin);
+}
+
+.exampleGlosses {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 11px 0 0;
+  border-top: 1px solid var(--border-color);
+  list-style: none;
+}
+
+.exampleGlosses li {
+  display: grid;
+  grid-template-columns: 1.4em 3.4em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px;
+}
+
+.exampleChar {
+  color: var(--text-strong);
+  font-family: var(--font-serif-cn);
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-label);
+}
+
+.exampleCharPinyin {
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.exampleMeaning {
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.examplesCta {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(28px, 4vw, 40px);
+}
+
+/* ---------- features ---------- */
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.featureItem {
+  padding-top: 18px;
+  border-top: 1px solid var(--border-color);
+}
+
+.featureIndex {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--primary-color);
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-serif);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.featureItem h3 {
+  margin: 0 0 8px;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-serif);
+  line-height: var(--leading-h3);
+  letter-spacing: var(--tracking-h3);
+}
+
+.featureItem p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+/* ---------- 免费 / 会员对比 + 定价预览 ---------- */
+
+.compareTable {
+  max-width: 1040px;
+  margin: 0 auto;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.compareRow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 12px 24px;
+  align-items: start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.compareRow:last-child {
+  border-bottom: none;
+}
+
+.compareHeadRow {
+  padding-top: 16px;
+  padding-bottom: 10px;
+}
+
+.compareFeatureLabel {
+  color: var(--text-strong);
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-label);
+}
+
+.compareFreeHead,
+.comparePremiumHead {
+  color: var(--text-secondary);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.comparePremiumHead {
+  color: var(--primary-color);
+}
+
+.compareFreeCell,
+.comparePremiumCell {
+  color: var(--text-primary);
+  font-size: var(--text-gloss);
+  line-height: var(--leading-gloss);
+}
+
+.compareFreeCell {
+  color: var(--text-secondary);
+}
+
+.compareDash {
+  color: var(--text-secondary);
+}
+
+.compareNote {
+  max-width: 1040px;
+  margin: 12px auto 0;
+  color: var(--text-secondary);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.passGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1040px;
+  margin: clamp(28px, 4vw, 40px) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 22px 22px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--surface-pure);
+}
+
+.passCardAccent {
+  border-color: color-mix(in srgb, var(--primary-color) 55%, var(--border-color));
+  box-shadow: 0 12px 28px -22px rgba(211, 47, 47, 0.36);
+}
+
+.passCard h3 {
+  margin: 0;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-serif);
+  line-height: var(--leading-h3);
+  letter-spacing: var(--tracking-h3);
+}
+
+.passPrice {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 6px;
+  color: var(--text-strong);
+  font-size: var(--text-price);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-price);
+  font-variant-numeric: tabular-nums;
+}
+
+.passPeriod {
+  color: var(--text-secondary);
+  font-size: var(--text-label);
+  font-weight: var(--weight-regular);
+}
+
+.passCta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 4px 0;
+  border-bottom: 1px solid currentColor;
+  color: var(--primary-color);
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-label);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.passCta:hover {
+  color: var(--primary-hover);
+}
+
+.passCta:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.trustLine {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  max-width: 1040px;
+  margin: 18px auto 0;
+  color: var(--text-secondary);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  text-align: center;
+}
+
+.trustLine a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.trustLine a:hover {
+  color: var(--primary-color);
+}
+
+/* ---------- FAQ ---------- */
+
+.faqInner {
+  max-width: 900px;
+}
+
+.faqList {
+  border-top: 1px solid var(--border-color);
+}
+
+.faqItem {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.faqItem summary {
+  position: relative;
+  min-height: 44px;
+  padding: 18px 34px 18px 0;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-serif);
+  line-height: var(--leading-h3);
+  letter-spacing: var(--tracking-h3);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faqItem summary::-webkit-details-marker {
+  display: none;
+}
+
+.faqItem summary::after {
+  content: '+';
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-regular);
+  line-height: 1;
+}
+
+.faqItem[open] summary::after {
+  content: '−';
+}
+
+.faqItem summary:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.faqItem p {
+  max-width: 68ch;
+  margin: -2px 0 20px;
+  color: var(--text-primary);
+  font-family: var(--font-reading);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-reading);
+}
+
+.faqCta {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(28px, 4vw, 40px);
+}
+
+/* ---------- 动效 ---------- */
+
+@keyframes exampleIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 1023px) {
+  .hero {
+    overflow: visible;
+  }
+
+  .heroBackdrop {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .heroBackdrop img {
+    object-position: 50% 58%;
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+
+  .heroInner {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 28px;
+    min-height: 0;
+    padding-top: 28px;
+    padding-bottom: 24px;
     text-align: center;
-    padding: 64px 0;
-  }  
-  .heroText p {
-    margin: 0 auto 40px auto;
+  }
+
+  .heroText {
+    max-width: 620px;
+  }
+
+  .heroSubtitle {
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .ctaGroup {
     justify-content: center;
   }
+
+  .heroCardWrap {
+    justify-self: center;
+    max-width: 420px;
+  }
 }
 
-@media (max-width: 576px) {
-  /* 标题字号已由 clamp(2.5rem, 6vw, 4rem) 覆盖，这里不再单独降档 */
-  .ctaGroup {
-    flex-direction: column;
+@media (max-width: 900px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    max-width: 620px;
+  }
+
+  .step p {
+    max-width: none;
+  }
+
+  .featuresGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  .exampleWall {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 480px;
+  }
+
+  .compareHeadRow {
+    display: none;
+  }
+
+  .compareRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 18px;
+    padding: 16px 0;
+  }
+
+  .compareFeatureLabel {
+    grid-column: 1 / -1;
+  }
+
+  .compareFreeCell::before,
+  .comparePremiumCell::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 3px;
+    color: var(--text-secondary);
+    font-size: var(--text-eyebrow);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-eyebrow);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+  }
+
+  .comparePremiumCell::before {
+    color: var(--primary-color);
+  }
+
+  .passGrid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 440px;
+  }
+}
+
+@media (max-width: 560px) {
+  .heroInner {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .featuresGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    max-width: 480px;
+  }
+
+  .faqItem summary {
+    font-size: var(--text-body);
+    line-height: var(--leading-label);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroCardBody {
+    animation: none;
+  }
+
+  .secondaryCta,
+  .heroCardToggle,
+  .passCta {
+    transition: none;
   }
 }

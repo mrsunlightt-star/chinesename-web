@@ -29,9 +29,14 @@
   },
   "home": {
     "hero": {
-      "title": "Nama Anda, dalam Bahasa Cina",
-      "subtitle": "Temui nama Cina yang indah yang mencerminkan personaliti anda dan membawa makna budaya berabad-abad lamanya",
-      "cta": "Dapatkan Nama Cina Anda"
+      "title": "Nama Cina, dipilih dengan teliti",
+      "subtitle": "Beritahu kami nama anda dan perkara yang penting bagi anda. Guru membuka daftar namanya, menimbang warisan nama keluarga dan makna setiap aksara, lalu menulis nama anda dalam buku — dengan pinyin, makna, dan pilihan pandangan Lima Elemen.",
+      "cta": "Minta guru memilih nama anda",
+      "secondaryCta": "Lihat contoh sebenar",
+      "imageAlt": "Seorang guru berpakaian tradisional menulis dalam daftar terbuka di meja, di bilik belajar kertas dan dakwat",
+      "exampleLabel": "Daripada daftar",
+      "pauseExamples": "Jeda contoh nama",
+      "playExamples": "Sambung contoh nama"
     },
     "features": {
       "title": "Mengapa Perlu Mendapatkan Nama Cina?",
@@ -60,6 +65,46 @@
     },
     "testimonials": {
       "title": "Apa Kata Pengguna Kami"
+    },
+    "steps": {
+      "title": "Bagaimana nama anda dipilih",
+      "report": "Beritahu kami nama Inggeris anda serta sifat atau harapan yang mahu dibawa oleh nama itu.",
+      "ponder": "Guru membuka daftar dan menimbang warisan nama keluarga serta makna, bunyi dan keseimbangan setiap aksara.",
+      "write": "Nama anda ditulis dalam buku — dengan pinyin, makna setiap aksara dan cop merah kecil."
+    },
+    "examples": {
+      "title": "Nama yang lahir di bilik belajar",
+      "subtitle": "Empat hasil sebenar daripada daftar. Setiap satu bermula dengan nama dan hasrat; maknanya sama seperti di halaman keputusan.",
+      "cta": "Minta nama anda sendiri",
+      "scenarios": {
+        "business": "Kerja & perniagaan",
+        "baby": "Bayi & keluarga",
+        "art": "Seni & tatu",
+        "student": "Belajar & kehidupan harian"
+      }
+    },
+    "compare": {
+      "title": "Mula percuma. Pergi lebih dalam dengan Premium.",
+      "subtitle": "Mulakan dengan satu nama sehari. Pas sekali bayar membuka nama tanpa had dan keseluruhan alat budaya.",
+      "featureLabel": "Apa yang anda dapat",
+      "premiumLabel": "Pas Premium",
+      "notIncluded": "Tidak termasuk",
+      "rows": {
+        "generations": "Penjanaan nama",
+        "meanings": "Makna asas aksara",
+        "pinyin": "Sebutan pinyin",
+        "calligraphy": "Paparan kaligrafi",
+        "advanced": "Tarikh lahir, Lima Elemen & pilihan Yin-Yang",
+        "analysis": "Analisis mendalam Lima Elemen & Yin-Yang",
+        "downloads": "Kertas dinding, cop peribadi, panduan coretan & laporan PDF",
+        "surname": "Nama keluarga tersuai"
+      },
+      "passNote": "Kedua-dua pas membuka ciri premium yang sama; pas 30 hari juga membuka semua lebih 100 kisah nama keluarga.",
+      "trustPaypal": "Pembayaran selamat dengan PayPal",
+      "terms": "Terma pembayaran & bayaran balik"
+    },
+    "faq": {
+      "title": "Soalan sebelum bermula"
     }
   },
   "generator": {
@@ -444,6 +489,18 @@
         {
           "question": "Adakah saya akan dicaj secara automatik selepas pelan saya tamat tempoh?",
           "answer": "Sama sekali tidak. Baik Pas Hari 24 Jam mahupun Pas 30 Hari adalah pembayaran sekali sahaja yang tidak berulang yang ketat. Kami tidak menyokong pembaharuan automatik atau caj berulang, dan anda tidak akan dibilkan secara automatik. Apabila tempoh akses anda tamat, akaun anda hanya akan kembali ke tahap percuma. Untuk teruskan, beli sahaja pas baharu."
+        },
+        {
+          "question": "Bagaimana nama Cina saya dicipta?",
+          "answer": "Beritahu nama Inggeris, jantina dan makna yang anda utamakan. Daripada pustaka nama keluarga dan aksara nama yang dipilih, kami padankan nama keluarga dan aksara nama dengan keutamaan anda, kemudian tambah pinyin, makna dan panduan Lima Elemen serta Yin-Yang jika mahu."
+        },
+        {
+          "question": "Untuk apa saya boleh menggunakan nama Cina saya?",
+          "answer": "Ramai menggunakannya untuk jenama peribadi, titik permulaan memilih nama bayi, tatu atau karya seni, atau sekadar memperkenalkan diri dalam bahasa Cina. Nama boleh dijana semula bila-bila masa; jika mahu menggunakannya secara rasmi, semak dahulu keperluan undang-undang atau budaya."
+        },
+        {
+          "question": "Adakah pembelian boleh dibayar balik?",
+          "answer": "Produk kami digital dan disediakan serta-merta. Di bawah dasar standard, semua pembelian adalah muktamad selepas kandungan dibuka atau dimuat turun; lihat Terma Perkhidmatan untuk dasar bayaran balik penuh."
         }
       ]
     },

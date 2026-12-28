@@ -29,9 +29,14 @@
   },
   "home": {
     "hero": {
-      "title": "Votre Nom, en Chinois",
-      "subtitle": "Découvrez un magnifique nom chinois qui reflète votre personnalité et porte des siècles de signification culturelle",
-      "cta": "Obtenez Votre Nom Chinois"
+      "title": "Un nom chinois, choisi avec soin",
+      "subtitle": "Dites-nous votre prénom et ce qui compte pour vous. Le maître ouvre son registre, pèse l'héritage du nom de famille et le sens de chaque caractère, puis écrit votre nom dans le livre — avec pinyin, signification et un éclairage optionnel sur les Cinq Éléments.",
+      "cta": "Demandez votre nom au maître",
+      "secondaryCta": "Voir de vrais exemples",
+      "imageAlt": "Un maître en vêtements traditionnels écrit dans un registre ouvert à son bureau, dans un cabinet de papier et d'encre",
+      "exampleLabel": "Depuis le registre",
+      "pauseExamples": "Mettre en pause les exemples de noms",
+      "playExamples": "Reprendre les exemples de noms"
     },
     "features": {
       "title": "Pourquoi Avoir un Nom Chinois ?",
@@ -60,6 +65,46 @@
     },
     "testimonials": {
       "title": "Ce Que Disent Nos Utilisateurs"
+    },
+    "steps": {
+      "title": "Comment votre nom est choisi",
+      "report": "Indiquez-nous votre prénom et les qualités ou souhaits que votre nom doit porter.",
+      "ponder": "Le maître ouvre le registre et pèse l'héritage du nom de famille ainsi que le sens, la sonorité et l'équilibre de chaque caractère.",
+      "write": "Votre nom est écrit dans le livre : avec pinyin, une glose caractère par caractère et un petit sceau vermillon."
+    },
+    "examples": {
+      "title": "Des noms nés dans le cabinet",
+      "subtitle": "Quatre vrais résultats du registre. Chacun est né d'un prénom et d'une intention ; les significations sont celles de leur page de résultat.",
+      "cta": "Demander votre propre nom",
+      "scenarios": {
+        "business": "Travail et affaires",
+        "baby": "Bébé et famille",
+        "art": "Art et tatouage",
+        "student": "Études et vie quotidienne"
+      }
+    },
+    "compare": {
+      "title": "Commencez gratuitement. Allez plus loin avec Premium.",
+      "subtitle": "Commencez avec un nom par jour. Des pass à paiement unique débloquent les noms illimités et toute la boîte à outils culturelle.",
+      "featureLabel": "Ce que vous obtenez",
+      "premiumLabel": "Pass Premium",
+      "notIncluded": "Non inclus",
+      "rows": {
+        "generations": "Générations de noms",
+        "meanings": "Sens de base des caractères",
+        "pinyin": "Prononciation en pinyin",
+        "calligraphy": "Présentation calligraphiée",
+        "advanced": "Date de naissance, Cinq Éléments et préférences Yin-Yang",
+        "analysis": "Analyse approfondie des Cinq Éléments et du Yin-Yang",
+        "downloads": "Fonds d'écran, sceau personnel, guide des traits et rapport PDF",
+        "surname": "Nom de famille personnalisé"
+      },
+      "passNote": "Les deux pass débloquent les mêmes fonctions premium ; le pass de 30 jours ouvre en plus plus de 100 histoires de noms de famille.",
+      "trustPaypal": "Paiement sécurisé avec PayPal",
+      "terms": "Conditions de paiement et de remboursement"
+    },
+    "faq": {
+      "title": "Questions avant de commencer"
     }
   },
   "generator": {
@@ -422,6 +467,18 @@
         {
           "question": "Serai-je facturé automatiquement après l'expiration de mon forfait ?",
           "answer": "Absolument pas. Le Passe 24 Heures comme le Pass de 30 jours sont des paiements strictement uniques et non récurrents. Nous ne prenons pas en charge les renouvellements automatiques ou les frais récurrents, et vous ne serez jamais facturé automatiquement. Lorsque votre période d'accès prend fin, votre compte revient simplement au niveau gratuit. Pour continuer, achetez simplement un nouveau pass."
+        },
+        {
+          "question": "Comment mon nom chinois est-il créé ?",
+          "answer": "Indiquez-nous votre prénom, votre genre et les significations qui vous tiennent à cœur. À partir d'une bibliothèque sélectionnée de noms de famille et de caractères, nous associons un nom de famille et des caractères à vos préférences, puis ajoutons le pinyin, les sens des caractères et, en option, des repères Cinq Éléments et Yin-Yang."
+        },
+        {
+          "question": "À quoi puis-je utiliser mon nom chinois ?",
+          "answer": "Beaucoup l'utilisent comme signature personnelle, comme point de départ pour trouver un prénom de bébé, pour un tatouage ou une œuvre, ou simplement pour se présenter en chinois. Vous pouvez générer un autre nom à tout moment ; pour un usage officiel, vérifiez d'abord les exigences légales ou culturelles."
+        },
+        {
+          "question": "Les achats sont-ils remboursables ?",
+          "answer": "Nos produits sont numériques et livrés instantanément. Selon notre politique standard, tous les achats sont définitifs une fois un contenu déverrouillé ou téléchargé ; consultez les Conditions d'utilisation pour la politique complète de remboursement."
         }
       ]
     },

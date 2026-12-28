@@ -115,7 +115,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </div>
             
             <div className={styles.heroVisual + ' animate-fade-in'} style={{ animationDelay: '0.3s' }}>
-              <div className="glass-panel" style={{ padding: 'clamp(16px, 5vw, 48px)', textAlign: 'center', position: 'relative' }}>
+              <div className={styles.heroCard}>
                 <div style={{ position: 'absolute', top: 20, right: 20, opacity: 0.9 }}>
                   <div style={{
                     width: '32px',

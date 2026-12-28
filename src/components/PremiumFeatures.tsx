@@ -944,7 +944,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                 flexDirection: 'column',
                 alignItems: 'center',
                 color: WALLPAPERS[selectedWallpaper].fontColor,
-                fontFamily: 'var(--font-calligraphy)',
+                fontFamily: useCalligraphy ? 'var(--font-calligraphy)' : 'var(--font-serif-cn)',
                 fontSize: 'var(--text-name-home)',
                 fontWeight: 'var(--weight-regular)',
                 lineHeight: 'var(--leading-name)',

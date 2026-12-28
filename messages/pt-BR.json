@@ -124,7 +124,9 @@
     "maxTraits": "Até três",
     "thinking": "O mestre está ponderando…",
     "again": "Pedir outro nome",
-    "viewMeaning": "Ver o significado completo"
+    "viewMeaning": "Ver o significado completo",
+    "revealTitle": "Seu nome está pronto",
+    "revealCta": "Ver seu nome"
   },
   "result": {
     "title": "Seu Nome Chinês",

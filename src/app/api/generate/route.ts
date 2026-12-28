@@ -154,14 +154,21 @@ export async function POST(request: Request) {
     } catch {
       // origin 非合法 URL,留空
     }
+    const isLocalHost =
+      host.startsWith('localhost:') ||
+      host.startsWith('127.0.0.1:') ||
+      host === 'localhost' ||
+      host === '127.0.0.1';
+    const isLocalOrigin =
+      originHostname === 'localhost' || originHostname === '127.0.0.1';
+    // next dev 默认信任本地会员开关；next start 做的本地生产预览默认仍按
+    // 生产逻辑处理，只有显式设置 LOCAL_PREVIEW_PREMIUM=1 才放行，
+    // 线上部署不会带这个变量，因此不影响真实环境的会员校验。
     const isLocalDevRequest =
-      process.env.NODE_ENV === 'development' &&
-      (host.startsWith('localhost:') ||
-        host.startsWith('127.0.0.1:') ||
-        host === 'localhost' ||
-        host === '127.0.0.1' ||
-        originHostname === 'localhost' ||
-        originHostname === '127.0.0.1');
+      (process.env.NODE_ENV === 'development' && (isLocalHost || isLocalOrigin)) ||
+      (process.env.LOCAL_PREVIEW_PREMIUM === '1' &&
+        isLocalHost &&
+        (!origin || isLocalOrigin));
 
     let isPremium = false;
     // userId 在鉴权过程中顺便提取,用于后续限流(已登录非会员按账户限流)

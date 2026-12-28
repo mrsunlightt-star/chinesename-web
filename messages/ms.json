@@ -124,7 +124,9 @@
     "maxTraits": "Paling banyak tiga",
     "thinking": "Tuan guru sedang merenung…",
     "again": "Minta nama yang lain",
-    "viewMeaning": "Lihat makna penuh"
+    "viewMeaning": "Lihat makna penuh",
+    "revealTitle": "Nama anda sudah siap",
+    "revealCta": "Lihat nama anda"
   },
   "result": {
     "title": "Nama Cina Anda",

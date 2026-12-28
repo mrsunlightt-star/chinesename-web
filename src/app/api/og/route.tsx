@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { getD1Database } from '@/lib/cloudflare';
-import { CALLIGRAPHY_MISSING_CHARS } from '@/lib/calligraphy';
+import { supportsCalligraphy } from '@/lib/calligraphy';
 
 /** 与 /api/names/[id] 完全一致的 name_id 白名单（16 位十六进制或老 base64 派生串） */
 const NAME_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
@@ -254,8 +254,9 @@ export async function GET(request: Request) {
     }
   }
 
-  // 只有名字里真的出现书法字体缺字时，才额外带宋体子集
-  const needsFallback = [...chineseName].some((ch) => CALLIGRAPHY_MISSING_CHARS.has(ch));
+  // 名字里任一字不在书法覆盖表内 → 整名统一走宋体，避免单字混排
+  const nameUsesCalligraphy = supportsCalligraphy(chineseName);
+  const needsFallback = !nameUsesCalligraphy;
 
   const manifest = await loadManifest(request);
   if (!manifest) {
@@ -292,10 +293,12 @@ export async function GET(request: Request) {
   }
 
   const latinFamily = FONT_LATIN.family;
-  // 逐字回退：书法分片按顺序排列，最后接宋体兜底（当前只有「洺」需要）
-  const nameFamily = [...chunkFamilies, FONT_FALLBACK.family].join(', ');
-  // 品牌角标「名」与名字共用同一套字体栈
-  const brandFamily = nameFamily;
+  // 整名有缺字时不拼接书法分片，整名落宋体，避免同名字符混排
+  const nameFamily = nameUsesCalligraphy
+    ? [...chunkFamilies, FONT_FALLBACK.family].join(', ')
+    : FONT_FALLBACK.family;
+  // 品牌角标「名」始终用书法分片
+  const brandFamily = [...chunkFamilies, FONT_FALLBACK.family].join(', ');
 
   try {
     const imageResponse = new ImageResponse(

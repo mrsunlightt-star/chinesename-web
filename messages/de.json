@@ -124,7 +124,9 @@
     "maxTraits": "Höchstens drei",
     "thinking": "Der Meister sinnt nach…",
     "again": "Um einen weiteren Namen bitten",
-    "viewMeaning": "Die vollständige Bedeutung ansehen"
+    "viewMeaning": "Die vollständige Bedeutung ansehen",
+    "revealTitle": "Ihr Name ist bereit",
+    "revealCta": "Ihren Namen ansehen"
   },
   "result": {
     "title": "Dein Chinesischer Name",

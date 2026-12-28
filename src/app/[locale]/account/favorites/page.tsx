@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/Button';
+import { supportsCalligraphy } from '@/lib/calligraphy';
 
 interface FavoriteItem {
   name_id: string;
@@ -187,7 +188,9 @@ export default function FavoritesPage() {
                 }}
               >
                 <span style={{
-                  fontFamily: 'var(--font-calligraphy)',
+                  fontFamily: item.chinese_name && supportsCalligraphy(item.chinese_name)
+                    ? 'var(--font-calligraphy)'
+                    : 'var(--font-serif-cn)',
                   fontSize: 'var(--text-h2)',
                   lineHeight: 'var(--leading-name)',
                   fontWeight: 'var(--weight-regular)',

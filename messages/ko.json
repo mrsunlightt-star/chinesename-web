@@ -124,7 +124,9 @@
     "maxTraits": "최대 세 개",
     "thinking": "선생님이 생각하시는 중…",
     "again": "다른 이름 청하기",
-    "viewMeaning": "전체 뜻 보기"
+    "viewMeaning": "전체 뜻 보기",
+    "revealTitle": "이름이 준비되었습니다",
+    "revealCta": "내 이름 보기"
   },
   "result": {
     "title": "당신의 중국어 이름",

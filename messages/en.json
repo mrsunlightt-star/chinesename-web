@@ -124,7 +124,9 @@
     "maxTraits": "Up to three",
     "thinking": "The master is pondering…",
     "again": "Ask for another name",
-    "viewMeaning": "View full meaning"
+    "viewMeaning": "View full meaning",
+    "revealTitle": "Your name is ready",
+    "revealCta": "View your name"
   },
   "result": {
     "title": "Your Chinese Name",

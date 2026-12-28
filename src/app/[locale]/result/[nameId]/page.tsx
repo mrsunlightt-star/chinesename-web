@@ -724,7 +724,10 @@ export default function ResultPage() {
             <div style={{
               position: 'relative',
               fontSize: 'var(--text-name-result)',
-              fontFamily: 'var(--font-calligraphy)',
+              // 任一字不在书法子集内时整名统一退到宋体，避免单字混排
+              fontFamily: supportsCalligraphy(data.fullName)
+                ? 'var(--font-calligraphy)'
+                : 'var(--font-serif-cn)',
               color: 'var(--text-strong)',
               fontWeight: 'var(--weight-regular)',
               letterSpacing: 'var(--tracking-name)',

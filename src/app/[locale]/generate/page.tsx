@@ -28,6 +28,8 @@ const BACK_FLAG = 'baimiao_back_to_form';
 const ACT_OPEN_END = 2.2;
 const VIDEO_FLIP_END = 4.5;
 const VIDEO_INK_END = 6.5;
+/** 表单字段依次飞入书页的总时长；动画结束后再启动人物场景 */
+const FLIGHT_MS = 1250;
 
 type GeneratedResult = { target: string; data: GeneratedName };
 
@@ -175,6 +177,7 @@ export default function GeneratePage() {
   const [skipping, setSkipping] = useState(false);
   const pendingSeekRef = useRef(false);
   const skipTimerRef = useRef<number | null>(null);
+  const flightTimerRef = useRef<number | null>(null);
 
   // 表单焦点
   const panelRef = useRef<HTMLDivElement>(null);
@@ -213,6 +216,7 @@ export default function GeneratePage() {
   useEffect(() => {
     return () => {
       if (skipTimerRef.current) window.clearTimeout(skipTimerRef.current);
+      if (flightTimerRef.current) window.clearTimeout(flightTimerRef.current);
     };
   }, []);
 
@@ -274,8 +278,8 @@ export default function GeneratePage() {
   useEffect(() => {
     if (phase !== 'writing' || !generated) return;
     const n = Math.max(1, Array.from(generated.data.fullName).length);
-    const writeMs = reducedMotion ? 60 : (n - 1) * 1000 + 750;
-    const beforeSeal = reducedMotion ? 0 : 400;
+    const writeMs = reducedMotion ? 60 : (n - 1) * 850 + 720;
+    const beforeSeal = reducedMotion ? 0 : 360;
     const id = window.setTimeout(() => setPhase('sealing'), writeMs + beforeSeal);
     return () => window.clearTimeout(id);
   }, [phase, generated, reducedMotion]);
@@ -317,7 +321,17 @@ export default function GeneratePage() {
     if (!stage) return;
     const header = document.querySelector<HTMLElement>('header');
     const headerOffset = (header?.getBoundingClientRect().height ?? 0) + 6;
-    const top = stage.getBoundingClientRect().top + window.scrollY - headerOffset;
+    const stageTop = stage.getBoundingClientRect().top + window.scrollY;
+    let top = Math.max(0, stageTop - headerOffset);
+    // 书页在短视口里会落到折叠线以下：把落笔点滚到视口约 62% 高度，
+    // 保证“字段飞入 → 书页落墨”这一段全程可见，同时让先生的脸留在画面内。
+    const target = stage.querySelector<HTMLElement>('[data-book-target]');
+    if (target) {
+      const targetPageY = target.getBoundingClientRect().top + window.scrollY;
+      if (targetPageY - top > window.innerHeight * 0.84) {
+        top = Math.max(0, targetPageY - window.innerHeight * 0.62);
+      }
+    }
     window.scrollTo({
       top: Math.max(0, top),
       behavior: reducedMotion ? 'auto' : 'smooth',
@@ -434,35 +448,76 @@ export default function GeneratePage() {
       window.clearTimeout(skipTimerRef.current);
       skipTimerRef.current = null;
     }
-    setRunId(n => n + 1);
-    setPhase('flipping');
-
-    const v = videoRef.current;
-    if (videoEnabled && v && !videoFailed) {
-      try {
-        v.pause();
-        v.currentTime = 0;
-      } catch {
-        // 忽略尚未加载元数据时的 seek 异常
-      }
-      // 与 API 请求并行：在同一个用户手势里启动播放
-      try {
-        const playResult = v.play();
-        if (playResult && typeof playResult.then === 'function') {
-          playResult
-            .then(() => setVideoRunning(true))
-            .catch(() => handleVideoFallback());
-        } else {
-          setVideoRunning(true);
-        }
-      } catch {
-        handleVideoFallback();
-      }
-    } else {
-      // 省流量 / reduced-motion / 视频不可用：静帧 + 直接进入落笔等待
-      setVideoEnded(true);
-      setPhase('poised');
+    if (flightTimerRef.current) {
+      window.clearTimeout(flightTimerRef.current);
+      flightTimerRef.current = null;
     }
+    setRunId(n => n + 1);
+
+    const beginScene = () => {
+      const focused = document.activeElement;
+      if (focused instanceof HTMLElement && panelRef.current?.contains(focused)) {
+        focused.blur();
+      }
+      setPhase('flipping');
+      const v = videoRef.current;
+      if (videoEnabled && v && !videoFailed) {
+        try {
+          v.pause();
+          v.currentTime = 0;
+        } catch {
+          // 忽略尚未加载元数据时的 seek 异常
+        }
+        try {
+          const playResult = v.play();
+          if (playResult && typeof playResult.then === 'function') {
+            playResult
+              .then(() => setVideoRunning(true))
+              .catch(() => handleVideoFallback());
+          } else {
+            setVideoRunning(true);
+          }
+        } catch {
+          handleVideoFallback();
+        }
+      } else {
+        // 省流量 / reduced-motion / 视频不可用：静帧 + 直接进入落笔等待
+        setVideoEnded(true);
+        setPhase('poised');
+      }
+    };
+
+    // 降动效：跳过飞入动画，直接进人物场景
+    if (reducedMotion) {
+      beginScene();
+      return;
+    }
+
+    setPhase('sending');
+
+    // 量取每个表单字段与书页落笔点的位置差，让字段沿各自的轨迹飞入书页。
+    const form = panelRef.current?.querySelector('form');
+    const target = document.querySelector<HTMLElement>('[data-book-target]');
+    if (form && target) {
+      const targetRect = target.getBoundingClientRect();
+      const tx = targetRect.left + targetRect.width / 2;
+      const ty = targetRect.top + targetRect.height / 2;
+      Array.from(form.children).forEach((child, index) => {
+        const el = child as HTMLElement;
+        const rect = el.getBoundingClientRect();
+        const dx = tx - (rect.left + rect.width / 2);
+        const dy = ty - (rect.top + rect.height / 2);
+        el.style.setProperty('--fly-dx', `${dx}px`);
+        el.style.setProperty('--fly-dy', `${dy}px`);
+        el.style.setProperty('--fly-delay', `${index * 55}ms`);
+        el.style.setProperty('--fly-rot', `${(index % 2 === 0 ? 1 : -1) * (2 + (index % 3))}deg`);
+      });
+    }
+
+    flightTimerRef.current = window.setTimeout(() => {
+      flightTimerRef.current = null;
+      beginScene();
+    }, FLIGHT_MS);
   };
 
   const handleApiSuccess = (target: string, data: GeneratedName) => {
@@ -479,6 +534,10 @@ export default function GeneratePage() {
     if (skipTimerRef.current) {
       window.clearTimeout(skipTimerRef.current);
       skipTimerRef.current = null;
+    }
+    if (flightTimerRef.current) {
+      window.clearTimeout(flightTimerRef.current);
+      flightTimerRef.current = null;
     }
     pendingSeekRef.current = false;
     setSkipping(false);
@@ -515,6 +574,10 @@ export default function GeneratePage() {
       window.clearTimeout(skipTimerRef.current);
       skipTimerRef.current = null;
     }
+    if (flightTimerRef.current) {
+      window.clearTimeout(flightTimerRef.current);
+      flightTimerRef.current = null;
+    }
     pendingSeekRef.current = false;
     setSkipping(false);
     setVideoRunning(false);
@@ -549,7 +612,7 @@ export default function GeneratePage() {
     t('act.seal'),
   ];
   const activeAct =
-    phase === 'form' ? -1
+    phase === 'form' || phase === 'sending' ? -1
       : phase === 'flipping' ? (videoTime >= ACT_OPEN_END ? 1 : 0)
         : phase === 'inking' || phase === 'poised' ? 2
           : phase === 'writing' ? 3
@@ -560,7 +623,7 @@ export default function GeneratePage() {
       : activeAct >= 0
         ? actsLabels[activeAct]
         : '';
-  const showVideo = videoEnabled && !videoFailed && phase !== 'form';
+  const showVideo = videoEnabled && !videoFailed && phase !== 'form' && phase !== 'sending';
   const skipVisible =
     videoEnabled && !videoFailed && videoRunning && !skipping &&
     (phase === 'flipping' || phase === 'inking' || phase === 'poised');
@@ -613,7 +676,13 @@ export default function GeneratePage() {
         />
 
         {/* 标题与表单长在左侧留白里（移动端在舞台下方）；hidden 真切换，不可聚焦 */}
-        <div className={styles.panel} hidden={phase !== 'form'} ref={panelRef}>
+        <div
+          className={styles.panel}
+          data-away={phase !== 'form' && phase !== 'sending' ? 'true' : 'false'}
+          data-leaving={phase === 'sending' ? 'true' : 'false'}
+          aria-hidden={phase !== 'form' && phase !== 'sending' ? true : undefined}
+          ref={panelRef}
+        >
           <Link href={homeHref} className={styles.backLink}>
             <span aria-hidden="true">←</span> {tCommon('nav.home')}
           </Link>

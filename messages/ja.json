@@ -124,7 +124,9 @@
     "maxTraits": "三つまで",
     "thinking": "先生が案じておられます…",
     "again": "もう一つ名を賜る",
-    "viewMeaning": "詳しい意味を見る"
+    "viewMeaning": "詳しい意味を見る",
+    "revealTitle": "名前が決まりました",
+    "revealCta": "あなたの名前を見る"
   },
   "result": {
     "title": "あなたの中国語の名前",

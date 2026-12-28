@@ -69,12 +69,11 @@
 
 .sceneArea {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: var(--stage-h);
+  inset: 0;
   overflow: hidden;
   z-index: 0;
+  /* 场景区铺满整个舞台：左侧表单把舞台撑高时，右侧画面跟着一起增高 */
+  container-type: size;
   pointer-events: none;
 }
 
@@ -84,7 +83,8 @@
   position: absolute;
   left: 50%;
   top: 62%;
-  width: max(100%, calc(var(--stage-h) * 16 / 9));
+  /* cover 逻辑改用舞台实际尺寸计算，缩放/换视口时不再依赖固定的 --stage-h */
+  width: max(100cqw, calc(100cqh * 16 / 9));
   aspect-ratio: 2048 / 1152;
   transform: translate(-50%, -62%);
   container-type: inline-size;
@@ -213,6 +213,67 @@
   animation: candidateFade 1.2s ease-out both;
 }
 
+/* 字段飞入的落点锚：右页落笔处，只用于飞行动画测量坐标 */
+.bookTarget {
+  position: absolute;
+  left: 55.6%;
+  top: 78.2%;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 字段落入书页时，右页上浮出一小段似字非字的墨迹（随后淡去） */
+.inkLanding {
+  position: absolute;
+  left: 50%;
+  top: 71.4%;
+  width: 11.3%;
+  height: 13.4%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 26cqw;
+  perspective-origin: 50% 50%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.45s ease;
+}
+
+.inkLanding[data-state='landing'] {
+  opacity: 1;
+}
+
+.inkLanding svg {
+  width: 9.4cqw;
+  height: 6.9cqw;
+  overflow: visible;
+  transform: rotateX(47deg) rotateZ(-3deg);
+  transform-origin: 50% 50%;
+  filter: blur(0.02cqw);
+  mix-blend-mode: multiply;
+}
+
+.inkScribble {
+  stroke: rgba(44, 36, 27, 0.7);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.inkLanding[data-state='landing'] .inkScribble {
+  animation: inkScribbleIn 0.72s cubic-bezier(0.25, 0.6, 0.3, 1) both;
+}
+
+.inkLanding[data-state='landing'] .inkScribble:nth-child(2) {
+  animation-delay: 0.24s;
+}
+
 /* ---------- 册页上的实时书写 + 落印 ---------- */
 
 /* 右页区域约 x 50%–61.3%、y 71.4%–84.8%，落笔中心 (55.6%, 78.2%) */
@@ -235,23 +296,26 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  padding-bottom: 1.6cqw;
-  transform: rotateX(47deg);
+  padding-bottom: 0.3cqw;
+  transform: rotateX(47deg) rotateZ(-2deg);
   transform-origin: 50% 50%;
 }
 
 .nameText {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.02em;
-  padding: 0 0.3cqw;
+  display: inline-block;
+  /* 传统竖排：沿右页自上而下落墨，字号刻意压小，只求融入画中 */
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  padding: 0.12cqw 0;
   font-family: var(--font-calligraphy);
   font-weight: var(--weight-regular);
-  font-size: var(--name-fs, 3.2cqw);
+  font-size: var(--name-fs, 2.4cqw);
   line-height: 1;
   white-space: nowrap;
-  color: #2b231b;
+  letter-spacing: 0.04em;
+  color: rgba(43, 35, 25, 0.72);
+  mix-blend-mode: multiply;
+  filter: blur(0.012cqw);
   animation: dryInk 1.2s ease-out both;
   animation-delay: var(--dry-delay, 0s);
 }
@@ -260,25 +324,8 @@
   position: relative;
   display: inline-block;
   opacity: 0;
-  animation: charIn 0.75s cubic-bezier(0.22, 0.8, 0.3, 1) both;
-  animation-delay: calc(var(--i) * 1s);
-}
-
-/* 笔尖墨点跟随：只在当前字落笔的 0.75s 内从左下扫向右上，字间提笔时隐去 */
-.nameChar::after {
-  content: '';
-  position: absolute;
-  left: 12%;
-  bottom: 18%;
-  width: 0.55cqw;
-  height: 0.55cqw;
-  border-radius: 50% 50% 50% 45%;
-  background: radial-gradient(circle at 35% 30%, #3b2b1d, #0b0907 72%);
-  box-shadow: 0 0 0.35cqw rgba(12, 10, 8, 0.45);
-  opacity: 0;
-  pointer-events: none;
-  animation: tipFollow 0.75s cubic-bezier(0.4, 0.1, 0.5, 0.9) both;
-  animation-delay: calc(var(--i) * 1s);
+  animation: charInk 0.72s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 0.85s);
 }
 
 /* 朱红小印：由上方落下（位移+缩放 0.35s）+ 印泥边缘洇开 */
@@ -472,6 +519,28 @@
 
 .panel[hidden] {
   display: none !important;
+}
+
+/* 仪式进行时表单不可见但保留占位（桌面端），避免舞台高度骤降导致场景跳一下 */
+.panel[data-away='true'] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* 提交后：表单字段依次飞入书页，随后整个面板才真正隐藏 */
+.panel[data-leaving='true'] {
+  pointer-events: none;
+}
+
+.panel[data-leaving='true'] .backLink,
+.panel[data-leaving='true'] .panelHead {
+  animation: formChromeOut 0.3s ease-out both;
+}
+
+.panel[data-leaving='true'] .form > * {
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  animation: fieldFly 0.82s cubic-bezier(0.45, 0.02, 0.7, 0.35) var(--fly-delay, 0ms) both;
 }
 
 .backLink {
@@ -992,6 +1061,94 @@
   outline-offset: 3px;
 }
 
+/* ---------- 落印后的揭晓弹窗：从书页飞出 ---------- */
+
+.revealOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--background-color) 66%, transparent);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  animation: fadeIn 0.35s ease both;
+}
+
+.revealCard {
+  --reveal-x: 0px;
+  --reveal-y: 48px;
+  width: min(420px, calc(100vw - 32px));
+  padding: clamp(24px, 4vw, 36px) clamp(22px, 4vw, 34px) clamp(22px, 4vw, 30px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--surface-pure);
+  box-shadow:
+    0 24px 60px -24px rgba(43, 33, 24, 0.42),
+    0 2px 8px rgba(43, 33, 24, 0.06);
+  text-align: center;
+  opacity: 0;
+  transform: translate(var(--reveal-x), var(--reveal-y)) scale(0.14) rotate(-3deg);
+  transform-origin: 50% 50%;
+}
+
+.revealCard[data-shown='true'] {
+  animation: revealFlyIn 0.76s cubic-bezier(0.18, 0.82, 0.24, 1) both;
+}
+
+.revealEyebrow {
+  margin: 0 0 10px;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-eyebrow);
+  line-height: var(--leading-eyebrow);
+  text-transform: uppercase;
+}
+
+.revealName {
+  margin: 0;
+  font-family: var(--font-calligraphy);
+  font-size: var(--text-name-result);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-name);
+  letter-spacing: var(--tracking-name);
+  color: var(--ink-strong);
+  white-space: nowrap;
+  outline: none;
+}
+
+.revealName:focus-visible {
+  outline: 2px solid rgba(211, 47, 47, 0.4);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.revealPinyin {
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: var(--text-pinyin);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-pinyin);
+  letter-spacing: var(--tracking-pinyin);
+}
+
+.revealActions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: clamp(18px, 3vw, 26px);
+}
+
+.revealActions .resultPrimary,
+.revealActions .resultSecondary {
+  width: 100%;
+}
+
 /* ---------- 动效 ---------- */
 
 @keyframes inkReveal {
@@ -1045,47 +1202,89 @@
   }
 }
 
-@keyframes charIn {
+/* 字段飞入书页：先微微抬起，再沿弧线缩小、旋转并落入右页落笔点 */
+@keyframes fieldFly {
   0% {
-    opacity: 0;
-    filter: blur(0.22cqw);
-    transform: scale(1.08) translateY(0.1cqw);
-    text-shadow: 0 0 0.8cqw rgba(10, 8, 6, 0.55);
-  }
-  38% {
     opacity: 1;
-    filter: blur(0.02cqw);
-    transform: scale(1);
-    text-shadow: 0 0 0.4cqw rgba(10, 8, 6, 0.35);
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    filter: blur(0);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(calc(var(--fly-dx, 0px) * 0.04), calc(var(--fly-dy, 0px) * 0.02 - 6px)) scale(1.015) rotate(0deg);
+    filter: blur(0);
+  }
+  68% {
+    opacity: 0.9;
+    transform: translate(calc(var(--fly-dx, 0px) * 0.72), calc(var(--fly-dy, 0px) * 0.64 - 18px)) scale(0.4) rotate(calc(var(--fly-rot, 2deg) * 0.6));
+    filter: blur(0.15px);
   }
   100% {
-    opacity: 1;
-    filter: blur(0);
-    transform: scale(1);
-    text-shadow: 0 0 0 rgba(10, 8, 6, 0);
+    opacity: 0;
+    transform: translate(var(--fly-dx, 0px), var(--fly-dy, 0px)) scale(0.045) rotate(var(--fly-rot, 2deg));
+    filter: blur(1.2px);
   }
 }
 
-@keyframes tipFollow {
+@keyframes formChromeOut {
   0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(0.75);
-  }
-  12% {
-    opacity: 0.9;
-    transform: translate(8%, -6%) scale(1);
-  }
-  55% {
-    opacity: 0.95;
-    transform: translate(62%, -32%) scale(1.05);
-  }
-  85% {
-    opacity: 0.85;
-    transform: translate(112%, -18%) scale(0.95);
+    opacity: 1;
+    transform: translateY(0);
   }
   100% {
     opacity: 0;
-    transform: translate(132%, -42%) scale(0.7);
+    transform: translateY(-6px);
+  }
+}
+
+/* 页内墨迹：路径自上而下写出，似字非字 */
+@keyframes inkScribbleIn {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.82;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.78;
+  }
+}
+
+/* 页内落笔：墨迹从字头向字尾洇开，不做弹跳/放大，避免像浮在纸面上 */
+@keyframes charInk {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    filter: blur(0.12cqw);
+  }
+  55% {
+    opacity: 0.55;
+    filter: blur(0.03cqw);
+  }
+  100% {
+    opacity: 0.82;
+    clip-path: inset(0 0 0 0);
+    filter: blur(0);
+  }
+}
+
+/* 揭晓弹窗从书页落点飞向视口中央 */
+@keyframes revealFlyIn {
+  0% {
+    opacity: 0;
+    transform: translate(var(--reveal-x, 0px), var(--reveal-y, 48px)) scale(0.14) rotate(-3deg);
+    filter: blur(2px);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    filter: blur(0);
   }
 }
 
@@ -1093,11 +1292,9 @@
 @keyframes dryInk {
   0% {
     color: #0c0a08;
-    text-shadow: 0 0 0.25cqw rgba(12, 10, 8, 0.28);
   }
   100% {
-    color: #2e261d;
-    text-shadow: 0 0 0 rgba(12, 10, 8, 0);
+    color: rgba(46, 38, 29, 0.8);
   }
 }
 
@@ -1192,6 +1389,7 @@
     width: 100%;
     height: auto;
     aspect-ratio: 4 / 3;
+    container-type: inline-size;
     overflow: hidden;
     z-index: 1;
   }
@@ -1247,6 +1445,11 @@
     max-width: 600px;
     margin: 0 auto;
     padding: 18px clamp(18px, 5vw, 32px) 36px;
+  }
+
+  /* 移动端舞台本身就是横幅，表单离场后直接收起占位 */
+  .panel[data-away='true'] {
+    display: none;
   }
 
   .form {
@@ -1343,7 +1546,7 @@
 
   .nameText {
     animation: none;
-    color: #2e261d;
+    color: rgba(46, 38, 29, 0.8);
   }
 
   .nameChar {
@@ -1369,6 +1572,26 @@
 
   .sceneShake[data-sealing='true'] {
     animation: none;
+  }
+
+  .inkLanding {
+    transition: none;
+  }
+
+  .inkLanding[data-state='landing'] .inkScribble {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 0.6;
+  }
+
+  .revealOverlay {
+    animation: none;
+  }
+
+  .revealCard[data-shown='true'] {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 
   .acts .act,

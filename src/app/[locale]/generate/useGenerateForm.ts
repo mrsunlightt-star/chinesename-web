@@ -78,7 +78,11 @@ export function useGenerateForm(
   const formErrorRef = useRef<HTMLSpanElement>(null);
   const limitTimerRef = useRef<number | null>(null);
   const callbacksRef = useRef(callbacks);
-  callbacksRef.current = callbacks;
+  // 不能在校内渲染期间写 ref（React Compiler 的 refs 规则会报错）；
+  // 每次提交后同步最新的回调即可，事件里读到的是上一轮渲染的回调也足够新。
+  useEffect(() => {
+    callbacksRef.current = callbacks;
+  });
 
   useEffect(() => {
     const target = nameError ? errorRef.current : formError ? formErrorRef.current : null;
@@ -92,11 +96,6 @@ export function useGenerateForm(
   }, []);
 
   // 会员专属字段
-  const [birthDate, setBirthDate] = useState('');
-  const [birthYear, setBirthYear] = useState('');
-  const [birthMonth, setBirthMonth] = useState('');
-  const [birthDay, setBirthDay] = useState('');
-  const [birthDateInvalid, setBirthDateInvalid] = useState(false);
   const [wuxingPreference, setWuxingPreference] = useState<'none' | 'wood' | 'fire' | 'earth' | 'metal' | 'water'>('none');
   const [yinyangPreference, setYinyangPreference] = useState<'none' | 'yin' | 'yang' | 'balanced'>('none');
   const [customSurname, setCustomSurname] = useState('');
@@ -125,31 +124,6 @@ export function useGenerateForm(
 
   const handleNameBlur = () => {
     callbacksRef.current?.onListeningChange?.(false);
-  };
-
-  // 三格日期是自由输入，必须校验真实日历（2 月 31 日、13 月等要拦住）
-  const updateBirthDate = (y: string, m: string, d: string) => {
-    if (!y || !m || !d) {
-      setBirthDate('');
-      setBirthDateInvalid(false);
-      return;
-    }
-    const year = Number(y);
-    const month = Number(m);
-    const day = Number(d);
-    const candidate = new Date(Date.UTC(year, month - 1, day));
-    const isValid =
-      Number.isInteger(year) && year >= 1900 &&
-      candidate.getUTCFullYear() === year &&
-      candidate.getUTCMonth() === month - 1 &&
-      candidate.getUTCDate() === day;
-
-    setBirthDateInvalid(!isValid);
-    setBirthDate(
-      isValid
-        ? `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
-        : ''
-    );
   };
 
   // 自定义姓氏：客户端实时验证，服务端还会再校验一次
@@ -215,7 +189,6 @@ export function useGenerateForm(
           gender,
           categories: selectedCategories,
           count: 1,
-          birthDate: isPremiumUser ? birthDate : undefined,
           wuxingPreference: isPremiumUser && wuxingPreference !== 'none' ? wuxingPreference : undefined,
           yinyangPreference: isPremiumUser && yinyangPreference !== 'none' ? yinyangPreference : undefined,
           customSurname: isPremiumUser && surnameStatus === 'valid' ? customSurname.trim() : undefined,
@@ -272,10 +245,6 @@ export function useGenerateForm(
     limitNotice,
     isGenerating, formError, setFormError,
     errorRef, formErrorRef,
-    birthDate, birthYear, setBirthYear,
-    birthMonth, setBirthMonth,
-    birthDay, setBirthDay,
-    birthDateInvalid, updateBirthDate,
     wuxingPreference, setWuxingPreference,
     yinyangPreference, setYinyangPreference,
     customSurname, surnameStatus, surnamePinyin, handleSurnameChange,

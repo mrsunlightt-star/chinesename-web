@@ -69,6 +69,16 @@
   }
 }
 
+/* 窄屏直接折成两行：比"右侧还有内容"的渐隐更不容易被忽略，键盘/读屏也更好找。 */
+@media (max-width: 520px) {
+  .tabBar {
+    flex-wrap: wrap;
+    row-gap: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 .tab:focus-visible {
   outline: 2px solid var(--primary-color);
   outline-offset: -2px;
@@ -340,6 +350,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
 }
 
 .reportHeadTitle {
@@ -357,6 +369,7 @@
   color: var(--text-secondary);
   font-weight: var(--weight-strong);
   line-height: var(--leading-label);
+  white-space: nowrap;
 }
 
 .reportBlock {

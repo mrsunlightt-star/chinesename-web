@@ -852,33 +852,48 @@ export default function ResultPage() {
           <NameAnalysis data={data} t={t} />
         </div>
 
-        {/* 寓意解读 - NAME SIGNIFICANCE (在名字解析下方，毛笔卷轴上方) */}
-        <div style={{
-          marginTop: '32px',
-          marginBottom: '32px',
-          background: 'transparent',
-          borderLeft: '4px solid var(--primary-color)',
-          borderTop: '1px solid var(--border-color)',
-          borderBottom: '1px solid var(--border-color)',
-          padding: '24px 0 24px 28px',
-          borderRadius: 0,
-          boxShadow: 'none'
-        }}>
-          <h2 style={{
-            fontFamily: 'var(--font-sans)',
-            fontSize: 'var(--text-h3)',
-            lineHeight: 'var(--leading-h3)',
-            letterSpacing: 'var(--tracking-h3)',
-            color: 'var(--text-strong)',
-            fontWeight: 'var(--weight-strong)',
-            margin: '0 0 12px 0',
-          }}>
-            NAME SIGNIFICANCE · 寓意解读
-          </h2>
-          <p className="reading" style={{ margin: 0, textAlign: 'left' }}>
-            {data.meaning}
-          </p>
-        </div>
+        {/* 英文名呼应：只展示生成时实际用到的依据（音/义/首字母），不暗示未发生的个性化 */}
+        {data.englishEcho && (() => {
+          const echo = data.englishEcho!;
+          const parts: string[] = [];
+          if (echo.surname) {
+            parts.push(
+              `${echo.surname.english} → ${echo.surname.chinese} (${t(`englishEchoBasis.${echo.surname.basis}`)})`
+            );
+          }
+          if (echo.givenInitials) {
+            for (const hit of echo.givenInitials) {
+              parts.push(
+                t('englishEchoInitial', {
+                  letter: hit.letter.toUpperCase(),
+                  chars: hit.chars.join('、'),
+                })
+              );
+            }
+          }
+          if (echo.meaningCategories && echo.meaningCategories.length > 0) {
+            const cats = echo.meaningCategories
+              .map((cat) => tGen(cat as MeaningCategoryKey) || cat)
+              .join('、');
+            parts.push(t('englishEchoMeaning', { categories: cats }));
+          }
+          if (parts.length === 0) return null;
+          return (
+            <p
+              style={{
+                margin: '-20px 0 32px',
+                fontSize: 'var(--text-small)',
+                lineHeight: 'var(--leading-small)',
+                color: 'var(--text-secondary)',
+              }}
+            >
+              {t('englishEchoLabel')}：{parts.join(' · ')}
+            </p>
+          );
+        })()}
+
+        {/* 寓意解读不再渲染存量英文整句：本地化的逐字义（NameAnalysis）与
+            文化注记（culturalNoteTemplate）已覆盖同一内容，旧记录无需迁移。 */}
 
         {/* 书法展示 - 毛笔卷轴展示 (在寓意解读的下方) */}
         <div style={{ marginBottom: '32px' }}>
@@ -948,8 +963,9 @@ export default function ResultPage() {
         </div>
 
         {/* Share / Action Panel — 内嵌在主卡片底部
-            仅会员渲染:非会员跳过空容器,避免「章回收尾」前出现大片空白 */}
-        {isPremium && (
+            分享/复制链接对所有人开放（传播不该被付费墙挡住）；
+            下载高清卡片仍保留给会员。 */}
+        {(
           <div style={{ marginTop: '32px', paddingTop: '32px', textAlign: 'center' }}>
             <div>
               <h2 style={{ fontSize: 'var(--text-h2)', lineHeight: 'var(--leading-h2)', letterSpacing: 'var(--tracking-h2)', color: 'var(--text-strong)', marginBottom: '8px' }}>
@@ -969,15 +985,17 @@ export default function ResultPage() {
                   {copied ? t('share.copied') : t('share.copyLink')}
                 </Button>
 
-                {/* Download Calligraphy Card Button */}
-                <Button onClick={handleDownloadCard} variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="7 10 12 15 17 10"></polyline>
-                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                  </svg>
-                  {t('share.download')}
-                </Button>
+                {/* Download Calligraphy Card Button — 会员专享 */}
+                {isPremium && (
+                  <Button onClick={handleDownloadCard} variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    {t('share.download')}
+                  </Button>
+                )}
 
                 {/* Share to Twitter */}
                 <Button onClick={handleShareTwitter} variant="outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1004,6 +1022,26 @@ export default function ResultPage() {
           免费内容以说书人式收尾 + 一行红字续篇链接,真实会员数据不渲染 */}
       {/* 会员功能 / 章回收尾：暖白通栏带，与上方分享区（暖纸）交替 */}
       <div className="band-bleed band-bleed-pad">
+        {/* 筛选被放宽时明确告诉用户，而不是静默换个条件 */}
+        {data.relaxedFilters && data.relaxedFilters.length > 0 && (
+          <p
+            style={{
+              margin: '0 auto 16px',
+              maxWidth: '640px',
+              textAlign: 'center',
+              color: 'var(--text-secondary)',
+              fontSize: 'var(--text-small)',
+              lineHeight: 'var(--leading-small)',
+            }}
+          >
+            {t('relaxedFiltersNotice', {
+              filters: data.relaxedFilters
+                .map((f) => t(`filterNames.${f}`))
+                .join(' · '),
+            })}
+          </p>
+        )}
+
         {/* 阴阳偏好没被精确满足时，卡片上方给一句说明——否则用户看到
             「要 50% 平衡」得到的却是 40%，只会以为算法错了。 */}
         {data.yinyangSatisfied === false && (

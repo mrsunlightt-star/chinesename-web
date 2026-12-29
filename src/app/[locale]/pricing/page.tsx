@@ -603,11 +603,9 @@ export default function PricingPage() {
             {t('preview.subtitle')}
           </p>
 
-            {/* Row 1: Wu Xing & I Ching */}
+            {/* Row 1: Five Elements name notes */}
             <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', position: 'relative', marginBottom: 0, textAlign: 'left' }}>
-              <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', right: '10px' }}>卦</span>
               <div style={{ flex: '1.5', minWidth: '280px' }}>
-                <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: 'var(--tracking-eyebrow)' }}>Preview 01 · 易经五行</span>
                 <h4 className="editorial-title" style={{ fontSize: 'var(--text-h3)', lineHeight: 'var(--leading-h3)', margin: '8px 0 16px 0' }}>
                   {t('preview.wuxingTitle')}
                 </h4>
@@ -620,22 +618,6 @@ export default function PricingPage() {
               </div>
               {/* Visual simulation box */}
               <div className="editorial-frame" style={{ flex: '1', minWidth: '280px', padding: '24px', display: 'flex', justifyContent: 'space-around', alignItems: 'center', minHeight: '180px', background: 'var(--surface-elevated)' }}>
-                {/* Bagua */}
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', scale: '1.05' }}>
-                  <svg viewBox="0 0 120 120" width="90" height="90">
-                    <polygon points="60,5 99,21 115,60 99,99 60,115 21,99 5,60 21,21" fill="none" stroke="#D32F2F" strokeWidth="1" opacity="0.4" />
-                    <circle cx="60" cy="60" r="30" fill="none" stroke="#111" strokeWidth="1" />
-                    <path d="M60,30 A15,15 0 0,0 60,60 A15,15 0 0,1 60,90 A30,30 0 0,1 60,30 Z" fill="#111" />
-                    <circle cx="60" cy="45" r="3" fill="#FFF" />
-                    <circle cx="60" cy="75" r="3" fill="#111" />
-                    <g stroke="#D32F2F" strokeWidth="2.5">
-                      <line x1="20" y1="110" x2="100" y2="110" />
-                      <line x1="20" y1="102" x2="55" y2="102" /> <line x1="65" y1="102" x2="100" y2="102" />
-                      <line x1="20" y1="94" x2="100" y2="94" />
-                    </g>
-                  </svg>
-                  <span style={{ fontSize: 'var(--text-small)', color: 'var(--text-secondary)', fontWeight: 'var(--weight-strong)', marginTop: '6px' }}>{t('preview.wuxingTrigram')}</span>
-                </div>
                 {/* Pentagram */}
                 <div style={{ display: 'flex', scale: '1.05' }}>
                   <svg viewBox="0 0 200 200" width="110" height="110" style={{ overflow: 'visible' }}>
@@ -662,7 +644,6 @@ export default function PricingPage() {
             <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', position: 'relative', marginBottom: 0, textAlign: 'left' }}>
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', right: '10px' }}>名</span>
               <div style={{ flex: '1.2', minWidth: '280px' }}>
-                <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: 'var(--tracking-eyebrow)' }}>Preview 02 · 个性定制</span>
                 <h4 className="editorial-title" style={{ fontSize: 'var(--text-h3)', lineHeight: 'var(--leading-h3)', margin: '8px 0 16px 0' }}>
                   {t('preview.customNamingTitle')}
                 </h4>
@@ -758,7 +739,6 @@ export default function PricingPage() {
             <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', flexDirection: 'row-reverse', position: 'relative', marginBottom: 0, textAlign: 'left' }}>
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', left: '10px' }}>印</span>
               <div style={{ flex: '1.2', minWidth: '280px' }}>
-                <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: 'var(--tracking-eyebrow)' }}>Preview 03 · 专属印章</span>
                 <h4 className="editorial-title" style={{ fontSize: 'var(--text-h3)', lineHeight: 'var(--leading-h3)', margin: '8px 0 16px 0' }}>
                   {t('preview.sealTitle')}
                 </h4>
@@ -850,7 +830,6 @@ export default function PricingPage() {
             <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', position: 'relative', marginBottom: 0, textAlign: 'left' }}>
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', right: '10px' }}>书</span>
               <div style={{ flex: '1.5', minWidth: '280px' }}>
-                <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: 'var(--tracking-eyebrow)' }}>Preview 04 · 精美壁纸</span>
                 <h4 className="editorial-title" style={{ fontSize: 'var(--text-h3)', lineHeight: 'var(--leading-h3)', margin: '8px 0 16px 0' }}>
                   {t('preview.wallpaperTitle')}
                 </h4>
@@ -880,7 +859,6 @@ export default function PricingPage() {
             <div style={{ display: 'flex', gap: '40px', alignItems: 'center', flexWrap: 'wrap', flexDirection: 'row-reverse', position: 'relative', marginBottom: 0, textAlign: 'left' }}>
               <span className="ghost-character" aria-hidden="true" style={{ top: '-10px', left: '10px' }}>笔</span>
               <div style={{ flex: '1.5', minWidth: '280px' }}>
-                <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: 'var(--tracking-eyebrow)' }}>Preview 05 · 笔画顺序</span>
                 <h4 className="editorial-title" style={{ fontSize: 'var(--text-h3)', lineHeight: 'var(--leading-h3)', margin: '8px 0 16px 0' }}>
                   {t('preview.strokeTitle')}
                 </h4>

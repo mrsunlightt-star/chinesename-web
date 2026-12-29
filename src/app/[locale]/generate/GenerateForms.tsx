@@ -1,4 +1,5 @@
 'use client';
+/* eslint-disable react-hooks/refs -- useGenerateForm 把 ref 作为返回值交给 <span ref=...> 挂载；规则把同一返回对象上的普通状态读取（form.nameError 等）误判成渲染期读 ref。ref 的 .current 只在 effect 里读。 */
 
 import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/Badge';
@@ -110,74 +111,6 @@ function GenderField({ form }: { form: GenerateFormController }) {
           </Badge>
         ))}
       </div>
-    </div>
-  );
-}
-
-function BirthdayField({ form }: { form: GenerateFormController }) {
-  const t = form.t;
-  const tResult = useTranslations('result');
-
-  return (
-    <div className={styles.formGroup} role="group" aria-labelledby="generate-birthday-label">
-      <span id="generate-birthday-label" className={styles.label}>
-        {tResult('premium.yearLabel') || 'Year'}/{tResult('premium.monthLabel') || 'Month'}/{tResult('premium.dayLabel') || 'Day'} (Birthday)
-      </span>
-      <div className={styles.premiumDateRow}>
-        <input
-          type="number"
-          inputMode="numeric"
-          className={styles.premiumDateInput}
-          placeholder={tResult('premium.yearLabel') || 'Year (YYYY)'}
-          aria-label={tResult('premium.yearLabel') || 'Year (YYYY)'}
-          min="1900"
-          max={new Date().getFullYear().toString()}
-          value={form.birthYear}
-          onChange={e => {
-            form.setBirthYear(e.target.value);
-            form.updateBirthDate(e.target.value, form.birthMonth, form.birthDay);
-          }}
-        />
-        <input
-          type="number"
-          inputMode="numeric"
-          className={styles.premiumDateInput}
-          placeholder={tResult('premium.monthLabel') || 'Month (MM)'}
-          aria-label={tResult('premium.monthLabel') || 'Month (MM)'}
-          min="1"
-          max="12"
-          value={form.birthMonth}
-          onChange={e => {
-            const val = e.target.value;
-            if (val === '' || (parseInt(val, 10) >= 1 && parseInt(val, 10) <= 12)) {
-              form.setBirthMonth(val);
-              form.updateBirthDate(form.birthYear, val, form.birthDay);
-            }
-          }}
-        />
-        <input
-          type="number"
-          inputMode="numeric"
-          className={styles.premiumDateInput}
-          placeholder={tResult('premium.dayLabel') || 'Day (DD)'}
-          aria-label={tResult('premium.dayLabel') || 'Day (DD)'}
-          min="1"
-          max="31"
-          value={form.birthDay}
-          onChange={e => {
-            const val = e.target.value;
-            if (val === '' || (parseInt(val, 10) >= 1 && parseInt(val, 10) <= 31)) {
-              form.setBirthDay(val);
-              form.updateBirthDate(form.birthYear, form.birthMonth, val);
-            }
-          }}
-        />
-      </div>
-      {form.birthDateInvalid && (
-        <span className={styles.birthdayError} role="alert">
-          {t('form.birthDateInvalid')}
-        </span>
-      )}
     </div>
   );
 }
@@ -314,7 +247,6 @@ export function PremiumGenerateForm({ callbacks }: { callbacks?: GenerateFormCal
       <NameField form={form} />
       <SurnameField form={form} />
       <GenderField form={form} />
-      <BirthdayField form={form} />
       <CategoryField form={form} />
       <WuxingField form={form} />
       <YinyangField form={form} />

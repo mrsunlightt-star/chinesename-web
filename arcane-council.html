@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>秘仪议会 · 命运之书</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a12;
+  --surface:#171423;
+  --surface-2:#221d30;
+  --line:rgba(216,180,106,.28);
+  --line-strong:rgba(216,180,106,.52);
+  --gold:#d8b46a;
+  --gold-soft:#e9cf98;
+  --magic:#7fd6c4;
+  --text:rgba(245,239,226,.92);
+  --text-dim:rgba(245,239,226,.58);
+  --parchment:#efe3c8;
+  --parchment-2:#e4d4b0;
+  --ink:#2f2418;
+  --ink-dim:#6c5a44;
+  --cloak:#1c1828;
+  --cloak-edge:#2c253b;
+  --hood-shadow:#100d18;
+  --font-display:"Noto Serif SC","Songti SC",Georgia,serif;
+  --font-latin:"Cormorant Garamond",Georgia,serif;
+  --font-body:"Noto Serif SC","PingFang SC","Microsoft YaHei",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0;min-height:100%;background:#0b0a12!important;color:var(--text)}
+body{font-family:var(--font-body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.cosmos{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;background:#0b0a12}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--gold);opacity:.32;animation:twinkle 5s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.12}50%{opacity:.5}}
+.rune-ring{position:absolute;left:50%;top:74%;width:min(980px,140vw);aspect-ratio:1;border:1px solid rgba(216,180,106,.08);border-radius:50%;transform:translate(-50%,-50%);animation:spin 140s linear infinite}
+.rune-ring::before{content:"";position:absolute;inset:12%;border:1px dashed rgba(127,214,196,.09);border-radius:50%}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.topbar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(16px,4vw,48px)}
+.brand{display:flex;align-items:baseline;gap:12px}
+.brand strong{font-family:var(--font-display);font-weight:600;font-size:17px;letter-spacing:.22em;color:var(--gold-soft)}
+.brand span{font-family:var(--font-latin);font-size:13px;letter-spacing:.26em;color:var(--text-dim)}
+.sound-btn{background:transparent;border:1px solid var(--line);color:var(--text-dim);font-size:12px;letter-spacing:.08em;padding:7px 14px;border-radius:999px;transition:border-color .25s,color .25s}
+.sound-btn:hover,.sound-btn[aria-pressed="true"]{border-color:var(--line-strong);color:var(--gold-soft)}
+.main{position:relative;z-index:2;min-height:calc(100dvh - 68px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px 28px}
+.stage{position:relative;width:min(1080px,100%);margin:0 auto}
+.council-art{display:block;width:100%;height:auto;max-height:58vh;overflow:visible}
+.cloak{fill:var(--cloak)}
+.cloak-edge{fill:var(--cloak-edge)}
+.hood{fill:var(--hood-shadow)}
+.eye{fill:var(--gold);opacity:.5;transition:opacity .6s}
+.flame{fill:var(--gold-soft);transform-box:fill-box;transform-origin:center bottom;animation:flicker 1.6s ease-in-out infinite}
+.flame:nth-of-type(even){animation-delay:.5s}
+@keyframes flicker{0%,100%{transform:scale(1) skewX(0)}50%{transform:scale(1.14,.9) skewX(4deg)}}
+.circle-glyph{fill:none;stroke:var(--gold);stroke-opacity:.42;stroke-width:1}
+.circle-glyph.magic{stroke:var(--magic);stroke-opacity:.34}
+.circle-glyph.magic{stroke-dasharray:3 7}
+.phase-channeling .circle-glyph{stroke-opacity:.9;animation:flash 1s ease-in-out infinite}
+@keyframes flash{0%,100%{opacity:1}50%{opacity:.45}}
+.aura{opacity:.14;transition:opacity .7s,transform .7s;transform-box:fill-box;transform-origin:center}
+.phase-channeling .aura{opacity:.45}
+.phase-revealed .aura{opacity:.2}
+.wizard-hand{transition:transform .8s cubic-bezier(.22,1,.36,1);transform-box:fill-box;transform-origin:center bottom}
+.phase-channeling .wizard-hand{transform:translateY(-10px)}
+.phase-channeling .eye{opacity:.95}
+.book-wrap{position:absolute;left:50%;top:76%;transform:translate(-50%,-50%);z-index:4}
+.book{position:relative;display:block;width:clamp(112px,13vw,158px);height:clamp(78px,9vw,106px);padding:0;border:0;background:transparent;transform:translateY(0);animation:bookFloat 4.4s ease-in-out infinite}
+@keyframes bookFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.book-shadow{position:absolute;left:50%;bottom:-14px;width:118%;height:16px;border-radius:50%;background:rgba(0,0,0,.6);transform:translateX(-50%);filter:blur(6px)}
+.book-halo{position:absolute;inset:-32px;border-radius:50%;border:1px solid rgba(216,180,106,.22);opacity:0;transition:opacity .5s,transform .5s;transform:scale(.7)}
+.book:hover .book-halo,.book:focus-visible .book-halo{opacity:.7;transform:scale(1)}
+.phase-channeling .book-halo{opacity:1;transform:scale(1.22);border-color:var(--gold)}
+.book-cover{position:absolute;inset:0;border-radius:5px 10px 10px 5px;border:1px solid rgba(216,180,106,.55);background:linear-gradient(135deg,#3a2620,#241715 55%,#1c1212);box-shadow:inset 0 0 0 4px rgba(216,180,106,.16),0 12px 24px rgba(0,0,0,.5);transition:transform .55s cubic-bezier(.22,1,.36,1),filter .5s}
+.book-cover::before{content:"";position:absolute;inset:9px;border:1px solid rgba(216,180,106,.36);border-radius:2px 6px 6px 2px}
+.book-cover::after{content:"";position:absolute;left:7px;top:0;bottom:0;width:7px;background:rgba(10,6,6,.65);border-right:1px solid rgba(216,180,106,.24)}
+.book-sigil{position:absolute;left:54%;top:50%;width:42%;transform:translate(-50%,-50%);color:var(--gold);opacity:.85}
+.book-pages{position:absolute;left:9px;right:5px;top:5px;bottom:5px;border-radius:2px 6px 6px 2px;background:var(--parchment);box-shadow:inset 0 0 0 1px rgba(47,36,24,.2);transform:scaleX(.96);opacity:.9;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.book:hover .book-cover{transform:rotateY(-16deg) translateX(-4px)}
+.book:hover .book-pages{transform:translateX(8px) scaleX(1)}
+.book.is-open .book-cover{transform:rotateY(-148deg) translateX(-6px);transform-origin:left center}
+.book.is-open .book-pages{transform:translateX(18px) scaleX(1.06)}
+.phase-channeling .book{animation:bookShake .42s ease-in-out infinite}
+@keyframes bookShake{0%,100%{transform:translate(0,0)}25%{transform:translate(-2px,-3px)}75%{transform:translate(2px,-2px)}}
+.book-beam{position:absolute;left:50%;bottom:50%;width:120px;height:0;transform:translateX(-50%);border-left:1px solid rgba(232,207,152,.5);border-right:1px solid rgba(232,207,152,.5);opacity:0;transition:height .7s ease,opacity .7s}
+.phase-channeling .book-beam{height:min(46vh,340px);opacity:.8}
+.hint{position:relative;z-index:3;margin:18px 0 0;font-size:14px;letter-spacing:.16em;color:var(--text-dim);text-align:center;transition:opacity .5s}
+.hint::before,.hint::after{content:"✦";color:var(--gold);opacity:.6;margin:0 14px;font-size:11px}
+.phase-open .hint,.phase-returning .hint,.phase-channeling .hint,.phase-revealed .hint{opacity:0}
+.veil{position:fixed;inset:0;z-index:8;background:rgba(7,6,12,.72);backdrop-filter:blur(3px)}
+.scroll-form{position:fixed;z-index:10;left:50%;top:50%;width:min(540px,92vw);max-height:90dvh;overflow:auto;transform:translate(-50%,-50%);color:var(--ink);filter:drop-shadow(0 24px 48px rgba(0,0,0,.65))}
+.scroll-rod{height:16px;border-radius:999px;background:linear-gradient(180deg,#8b6340,#5b3d27 55%,#3d281a);border:1px solid rgba(216,180,106,.4);position:relative}
+.scroll-rod::before,.scroll-rod::after{content:"";position:absolute;top:-3px;width:12px;height:20px;border-radius:3px;background:var(--gold);opacity:.75}
+.scroll-rod::before{left:8px}.scroll-rod::after{right:8px}
+.scroll-body{background:var(--parchment);border-left:1px solid #c9b48b;border-right:1px solid #c9b48b;padding:clamp(22px,4vw,36px);position:relative}
+.scroll-body::before{content:"";position:absolute;inset:10px;border:1px solid rgba(111,85,52,.28);pointer-events:none}
+.form-head{text-align:center;margin-bottom:24px;position:relative}
+.form-head h2{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(22px,3.2vw,28px);letter-spacing:.16em;color:var(--ink)}
+.form-head .latin{font-family:var(--font-latin);font-size:13px;letter-spacing:.3em;color:var(--ink-dim);margin:4px 0 10px}
+.form-head p{margin:0;font-size:13px;color:var(--ink-dim);letter-spacing:.06em}
+.field{display:block;margin-bottom:18px;position:relative}
+.field span{display:block;font-size:13px;font-weight:600;letter-spacing:.1em;margin-bottom:7px;color:var(--ink)}
+.field .req{color:#9b5d32;margin-left:4px}
+.field input,.field textarea,.field select{width:100%;background:rgba(255,255,255,.34);border:1px solid rgba(111,85,52,.32);border-radius:3px;padding:10px 12px;font-size:15px;color:var(--ink);transition:border-color .2s,background .2s}
+.field input::placeholder,.field textarea::placeholder{color:#9a8870}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#9b6b35;background:rgba(255,255,255,.62);outline:none}
+.field textarea{resize:vertical;min-height:84px;line-height:1.6}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn-quiet{background:transparent;border:1px solid rgba(111,85,52,.4);color:var(--ink-dim);padding:10px 20px;border-radius:3px;font-size:14px;letter-spacing:.08em}
+.btn-quiet:hover{border-color:var(--ink);color:var(--ink)}
+.btn-primary{background:var(--ink);border:1px solid var(--ink);color:var(--parchment);padding:10px 26px;border-radius:3px;font-size:14px;letter-spacing:.14em;transition:transform .2s,background .2s}
+.btn-primary:hover{background:#4a3622;transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.55;cursor:wait;transform:none}
+.pages-layer{position:fixed;inset:0;pointer-events:none;z-index:9;perspective:900px;overflow:hidden}
+.flying-page{position:fixed;left:0;top:0;width:52px;height:70px;background:var(--parchment);border:1px solid rgba(111,85,52,.35);box-shadow:0 4px 12px rgba(0,0,0,.35);will-change:transform,opacity}
+.flying-page::before{content:"";position:absolute;inset:8px 7px;border-top:1px solid rgba(47,36,24,.3);border-bottom:1px solid rgba(47,36,24,.3);background:repeating-linear-gradient(180deg,transparent 0 8px,rgba(47,36,24,.22) 8px 9px)}
+.result-layer{position:fixed;inset:0;z-index:12;display:grid;place-items:center;padding:20px;pointer-events:none}
+.result-layer.active{pointer-events:auto}
+.fate-page{position:relative;width:min(560px,94vw);max-height:90dvh;overflow:auto;background:var(--parchment);color:var(--ink);padding:clamp(26px,4.6vw,46px);border:1px solid rgba(216,180,106,.6);box-shadow:inset 0 0 0 8px var(--parchment),inset 0 0 0 9px rgba(111,85,52,.42),0 28px 70px rgba(0,0,0,.72)}
+.fate-page::before,.fate-page::after{content:"";position:absolute;width:18px;height:18px;border-color:var(--gold);border-style: solid}
+.fate-page::before{left:14px;top:14px;border-width:1px 0 0 1px}
+.fate-page::after{right:14px;bottom:14px;border-width:0 1px 1px 0}
+.fate-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-latin);font-size:12px;letter-spacing:.22em;color:var(--ink-dim);border-bottom:1px solid rgba(111,85,52,.32);padding-bottom:12px}
+.fate-emblem{width:44px;height:44px;color:#9b6b35;margin:20px auto 8px;display:block}
+.fate-title{text-align:center;font-family:var(--font-display);font-weight:600;font-size:clamp(22px,3.4vw,30px);letter-spacing:.14em;margin:0 0 14px}
+.fate-question{font-size:13px;color:var(--ink-dim);line-height:1.7;text-align:center;border-left:2px solid rgba(155,107,53,.45);padding:4px 14px;margin:0 auto 24px;max-width:84%}
+.fate-question b{color:var(--ink);font-weight:600}
+.fate-oracle{font-size:16px;line-height:2;letter-spacing:.04em;margin:0 0 24px;text-align:justify}
+.fate-divider{display:flex;align-items:center;gap:12px;color:#9b6b35;font-size:11px;letter-spacing:.2em;margin:0 0 18px}
+.fate-divider::before,.fate-divider::after{content:"";flex:1;height:1px;background:rgba(111,85,52,.32)}
+.fate-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fate-list li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.7}
+.fate-list .num{font-family:var(--font-latin);font-size:19px;line-height:1;color:#9b6b35;min-width:22px}
+.fate-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:28px;padding-top:16px;border-top:1px solid rgba(111,85,52,.32);flex-wrap:wrap}
+.fate-seal{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink-dim);letter-spacing:.08em}
+.fate-seal svg{width:34px;height:34px;color:#9b6b35;flex:none}
+.fate-actions{display:flex;gap:10px;flex-wrap:wrap}
+.fate-actions button{background:transparent;border:1px solid rgba(111,85,52,.45);color:var(--ink);padding:8px 14px;font-size:12px;letter-spacing:.08em;border-radius:3px}
+.fate-actions button:hover{background:rgba(47,36,24,.08);border-color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:20;background:var(--surface);border:1px solid var(--line-strong);color:var(--gold-soft);padding:10px 20px;font-size:13px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.show{opacity:1}
+@media (max-width:640px){
+  .field-row{grid-template-columns:1fr}
+  .brand span{display:none}
+  .topbar{padding:14px 16px}
+  .council-art{max-height:40vh}
+  .book-wrap{top:76%}
+  .book{width:104px;height:72px}
+  .hint{font-size:12px;letter-spacing:.08em}
+  .hint::before,.hint::after{margin:0 6px}
+  .fate-question{max-width:100%}
+  .fate-actions{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .star,.rune-ring,.book,.flame{animation:none}
+  .book-cover,.book-pages,.aura,.wizard-hand{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="cosmos" id="cosmos" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand"><strong>秘仪议会</strong><span>THE ARCANE COUNCIL</span></div>
+  <button type="button" class="sound-btn" id="soundBtn" aria-pressed="false" aria-label="切换仪式音效">音效 · 关</button>
+</header>
+
+<main class="main" id="scene">
+  <div class="stage" id="stageArea">
+    <svg class="council-art" viewBox="0 0 1200 480" role="img" aria-label="五位神秘术士围坐于圆桌，中央摆放着命运之书">
+      <defs>
+        <g id="wizard-shape">
+          <path class="cloak" d="M-58 0 C-54 -44 -42 -88 -28 -106 C-22 -124 -10 -136 0 -136 C10 -136 22 -124 28 -106 C42 -88 54 -44 58 0 Z"/>
+          <path class="cloak-edge" d="M-32 -104 C-25 -130 -12 -144 0 -144 C12 -144 25 -130 32 -104 C22 -114 12 -118 0 -118 C-12 -118 -22 -114 -32 -104 Z"/>
+          <path class="hood" d="M-25 -105 C-18 -120 18 -120 25 -105 C21 -88 12 -78 0 -78 C-12 -78 -21 -88 -25 -105 Z"/>
+          <circle class="eye" cx="-7" cy="-101" r="2.1"/><circle class="eye" cx="7" cy="-101" r="2.1"/>
+        </g>
+      </defs>
+      <ellipse cx="600" cy="352" rx="498" ry="172" fill="#141120" stroke="#d8b46a" stroke-opacity=".1" stroke-width="1"/>
+      <g opacity=".72" fill="#d8b46a">
+        <circle cx="92" cy="72" r="1.3"/><circle cx="228" cy="40" r="1"/><circle cx="386" cy="68" r="1.4"/>
+        <circle cx="530" cy="34" r="1"/><circle cx="710" cy="48" r="1.2"/><circle cx="884" cy="62" r="1"/>
+        <circle cx="1048" cy="38" r="1.5"/><circle cx="1136" cy="96" r="1"/><circle cx="60" cy="164" r="1"/>
+        <circle cx="1140" cy="184" r="1.2"/><circle cx="312" cy="118" r="1"/><circle cx="956" cy="126" r="1"/>
+      </g>
+      <g transform="translate(190,355) scale(.88)">
+        <use href="#wizard-shape"/>
+        <g class="wizard-hand" transform="translate(46,-64)">
+          <path class="cloak-edge" d="M0 0 C16 -8 26 -24 22 -42" fill="none" stroke="#2c253b" stroke-width="11" stroke-linecap="round"/>
+          <rect x="14" y="-66" width="17" height="26" rx="3" fill="#3a2a1d" stroke="#d8b46a" stroke-width="1"/>
+          <path class="flame" d="M22 -76 C27 -70 27 -64 22 -61 C17 -64 17 -70 22 -76 Z"/>
+          <circle cx="22" cy="-66" r="18" fill="#d8b46a" opacity=".12"/>
+        </g>
+      </g>
+      <g transform="translate(380,350) scale(.96)">
+        <use href="#wizard-shape"/>
+        <g class="wizard-hand" transform="translate(44,-72)">
+          <path class="cloak-edge" d="M0 0 C14 -10 22 -22 20 -38" fill="none" stroke="#2c253b" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="20" cy="-54" r="18" fill="none" stroke="#d8b46a" stroke-width="1.4" opacity=".75"/>
+          <circle cx="20" cy="-54" r="11" fill="none" stroke="#7fd6c4" stroke-width="1" opacity=".7"/>
+          <path d="M20 -72 L20 -36 M2 -54 L38 -54" stroke="#d8b46a" stroke-width=".7" opacity=".6"/>
+        </g>
+      </g>
+      <g transform="translate(600,340) scale(1.04)">
+        <use href="#wizard-shape"/>
+        <g class="wizard-hand">
+          <path class="cloak-edge" d="M-26 -82 C-46 -104 -52 -124 -44 -142" fill="none" stroke="#2c253b" stroke-width="12" stroke-linecap="round"/>
+          <path class="cloak-edge" d="M26 -82 C46 -104 52 -124 44 -142" fill="none" stroke="#2c253b" stroke-width="12" stroke-linecap="round"/>
+          <circle class="aura" cx="0" cy="-156" r="26" fill="#d8b46a"/>
+          <path class="flame" d="M0 -174 C8 -162 8 -152 0 -146 C-8 -152 -8 -162 0 -174 Z"/>
+        </g>
+      </g>
+      <g transform="translate(820,350) scale(.96)">
+        <use href="#wizard-shape"/>
+        <g class="wizard-hand" transform="translate(-44,-72)">
+          <path class="cloak-edge" d="M0 0 C-14 -10 -22 -22 -20 -38" fill="none" stroke="#2c253b" stroke-width="11" stroke-linecap="round"/>
+          <path d="M-38 -58 L-2 -58 L-2 -34 L-38 -34 Z" fill="#e4d4b0" stroke="#9b6b35" stroke-width="1"/>
+          <path d="M-32 -50 L-8 -50 M-32 -44 L-12 -44" stroke="#6c5a44" stroke-width=".8"/>
+        </g>
+      </g>
+      <g transform="translate(1010,355) scale(.88)">
+        <use href="#wizard-shape"/>
+        <g class="wizard-hand" transform="translate(-46,-64)">
+          <path class="cloak-edge" d="M0 0 C-16 -8 -26 -24 -22 -42" fill="none" stroke="#2c253b" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="-22" cy="-58" r="13" fill="#7fd6c4" opacity=".24" stroke="#7fd6c4" stroke-width="1"/>
+          <circle cx="-26" cy="-62" r="3" fill="#e9cf98" opacity=".8"/>
+        </g>
+      </g>
+      <g>
+        <ellipse cx="600" cy="392" rx="380" ry="64" fill="#14101c" stroke="#d8b46a" stroke-opacity=".22" stroke-width="1"/>
+        <ellipse cx="600" cy="376" rx="380" ry="64" fill="#241c2b" stroke="#d8b46a" stroke-opacity=".55" stroke-width="1.2"/>
+        <ellipse class="circle-glyph" cx="600" cy="376" rx="286" ry="47"/>
+        <ellipse class="circle-glyph" cx="600" cy="376" rx="205" ry="33"/>
+        <ellipse class="circle-glyph magic" cx="600" cy="376" rx="128" ry="20"/>
+        <g stroke="#d8b46a" stroke-opacity=".22" stroke-width=".8">
+          <path d="M314 376 L886 376 M600 329 L600 423 M395 344 L805 408 M395 408 L805 344" fill="none"/>
+        </g>
+        <g fill="#d8b46a" opacity=".55">
+          <circle cx="314" cy="376" r="2"/><circle cx="886" cy="376" r="2"/><circle cx="600" cy="329" r="2"/><circle cx="600" cy="423" r="2"/>
+          <circle cx="398" cy="345" r="1.6"/><circle cx="802" cy="407" r="1.6"/><circle cx="398" cy="407" r="1.6"/><circle cx="802" cy="345" r="1.6"/>
+        </g>
+        <g>
+          <rect x="288" y="342" width="6" height="34" rx="2" fill="#e4d4b0"/><path class="flame" d="M291 332 C296 338 296 344 291 347 C286 344 286 338 291 332 Z"/>
+          <rect x="906" y="342" width="6" height="34" rx="2" fill="#e4d4b0"/><path class="flame" d="M909 332 C914 338 914 344 909 347 C904 344 904 338 909 332 Z"/>
+          <rect x="396" y="352" width="5" height="26" rx="2" fill="#e4d4b0"/><path class="flame" d="M398.5 344 C403 349 403 354 398.5 356 C394 354 394 349 398.5 344 Z"/>
+          <rect x="799" y="352" width="5" height="26" rx="2" fill="#e4d4b0"/><path class="flame" d="M801.5 344 C806 349 806 354 801.5 356 C797 354 797 349 801.5 344 Z"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="book-wrap" id="bookWrap">
+      <div class="book-beam" aria-hidden="true"></div>
+      <button type="button" class="book" id="book" aria-label="点击打开《命运之书》">
+        <span class="book-shadow" aria-hidden="true"></span>
+        <span class="book-halo" aria-hidden="true"></span>
+        <span class="book-pages" aria-hidden="true"></span>
+        <span class="book-cover" aria-hidden="true">
+          <svg class="book-sigil" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4">
+            <circle cx="30" cy="30" r="21"/><circle cx="30" cy="30" r="14" stroke-dasharray="2 3"/>
+            <path d="M10 30 C18 21 42 21 50 30 C42 39 18 39 10 30 Z"/><circle cx="30" cy="30" r="4" fill="currentColor"/>
+            <path d="M30 5 L30 12 M30 48 L30 55 M5 30 L12 30 M48 30 L55 30"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+    <div class="pages-layer" id="pagesLayer" aria-hidden="true"></div>
+  </div>
+  <p class="hint" id="hint">点击中央的《命运之书》，向五位术士呈上你的问题</p>
+</main>
+
+<div class="veil" id="veil" hidden></div>
+<section class="scroll-form" id="formPanel" role="dialog" aria-modal="true" aria-labelledby="formTitle" hidden>
+  <div class="scroll-rod" aria-hidden="true"></div>
+  <div class="scroll-body">
+    <div class="form-head">
+      <div class="latin">LIBER FATORUM · FOLIO I</div>
+      <h2 id="formTitle">呈于议会之问</h2>
+      <p>落笔于卷，命运之书便会为你显影一页</p>
+    </div>
+    <form id="ritualForm" novalidate>
+      <label class="field" for="fName"><span>你的称呼<span class="req">*</span></span><input id="fName" name="name" type="text" maxlength="24" required placeholder="例如：旅人、无名者"></label>
+      <label class="field" for="fQuestion"><span>心中所问<span class="req">*</span></span><textarea id="fQuestion" name="question" maxlength="140" required placeholder="把此刻最想问的一件事写在这里…"></textarea></label>
+      <div class="field-row">
+        <label class="field" for="fMood"><span>此刻的心境</span><select id="fMood" name="mood"><option value="certainty">笃定</option><option value="doubt" selected>犹疑</option><option value="anxious">焦灼</option><option value="expectant">期待</option><option value="calm">平静</option></select></label>
+        <label class="field" for="fKeyword"><span>命运关键词</span><input id="fKeyword" name="keyword" type="text" maxlength="12" placeholder="一个词，可留空"></label>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-quiet" id="cancelBtn">暂不启封</button>
+        <button type="submit" class="btn-primary" id="submitBtn">呈交议会</button>
+      </div>
+    </form>
+  </div>
+  <div class="scroll-rod" aria-hidden="true"></div>
+</section>
+
+<div class="result-layer" id="resultLayer" hidden>
+  <article class="fate-page" id="fatePage" aria-live="polite">
+    <div class="fate-top"><span>THE ARCANE COUNCIL</span><span id="fateNo">FOLIO · I</span></div>
+    <svg class="fate-emblem" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+      <circle cx="30" cy="30" r="24"/><circle cx="30" cy="30" r="16" stroke-dasharray="2 4"/>
+      <path d="M30 8 L35 25 L52 30 L35 35 L30 52 L25 35 L8 30 L25 25 Z"/>
+      <circle cx="30" cy="30" r="3" fill="currentColor"/>
+    </svg>
+    <h2 class="fate-title" id="fateTitle"></h2>
+    <p class="fate-question" id="fateQuestion"></p>
+    <p class="fate-oracle" id="fateOracle"></p>
+    <div class="fate-divider">三 则 启 示</div>
+    <ol class="fate-list" id="fateList"></ol>
+    <div class="fate-foot">
+      <div class="fate-seal">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="12" stroke-dasharray="2 3"/><path d="M12 20 L20 12 L28 20 L20 28 Z"/></svg>
+        <span id="fateMeta">秘仪议会 · 签章</span>
+      </div>
+      <div class="fate-actions">
+        <button type="button" id="copyBtn">复制谕言</button>
+        <button type="button" id="againBtn">再问一次</button>
+        <button type="button" id="closeBtn">收起书页</button>
+      </div>
+    </div>
+  </article>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var scene=document.getElementById('scene');
+  var book=document.getElementById('book');
+  var veil=document.getElementById('veil');
+  var formPanel=document.getElementById('formPanel');
+  var form=document.getElementById('ritualForm');
+  var submitBtn=document.getElementById('submitBtn');
+  var cancelBtn=document.getElementById('cancelBtn');
+  var pagesLayer=document.getElementById('pagesLayer');
+  var resultLayer=document.getElementById('resultLayer');
+  var fatePage=document.getElementById('fatePage');
+  var soundBtn=document.getElementById('soundBtn');
+  var toast=document.getElementById('toast');
+  var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var busy=false, soundOn=false, audioCtx=null, toastTimer=null;
+
+  var stars=document.getElementById('cosmos');
+  for(var s=0;s<42;s++){
+    var dot=document.createElement('span');
+    dot.className='star';
+    dot.style.left=(Math.random()*100)+'%';
+    dot.style.top=(Math.random()*100)+'%';
+    dot.style.animationDelay=(Math.random()*5)+'s';
+    dot.style.transform='scale('+(0.6+Math.random()*1.4).toFixed(2)+')';
+    stars.appendChild(dot);
+  }
+
+  function tone(freq,duration,type,volume){
+    if(!soundOn)return;
+    try{
+      audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+      var osc=audioCtx.createOscillator();
+      var gain=audioCtx.createGain();
+      osc.type=type||'sine';
+      osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(volume||0.04,audioCtx.currentTime+0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+duration);
+      osc.connect(gain);gain.connect(audioCtx.destination);
+      osc.start();osc.stop(audioCtx.currentTime+duration+0.02);
+    }catch(e){}
+  }
+  function chime(){tone(523.25,1.1,'sine',0.035);setTimeout(function(){tone(783.99,1.4,'sine',0.025)},120);setTimeout(function(){tone(1046.5,1.6,'sine',0.018)},260)}
+  soundBtn.addEventListener('click',function(){
+    soundOn=!soundOn;
+    soundBtn.setAttribute('aria-pressed',String(soundOn));
+    soundBtn.textContent='音效 · '+(soundOn?'开':'关');
+    if(soundOn)tone(659.25,.35,'sine',0.03);
+  });
+  function showToast(msg){
+    toast.textContent=msg;toast.classList.add('show');
+    clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show')},2200);
+  }
+
+  function offsetFromTo(fromEl,toEl){
+    var a=fromEl.getBoundingClientRect(),b=toEl.getBoundingClientRect();
+    return {
+      x:(a.left+a.width/2)-(b.left+b.width/2),
+      y:(a.top+a.height/2)-(b.top+b.height/2)
+    };
+  }
+  function setPhase(p){scene.className='main phase-'+p}
+
+  function openForm(){
+    if(busy)return;
+    busy=true;
+    tone(392,.45,'triangle',0.025);
+    book.classList.add('is-open');
+    setPhase('open');
+    veil.hidden=false;
+    formPanel.hidden=false;
+    formPanel.style.opacity='0';
+    var d=offsetFromTo(book,formPanel);
+    if(reduceMotion.matches){
+      formPanel.style.opacity='1';
+      veil.style.opacity='1';
+    }else{
+      veil.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'});
+      var a=formPanel.animate([
+        {transform:'translate(-50%,-50%) translate('+d.x+'px,'+d.y+'px) scale(.16) rotate(-12deg)',opacity:0},
+        {transform:'translate(-50%,-50%) translate('+(d.x*.18)+'px,'+(d.y*.18)+'px) scale(1.04) rotate(1deg)',opacity:1,offset:.72},
+        {transform:'translate(-50%,-50%) scale(1) rotate(0deg)',opacity:1}
+      ],{duration:780,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+      a.finished.then(function(){formPanel.style.opacity='1'}).catch(function(){});
+    }
+    setTimeout(function(){document.getElementById('fName').focus()},reduceMotion.matches?0:780);
+    busy=false;
+  }
+  function closeForm(){
+    if(busy)return;
+    busy=true;
+    var d=offsetFromTo(book,formPanel);
+    var done=function(){
+      formPanel.hidden=true;veil.hidden=true;book.classList.remove('is-open');setPhase('idle');busy=false;
+    };
+    if(reduceMotion.matches){done();return}
+    formPanel.animate([
+      {transform:'translate(-50%,-50%) scale(1) rotate(0deg)',opacity:1},
+      {transform:'translate(-50%,-50%) translate('+d.x+'px,'+d.y+'px) scale(.18) rotate(10deg)',opacity:0}
+    ],{duration:480,easing:'cubic-bezier(.55,0,.85,.4)'}).finished.then(done).catch(done);
+    veil.animate([{opacity:1},{opacity:0}],{duration:460}).catch(function(){});
+  }
+  book.addEventListener('click',openForm);
+  cancelBtn.addEventListener('click',closeForm);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!formPanel.hidden&&!busy)closeForm()});
+
+  function hash(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+  function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+
+  var ORACLES={
+    certainty:[
+      '方向早已在你心里成形，缺的只是踏出第一步的声响。{k}会替你印证，而不需要替你决定；当潮水退去，站在原地的那块石便是答案。',
+      '议会看见一条被你反复擦拭的路。它并不平坦，却始终朝向你真正想要的地方。把「{q}」放下片刻，继续走，风会在岔口替你让开。',
+      '笃定本身就是一种古老的符咒。你已把散落的线收进掌心，接下来只需让时间替你打结。{k}不是终点，是这一程的印记。'
+    ],
+    doubt:[
+      '你反复称量两条路，却忘了称量自己的心意。{k}并非答案，它只是你早已握在掌中的线索；今夜不必决断，先让雾散一寸。',
+      '钟摆停在半空时，最安静的那一侧往往才是归处。关于「{q}」，议会看见的不是迟疑，而是你在等一个允许自己出发的征兆。',
+      '两扇门都在等你的手，其中一扇的把手已经温热。{k}会把犹豫照成一道窄光——不必看清整条路，只看清下一步。'
+    ],
+    anxious:[
+      '火焰烧得越急，越容易照亮脚边而看不见远方。把「{q}」从胸口放到桌面上，它便不再是一整座山，而只是一件可以拆分的事。',
+      '你听见太多时钟同时走动，却漏掉了自己的呼吸。{k}在这些声响里保持沉默，正是要提醒你：先稳住手，再落子。',
+      '风暴不会因催促而提前结束，但船会因稳住舵而少走许多弯路。议会将今夜的焦灼收进信封，留给你一枚可以握住的{k}。'
+    ],
+    expectant:[
+      '种子已听见土壤松动的声音。你把「{q}」交到这页纸上时，回音其实已经启程，只是还在穿过长长的走廊。',
+      '等待不是空无一物，它在暗处替你整理秩序。{k}正沿着看不见的经纬靠近，等某一天，以最寻常的方式叩门。',
+      '星象偏爱那些愿意提前抬头的人。你已把心愿说出口，接下来只需照常过日子——{k}会在你最不经意的一页里显影。'
+    ],
+    calm:[
+      '水面平静时，连最细的星子都能被看清。「{q}」并不急着要一个答复，它更像是邀请你继续安静地站立一会儿。',
+      '议会收下了你的平静，并回赠一枚{k}。有些门不是被推开的，而是在你走近时自己缓慢让出了一条缝。',
+      '不争的时辰自有它的力量。你把问题放得很轻，因此答案也得以不慌不忙地生长；照这样走下去，便已经很好。'
+    ]
+  };
+  var COUNSEL={
+    certainty:['把最想做的那件事排进明天，不要让热意只停留在纸面。','向前走时留一分余地给意外，它常带来比计划更好的东西。','不必向每个人解释你的决定，懂你的人会看见结果。'],
+    doubt:['给自己设一个小小的期限，到时选那个更让你心口发紧的方向。','写下「如果不做」的代价，犹豫往往会在这一行字里变轻。','先做一件十分钟内能完成的事，行动比思虑更早带来清晰。'],
+    anxious:['把「{q}」拆成三件今天能碰一碰的小事，只做第一件。','离开屏幕与噪声十分钟，让身体先于念头安静下来。','允许自己把进度放缓一拍，你并不是落后，只是在承重。'],
+    expectant:['为将至之事留出一个具体的空位，别让忙碌替你占满它。','照常照顾好今天的饭食与睡眠，等待也需要力气。','把心愿收好，不必反复取出检视，它会自己长大。'],
+    calm:['保留这段从容，它比任何一次仓促的抵达都更稀有。','若有人向你求一份安定，你此刻正好给得起。','下一次心绪起伏来时，记得回到今晚这个呼吸的刻度。']
+  };
+  var SYMBOLS=['星砂','月钥','静水','烛芯','北风','旧钟','银枝','归舟','石阶','晨雾','纸鹤','松火'];
+
+  function buildFate(data){
+    var seed=hash(data.name+'|'+data.question+'|'+data.mood+'|'+data.keyword);
+    var r=rng(seed);
+    var mood=ORACLES[data.mood]?data.mood:'doubt';
+    var pool=ORACLES[mood],counsel=COUNSEL[mood];
+    var keyword=data.keyword||SYMBOLS[Math.floor(r()*SYMBOLS.length)];
+    var q=data.question.replace(/[。！？!?]+$/,'');
+    var shortQ=q.length>34?q.slice(0,34)+'…':q;
+    var oracle=pool[Math.floor(r()*pool.length)]
+      .replace(/\{k\}/g,keyword).replace(/\{q\}/g,shortQ);
+    var list=counsel.map(function(t){return t.replace(/\{q\}/g,shortQ)});
+    var roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+    var no=roman[seed%12]+' · '+String(seed%900+100);
+    var stamp=keyword+' / '+SYMBOLS[Math.floor(r()*SYMBOLS.length)];
+    return {name:data.name,shortQ:shortQ,oracle:oracle,list:list,no:no,stamp:stamp,full:oracle+'\n\n'+list.map(function(t,i){return (i+1)+'. '+t}).join('\n')};
+  }
+  function fillPage(f){
+    document.getElementById('fateNo').textContent='FOLIO · '+f.no;
+    document.getElementById('fateTitle').textContent='致 '+f.name+' 的谕言';
+    var qEl=document.getElementById('fateQuestion');
+    qEl.textContent='';
+    var b=document.createElement('b');b.textContent='「'+f.shortQ+'」';
+    qEl.appendChild(document.createTextNode('关于你呈上的这一问：'));
+    qEl.appendChild(b);
+    document.getElementById('fateOracle').textContent=f.oracle;
+    var ol=document.getElementById('fateList');ol.textContent='';
+    f.list.forEach(function(t,i){
+      var li=document.createElement('li');
+      var n=document.createElement('span');n.className='num';n.textContent=String(i+1).padStart(2,'0');
+      var tx=document.createElement('span');tx.textContent=t;
+      li.appendChild(n);li.appendChild(tx);ol.appendChild(li);
+    });
+    var d=new Date();
+    document.getElementById('fateMeta').textContent='秘仪议会 · '+d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+' · '+f.stamp;
+    return f;
+  }
+
+  function burstPages(origin){
+    var br=book.getBoundingClientRect();
+    var ox=br.left+br.width/2,oy=br.top+br.height/2;
+    var w=52,h=70,count=reduceMotion.matches?0:54;
+    var maxDim=Math.max(window.innerWidth,window.innerHeight);
+    for(var i=0;i<count;i++){
+      (function(idx){
+        var el=document.createElement('div');el.className='flying-page';
+        pagesLayer.appendChild(el);
+        var angle=(Math.PI*2*idx/count)+(Math.random()-.5)*.55;
+        var dist=160+Math.random()*maxDim*.58;
+        var drift=(Math.random()-.5)*140;
+        var rot=(Math.random()-.5)*880;
+        var tilt=(Math.random()-.5)*420;
+        var scale=.55+Math.random()*.85;
+        var dur=1850+Math.random()*1350;
+        var delay=Math.random()*360;
+        var anim=el.animate([
+          {transform:'translate('+(ox-w/2)+'px,'+(oy-h/2)+'px) scale(.12) rotateY(0deg) rotate(0deg)',opacity:0},
+          {transform:'translate('+(ox+Math.cos(angle)*dist*.38-w/2)+'px,'+(oy+Math.sin(angle)*dist*.38-h/2)+'px) scale('+scale.toFixed(2)+') rotateY('+(tilt*.4).toFixed(0)+'deg) rotate('+(rot*.25).toFixed(0)+'deg)',opacity:.96,offset:.3},
+          {transform:'translate('+(ox+Math.cos(angle)*dist+drift-w/2)+'px,'+(oy+Math.sin(angle)*dist+Math.abs(Math.sin(angle))*50-h/2)+'px) scale('+(scale*.78).toFixed(2)+') rotateY('+tilt.toFixed(0)+'deg) rotate('+rot.toFixed(0)+'deg)',opacity:0}
+        ],{duration:dur,delay:delay,easing:'cubic-bezier(.16,.62,.3,1)',fill:'forwards'});
+        anim.finished.then(function(){el.remove()}).catch(function(){el.remove()});
+      })(i);
+    }
+    setTimeout(function(){tone(440,1.3,'sine',0.03);chime()},120);
+  }
+  function revealPage(fate){
+    resultLayer.hidden=false;
+    resultLayer.classList.add('active');
+    var d=offsetFromTo(book,fatePage);
+    if(reduceMotion.matches){
+      fatePage.style.opacity='1';fatePage.style.transform='none';setPhase('revealed');return;
+    }
+    fatePage.style.opacity='0';
+    var anim=fatePage.animate([
+      {transform:'translate('+d.x+'px,'+d.y+'px) scale(.12) rotate(-18deg)',opacity:0},
+      {transform:'translate('+(d.x*.2)+'px,'+(d.y*.2)+'px) scale(1.03) rotate(2deg)',opacity:1,offset:.72},
+      {transform:'translate(0,0) scale(1) rotate(-.6deg)',opacity:1}
+    ],{duration:1450,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
+    anim.finished.then(function(){
+      fatePage.style.opacity='1';fatePage.style.transform='none';
+      setPhase('revealed');
+    }).catch(function(){fatePage.style.opacity='1';setPhase('revealed')});
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(busy)return;
+    var name=form.elements.name.value.trim();
+    var question=form.elements.question.value.trim();
+    if(!name||!question){showToast('请写下称呼与心中所问');(name?form.elements.question:form.elements.name).focus();return}
+    busy=true;
+    submitBtn.disabled=true;
+    var data={name:name,question:question,mood:form.elements.mood.value,keyword:form.elements.keyword.value.trim()};
+    var fate=buildFate(data);
+    tone(330,.7,'triangle',0.03);
+    setPhase('returning');
+    var d=offsetFromTo(book,formPanel);
+    var finishReturn=function(){
+      formPanel.hidden=true;veil.hidden=true;formPanel.style.opacity='1';
+      book.classList.add('is-open');
+      setPhase('channeling');
+      setTimeout(function(){
+        burstPages();
+        setTimeout(function(){
+          fillPage(fate);
+          revealPage(fate);
+          busy=false;
+          submitBtn.disabled=false;
+        },reduceMotion.matches?0:680);
+      },reduceMotion.matches?0:760);
+    };
+    if(reduceMotion.matches){finishReturn();return}
+    formPanel.animate([
+      {transform:'translate(-50%,-50%) scale(1) rotate(0deg)',opacity:1},
+      {transform:'translate(-50%,-50%) translate('+(d.x*.4)+'px,'+(d.y*.4)+'px) scale(.62) rotate(6deg)',opacity:.9,offset:.45},
+      {transform:'translate(-50%,-50%) translate('+d.x+'px,'+d.y+'px) scale(.12) rotate(14deg)',opacity:0}
+    ],{duration:760,easing:'cubic-bezier(.55,0,.85,.4)'}).finished.then(finishReturn).catch(finishReturn);
+    veil.animate([{opacity:1},{opacity:0}],{duration:680}).catch(function(){});
+  });
+
+  function resetAll(){
+    resultLayer.classList.remove('active');
+    resultLayer.hidden=true;
+    fatePage.style.opacity='0';
+    pagesLayer.textContent='';
+    book.classList.remove('is-open');
+    form.reset();
+    setPhase('idle');
+  }
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var text='致 '+document.getElementById('fateTitle').textContent.replace('致 ','')+'\n\n'+document.getElementById('fateOracle').textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){showToast('谕言已复制')}).catch(function(){showToast('复制未成功，请手动选取')});
+    }else{showToast('复制未成功，请手动选取')}
+  });
+  document.getElementById('againBtn').addEventListener('click',function(){resetAll();setTimeout(openForm,80)});
+  document.getElementById('closeBtn').addEventListener('click',function(){resetAll();tone(392,.6,'sine',0.02)});
+})();
+</script>
+</body>
+</html>

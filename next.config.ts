@@ -9,7 +9,7 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 const nextConfig = {
   reactStrictMode: true,
   // 允许局域网 IP 访问 dev server 时建立 HMR / hydration 连接（手机真机调试）
-  allowedDevOrigins: ['192.168.0.103', 'localhost', 'http://192.168.0.103:3000', 'http://localhost:3000'],
+  allowedDevOrigins: ['192.168.0.103', '192.168.1.121', 'localhost', 'http://192.168.0.103:3000', 'http://192.168.1.121:3000', 'http://localhost:3000'],
   images: {
     unoptimized: true, // Cloudflare optimization
   },

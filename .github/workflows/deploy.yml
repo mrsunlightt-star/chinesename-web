@@ -46,6 +46,10 @@ jobs:
       - name: i18n key parity (quality gate)
         run: npm run check:i18n
 
+      # 起名引擎单元测试：用字去重/音节/谐音黑名单/筛选回退/英文名呼应/笔画阴阳口径
+      - name: Name generator unit tests (quality gate)
+        run: npm test
+
       # 支付发放链路：把真实的 premium-grant.ts 打到 node:sqlite 上的
       # schema.sql 副本里跑，验证「订单写入 + 会员置位 + 幂等重入 + 续费叠加」。
       # 这道门存在的理由：历史上付款曾经 100% 失败，而所有静态检查都是绿的

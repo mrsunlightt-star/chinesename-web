@@ -202,22 +202,23 @@ export async function GET(request: Request) {
 
   let chineseName: string | null = null;
   let pinyin: string | null = null;
-  let englishName: string | null = null;
 
   try {
     const db = await getD1Database();
     if (db) {
       const row = (await db
-        .prepare(`SELECT chinese_name, pinyin, english_name FROM names WHERE name_id = ?`)
+        // 公开分享图只取公开页面已展示的内容：中文名 + 拼音。
+        // 英文名（用户报名时填的称呼）不进 OG，否则任何拿到链接的人都能通过
+        // 分享图拿到它，与隐私政策「公开页只显示中文名、拼音和文化分析」相违背。
+        .prepare(`SELECT chinese_name, pinyin FROM names WHERE name_id = ?`)
         .bind(nameId)
         .first()) as
-        | { chinese_name: string; pinyin: string; english_name: string }
+        | { chinese_name: string; pinyin: string }
         | null;
 
       if (row) {
         chineseName = row.chinese_name;
         pinyin = row.pinyin;
-        englishName = row.english_name;
       }
     }
   } catch (err) {
@@ -380,7 +381,7 @@ export async function GET(request: Request) {
             }}
           >
             <div style={{ fontSize: 28, color: '#e94560', fontWeight: 600, fontFamily: latinFamily }}>
-              {englishName || 'ChineseName'}
+              ChineseName
             </div>
             <div style={{ fontSize: 20, color: '#8892b0', marginTop: 8, fontFamily: latinFamily }}>
               Discover Your Chinese Name · getyourchinesename.com

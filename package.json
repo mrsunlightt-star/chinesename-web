@@ -12,7 +12,8 @@
     "smoke": "node scripts/smoke.mjs",
     "test:payment": "node scripts/test-premium-grant.mjs",
     "test:payment:sandbox": "node scripts/sandbox-payment-e2e.mjs",
-    "build:og-fonts": "python3 scripts/build-og-fonts.py"
+    "build:og-fonts": "python3 scripts/build-og-fonts.py",
+    "test": "vitest run"
   },
   "dependencies": {
     "@clerk/localizations": "4.8.1",
@@ -33,6 +34,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
     "typescript": "^5",
+    "vitest": "^3.2.7",
     "wrangler": "^4.95.0"
   }
 }

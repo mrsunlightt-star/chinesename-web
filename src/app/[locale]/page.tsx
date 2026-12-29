@@ -170,7 +170,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               },
               description: t('hero.subtitle'),
               featureList:
-                'Authentic Chinese name generation, Calligraphy templates, Yin-Yang & Five Elements report, Interactive Stroke Guide, Customizable Seals & Wallpapers.',
+                'Chinese name generation, Calligraphy display, Five Elements name notes (a cultural reading), Interactive Stroke Guide, Customizable Seals & Wallpapers.',
             },
             {
               '@context': 'https://schema.org',

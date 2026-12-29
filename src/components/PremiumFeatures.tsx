@@ -51,7 +51,8 @@ type TabType = 'seal' | 'wallpaper' | 'strokes' | 'report' | 'zodiac';
 type BgType = 'image' | 'procedural';
 
 interface WallpaperDef {
-  name: string;
+  /** 文案 key：名称走 messages 的 result.premium.wallpapers.* */
+  key: string;
   bg: string;
   bgType: BgType;
   fontColor: string;
@@ -62,7 +63,7 @@ interface WallpaperDef {
 
 const WALLPAPERS: WallpaperDef[] = [
   {
-    name: 'Rice Paper (米白宣纸)',
+    key: 'rice_paper',
     bg: 'rice_paper',
     bgType: 'procedural',
     fontColor: '#2C1810',
@@ -71,7 +72,7 @@ const WALLPAPERS: WallpaperDef[] = [
     previewGradient: 'linear-gradient(135deg, #F5EFE0 0%, #E8DCC8 50%, #F0E6D3 100%)',
   },
   {
-    name: 'Winter Plum (寒梅傲雪)',
+    key: 'winter_plum',
     bg: 'winter_plum',
     bgType: 'procedural',
     fontColor: '#2C1810',
@@ -80,7 +81,7 @@ const WALLPAPERS: WallpaperDef[] = [
     previewGradient: 'linear-gradient(180deg, #FAF8F5 0%, #F0EBE3 100%)',
   },
   {
-    name: 'Forbidden Palace (紫禁宫殿)',
+    key: 'palace',
     bg: '/images/wallpapers/wp_palace.webp',
     bgType: 'image',
     fontColor: '#F5E6C8',
@@ -89,7 +90,7 @@ const WALLPAPERS: WallpaperDef[] = [
     previewGradient: 'linear-gradient(160deg, #8B1A1A 0%, #5A0E0E 40%, #2C0606 100%)',
   },
   {
-    name: 'Ink Wash Painting (水墨丹青)',
+    key: 'ink_wash',
     bg: '/images/wallpapers/wp_ink_painting.webp',
     bgType: 'image',
     fontColor: '#1A1A1A',
@@ -98,7 +99,7 @@ const WALLPAPERS: WallpaperDef[] = [
     previewGradient: 'linear-gradient(180deg, #F5F2EC 0%, #C8C2B5 60%, #6B6558 100%)',
   },
   {
-    name: 'Distant Mountains (远山黛色)',
+    key: 'distant_mountains',
     bg: '/images/wallpapers/wp_distant_mountains.webp',
     bgType: 'image',
     fontColor: '#2C3E50',
@@ -107,7 +108,7 @@ const WALLPAPERS: WallpaperDef[] = [
     previewGradient: 'linear-gradient(180deg, #E8EDF2 0%, #B5C0CC 50%, #7D8A99 100%)',
   },
   {
-    name: 'City Sunset (城市晚霞)',
+    key: 'city_sunset',
     bg: '/images/wallpapers/wp_city_sunset.webp',
     bgType: 'image',
     fontColor: '#2C1810',
@@ -116,7 +117,7 @@ const WALLPAPERS: WallpaperDef[] = [
     previewGradient: 'linear-gradient(180deg, #FFB088 0%, #D85A4A 50%, #5A3A4A 100%)',
   },
   {
-    name: 'Great Wall (长城雄关)',
+    key: 'great_wall',
     bg: '/images/wallpapers/wp_great_wall.webp',
     bgType: 'image',
     fontColor: '#F5E6C8',
@@ -125,7 +126,7 @@ const WALLPAPERS: WallpaperDef[] = [
     previewGradient: 'linear-gradient(180deg, #8B7355 0%, #5A4A3A 50%, #2C1810 100%)',
   },
   {
-    name: 'River Village (水岸人家)',
+    key: 'river_village',
     bg: '/images/wallpapers/wp_river_village.webp',
     bgType: 'image',
     fontColor: '#1A2C3E',
@@ -411,7 +412,8 @@ function ProceduralBg({ bgKey }: { bgKey: string }) {
 
 export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesProps) {
   const locale = useLocale();
-  const [activeTab, setActiveTab] = useState<TabType>('report');
+  // 默认落在「印章」——用户真正能带走的实物；五行报告降为文化附录
+  const [activeTab, setActiveTab] = useState<TabType>('seal');
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const [selectedWallpaper, setSelectedWallpaper] = useState<number>(0);
   const [birthYear, setBirthYear] = useState<string>('2000');
@@ -419,10 +421,26 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
   const [birthDay, setBirthDay] = useState<string>('1');
   const [isDownloading, setIsDownloading] = useState<boolean>(false);
   const [downloadStatus, setDownloadStatus] = useState<string>('');
+  // 壁纸预览里的时钟/日期：不能写死，也不能在 SSR 首屏就取本地时间（会 hydration 不一致），
+  // 所以挂载后再填，并每分钟刷新一次。
+  const [clock, setClock] = useState<{ time: string; date: string } | null>(null);
   const [zodiacResult, setZodiacResult] = useState<{
     zodiac: string;
     key: string;
   } | null>(null);
+
+  React.useEffect(() => {
+    const tick = () => {
+      const now = new Date();
+      setClock({
+        time: now.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }),
+        date: now.toLocaleDateString(locale, { weekday: 'long', month: 'long', day: 'numeric' }),
+      });
+    };
+    tick();
+    const id = window.setInterval(tick, 60_000);
+    return () => window.clearInterval(id);
+  }, [locale]);
 
   React.useEffect(() => {
     if (data.birthDate) {
@@ -687,7 +705,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
     <style>@font-face{font-family:'Zhi Mang Xing UI';src:url('${uiFontUrl}') format('woff2');font-weight:400;font-style:normal;}@font-face{font-family:'Zhi Mang Xing Names';src:url('${namesFontUrl}') format('woff2');font-weight:400;font-style:normal;}</style>
   </defs>
   <!-- Outer border -->
-  <rect x="7.5" y="7.5" width="165" height="165" fill="#FAF9F6" stroke="#D32F2F" stroke-width="12" />
+  <rect x="7.5" y="7.5" width="165" height="165" fill="none" stroke="#D32F2F" stroke-width="12" />
   <!-- Characters -->
   <text x="58" y="58" font-family="${sealFontStack}" font-size="64" text-anchor="middle" dominant-baseline="central" fill="#D32F2F">${sealChars[0]}</text>
   <text x="122" y="58" font-family="${sealFontStack}" font-size="64" text-anchor="middle" dominant-baseline="central" fill="#D32F2F">${sealChars[1]}</text>
@@ -705,10 +723,10 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
   };
 
   const TABS: { key: TabType; label: string }[] = [
-    { key: 'report', label: t('premium.tabReport') },
     { key: 'seal', label: t('premium.tabSeal') },
     { key: 'strokes', label: t('premium.tabStrokes') },
     { key: 'wallpaper', label: t('premium.tabWallpaper') },
+    { key: 'report', label: t('premium.tabReport') },
     { key: 'zodiac', label: t('premium.tabZodiac') },
   ];
 
@@ -889,7 +907,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
         {activeTab === 'wallpaper' && (
           <div className={styles.wpCol} style={{ position: 'relative' }}>
             <span className="ghost-character" aria-hidden="true" style={{ top: '-40px', right: '-20px' }}>壁</span>
-            <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: 'var(--tracking-eyebrow)' }}>Calligraphy Wallpaper · 书法壁纸</span>
+            <span className="editorial-meta-tag" style={{ border: 'none', padding: 0, letterSpacing: 'var(--tracking-eyebrow)' }}>{t('premium.wallpaperEyebrow')}</span>
             <h3 className={styles.sectionTitle} style={{ margin: '16px 0 0 0' }}>{t('premium.wallpaperTitle')}</h3>
 
             {/* Phone simulator preview */}
@@ -934,8 +952,8 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                   ? '0 1px 3px rgba(0,0,0,0.8)'
                   : '0 1px 2px rgba(0,0,0,0.1)'
               }}>
-                <span style={{ fontSize: 'var(--text-h2)', lineHeight: 'var(--leading-h2)', fontWeight: 'var(--weight-strong)', fontVariantNumeric: 'tabular-nums' }}>12:30</span>
-                <span style={{ fontSize: 'var(--text-label)', lineHeight: 'var(--leading-label)' }}>{t('premium.wallpaperDate')}</span>
+                <span style={{ fontSize: 'var(--text-h2)', lineHeight: 'var(--leading-h2)', fontWeight: 'var(--weight-strong)', fontVariantNumeric: 'tabular-nums' }}>{clock?.time ?? '--:--'}</span>
+                <span style={{ fontSize: 'var(--text-label)', lineHeight: 'var(--leading-label)' }}>{clock?.date ?? ''}</span>
               </div>
 
               {/* Calligraphy Name in Wallpaper */}
@@ -1029,7 +1047,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                   className={selectedWallpaper === i ? styles.wpSwatchActive : styles.wpSwatch}
                   style={{ background: wp.previewGradient, color: wp.fontColor }}
                 >
-                  {wp.name}
+                  {t(`premium.wallpapers.${wp.key}`)}
                 </button>
               ))}
             </div>
@@ -1069,7 +1087,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
             ) : (
               <Link href={locale === 'en' ? '/generate' : `/${locale}/generate`} style={{ textDecoration: 'none' }}>
                 <Button variant="primary" size="sm" style={{ borderRadius: '0' }}>
-                  ✨ Design Your Calligraphy Wallpaper · 制作专属壁纸
+                  ✨ {t('premium.wallpaperCta')}
                 </Button>
               </Link>
             )}
@@ -1109,31 +1127,19 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
         )}
 
         {/* =========================================
-            TAB 4: WU XING REPORT (print/PDF-safe — keep hardcoded light colors)
+            TAB 4: FIVE ELEMENTS NOTES (print/PDF-safe — keep hardcoded light colors)
+            阴阳按「名」用字笔画奇偶计（奇阳偶阴）；五行只取名字用字。
+            卦象与周运势已删除：前者没有可辩护的映射口径，后者是取模编出来的。
             ========================================= */}
         {activeTab === 'report' && (() => {
-          // 1. Calculate Dynamic Yin-Yang based on Name properties (Strokes / Tones)
-          const charCodes = [...data.fullName].map(c => c.charCodeAt(0));
-          const strokeSum = charCodes.reduce((acc, code) => acc + (code % 12 + 3), 0);
-
-          let yangPercentage = 40 + (strokeSum % 5) * 10;
-          if (yangPercentage > 70) yangPercentage = 70;
-          if (yangPercentage < 30) yangPercentage = 30;
+          // 1. 阴阳：只看「名」的用字——数据里只有用字有真实笔画数。
+          //    奇数笔画为阳、偶数笔画为阴（传统简法），口径同时写在报告里。
+          const yangCount = data.givenName.filter(c => c.strokeCount % 2 === 1).length;
+          const totalChars = data.givenName.length;
+          const yangPercentage = totalChars > 0 ? Math.round((yangCount / totalChars) * 100) : 50;
           const yinPercentage = 100 - yangPercentage;
 
-          // Determine I Ching Hexagram based on Yin-Yang distribution
-          let hexagramKey = 'qian';
-          if (yangPercentage === 50) {
-            hexagramKey = 'tai';
-          } else if (yangPercentage < 50) {
-            hexagramKey = 'kun';
-          } else if (yangPercentage > 60) {
-            hexagramKey = 'li';
-          }
-          const hexagramName = t(`premium.hexagrams.${hexagramKey}.name`);
-          const hexagramText = t(`premium.hexagrams.${hexagramKey}.desc`);
-
-          // 2. Identify Wu Xing Interactions (Generating/Overcoming cycle)
+          // 2. 五行关系（相生/相克），只针对名字用字
           const elements = data.givenName.map(c => c.element);
           let interactionAnalysis = "";
 
@@ -1170,6 +1176,9 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
             interactionAnalysis = t('premium.wuxingSingle', { e: transE });
           }
 
+          // 两个字的五行相同时没有「连接线」可画，图注只在真的画出红线时渲染
+          const showElementLine = elements.length === 2 && elements[0] !== elements[1];
+
           return (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px' }}>
               <div id="wuxing-report" className={styles.reportCard}>
@@ -1180,6 +1189,11 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                   </h3>
                   <span className={styles.reportHeadName}>{t('premium.reportNameLabel')}: {data.fullName}</span>
                 </div>
+
+                {/* In-report scope note：免责声明不能只埋在页脚 */}
+                <p style={{ margin: '0 0 16px', fontSize: 'var(--text-small)', lineHeight: 'var(--leading-small)', color: 'var(--text-secondary)' }}>
+                  {t('premium.reportNote')}
+                </p>
 
                 {/* Yin Yang Ratio */}
                 <div className={styles.reportBlock}>
@@ -1192,78 +1206,9 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                       {t('premium.yangLabel')} ({yangPercentage}%)
                     </div>
                   </div>
-                  <p style={{ margin: 0, fontSize: 'var(--text-body)', color: 'var(--text-primary)', lineHeight: 'var(--leading-body)' }}>
-                    {yangPercentage === 50 ? (
-                      t('premium.yinYangEquilibrium')
-                    ) : yangPercentage > 50 ? (
-                      t('premium.yangDominant')
-                    ) : (
-                      t('premium.yinDominant')
-                    )}
+                  <p style={{ margin: '8px 0 0', fontSize: 'var(--text-small)', lineHeight: 'var(--leading-small)', color: 'var(--text-secondary)' }}>
+                    {t('premium.yinyangBasis')}
                   </p>
-                </div>
-
-                {/* I Ching Annotation */}
-                <div className={styles.ichingCallout}>
-                  {/* Bagua & Taiji & Trigrams Vector diagram */}
-                  <div className={styles.ichingDiagram}>
-                    <svg viewBox="0 0 120 120" width="168" height="168">
-                      {/* Outer Bagua Octagon container */}
-                      <polygon points="60,5 99,21 115,60 99,99 60,115 21,99 5,60 21,21" fill="none" stroke="#D32F2F" strokeWidth="1" opacity="0.4" />
-
-                      {/* Inner Taiji Circle */}
-                      <circle cx="60" cy="60" r="30" fill="none" stroke="#111" strokeWidth="1" />
-                      {/* Dark half of Taiji */}
-                      <path d="M60,30 A15,15 0 0,0 60,60 A15,15 0 0,1 60,90 A30,30 0 0,1 60,30 Z" fill="#111" />
-                      {/* Small dots */}
-                      <circle cx="60" cy="45" r="4" fill="#FFF" />
-                      <circle cx="60" cy="75" r="4" fill="#111" />
-
-                      {/* Trigram Lines (卦符六爻) based on name's Hexagram */}
-                      <g stroke="#D32F2F" strokeWidth="2.5" strokeLinecap="round">
-                        {hexagramKey === 'qian' && (
-                          <g>
-                            <line x1="20" y1="110" x2="100" y2="110" />
-                            <line x1="20" y1="102" x2="100" y2="102" />
-                            <line x1="20" y1="94" x2="100" y2="94" />
-                          </g>
-                        )}
-                        {hexagramKey === 'kun' && (
-                          <g opacity="0.8">
-                            {/* Open Yin lines (gap in the middle) */}
-                            <line x1="20" y1="110" x2="55" y2="110" /> <line x1="65" y1="110" x2="100" y2="110" />
-                            <line x1="20" y1="102" x2="55" y2="102" /> <line x1="65" y1="102" x2="100" y2="102" />
-                            <line x1="20" y1="94" x2="55" y2="94" /> <line x1="65" y1="94" x2="100" y2="94" />
-                          </g>
-                        )}
-                        {hexagramKey === 'tai' && (
-                          <g>
-                            {/* Lower 3 Yang solid, Upper 3 Yin open */}
-                            <line x1="20" y1="110" x2="100" y2="110" />
-                            <line x1="20" y1="102" x2="100" y2="102" />
-                            <line x1="20" y1="94" x2="100" y2="94" />
-                          </g>
-                        )}
-                        {hexagramKey === 'li' && (
-                          <g>
-                            <line x1="20" y1="110" x2="100" y2="110" />
-                            <line x1="20" y1="102" x2="55" y2="102" /> <line x1="65" y1="102" x2="100" y2="102" />
-                            <line x1="20" y1="94" x2="100" y2="94" />
-                          </g>
-                        )}
-                      </g>
-                    </svg>
-                    <span className={styles.ichingDiagramLabel}>{t('premium.trigramLabel')}</span>
-                  </div>
-
-                  <div className={styles.ichingBody}>
-                    <h6 className={styles.ichingHeading}>
-                      {t('premium.ichingReading')} {hexagramName}
-                    </h6>
-                    <p className={styles.ichingQuote}>
-                      &ldquo;{hexagramText}&rdquo;
-                    </p>
-                  </div>
                 </div>
 
                 {/* Wu Xing breakdown */}
@@ -1282,9 +1227,8 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                     ))}
                   </div>
 
-                  {/* The interactive SVG Pentagram demonstrating generating (outer circle) and overcoming (inner star) relations */}
                   <div className={styles.pentagramWrap}>
-                    <svg viewBox="-25 -5 250 210" width="100%" style={{ maxWidth: '260px', height: 'auto', display: 'block', margin: '0 auto' }}>
+                    <svg viewBox="-58 -12 330 220" width="100%" style={{ maxWidth: '300px', height: 'auto', display: 'block', margin: '0 auto' }}>
                       <defs>
                         {/* Shimmer animations and markers */}
                         <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -1306,7 +1250,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                       <circle cx="100" cy="100" r="72" stroke="#7A8B9C" strokeWidth="1.6" fill="none" />
 
                       {/* Active Connection highlight overlay if name elements match */}
-                      {elements.length === 2 && (() => {
+                      {showElementLine && (() => {
                         const coords: Record<string, { x: number, y: number }> = {
                           wood: { x: 100, y: 30 },
                           fire: { x: 176, y: 75 },
@@ -1328,29 +1272,31 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                       {/* Wood */}
                       <circle cx="100" cy="30" r="15" fill={elements.includes('wood') ? 'var(--wuxing-wood)' : '#FFF'} stroke={elements.includes('wood') ? '#FFF' : '#5A6878'} strokeWidth="2" />
                       <text x="100" y="35" fontSize="14" fontWeight="600" textAnchor="middle" fill={elements.includes('wood') ? '#FFF' : '#1A1A1A'}>木</text>
-                      <text x="100" y="10" fontSize="13" fontWeight="600" textAnchor="middle" fill="var(--text-secondary)">{t('elements.wood')}</text>
+                      <text x="100" y="6" fontSize="13" fontWeight="600" textAnchor="middle" fill="var(--text-secondary)">{t('elements.wood')}</text>
 
                       {/* Fire */}
                       <circle cx="176" cy="75" r="15" fill={elements.includes('fire') ? 'var(--wuxing-fire)' : '#FFF'} stroke={elements.includes('fire') ? '#FFF' : '#5A6878'} strokeWidth="2" />
                       <text x="176" y="80" fontSize="14" fontWeight="600" textAnchor="middle" fill={elements.includes('fire') ? '#FFF' : '#1A1A1A'}>火</text>
-                      <text x="200" y="79" fontSize="13" fontWeight="600" textAnchor="middle" fill="var(--text-secondary)">{t('elements.fire')}</text>
+                      <text x="198" y="80" fontSize="13" fontWeight="600" textAnchor="start" fill="var(--text-secondary)">{t('elements.fire')}</text>
 
                       {/* Earth */}
                       <circle cx="147" cy="155" r="15" fill={elements.includes('earth') ? 'var(--wuxing-earth)' : '#FFF'} stroke={elements.includes('earth') ? '#FFF' : '#5A6878'} strokeWidth="2" />
                       <text x="147" y="160" fontSize="14" fontWeight="600" textAnchor="middle" fill={elements.includes('earth') ? '#FFF' : '#1A1A1A'}>土</text>
-                      <text x="167" y="178" fontSize="13" fontWeight="600" textAnchor="middle" fill="var(--text-secondary)">{t('elements.earth')}</text>
+                      <text x="147" y="190" fontSize="13" fontWeight="600" textAnchor="middle" fill="var(--text-secondary)">{t('elements.earth')}</text>
 
                       {/* Metal */}
                       <circle cx="53" cy="155" r="15" fill={elements.includes('metal') ? 'var(--wuxing-metal)' : '#FFF'} stroke={elements.includes('metal') ? '#FFF' : '#5A6878'} strokeWidth="2" />
                       <text x="53" y="160" fontSize="14" fontWeight="600" textAnchor="middle" fill={elements.includes('metal') ? '#FFF' : '#1A1A1A'}>金</text>
-                      <text x="33" y="178" fontSize="13" fontWeight="600" textAnchor="middle" fill="var(--text-secondary)">{t('elements.metal')}</text>
+                      <text x="53" y="190" fontSize="13" fontWeight="600" textAnchor="middle" fill="var(--text-secondary)">{t('elements.metal')}</text>
 
                       {/* Water */}
                       <circle cx="24" cy="75" r="15" fill={elements.includes('water') ? 'var(--wuxing-water)' : '#FFF'} stroke={elements.includes('water') ? '#FFF' : '#5A6878'} strokeWidth="2" />
                       <text x="24" y="80" fontSize="14" fontWeight="600" textAnchor="middle" fill={elements.includes('water') ? '#FFF' : '#1A1A1A'}>水</text>
-                      <text x="0" y="79" fontSize="13" fontWeight="600" textAnchor="middle" fill="var(--text-secondary)">{t('elements.water')}</text>
+                      <text x="2" y="80" fontSize="13" fontWeight="600" textAnchor="end" fill="var(--text-secondary)">{t('elements.water')}</text>
                     </svg>
-                    <span className={styles.pentagramCaption}>{t('premium.wuxingChartCaption')}</span>
+                    {showElementLine && (
+                      <span className={styles.pentagramCaption}>{t('premium.wuxingChartCaption')}</span>
+                    )}
                   </div>
 
                   <p className={styles.energyFlow}>
@@ -1358,51 +1304,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                   </p>
                 </div>
 
-                {/* Weekly Horoscope Forecast */}
-                <div style={{ borderTop: '1px dashed #E0E0E0', paddingTop: '16px', marginBottom: '16px' }}>
-                  <h6 className={styles.reportBlockTitle}>{t('premium.weeklyFortuneTitle')}</h6>
-
-                  <div className={styles.weeklyGrid} data-swipe-exclude>
-                    {[
-                      t('premium.mon'),
-                      t('premium.tue'),
-                      t('premium.wed'),
-                      t('premium.thu'),
-                      t('premium.fri'),
-                      t('premium.sat'),
-                      t('premium.sun')
-                    ].map((day, i) => {
-                      // Generate a stable score (out of 5 stars) based on day index and element codes
-                      const seed = (strokeSum + i) % 3;
-                      const stars = seed === 0 ? "★★★★★" : seed === 1 ? "★★★★☆" : "★★★☆☆";
-                      const statusColor = seed === 0 ? '#4CAF50' : seed === 1 ? '#FF9800' : '#2196F3';
-
-                      return (
-                        <div key={i} className={styles.weeklyCell}>
-                          <div className={styles.weeklyDay}>{day}</div>
-                          <div className={styles.weeklyStatus} style={{ color: statusColor }}>
-                            {seed === 0 ? t('premium.weeklyStatusPeak') : seed === 1 ? t('premium.weeklyStatusSmooth') : t('premium.weeklyStatusStable')}
-                          </div>
-                          <div className={styles.weeklyStars}>{stars}</div>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  <p className={styles.weeklyGuidance}>
-                    <strong>{t('premium.weeklyGuidanceLabel')}</strong> {t('premium.weeklyGuidanceDesc')}
-                  </p>
-                </div>
-
-                {/* Cultural Advice */}
-                <div style={{ borderTop: '1px dashed #E0E0E0', paddingTop: '16px' }}>
-                  <h6 className={styles.sectionTitle} style={{ fontFamily: 'var(--font-sans)', fontSize: 'var(--text-h3)', lineHeight: 'var(--leading-h3)', fontWeight: 'var(--weight-strong)', margin: '0 0 8px 0', color: 'var(--text-strong)' }}>{t('premium.harmonizerAdviceTitle')}</h6>
-                  <p style={{ margin: 0, fontSize: 'var(--text-body)', color: 'var(--text-primary)', lineHeight: 'var(--leading-body)' }}>
-                    {t('premium.harmonizerAdviceDesc', { elements: data.givenName.map(c => t(`elements.${c.element}`) || c.element).join(' & ') })}
-                  </p>
-                </div>
-
-                {/* Cultural Foundations Glossary (阴阳五行与易经八卦的国学文化科普) */}
+                {/* Cultural Foundations Glossary（只讲 Yin-Yang 与 Five Elements 的文化口径） */}
                 <div style={{ borderTop: '2px solid rgba(211,47,47,0.15)', marginTop: '24px', paddingTop: '20px' }}>
                   <h6 className={styles.sectionTitle} style={{ fontSize: 'var(--text-h2)', lineHeight: 'var(--leading-h2)', margin: '0 0 16px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     {t('premium.culturalFoundationsTitle')}
@@ -1417,14 +1319,10 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                       <strong className={styles.glossaryTitle}>{t('premium.whatIsWuxingTitle')}</strong>
                       <SplitParagraphs text={t('premium.whatIsWuxingDesc')} />
                     </div>
-
-                    <div className={styles.glossaryItem}>
-                      <strong className={styles.glossaryTitle}>{t('premium.originIchingTitle')}</strong>
-                      <SplitParagraphs text={t('premium.originIchingDesc')} />
-                    </div>
                   </div>
                 </div>
-                {/* PDF 下载报告按钮 */}
+
+                {/* 打印 / 另存为 PDF */}
                 <div className={`${styles.reportActions} no-print`}>
                   <Button onClick={handlePrint} variant="primary" size="md" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -1465,6 +1363,8 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
               key: key
             });
           };
+          // 年份上限跟随当前年份，不再写死 2026
+          const currentYear = new Date().getFullYear();
 
           return (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px' }}>
@@ -1486,7 +1386,7 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                       onChange={e => setBirthYear(e.target.value)}
                       className={styles.zodiacSelect}
                     >
-                      {Array.from({ length: 130 }, (_, i) => 2026 - i).map(year => (
+                      {Array.from({ length: 130 }, (_, i) => currentYear - i).map(year => (
                         <option key={year} value={year}>{year}</option>
                       ))}
                     </select>
@@ -1554,10 +1454,6 @@ export function PremiumFeatures({ data, t, isOwner = false }: PremiumFeaturesPro
                       </div>
                     </div>
 
-                    {/* Zodiac relationship with Name */}
-                    <div className={styles.zodiacCompatNote}>
-                      <strong>{t('premium.zodiacCompatIndexHeader')}</strong> {t('premium.zodiacCompatIndexDesc', { name: data.fullName, zodiac: t(`premium.zodiacs.${zodiacResult.key}.name`) })}
-                    </div>
                   </div>
                 )}
               </div>
